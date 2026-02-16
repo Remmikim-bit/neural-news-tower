@@ -56,6 +56,12 @@ VITE_SUPABASE_URL="https://YOUR_PROJECT_REF.supabase.co"
 VITE_SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY"
 ```
 
+또는 템플릿을 복사해 시작할 수 있습니다.
+
+```bash
+cp .env.example .env.local
+```
+
 DB 스키마는 `supabase/schema.sql`을 Supabase SQL Editor에서 실행해 초기화합니다.
 
 ### 2. 패키지 설치 및 실행

@@ -9,7 +9,7 @@ import { rankArticlesByQuery } from '../lib/search';
 
 export const FeedPage = () => {
     const navigate = useNavigate();
-    const { articles: liveArticles } = useNews();
+    const { articles: liveArticles, source, hint } = useNews();
     const {
         activeCategory,
         searchQuery,
@@ -83,16 +83,27 @@ export const FeedPage = () => {
     };
 
     return (
-        <NewsFeed
-            articles={filteredArticles}
-            trendData={trendData}
-            onSelectArticle={handleSelectArticle}
-            onTrendClick={handleTrendClick}
-            sortBy={sortBy}
-            onSortChange={setSortBy}
-            onSelectEvent={handleSelectEvent}
-            bookmarks={bookmarks}
-            onToggleBookmark={toggleBookmark}
-        />
+        <>
+            {source === 'mock' && hint && (
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+                    <div className="rounded-lg border border-amber-300 bg-amber-50 text-amber-900 px-4 py-3 text-sm">
+                        <span className="font-bold mr-2">Supabase fallback:</span>
+                        {hint}
+                    </div>
+                </div>
+            )}
+
+            <NewsFeed
+                articles={filteredArticles}
+                trendData={trendData}
+                onSelectArticle={handleSelectArticle}
+                onTrendClick={handleTrendClick}
+                sortBy={sortBy}
+                onSortChange={setSortBy}
+                onSelectEvent={handleSelectEvent}
+                bookmarks={bookmarks}
+                onToggleBookmark={toggleBookmark}
+            />
+        </>
     );
 };

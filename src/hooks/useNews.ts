@@ -1,52 +1,121 @@
 import { useEffect, useState } from 'react';
 import type { NewsArticle } from '../types';
 import { MOCK_NEWS } from '../data/mockNews';
-import { fetchLatestArticles, isSupabaseConfigured } from '../lib/supabase';
+import { fetchLatestArticles, getSupabaseConfigStatus } from '../lib/supabase';
+
+type NewsSource = 'supabase' | 'mock';
+
+interface SharedNewsState {
+  articles: NewsArticle[];
+  source: NewsSource;
+  error: Error | null;
+  hint: string | null;
+}
+
+let cachedNewsState: SharedNewsState | null = null;
+let inFlightLoad: Promise<SharedNewsState> | null = null;
+
+const loadNews = async (): Promise<SharedNewsState> => {
+  const config = getSupabaseConfigStatus();
+  if (!config.ok) {
+    return {
+      articles: MOCK_NEWS,
+      source: 'mock',
+      error: null,
+      hint: config.reason ?? null,
+    };
+  }
+
+  try {
+    const latest = await fetchLatestArticles(20);
+    if (latest.length > 0) {
+      return {
+        articles: latest,
+        source: 'supabase',
+        error: null,
+        hint: null,
+      };
+    }
+
+    return {
+      articles: MOCK_NEWS,
+      source: 'mock',
+      error: null,
+      hint: 'Supabase articles table is empty. Insert data and refresh (docs/SUPABASE_SETUP.md Step 4).',
+    };
+  } catch (err) {
+    const normalizedError = err instanceof Error ? err : new Error('Unknown error while loading news');
+    return {
+      articles: MOCK_NEWS,
+      source: 'mock',
+      error: normalizedError,
+      hint: normalizedError.message,
+    };
+  }
+};
 
 export function useNews() {
-  const [articles, setArticles] = useState<NewsArticle[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
+  const initial = cachedNewsState;
+  const [articles, setArticles] = useState<NewsArticle[]>(initial?.articles ?? []);
+  const [loading, setLoading] = useState(!initial);
+  const [error, setError] = useState<Error | null>(initial?.error ?? null);
+  const [source, setSource] = useState<NewsSource>(initial?.source ?? 'mock');
+  const [hint, setHint] = useState<string | null>(initial?.hint ?? null);
 
   useEffect(() => {
-    const abortController = new AbortController();
+    let cancelled = false;
 
-    const load = async () => {
-      try {
-        if (!isSupabaseConfigured()) {
-          setArticles(MOCK_NEWS);
-          setLoading(false);
+    if (cachedNewsState) {
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    if (!inFlightLoad) {
+      inFlightLoad = loadNews().then((result) => {
+        cachedNewsState = result;
+        return result;
+      }).finally(() => {
+        inFlightLoad = null;
+      });
+    }
+
+    inFlightLoad
+      .then((result) => {
+        if (cancelled) {
           return;
         }
-
-        const latest = await fetchLatestArticles(20, abortController.signal);
-
-        if (latest.length > 0) {
-          setArticles(latest);
-        } else {
-          setArticles(MOCK_NEWS);
+        if (result.error) {
+          console.error('Supabase error:', result.error);
         }
-
+        setArticles(result.articles);
+        setSource(result.source);
+        setError(result.error);
+        setHint(result.hint);
         setLoading(false);
-      } catch (err) {
-        if (abortController.signal.aborted) {
+      })
+      .catch((unexpected) => {
+        if (cancelled) {
           return;
         }
-
-        const normalizedError = err instanceof Error ? err : new Error('Unknown error while loading news');
-        console.error('Supabase error:', normalizedError);
-        setError(normalizedError);
+        const normalized = unexpected instanceof Error ? unexpected : new Error('Unexpected news loading error');
+        console.error('Unexpected news error:', normalized);
         setArticles(MOCK_NEWS);
+        setSource('mock');
+        setError(normalized);
+        setHint(normalized.message);
         setLoading(false);
-      }
-    };
-
-    load();
+      });
 
     return () => {
-      abortController.abort();
+      cancelled = true;
     };
   }, []);
 
-  return { articles, loading, error };
+  return { articles, loading, error, source, hint };
+}
+
+export function clearNewsCache() {
+  cachedNewsState = null;
+  inFlightLoad = null;
 }

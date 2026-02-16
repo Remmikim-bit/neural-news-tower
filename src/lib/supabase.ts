@@ -3,6 +3,11 @@ import type { NewsArticle } from '../types';
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
+export interface SupabaseConfigStatus {
+  ok: boolean;
+  reason?: string;
+}
+
 interface SupabaseArticleRow {
   id: string;
   slug?: string | null;
@@ -30,18 +35,45 @@ interface SupabaseArticleRow {
 }
 
 export const isSupabaseConfigured = (): boolean => {
-  return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+  return getSupabaseConfigStatus().ok;
+};
+
+export const getSupabaseConfigStatus = (): SupabaseConfigStatus => {
+  if (!SUPABASE_URL) {
+    return {
+      ok: false,
+      reason: 'VITE_SUPABASE_URL is missing. Check docs/SUPABASE_SETUP.md Step 3.',
+    };
+  }
+
+  if (!SUPABASE_ANON_KEY) {
+    return {
+      ok: false,
+      reason: 'VITE_SUPABASE_ANON_KEY is missing. Check docs/SUPABASE_SETUP.md Step 3.',
+    };
+  }
+
+  if (!/^https:\/\/.+\.supabase\.co$/i.test(SUPABASE_URL)) {
+    return {
+      ok: false,
+      reason: 'VITE_SUPABASE_URL format is invalid. Expected https://<project-ref>.supabase.co',
+    };
+  }
+
+  return { ok: true };
 };
 
 const getHeaders = (): HeadersInit => {
-  if (!isSupabaseConfigured()) {
-    throw new Error('Supabase env vars are missing (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY).');
+  const status = getSupabaseConfigStatus();
+  if (!status.ok) {
+    throw new Error(status.reason);
   }
 
   return {
     apikey: SUPABASE_ANON_KEY,
     Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
     'Content-Type': 'application/json',
+    Accept: 'application/json',
   };
 };
 
