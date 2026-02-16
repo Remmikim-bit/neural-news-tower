@@ -1,20 +1,27 @@
-import React, { useEffect, useState, useRef } from 'react';
-import Globe from 'react-globe.gl';
+import React, { useMemo, useRef } from 'react';
+import Globe, { type GlobeMethods } from 'react-globe.gl';
+
+interface MapPoint {
+    lat: number;
+    lng: number;
+    size: number;
+    color: string;
+}
+
+const buildMockPoints = (count: number): MapPoint[] =>
+    [...Array(count).keys()].map((index) => ({
+        lat: Math.sin(index * 0.73) * 70,
+        lng: Math.cos(index * 1.11) * 160,
+        size: 0.08 + (index % 5) * 0.05,
+        color: index % 2 === 0 ? '#00f2ff' : '#ff0033',
+    }));
 
 export const NewsMap: React.FC = () => {
-    const globeEl = useRef<any>(null);
-    const [points, setPoints] = useState<any[]>([]);
-
-    useEffect(() => {
-        // Mock points data
-        const gData = [...Array(20).keys()].map(() => ({
-            lat: (Math.random() - 0.5) * 180,
-            lng: (Math.random() - 0.5) * 360,
-            size: Math.random() / 3,
-            color: Math.random() > 0.5 ? '#00f2ff' : '#ff0033'
-        }));
-        setPoints(gData);
-    }, []);
+    const globeEl = useRef<GlobeMethods | undefined>(undefined);
+    const points = useMemo<MapPoint[]>(
+        () => buildMockPoints(20),
+        [],
+    );
 
     return (
         <div className="w-full h-full relative bg-bloomberg-bg overflow-hidden glass-panel flex items-center justify-center">

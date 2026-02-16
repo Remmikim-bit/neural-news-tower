@@ -1,22 +1,22 @@
 import React, { useCallback, useMemo } from 'react';
-import ForceGraph2D from 'react-force-graph-2d';
+import ForceGraph2D, { type LinkObject, type NodeObject } from 'react-force-graph-2d';
 import { X, Search } from '../lib/icons';
 import { mockEntities, mockRelationships } from '../data/mockEntities';
 import { transformToGraphData } from '../lib/graphUtils';
-import type { GraphNode } from '../types';
+import type { GraphLink, GraphNode } from '../types';
 
 interface EntityGraphViewProps {
     onBack: () => void;
     onOpenPeopleMap: () => void;
-    onNodeClick?: (node: any) => void;
+    onNodeClick?: (node: GraphNode) => void;
 }
 
 const EntityGraphView: React.FC<EntityGraphViewProps> = ({ onBack, onOpenPeopleMap, onNodeClick }) => {
     const data = useMemo(() => transformToGraphData(mockEntities, mockRelationships), []);
 
-    const handleNodeClick = useCallback((node: any) => {
+    const handleNodeClick = useCallback((node: NodeObject<GraphNode>) => {
         console.log('Node clicked:', node);
-        if (onNodeClick) onNodeClick(node);
+        if (onNodeClick) onNodeClick(node as GraphNode);
     }, [onNodeClick]);
 
     return (
@@ -69,15 +69,15 @@ const EntityGraphView: React.FC<EntityGraphViewProps> = ({ onBack, onOpenPeopleM
             <div className="flex-1 cursor-grab active:cursor-grabbing">
                 <ForceGraph2D
                     graphData={data}
-                    nodeLabel={(node: any) => node.name}
-                    nodeColor={(node: any) => (node as GraphNode).color || '#fff'}
+                    nodeLabel={(node: NodeObject<GraphNode>) => node.name}
+                    nodeColor={(node: NodeObject<GraphNode>) => node.color ?? '#fff'}
                     nodeRelSize={4}
-                    nodeVal={(node: any) => (node as GraphNode).val}
-                    linkWidth={(link: any) => link.width || 1}
+                    nodeVal={(node: NodeObject<GraphNode>) => node.val}
+                    linkWidth={(link: LinkObject<GraphNode, GraphLink>) => link.width || 1}
                     linkColor={() => 'rgba(255, 255, 255, 0.15)'}
                     onNodeClick={handleNodeClick}
                     backgroundColor="#0f1115"
-                    nodeCanvasObject={(node: any, ctx, globalScale) => {
+                    nodeCanvasObject={(node: NodeObject<GraphNode>, ctx, globalScale) => {
                         const label = node.name;
                         const fontSize = 12 / globalScale;
                         ctx.font = `${fontSize}px Inter, sans-serif`;
@@ -85,18 +85,18 @@ const EntityGraphView: React.FC<EntityGraphViewProps> = ({ onBack, onOpenPeopleM
 
                         // Draw Node
                         ctx.beginPath();
-                        ctx.arc(node.x, node.y, (node as GraphNode).val, 0, 2 * Math.PI, false);
-                        ctx.fillStyle = (node as GraphNode).color || '#fff';
+                        ctx.arc(node.x ?? 0, node.y ?? 0, node.val, 0, 2 * Math.PI, false);
+                        ctx.fillStyle = node.color ?? '#fff';
                         ctx.fill();
 
                         // Subtle glow
                         ctx.shadowBlur = 15;
-                        ctx.shadowColor = (node as GraphNode).color || '#fff';
+                        ctx.shadowColor = node.color ?? '#fff';
 
                         // Draw Label
                         if (globalScale > 1.5) {
                             ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-                            ctx.fillText(label, node.x - textWidth / 2, node.y + (node as GraphNode).val + fontSize + 2);
+                            ctx.fillText(label, (node.x ?? 0) - textWidth / 2, (node.y ?? 0) + node.val + fontSize + 2);
                         }
                     }}
                 />

@@ -1,8 +1,25 @@
 import React, { useRef, useEffect, useState } from 'react';
-import ForceGraph2D from 'react-force-graph-2d';
+import ForceGraph2D, { type ForceGraphMethods, type NodeObject } from 'react-force-graph-2d';
+
+interface HexNode {
+    id: number;
+    label: string;
+    val: number;
+    group: number;
+}
+
+interface HexLink {
+    source: number;
+    target: number;
+}
+
+interface HexGraphData {
+    nodes: HexNode[];
+    links: HexLink[];
+}
 
 // Generate more complex graph data for the "Entity Network"
-const genGraphData = (N = 25) => {
+const genGraphData = (N = 25): HexGraphData => {
     const nodes = [...Array(N).keys()].map(i => ({
         id: i,
         label: i === 0 ? 'TARGET' : `NODE_${i}`,
@@ -10,7 +27,7 @@ const genGraphData = (N = 25) => {
         group: i === 0 ? 0 : Math.floor(Math.random() * 3) + 1 // Color group
     }));
 
-    const links = [];
+    const links: HexLink[] = [];
     for (let i = 0; i < N; i++) {
         // Connect to center or random
         if (i > 0) {
@@ -32,30 +49,28 @@ const genGraphData = (N = 25) => {
 };
 
 export const HexGraph: React.FC = () => {
-    const fgRef = useRef<any>(null);
+    const fgRef = useRef<ForceGraphMethods<HexNode, HexLink> | undefined>(undefined);
     const containerRef = useRef<HTMLDivElement>(null);
-    const [data, setData] = useState({ nodes: [], links: [] });
+    const [data] = useState<HexGraphData>(() => genGraphData(35));
     const [dimensions, setDimensions] = useState({ width: 400, height: 256 });
 
     useEffect(() => {
-        // @ts-ignore
-        setData(genGraphData(35));
+        if (!containerRef.current) return;
+        const element = containerRef.current;
 
-        // Measure container size once on mount
-        if (containerRef.current) {
-            const rect = containerRef.current.getBoundingClientRect();
-            setDimensions({ width: rect.width, height: rect.height });
-        }
+        const resizeObserver = new ResizeObserver((entries) => {
+            const entry = entries[0];
+            if (!entry) return;
+            const nextWidth = Math.max(320, Math.round(entry.contentRect.width));
+            const nextHeight = Math.max(200, Math.round(entry.contentRect.height));
+            setDimensions({ width: nextWidth, height: nextHeight });
+        });
 
-        // Resize handler
-        const updateSize = () => {
-            if (containerRef.current) {
-                const rect = containerRef.current.getBoundingClientRect();
-                setDimensions({ width: rect.width, height: rect.height });
-            }
+        resizeObserver.observe(element);
+
+        return () => {
+            resizeObserver.disconnect();
         };
-        window.addEventListener('resize', updateSize);
-        return () => window.removeEventListener('resize', updateSize);
     }, []);
 
     return (
@@ -82,11 +97,10 @@ export const HexGraph: React.FC = () => {
                     graphData={data}
                     backgroundColor="rgba(0,0,0,0)"
                     nodeRelSize={4}
-                    // @ts-ignore
-                    nodeVal={node => node.val}
+                    nodeVal={(node: NodeObject<HexNode>) => node.val}
 
                     // Custom Canvas Rendering for "Cyber" look
-                    nodeCanvasObject={(node: any, ctx) => {
+                    nodeCanvasObject={(node: NodeObject<HexNode>, ctx) => {
                         // const label = node.label;
                         // const fontSize = 12 / globalScale;
                         const color = node.group === 0 ? '#ffffff' : (node.group === 1 ? '#22d3ee' : '#06b6d4');
@@ -95,7 +109,7 @@ export const HexGraph: React.FC = () => {
                         ctx.shadowColor = color;
                         ctx.shadowBlur = 10;
                         ctx.beginPath();
-                        ctx.arc(node.x, node.y, 3, 0, 2 * Math.PI, false);
+                        ctx.arc(node.x ?? 0, node.y ?? 0, 3, 0, 2 * Math.PI, false);
                         ctx.fillStyle = color;
                         ctx.fill();
 
@@ -104,7 +118,7 @@ export const HexGraph: React.FC = () => {
 
                         // Core
                         ctx.beginPath();
-                        ctx.arc(node.x, node.y, 1.5, 0, 2 * Math.PI, false);
+                        ctx.arc(node.x ?? 0, node.y ?? 0, 1.5, 0, 2 * Math.PI, false);
                         ctx.fillStyle = '#000';
                         ctx.fill();
                     }}
