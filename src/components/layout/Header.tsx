@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, Search, Share2, Sun, Moon } from '../../lib/icons';
+import { Menu, Search, Share2, Sun, Moon, Bookmark } from '../../lib/icons';
 import { ArticleCategory } from '../../types';
 import { CONFIG, TEXT, CATEGORY_MAP } from '../../config/constants';
 
@@ -10,11 +10,12 @@ interface HeaderProps {
     onLogoClick: () => void;
     onThemeToggle: () => void;
     onViewGraph: () => void;
+    onViewBookmarks: () => void;
     isDarkMode: boolean;
     activeCategory: ArticleCategory | null;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onMenuClick, onSearchClick, onCategorySelect, onLogoClick, onThemeToggle, onViewGraph, isDarkMode, activeCategory }) => (
+export const Header: React.FC<HeaderProps> = ({ onMenuClick, onSearchClick, onCategorySelect, onLogoClick, onThemeToggle, onViewGraph, onViewBookmarks, isDarkMode, activeCategory }) => (
     <header className="border-b border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900/95 backdrop-blur-md sticky top-0 z-40 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center h-16 relative">
@@ -47,6 +48,13 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick, onSearchClick, onCa
                         title="Entity Graph"
                     >
                         <Share2 size={20} />
+                    </button>
+                    <button
+                        onClick={() => onViewBookmarks()}
+                        className="p-2 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                        title="Bookmarks"
+                    >
+                        <Bookmark size={20} />
                     </button>
                     <div className="hidden md:flex gap-2 text-xs font-bold text-gray-500 dark:text-gray-400">
                         <span className="cursor-pointer hover:text-black dark:hover:text-white transition-colors">KR</span>

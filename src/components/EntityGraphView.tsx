@@ -7,10 +7,11 @@ import type { GraphNode } from '../types';
 
 interface EntityGraphViewProps {
     onBack: () => void;
+    onOpenPeopleMap: () => void;
     onNodeClick?: (node: any) => void;
 }
 
-const EntityGraphView: React.FC<EntityGraphViewProps> = ({ onBack, onNodeClick }) => {
+const EntityGraphView: React.FC<EntityGraphViewProps> = ({ onBack, onOpenPeopleMap, onNodeClick }) => {
     const data = useMemo(() => transformToGraphData(mockEntities, mockRelationships), []);
 
     const handleNodeClick = useCallback((node: any) => {
@@ -55,6 +56,12 @@ const EntityGraphView: React.FC<EntityGraphViewProps> = ({ onBack, onNodeClick }
                         />
                         <Search size={16} className="absolute left-3 top-2.5 text-gray-500" />
                     </div>
+                    <button
+                        onClick={onOpenPeopleMap}
+                        className="mt-3 w-full py-2 rounded-lg bg-blue-600/80 hover:bg-blue-600 text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                    >
+                        인물 노드 맵 보기
+                    </button>
                 </div>
             </div>
 

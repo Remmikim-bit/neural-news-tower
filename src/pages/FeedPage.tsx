@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { NewsFeed } from '../components/feed/NewsFeed';
 import { useNews } from '../hooks/useNews';
 import { useUIStore } from '../store/useUIStore';
-import { SortOption } from '../types';
+import { SortOption, type NewsArticle } from '../types';
 import { TREND_KEYWORDS } from '../data/mockNews';
+import { rankArticlesByQuery } from '../lib/search';
 
 export const FeedPage = () => {
     const navigate = useNavigate();
@@ -14,7 +15,9 @@ export const FeedPage = () => {
         searchQuery,
         sortBy,
         setSortBy,
-        setSearchQuery
+        setSearchQuery,
+        bookmarks,
+        toggleBookmark,
     } = useUIStore();
 
     const [trendData, setTrendData] = useState(TREND_KEYWORDS);
@@ -41,14 +44,8 @@ export const FeedPage = () => {
             filtered = filtered.filter(article => article.category === activeCategory);
         }
 
-        if (searchQuery) {
-            const query = searchQuery.toLowerCase();
-            filtered = filtered.filter(article =>
-                article.title.toLowerCase().includes(query) ||
-                article.summary.toLowerCase().includes(query) ||
-                article.tags?.some(tag => tag.toLowerCase().includes(query)) ||
-                article.source.toLowerCase().includes(query)
-            );
+        if (searchQuery.trim()) {
+            filtered = rankArticlesByQuery(filtered, searchQuery).map((item) => item.article);
         }
 
         const sorted = [...filtered];
@@ -73,7 +70,7 @@ export const FeedPage = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    const handleSelectArticle = (article: any) => {
+    const handleSelectArticle = (article: NewsArticle) => {
         if (article.eventId) {
             navigate(`/event/${article.eventId}`);
         } else {
@@ -94,6 +91,8 @@ export const FeedPage = () => {
             sortBy={sortBy}
             onSortChange={setSortBy}
             onSelectEvent={handleSelectEvent}
+            bookmarks={bookmarks}
+            onToggleBookmark={toggleBookmark}
         />
     );
 };

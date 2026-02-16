@@ -13,34 +13,34 @@
 ## 🏗️ Phase 0: 아키텍처 및 인프라 (Refactoring) - **우선 순위: 최고**
 
 ### 0.1 God Component (`App.tsx`) 분해
-- [ ] UI 컴포넌트 추출 및 파일 분리
+- [x] UI 컴포넌트 추출 및 파일 분리
   - `Header`, `Footer`, `MobileMenu`, `SearchModal`, `BreakingTicker`
   - `NewsFeed`, `ArticleCard`, `HeroCard`
-- [ ] 유틸리티 컴포넌트 추출
+- [x] 유틸리티 컴포넌트 추출
   - `BiasMeter`, `MarkdownViewer`, `WorldMap`, `EntityNetworkBlock`
 
 ### 0.2 설정 및 상수 데이터 분리 (`src/config/`)
-- [ ] 다국어 레이블(`LABELS`) 및 카테고리 맵(`CATEGORY_MAP`) 추출
-- [ ] 시스템 설정값(`CONFIG`) 및 정적 상수 데이터 이동
+- [x] 다국어 레이블(`LABELS`) 및 카테고리 맵(`CATEGORY_MAP`) 추출
+- [x] 시스템 설정값(`CONFIG`) 및 정적 상수 데이터 이동
 
 ### 0.3 상태 관리 및 라우팅 시스템 도입
-- [ ] **중앙 상태 관리**: Zustand 또는 Context API를 활용한 전역 UI/데이터 상태 관리
-- [ ] **라우팅**: `react-router-dom` 도입 (게시글 상세, 그래프View 등 URL 연동)
+- [x] **중앙 상태 관리**: Zustand 또는 Context API를 활용한 전역 UI/데이터 상태 관리
+- [x] **라우팅**: `react-router-dom` 도입 (게시글 상세, 그래프View 등 URL 연동)
 
 ### 0.4 타입 시스템 및 에러 핸들링
-- [ ] `types.ts` 파일을 도메인별로 분리 (`article.ts`, `ui.ts` 등)
-- [ ] `ErrorBoundary` 도입 및 전역 에러 UI/로깅 시스템 구축
+- [x] `types.ts` 파일을 도메인별로 분리 (`article.ts`, `ui.ts` 등)
+- [x] `ErrorBoundary` 도입 및 전역 에러 UI/로깅 시스템 구축
 
 ---
 
 ## 🔍 Phase 1: 데이터 구조 및 모델링 (Data Architecture)
 
 ### 1.1 뉴스 데이터 모델 확장
-- [ ] `NewsArticle` 인터페이스 확장 (태그/키워드, 관련 기사 링크, 멀티미디어 지원)
+- [x] `NewsArticle` 인터페이스 확장 (태그/키워드, 관련 기사 링크, 멀티미디어 지원)
 - [ ] 작성자/편집자 및 출처 신뢰도 데이터 추가
 
 ### 1.2 사용자 및 반응 데이터
-- [ ] 북마크 및 읽기 기록 데이터 모델 설계
+- [x] 북마크 및 읽기 기록 데이터 모델 설계
 - [ ] 개인화 설정 (테마, 관심 카테고리) 모델링
 
 ---
@@ -48,13 +48,20 @@
 ## 🛠️ Phase 2: 미구현 기능 완성 (Functional Completion)
 
 ### 2.1 인터랙티브 요소 구현
-- [ ] **Bookmark**: LocalStorage/Firebase 기반 북마크 시스템 완성
-- [ ] **Share**: Web Share API 연동
-- [ ] **Search**: 실제 검색 알고리즘 또는 Algolia/Firebase 검색 연동
+- [x] **Bookmark**: LocalStorage/Firebase 기반 북마크 시스템 완성
+- [x] **Share**: Web Share API 연동
+- [x] **Search**: 실제 검색 알고리즘 또는 Algolia/Firebase 검색 연동
 
 ### 2.2 시각화 모듈 구현
-- [ ] **Entity Network**: D3.js 또는 React-Force-Graph 실제 데이터 매핑 및 인터랙션 구현
-- [ ] **Bias Analyzer**: 실제 감성 분석 알고리즘 고도화 및 시각화 반영
+- [x] **Entity Network**: D3.js 또는 React-Force-Graph 실제 데이터 매핑 및 인터랙션 구현
+- [x] **Bias Analyzer**: 실제 감성 분석 알고리즘 고도화 및 시각화 반영
+
+---
+
+## ✅ 2026-02-16 진행 업데이트
+- 북마크 전용 페이지(`/bookmarks`) 추가 및 기사/이벤트 단계 북마크 분리 조회 구현
+- 인물 노드 맵(`/people-map`) 추가: 기사 엔티티 기반 노드/링크 생성 + ForceGraph 물리 파라미터 구성
+- 그래프 페이지에서 인물 노드 맵으로 전환 버튼 제공
 
 ---
 

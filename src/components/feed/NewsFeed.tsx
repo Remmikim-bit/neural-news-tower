@@ -1,5 +1,5 @@
 import React from 'react';
-import { TrendingUp, Clock, ArrowDownNarrowWide as SortDesc, ChevronRight } from '../../lib/icons';
+import { TrendingUp, Clock, ArrowDownNarrowWide as SortDesc, ChevronRight, Bookmark } from '../../lib/icons';
 import type { NewsArticle, TrendKeyword } from '../../types';
 import { SortOption } from '../../types';
 import { CONFIG, TEXT } from '../../config/constants';
@@ -12,9 +12,11 @@ interface NewsFeedProps {
     onSortChange: (sort: SortOption) => void;
     onSelectEvent: (eventId: string) => void;
     trendData: TrendKeyword[];
+    bookmarks: Set<string>;
+    onToggleBookmark: (id: string) => void;
 }
 
-export const NewsFeed: React.FC<NewsFeedProps> = ({ articles, onSelectArticle, onTrendClick, sortBy, onSortChange, onSelectEvent, trendData }) => {
+export const NewsFeed: React.FC<NewsFeedProps> = ({ articles, onSelectArticle, onTrendClick, sortBy, onSortChange, onSelectEvent, trendData, bookmarks, onToggleBookmark }) => {
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Left Sidebar */}
@@ -126,7 +128,23 @@ export const NewsFeed: React.FC<NewsFeedProps> = ({ articles, onSelectArticle, o
                             <img src={articles[0].imageUrl} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Headline" />
                         </div>
                         <div className="flex flex-col justify-center">
-                            <span className="text-blue-700 dark:text-blue-400 font-black text-[10px] tracking-widest uppercase mb-3 block">{articles[0].category}</span>
+                            <div className="flex items-center justify-between mb-3">
+                                <span className="text-blue-700 dark:text-blue-400 font-black text-[10px] tracking-widest uppercase block">{articles[0].category}</span>
+                                <button
+                                    type="button"
+                                    onClick={(event) => {
+                                        event.stopPropagation();
+                                        onToggleBookmark(articles[0].id);
+                                    }}
+                                    className={`p-2 rounded-full transition-colors ${bookmarks.has(articles[0].id)
+                                        ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300'
+                                        : 'bg-slate-100 text-slate-500 hover:text-blue-600 dark:bg-slate-800 dark:text-slate-400'
+                                        }`}
+                                    aria-label={bookmarks.has(articles[0].id) ? TEXT.bookmarked : TEXT.bookmark}
+                                >
+                                    <Bookmark size={16} />
+                                </button>
+                            </div>
                             <h2 className={`text-2xl md:text-4xl font-black text-slate-900 dark:text-white mb-4 group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors leading-tight ${CONFIG.theme.fontSerif}`}>
                                 {articles[0].title}
                             </h2>
@@ -151,6 +169,20 @@ export const NewsFeed: React.FC<NewsFeedProps> = ({ articles, onSelectArticle, o
                         >
                             <div className="flex items-start justify-between mb-4">
                                 <span className="text-[9px] font-black bg-gray-100 dark:bg-slate-700/50 px-2 py-1 rounded text-blue-700 dark:text-blue-400 uppercase tracking-widest">{article.category}</span>
+                                <button
+                                    type="button"
+                                    onClick={(event) => {
+                                        event.stopPropagation();
+                                        onToggleBookmark(article.id);
+                                    }}
+                                    className={`p-1.5 rounded-full transition-colors ${bookmarks.has(article.id)
+                                        ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300'
+                                        : 'bg-slate-100 text-slate-500 hover:text-blue-600 dark:bg-slate-800 dark:text-slate-400'
+                                        }`}
+                                    aria-label={bookmarks.has(article.id) ? TEXT.bookmarked : TEXT.bookmark}
+                                >
+                                    <Bookmark size={14} />
+                                </button>
                             </div>
                             <h3 className={`text-xl font-bold text-slate-900 dark:text-white mb-3 leading-tight group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors ${CONFIG.theme.fontSerif}`}>
                                 {article.title}

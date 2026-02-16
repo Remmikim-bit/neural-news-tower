@@ -5,6 +5,9 @@ export const GraphPage = () => {
     const navigate = useNavigate();
 
     return (
-        <EntityGraphView onBack={() => navigate('/')} />
+        <EntityGraphView
+            onBack={() => navigate('/')}
+            onOpenPeopleMap={() => navigate('/people-map')}
+        />
     );
 };

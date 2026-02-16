@@ -8,6 +8,8 @@ import { SearchModal } from './components/common/SearchModal';
 import { FeedPage } from './pages/FeedPage';
 import { EventPage } from './pages/EventPage';
 import { GraphPage } from './pages/GraphPage';
+import { PersonMapPage } from './pages/PersonMapPage';
+import { BookmarksPage } from './pages/BookmarksPage';
 import { useUIStore } from './store/useUIStore';
 import { useNavigate } from 'react-router-dom';
 
@@ -69,6 +71,7 @@ function AppContent() {
         isDarkMode={isDarkMode}
         activeCategory={activeCategory}
         onViewGraph={() => navigate('/graph')}
+        onViewBookmarks={() => navigate('/bookmarks')}
       />
 
       {/* Main Content */}
@@ -77,6 +80,8 @@ function AppContent() {
           <Route path="/" element={<FeedPage />} />
           <Route path="/event/:eventId" element={<EventPage />} />
           <Route path="/graph" element={<GraphPage />} />
+          <Route path="/people-map" element={<PersonMapPage />} />
+          <Route path="/bookmarks" element={<BookmarksPage />} />
         </Routes>
       </main>
 

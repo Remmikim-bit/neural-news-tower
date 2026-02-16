@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
-import { ChevronLeft, Clock, Share2, Bookmark, CheckCircle2, ChevronRight, MessageSquare, BarChart2 } from '../lib/icons';
+import React, { useMemo, useState } from 'react';
+import { ChevronLeft, Clock, Share2, Bookmark, CheckCircle2, ChevronRight, MessageSquare } from '../lib/icons';
 import type { EventPhase } from '../types';
 import { mockEvents } from '../data/mockEvents';
-import { BiasMeter, MarkdownViewer } from './common/Visuals';
+import { MarkdownViewer } from './common/Visuals';
+import { BiasAnalyzerPanel } from './event/BiasAnalyzerPanel';
+import { useUIStore } from '../store/useUIStore';
 
 interface EventDetailProps {
     eventId: string;
@@ -12,8 +14,32 @@ interface EventDetailProps {
 const EventDetail: React.FC<EventDetailProps> = ({ eventId, onBack }) => {
     const event = mockEvents.find(e => e.id === eventId) || mockEvents[0];
     const [selectedPhase, setSelectedPhase] = useState<string>(event.phases[0]?.id || '');
+    const { toggleBookmark, isBookmarked } = useUIStore();
 
     const activePhase = event.phases.find((p: EventPhase) => p.id === selectedPhase) || event.phases[0];
+    const bookmarkId = useMemo(() => `event:${event.id}:${activePhase.id}`, [activePhase.id, event.id]);
+    const bookmarked = isBookmarked(bookmarkId);
+
+    const handleShare = async () => {
+        const shareUrl = `${window.location.origin}/event/${event.id}`;
+        const sharePayload = {
+            title: `${event.title} - ${activePhase.title}`,
+            text: activePhase.description,
+            url: shareUrl,
+        };
+
+        try {
+            if (navigator.share) {
+                await navigator.share(sharePayload);
+                return;
+            }
+
+            await navigator.clipboard.writeText(shareUrl);
+            window.alert('링크가 클립보드에 복사되었습니다.');
+        } catch (error) {
+            console.error('Share failed:', error);
+        }
+    };
 
     return (
         <div className="min-h-screen bg-[#0f1115] pb-20">
@@ -108,10 +134,21 @@ const EventDetail: React.FC<EventDetailProps> = ({ eventId, onBack }) => {
                                 </div>
 
                                 <div className="flex gap-2">
-                                    <button className="p-2 bg-slate-100 dark:bg-slate-800 rounded-full text-slate-500 hover:text-blue-600 transition-colors">
+                                    <button
+                                        onClick={handleShare}
+                                        className="p-2 bg-slate-100 dark:bg-slate-800 rounded-full text-slate-500 hover:text-blue-600 transition-colors"
+                                        aria-label="Share event"
+                                    >
                                         <Share2 size={18} />
                                     </button>
-                                    <button className="p-2 bg-slate-100 dark:bg-slate-800 rounded-full text-slate-500 hover:text-blue-600 transition-colors">
+                                    <button
+                                        onClick={() => toggleBookmark(bookmarkId)}
+                                        className={`p-2 rounded-full transition-colors ${bookmarked
+                                            ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300'
+                                            : 'bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-blue-600'
+                                            }`}
+                                        aria-label={bookmarked ? 'Bookmarked event phase' : 'Bookmark event phase'}
+                                    >
                                         <Bookmark size={18} />
                                     </button>
                                 </div>
@@ -169,14 +206,11 @@ const EventDetail: React.FC<EventDetailProps> = ({ eventId, onBack }) => {
                         </div>
                     </div>
 
-                    {activePhase.biasStatistics && (
-                        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
-                            <h3 className="font-black text-sm text-slate-900 dark:text-white uppercase mb-4 tracking-wider flex items-center gap-2">
-                                <BarChart2 size={16} /> 편향성 분석
-                            </h3>
-                            <BiasMeter score={activePhase.biasStatistics.averageScore} label={activePhase.biasStatistics.label} />
-                        </div>
-                    )}
+                    <BiasAnalyzerPanel
+                        perspectives={activePhase.perspectives ?? []}
+                        fallbackScore={activePhase.biasStatistics?.averageScore}
+                        fallbackLabel={activePhase.biasStatistics?.label}
+                    />
 
                     {activePhase.perspectives && activePhase.perspectives.length > 0 && (
                         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-4">
