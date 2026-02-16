@@ -1,0 +1,161 @@
+import type { NewsArticle } from '../types';
+
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+interface SupabaseArticleRow {
+  id: string;
+  slug?: string | null;
+  title: string;
+  summary: string | null;
+  content_markdown?: string | null;
+  content?: string | null;
+  category?: string | null;
+  source?: string | null;
+  timestamp?: string | null;
+  bias?: number | string | null;
+  tags?: string[] | null;
+  related_countries?: string[] | null;
+  entities?: string[] | null;
+  image_url?: string | null;
+  priority?: number | null;
+  event_id?: string | null;
+  source_url?: string | null;
+  ai_summary?: string | null;
+  reading_time?: number | null;
+  featured?: boolean | null;
+  published_at?: string | null;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export const isSupabaseConfigured = (): boolean => {
+  return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+};
+
+const getHeaders = (): HeadersInit => {
+  if (!isSupabaseConfigured()) {
+    throw new Error('Supabase env vars are missing (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY).');
+  }
+
+  return {
+    apikey: SUPABASE_ANON_KEY,
+    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+    'Content-Type': 'application/json',
+  };
+};
+
+const mapRowToArticle = (row: SupabaseArticleRow): NewsArticle => {
+  const timestamp = row.timestamp || row.published_at || row.created_at || new Date().toISOString();
+  const parsedBias =
+    typeof row.bias === 'string' ? Number.parseFloat(row.bias) : row.bias;
+  const bias = typeof parsedBias === 'number' && Number.isFinite(parsedBias) ? parsedBias : 50;
+
+  return {
+    id: row.id,
+    slug: row.slug ?? row.id,
+    title: row.title,
+    summary: row.summary ?? '',
+    contentMarkdown: row.content_markdown ?? row.content ?? '',
+    category: (row.category ?? 'WORLD') as NewsArticle['category'],
+    source: row.source ?? 'Unknown Source',
+    bias,
+    timestamp,
+    tags: row.tags ?? [],
+    relatedCountries: row.related_countries ?? [],
+    entities: row.entities ?? [],
+    imageUrl: row.image_url ?? undefined,
+    priority: row.priority ?? 0,
+    eventId: row.event_id ?? undefined,
+    sourceUrl: row.source_url ?? undefined,
+    aiSummary: row.ai_summary ?? undefined,
+    readingTime: row.reading_time ?? undefined,
+    featured: row.featured ?? false,
+    publishedAt: row.published_at ?? undefined,
+    updatedAt: row.updated_at ?? undefined,
+  };
+};
+
+async function queryArticles(select: string[], order: string, limit: number, signal?: AbortSignal) {
+  const query = new URLSearchParams({
+    select: select.join(','),
+    order,
+    limit: String(limit),
+  });
+
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/articles?${query.toString()}`, {
+    method: 'GET',
+    headers: getHeaders(),
+    signal,
+  });
+
+  return response;
+}
+
+export async function fetchLatestArticles(limit = 20, signal?: AbortSignal): Promise<NewsArticle[]> {
+  if (!isSupabaseConfigured()) {
+    throw new Error('Supabase is not configured.');
+  }
+
+  const modernSelect = [
+    'id',
+    'slug',
+    'title',
+    'summary',
+    'content_markdown',
+    'category',
+    'source',
+    'timestamp',
+    'bias',
+    'tags',
+    'related_countries',
+    'entities',
+    'image_url',
+    'priority',
+    'event_id',
+    'source_url',
+    'ai_summary',
+    'reading_time',
+    'featured',
+    'published_at',
+    'created_at',
+    'updated_at',
+  ];
+
+  const legacySelect = [
+    'id',
+    'title',
+    'summary',
+    'content',
+    'source',
+    'category',
+    'tags',
+    'image_url',
+    'created_at',
+  ];
+
+  const minimalSelect = [
+    'id',
+    'title',
+    'summary',
+    'source',
+    'category',
+    'created_at',
+  ];
+
+  let response = await queryArticles(modernSelect, 'timestamp.desc.nullslast', limit, signal);
+  if (!response.ok) {
+    response = await queryArticles(legacySelect, 'created_at.desc.nullslast', limit, signal);
+  }
+  if (!response.ok) {
+    response = await queryArticles(minimalSelect, 'created_at.desc.nullslast', limit, signal);
+  }
+
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error(`Supabase query failed (${response.status}): ${detail}`);
+  }
+
+  const rows = (await response.json()) as SupabaseArticleRow[];
+  return rows.map(mapRowToArticle);
+}

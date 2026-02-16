@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import { X } from '../../lib/icons';
 import { TEXT } from '../../config/constants';
 
 interface SearchModalProps {

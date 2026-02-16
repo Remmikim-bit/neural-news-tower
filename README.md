@@ -8,7 +8,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript)
 ![Vite](https://img.shields.io/badge/Vite-7.x-646CFF?logo=vite)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind-4.x-06B6D4?logo=tailwindcss)
-![Firebase](https://img.shields.io/badge/Firebase-12.x-FFCA28?logo=firebase)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres-3ECF8E?logo=supabase)
 
 ---
 
@@ -32,7 +32,7 @@
 뉴스 속 사건이 발생하는 위치를 지도로 매핑하여 글로벌/로컬 이슈의 공간적 배경을 명확히 이해하도록 돕습니다.
 
 ### ⚡ 실시간 인텔리전스 (Live Intelligence)
-Firebase를 통한 실시간 데이터 동기화와 AI 분석 기반의 'Deep Dive' 리포트 기능을 통해, 복잡한 이슈에 대한 핵심 요약을 즉각적으로 제공합니다.
+Supabase 기반 데이터 동기화와 AI 분석 기반의 'Deep Dive' 리포트 기능을 통해, 복잡한 이슈에 대한 핵심 요약을 즉각적으로 제공합니다.
 
 ---
 
@@ -41,7 +41,7 @@ Firebase를 통한 실시간 데이터 동기화와 AI 분석 기반의 'Deep Di
 - **Frontend**: React 19, TypeScript, Vite
 - **Styling**: Tailwind CSS v4, Framer Motion (Animations)
 - **Visualization**: React Force Graph, Recharts, Three.js
-- **Backend**: Firebase (Firestore, Auth, Storage)
+- **Backend**: Supabase (PostgreSQL, Auth, Storage)
 - **Deployment**: Vercel
 
 ---
@@ -49,17 +49,14 @@ Firebase를 통한 실시간 데이터 동기화와 AI 분석 기반의 'Deep Di
 ## ⚙️ Quick Start (시작 가이드)
 
 ### 1. 환경 설정
-프로젝트 루트에 `.env` 파일을 생성하고 다음 변수들을 설정하세요.
+프로젝트 루트에 `.env.local` 파일을 생성하고 다음 변수를 설정하세요.
 
 ```env
-VITE_FIREBASE_API_KEY="your_api_key"
-VITE_FIREBASE_AUTH_DOMAIN="your_project.firebaseapp.com"
-VITE_FIREBASE_PROJECT_ID="your_project_id"
-VITE_FIREBASE_STORAGE_BUCKET="your_project.firebasestorage.app"
-VITE_FIREBASE_MESSAGING_SENDER_ID="your_sender_id"
-VITE_FIREBASE_APP_ID="your_app_id"
-VITE_FIREBASE_MEASUREMENT_ID="your_measurement_id"
+VITE_SUPABASE_URL="https://YOUR_PROJECT_REF.supabase.co"
+VITE_SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY"
 ```
+
+DB 스키마는 `supabase/schema.sql`을 Supabase SQL Editor에서 실행해 초기화합니다.
 
 ### 2. 패키지 설치 및 실행
 ```bash

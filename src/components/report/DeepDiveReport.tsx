@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Share2, Download, ExternalLink, ShieldCheck } from 'lucide-react';
+import { X, Share2, Download, ExternalLink, ShieldCheck } from '../../lib/icons';
 import { mockGenerateReport } from '../../lib/ai-workflow';
 import type { GeneratedReport } from '../../lib/ai-workflow';
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, Clock, Share2, Bookmark, CheckCircle2, ChevronRight, MessageSquare, BarChart2 } from 'lucide-react';
+import { ChevronLeft, Clock, Share2, Bookmark, CheckCircle2, ChevronRight, MessageSquare, BarChart2 } from '../lib/icons';
 import type { EventPhase } from '../types';
 import { mockEvents } from '../data/mockEvents';
 import { BiasMeter, MarkdownViewer } from './common/Visuals';

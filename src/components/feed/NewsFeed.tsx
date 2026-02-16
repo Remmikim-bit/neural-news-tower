@@ -1,5 +1,5 @@
 import React from 'react';
-import { TrendingUp, Clock, ArrowDownNarrowWide as SortDesc, ChevronRight } from 'lucide-react';
+import { TrendingUp, Clock, ArrowDownNarrowWide as SortDesc, ChevronRight } from '../../lib/icons';
 import type { NewsArticle, TrendKeyword } from '../../types';
 import { SortOption } from '../../types';
 import { CONFIG, TEXT } from '../../config/constants';

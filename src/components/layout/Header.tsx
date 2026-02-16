@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, Search, Share2, Sun, Moon } from 'lucide-react';
+import { Menu, Search, Share2, Sun, Moon } from '../../lib/icons';
 import { ArticleCategory } from '../../types';
 import { CONFIG, TEXT, CATEGORY_MAP } from '../../config/constants';
 

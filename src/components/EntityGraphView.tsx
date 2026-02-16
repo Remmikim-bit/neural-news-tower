@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo } from 'react';
 import ForceGraph2D from 'react-force-graph-2d';
-import { X, Search } from 'lucide-react';
+import { X, Search } from '../lib/icons';
 import { mockEntities, mockRelationships } from '../data/mockEntities';
 import { transformToGraphData } from '../lib/graphUtils';
 import type { GraphNode } from '../types';

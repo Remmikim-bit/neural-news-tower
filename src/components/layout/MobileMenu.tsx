@@ -1,5 +1,5 @@
 import React from 'react';
-import { X } from 'lucide-react';
+import { X } from '../../lib/icons';
 import { ArticleCategory } from '../../types';
 import { TEXT, CATEGORY_MAP } from '../../config/constants';
 
