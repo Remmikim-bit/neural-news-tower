@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { useNews } from '../hooks/useNews';
 import { useUIStore } from '../store/useUIStore';
 import { mockEvents } from '../data/mockEvents';
-import { hasEventById } from '../lib/events';
 
 interface EventPhaseBookmark {
     id: string;
@@ -108,13 +107,7 @@ export const BookmarksPage = () => {
                                             북마크 해제
                                         </button>
                                         <button
-                                            onClick={() => {
-                                                if (hasEventById(article.eventId)) {
-                                                    navigate(`/event/${article.eventId}`);
-                                                    return;
-                                                }
-                                                navigate(`/article/${article.id}`);
-                                            }}
+                                            onClick={() => navigate(`/timeline/${article.id}`)}
                                             className="text-sm px-3 py-1.5 rounded-md bg-blue-600 text-white"
                                         >
                                             상세 보기

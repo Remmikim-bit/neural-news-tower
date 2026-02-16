@@ -7,67 +7,52 @@ import { CONFIG, TEXT } from '../../config/constants';
 interface NewsFeedProps {
     articles: NewsArticle[];
     onSelectArticle: (article: NewsArticle) => void;
+    topTimelineArticles: NewsArticle[];
+    onOpenTimeline: (articleId: string) => void;
     onTrendClick: (keyword: string) => void;
     sortBy: SortOption;
     onSortChange: (sort: SortOption) => void;
-    onSelectEvent: (eventId: string) => void;
     trendData: TrendKeyword[];
     bookmarks: Set<string>;
     onToggleBookmark: (id: string) => void;
 }
 
-export const NewsFeed: React.FC<NewsFeedProps> = ({ articles, onSelectArticle, onTrendClick, sortBy, onSortChange, onSelectEvent, trendData, bookmarks, onToggleBookmark }) => {
+export const NewsFeed: React.FC<NewsFeedProps> = ({ articles, onSelectArticle, topTimelineArticles, onOpenTimeline, onTrendClick, sortBy, onSortChange, trendData, bookmarks, onToggleBookmark }) => {
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Left Sidebar */}
             <div className="hidden lg:block lg:col-span-3 space-y-6">
-                {/* Recently Updated Events */}
+                {/* Top 10 Timeline */}
                 <div className="space-y-4">
                     <h3 className="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest px-1">
-                        Recently Updated
+                        Top 10 Timeline
                     </h3>
 
-                    {/* Mock Event 1 */}
-                    <div className="bg-[#1e1e1e] border border-white/5 p-5 rounded-xl shadow-lg cursor-pointer hover:border-blue-500/50 transition-all group" onClick={() => onSelectEvent('ev-sewol-2014')}>
-                        <div className="flex items-center justify-between mb-3">
-                            <span className="bg-red-500/20 text-red-400 text-[10px] font-bold px-2 py-0.5 rounded border border-red-500/30">
-                                BREAKING
-                            </span>
-                            <span className="text-[10px] text-slate-500 flex items-center gap-1">
-                                <Clock size={10} /> 10m ago
-                            </span>
-                        </div>
-                        <h4 className="text-white font-bold mb-2 leading-snug group-hover:text-blue-400 transition-colors">
-                            세월호 참사: 진상규명 보고서 공개 및 새로운 증거 발견
-                        </h4>
-                        <div className="flex items-center justify-between text-[10px] text-slate-400 mt-3">
-                            <span>관련 기사 12건</span>
-                            <span className="flex items-center gap-1 group-hover:text-white transition-colors">
-                                View Timeline <ChevronRight size={10} />
-                            </span>
-                        </div>
-                    </div>
-
-                    {/* Mock Event 2 */}
-                    <div className="bg-[#1e1e1e] border border-white/5 p-5 rounded-xl shadow-lg cursor-pointer hover:border-blue-500/50 transition-all group">
-                        <div className="flex items-center justify-between mb-3">
-                            <span className="bg-blue-500/20 text-blue-400 text-[10px] font-bold px-2 py-0.5 rounded border border-blue-500/30">
-                                ONGOING
-                            </span>
-                            <span className="text-[10px] text-slate-500 flex items-center gap-1">
-                                <Clock size={10} /> 2h ago
-                            </span>
-                        </div>
-                        <h4 className="text-white font-bold mb-2 leading-snug group-hover:text-blue-400 transition-colors">
-                            2026 지방선거: 서울시장 후보 토론회 생중계 요약
-                        </h4>
-                        <div className="flex items-center justify-between text-[10px] text-slate-400 mt-3">
-                            <span>관련 기사 8건</span>
-                            <span className="flex items-center gap-1 group-hover:text-white transition-colors">
-                                View Timeline <ChevronRight size={10} />
-                            </span>
-                        </div>
-                    </div>
+                    {topTimelineArticles.map((article, index) => (
+                        <button
+                            key={article.id}
+                            onClick={() => onOpenTimeline(article.id)}
+                            className="w-full text-left bg-[#1e1e1e] border border-white/5 p-4 rounded-xl shadow-lg cursor-pointer hover:border-blue-500/50 transition-all group"
+                        >
+                            <div className="flex items-center justify-between mb-2">
+                                <span className="bg-blue-500/20 text-blue-300 text-[10px] font-bold px-2 py-0.5 rounded border border-blue-500/30">
+                                    #{String(index + 1).padStart(2, '0')}
+                                </span>
+                                <span className="text-[10px] text-slate-500 flex items-center gap-1">
+                                    <Clock size={10} /> {article.timestamp}
+                                </span>
+                            </div>
+                            <h4 className="text-white font-bold mb-2 leading-snug group-hover:text-blue-400 transition-colors line-clamp-2">
+                                {article.title}
+                            </h4>
+                            <div className="flex items-center justify-between text-[10px] text-slate-400 mt-3">
+                                <span>{article.source}</span>
+                                <span className="flex items-center gap-1 group-hover:text-white transition-colors">
+                                    View Timeline <ChevronRight size={10} />
+                                </span>
+                            </div>
+                        </button>
+                    ))}
                 </div>
 
                 <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-gray-700 rounded p-4">

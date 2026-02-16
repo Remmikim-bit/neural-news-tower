@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { NewsArticle } from '../types';
 import { MOCK_NEWS } from '../data/mockNews';
 import { fetchLatestArticles, getSupabaseConfigStatus } from '../lib/supabase';
+import { ensureArticlePerspectives } from '../lib/perspectives';
 
 type NewsSource = 'supabase' | 'mock';
 
@@ -19,7 +20,7 @@ const loadNews = async (): Promise<SharedNewsState> => {
   const config = getSupabaseConfigStatus();
   if (!config.ok) {
     return {
-      articles: MOCK_NEWS,
+      articles: MOCK_NEWS.map(ensureArticlePerspectives),
       source: 'mock',
       error: null,
       hint: config.reason ?? null,
@@ -30,7 +31,7 @@ const loadNews = async (): Promise<SharedNewsState> => {
     const latest = await fetchLatestArticles(20);
     if (latest.length > 0) {
       return {
-        articles: latest,
+        articles: latest.map(ensureArticlePerspectives),
         source: 'supabase',
         error: null,
         hint: null,
@@ -38,7 +39,7 @@ const loadNews = async (): Promise<SharedNewsState> => {
     }
 
     return {
-      articles: MOCK_NEWS,
+      articles: MOCK_NEWS.map(ensureArticlePerspectives),
       source: 'mock',
       error: null,
       hint: 'Supabase articles table is empty. Insert data and refresh (docs/SUPABASE_SETUP.md Step 4).',
@@ -46,7 +47,7 @@ const loadNews = async (): Promise<SharedNewsState> => {
   } catch (err) {
     const normalizedError = err instanceof Error ? err : new Error('Unknown error while loading news');
     return {
-      articles: MOCK_NEWS,
+      articles: MOCK_NEWS.map(ensureArticlePerspectives),
       source: 'mock',
       error: normalizedError,
       hint: normalizedError.message,
@@ -100,7 +101,7 @@ export function useNews() {
         }
         const normalized = unexpected instanceof Error ? unexpected : new Error('Unexpected news loading error');
         console.error('Unexpected news error:', normalized);
-        setArticles(MOCK_NEWS);
+        setArticles(MOCK_NEWS.map(ensureArticlePerspectives));
         setSource('mock');
         setError(normalized);
         setHint(normalized.message);

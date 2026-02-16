@@ -6,7 +6,14 @@ import { useUIStore } from '../store/useUIStore';
 import { SortOption, type NewsArticle } from '../types';
 import { TREND_KEYWORDS } from '../data/mockNews';
 import { rankArticlesByQuery } from '../lib/search';
-import { hasEventById } from '../lib/events';
+
+const getTimelineScore = (article: NewsArticle): number => {
+    const recency = new Date(article.timestamp).getTime() / 1_000_000_000_000;
+    const priority = article.priority ?? 0;
+    const views = article.stats?.views ?? 0;
+    const featuredBoost = article.featured ? 12 : 0;
+    return priority * 2 + views * 0.001 + recency * 10 + featuredBoost;
+};
 
 export const FeedPage = () => {
     const navigate = useNavigate();
@@ -66,21 +73,22 @@ export const FeedPage = () => {
         return sorted;
     }, [liveArticles, activeCategory, searchQuery, sortBy]);
 
+    const topTimelineArticles = useMemo(
+        () => [...liveArticles].sort((a, b) => getTimelineScore(b) - getTimelineScore(a)).slice(0, 10),
+        [liveArticles],
+    );
+
     const handleTrendClick = (keyword: string) => {
         setSearchQuery(keyword);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     const handleSelectArticle = (article: NewsArticle) => {
-        if (hasEventById(article.eventId)) {
-            navigate(`/event/${article.eventId}`);
-        } else {
-            navigate(`/article/${article.id}`);
-        }
+        navigate(`/timeline/${article.id}`);
     };
 
-    const handleSelectEvent = (eventId: string) => {
-        navigate(`/event/${eventId}`);
+    const handleOpenTimeline = (articleId: string) => {
+        navigate(`/timeline/${articleId}`);
     };
 
     return (
@@ -98,10 +106,11 @@ export const FeedPage = () => {
                 articles={filteredArticles}
                 trendData={trendData}
                 onSelectArticle={handleSelectArticle}
+                topTimelineArticles={topTimelineArticles}
+                onOpenTimeline={handleOpenTimeline}
                 onTrendClick={handleTrendClick}
                 sortBy={sortBy}
                 onSortChange={setSortBy}
-                onSelectEvent={handleSelectEvent}
                 bookmarks={bookmarks}
                 onToggleBookmark={toggleBookmark}
             />
