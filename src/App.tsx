@@ -10,6 +10,7 @@ import { EventPage } from './pages/EventPage';
 import { GraphPage } from './pages/GraphPage';
 import { PersonMapPage } from './pages/PersonMapPage';
 import { BookmarksPage } from './pages/BookmarksPage';
+import { ArticlePage } from './pages/ArticlePage';
 import { useUIStore } from './store/useUIStore';
 import { useNavigate } from 'react-router-dom';
 
@@ -79,6 +80,7 @@ function AppContent() {
         <Routes>
           <Route path="/" element={<FeedPage />} />
           <Route path="/event/:eventId" element={<EventPage />} />
+          <Route path="/article/:articleId" element={<ArticlePage />} />
           <Route path="/graph" element={<GraphPage />} />
           <Route path="/people-map" element={<PersonMapPage />} />
           <Route path="/bookmarks" element={<BookmarksPage />} />

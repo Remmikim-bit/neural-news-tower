@@ -12,12 +12,40 @@ interface EventDetailProps {
 }
 
 const EventDetail: React.FC<EventDetailProps> = ({ eventId, onBack }) => {
-    const event = mockEvents.find(e => e.id === eventId) || mockEvents[0];
-    const [selectedPhase, setSelectedPhase] = useState<string>(event.phases[0]?.id || '');
+    const event = useMemo(() => mockEvents.find((item) => item.id === eventId), [eventId]);
+    const [selectedPhase, setSelectedPhase] = useState<string>(() => event?.phases[0]?.id ?? '');
     const { toggleBookmark, isBookmarked } = useUIStore();
 
+    if (!event) {
+        return (
+            <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
+                <h1 className="text-2xl font-black mb-3">이벤트 정보를 찾을 수 없습니다.</h1>
+                <button
+                    onClick={onBack}
+                    className="px-4 py-2 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-sm font-bold"
+                >
+                    피드로 돌아가기
+                </button>
+            </div>
+        );
+    }
+
     const activePhase = event.phases.find((p: EventPhase) => p.id === selectedPhase) || event.phases[0];
-    const bookmarkId = useMemo(() => `event:${event.id}:${activePhase.id}`, [activePhase.id, event.id]);
+    if (!activePhase) {
+        return (
+            <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
+                <h1 className="text-2xl font-black mb-3">이벤트 단계 정보를 찾을 수 없습니다.</h1>
+                <button
+                    onClick={onBack}
+                    className="px-4 py-2 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-sm font-bold"
+                >
+                    피드로 돌아가기
+                </button>
+            </div>
+        );
+    }
+
+    const bookmarkId = `event:${event.id}:${activePhase.id}`;
     const bookmarked = isBookmarked(bookmarkId);
 
     const handleShare = async () => {

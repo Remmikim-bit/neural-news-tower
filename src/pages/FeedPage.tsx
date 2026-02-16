@@ -6,6 +6,7 @@ import { useUIStore } from '../store/useUIStore';
 import { SortOption, type NewsArticle } from '../types';
 import { TREND_KEYWORDS } from '../data/mockNews';
 import { rankArticlesByQuery } from '../lib/search';
+import { hasEventById } from '../lib/events';
 
 export const FeedPage = () => {
     const navigate = useNavigate();
@@ -71,10 +72,10 @@ export const FeedPage = () => {
     };
 
     const handleSelectArticle = (article: NewsArticle) => {
-        if (article.eventId) {
+        if (hasEventById(article.eventId)) {
             navigate(`/event/${article.eventId}`);
         } else {
-            console.log("No event linked to article:", article.id);
+            navigate(`/article/${article.id}`);
         }
     };
 
