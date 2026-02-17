@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { CONFIG, getBreakingNewsItems } from './config/constants';
 import { BreakingTicker } from './components/layout/BreakingTicker';
 import { Header } from './components/layout/Header';
@@ -7,14 +7,15 @@ import { MobileMenu } from './components/layout/MobileMenu';
 import { Footer } from './components/layout/Footer';
 import { SearchModal } from './components/common/SearchModal';
 import { FeedPage } from './pages/FeedPage';
-import { EventPage } from './pages/EventPage';
-import { GraphPage } from './pages/GraphPage';
-import { PersonMapPage } from './pages/PersonMapPage';
-import { BookmarksPage } from './pages/BookmarksPage';
-import { TimelinePage } from './pages/TimelinePage';
 import { useUIStore } from './store/useUIStore';
 import { useAuthStore } from './store/useAuthStore';
 import { useNavigate } from 'react-router-dom';
+
+const EventPage = lazy(() => import('./pages/EventPage').then((module) => ({ default: module.EventPage })));
+const GraphPage = lazy(() => import('./pages/GraphPage').then((module) => ({ default: module.GraphPage })));
+const PersonMapPage = lazy(() => import('./pages/PersonMapPage').then((module) => ({ default: module.PersonMapPage })));
+const BookmarksPage = lazy(() => import('./pages/BookmarksPage').then((module) => ({ default: module.BookmarksPage })));
+const TimelinePage = lazy(() => import('./pages/TimelinePage').then((module) => ({ default: module.TimelinePage })));
 
 function AppContent() {
   const navigate = useNavigate();
@@ -89,15 +90,17 @@ function AppContent() {
 
       {/* Main Content */}
       <main>
-        <Routes>
-          <Route path="/" element={<FeedPage />} />
-          <Route path="/event/:eventId" element={<EventPage />} />
-          <Route path="/timeline/:articleId" element={<TimelinePage />} />
-          <Route path="/article/:articleId" element={<TimelinePage />} />
-          <Route path="/graph" element={<GraphPage />} />
-          <Route path="/people-map" element={<PersonMapPage />} />
-          <Route path="/bookmarks" element={<BookmarksPage />} />
-        </Routes>
+        <Suspense fallback={<div className="min-h-[40vh]" />}>
+          <Routes>
+            <Route path="/" element={<FeedPage />} />
+            <Route path="/event/:eventId" element={<EventPage />} />
+            <Route path="/timeline/:articleId" element={<TimelinePage />} />
+            <Route path="/article/:articleId" element={<TimelinePage />} />
+            <Route path="/graph" element={<GraphPage />} />
+            <Route path="/people-map" element={<PersonMapPage />} />
+            <Route path="/bookmarks" element={<BookmarksPage />} />
+          </Routes>
+        </Suspense>
       </main>
 
       {/* Footer */}
