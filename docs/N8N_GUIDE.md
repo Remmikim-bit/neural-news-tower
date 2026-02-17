@@ -1,6 +1,6 @@
 # N8N News Intelligence Pipeline Guide
 
-이 가이드는 N8N을 활용하여 실시간 뉴스를 수집하고, AI를 통해 사건(Event)을 지능적으로 분류하여 Firestore에 저장하는 설계를 담고 있습니다.
+이 가이드는 N8N을 활용하여 실시간 뉴스를 수집하고, AI를 통해 사건(Event)을 지능적으로 분류하여 Supabase에 저장하는 설계를 담고 있습니다.
 
 ## 1. 워크플로우 개요 (N8N Workflow)
 
@@ -10,7 +10,7 @@ graph LR
     Fetch --> AI_Agent[AI Agent: LLM Analysis]
     AI_Agent --> Filter{Hotness > 70?}
     Filter -- Yes --> Cluster[Mapping to Database]
-    Cluster --> Firestore[Write to Firestore]
+    Cluster --> Supabase[Write to Supabase]
 ```
 
 ---
@@ -34,9 +34,9 @@ N8N의 AI Agent 노드에 다음 지침을 입력합니다.
 
 ---
 
-## 3. Firestore 데이터 맵핑 가이드
+## 3. Supabase 데이터 맵핑 가이드
 
-N8N의 Firestore 노드에서 다음 필드를 맵핑합니다.
+N8N의 Supabase(PostgREST/HTTP Request) 노드에서 다음 필드를 맵핑합니다.
 
 | 필드명 | 데이터 타입 | 설명 |
 | :--- | :--- | :--- |
@@ -46,11 +46,11 @@ N8N의 Firestore 노드에서 다음 필드를 맵핑합니다.
 | `bias` | Number | AI가 분석한 정치적 편향 점수 (0-100) |
 | `hotness` | Number | 핫니스 점수 (0-100) |
 | `eventId` | String | 매핑된 사건 ID |
-| `imageUrl` | String | 생성된 AI 이미지 URL (Firebase Storage) |
+| `imageUrl` | String | 생성된 AI 이미지 URL |
 
 ---
 
 ## 4. 로컬 테스트 및 연동
 
 - **Webhook**: N8N의 Webhook 노드를 사용하여 수동으로 크롤링을 트리거할 수 있습니다.
-- **Firebase Admin SDK**: N8N 환경에서 Firebase 연동을 위해 서비스 계정 키(JSON)를 Credential로 등록해야 합니다.
+- **Supabase API Key**: N8N Credential에 `apikey`, `Authorization: Bearer <service_role>` 헤더를 설정하고 `upsert` 요청을 구성합니다.

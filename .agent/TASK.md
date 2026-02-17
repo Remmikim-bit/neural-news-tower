@@ -48,9 +48,9 @@
 ## 🛠️ Phase 2: 미구현 기능 완성 (Functional Completion)
 
 ### 2.1 인터랙티브 요소 구현
-- [x] **Bookmark**: LocalStorage/Firebase 기반 북마크 시스템 완성
+- [x] **Bookmark**: LocalStorage 기반 북마크 시스템 완성
 - [x] **Share**: Web Share API 연동
-- [x] **Search**: 실제 검색 알고리즘 또는 Algolia/Firebase 검색 연동
+- [x] **Search**: 실제 검색 알고리즘 연동
 
 ### 2.2 시각화 모듈 구현
 - [x] **Entity Network**: D3.js 또는 React-Force-Graph 실제 데이터 매핑 및 인터랙션 구현
@@ -73,8 +73,27 @@
 - [ ] 접근성(A11y) 레이블 및 키보드 네비게이션 검증
 
 ### 3.2 배포 안정성
-- [ ] Firebase Security Rules 설정
+- [ ] Supabase RLS 정책 고도화
 - [ ] Vercel 빌드 최적화 및 에러 트래킹 적용
+
+---
+
+## 🌐 Phase 4: 다국어(한국어/영어) + Supabase + N8N 연동
+
+### 4.1 언어 선택 기능 작동
+- [ ] 전역 UI 상태에 `locale(ko/en)` 추가 및 로컬 저장
+- [ ] Header의 `KR | EN` 토글을 실제 상태 변경과 연결
+- [ ] 고정 `TEXT` 상수를 런타임 언어 선택 구조로 전환
+
+### 4.2 Supabase 스키마 확장
+- [ ] `articles` 다국어 확장 전략 확정 (`article_localizations` 분리 구조 우선)
+- [ ] 마이그레이션 SQL 작성 및 문서 반영
+- [ ] 언어별 조회 + fallback(`ko -> en`) 쿼리 설계
+
+### 4.3 n8n 파이프라인 정리
+- [ ] Firestore 용어/절차 제거 및 Supabase 업서트 절차로 통일
+- [ ] 원문 언어 + 번역 결과(`ko`, `en`) 저장 플로우 정의
+- [ ] 중복 방지 키(`source_url + published_at`) 정책 정의
 
 ---
 
