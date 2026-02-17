@@ -108,6 +108,11 @@ create trigger trg_article_localizations_set_updated_at
 before update on public.article_localizations
 for each row execute function public.set_updated_at();
 
+drop trigger if exists trg_user_preferences_set_updated_at on public.user_preferences;
+create trigger trg_user_preferences_set_updated_at
+before update on public.user_preferences
+for each row execute function public.set_updated_at();
+
 -- Locale-aware read helper with fallback.
 -- preferred locale row first, fallback locale second.
 create or replace function public.get_latest_articles_localized(
@@ -211,10 +216,43 @@ create table if not exists public.timeline_articles (
   primary key (timeline_id, article_id)
 );
 
+create table if not exists public.user_preferences (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  preferred_locale text not null default 'ko' check (preferred_locale in ('ko', 'en')),
+  preferred_theme text not null default 'auto' check (preferred_theme in ('light', 'dark', 'auto')),
+  interested_categories text[] not null default '{}',
+  blocked_sources text[] not null default '{}',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists idx_user_preferences_updated_at
+  on public.user_preferences (updated_at desc);
+
+alter table public.user_preferences
+  add column if not exists preferred_locale text not null default 'ko';
+alter table public.user_preferences
+  add column if not exists preferred_theme text not null default 'auto';
+alter table public.user_preferences
+  add column if not exists interested_categories text[] not null default '{}';
+alter table public.user_preferences
+  add column if not exists blocked_sources text[] not null default '{}';
+alter table public.user_preferences
+  drop constraint if exists user_preferences_preferred_locale_check;
+alter table public.user_preferences
+  add constraint user_preferences_preferred_locale_check
+  check (preferred_locale in ('ko', 'en'));
+alter table public.user_preferences
+  drop constraint if exists user_preferences_preferred_theme_check;
+alter table public.user_preferences
+  add constraint user_preferences_preferred_theme_check
+  check (preferred_theme in ('light', 'dark', 'auto'));
+
 alter table public.articles enable row level security;
 alter table public.article_localizations enable row level security;
 alter table public.timelines enable row level security;
 alter table public.timeline_articles enable row level security;
+alter table public.user_preferences enable row level security;
 
 -- Public read policy (for frontend anon key)
 drop policy if exists "articles_select_public" on public.articles;
@@ -244,3 +282,25 @@ create policy "timeline_articles_select_public"
   for select
   to anon, authenticated
   using (true);
+
+drop policy if exists "user_preferences_select_own" on public.user_preferences;
+create policy "user_preferences_select_own"
+  on public.user_preferences
+  for select
+  to authenticated
+  using (auth.uid() = user_id);
+
+drop policy if exists "user_preferences_insert_own" on public.user_preferences;
+create policy "user_preferences_insert_own"
+  on public.user_preferences
+  for insert
+  to authenticated
+  with check (auth.uid() = user_id);
+
+drop policy if exists "user_preferences_update_own" on public.user_preferences;
+create policy "user_preferences_update_own"
+  on public.user_preferences
+  for update
+  to authenticated
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);

@@ -1,3 +1,5 @@
+import type { PersonalizationSettings } from './user';
+
 export interface AuthUser {
     id: string;
     email?: string;
@@ -15,6 +17,7 @@ export interface AuthSession {
 export interface AuthState {
     status: 'idle' | 'loading' | 'authenticated' | 'unauthenticated';
     user: AuthUser | null;
+    preferences: PersonalizationSettings | null;
     accessToken: string | null;
     refreshToken: string | null;
     error: string | null;

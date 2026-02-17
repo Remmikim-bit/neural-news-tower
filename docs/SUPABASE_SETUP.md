@@ -13,10 +13,13 @@
 
 This creates:
 - `articles`
+- `article_localizations`
 - `timelines`
 - `timeline_articles`
+- `user_preferences`
 - extensions: `vector`, `pgcrypto`
-- public read-only RLS policies for frontend fetch
+- public read-only RLS policies for frontend fetch (`articles`, `article_localizations`, `timelines`, `timeline_articles`)
+- authenticated user-only RLS policies for personalization (`user_preferences`)
 
 ## 3. Frontend env
 Create `.env.local` in project root:

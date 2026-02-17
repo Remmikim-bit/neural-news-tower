@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import type { AuthState } from '../types/auth';
 import { getCurrentUser, signInWithPassword, signOut, signUpWithPassword } from '../lib/auth';
+import { fetchUserPreferences, upsertUserPreferences } from '../lib/userPreferences';
+import type { PersonalizationSettings } from '../types/user';
 
 const AUTH_ACCESS_TOKEN_KEY = 'nn.auth.access_token';
 const AUTH_REFRESH_TOKEN_KEY = 'nn.auth.refresh_token';
@@ -10,6 +12,8 @@ interface AuthActions {
     signIn: (email: string, password: string) => Promise<void>;
     signUp: (email: string, password: string) => Promise<void>;
     logout: () => Promise<void>;
+    loadPreferences: () => Promise<void>;
+    savePreferences: (preferences: PersonalizationSettings) => Promise<void>;
     clearError: () => void;
 }
 
@@ -44,6 +48,7 @@ const clearTokens = () => {
 export const useAuthStore = create<AuthState & AuthActions>((set, get) => ({
     status: 'idle',
     user: null,
+    preferences: null,
     accessToken: null,
     refreshToken: null,
     error: null,
@@ -51,17 +56,18 @@ export const useAuthStore = create<AuthState & AuthActions>((set, get) => ({
     hydrate: async () => {
         const { accessToken, refreshToken } = readTokens();
         if (!accessToken) {
-            set({ status: 'unauthenticated', user: null, accessToken: null, refreshToken: null });
+            set({ status: 'unauthenticated', user: null, preferences: null, accessToken: null, refreshToken: null });
             return;
         }
 
         set({ status: 'loading', error: null });
         try {
             const user = await getCurrentUser(accessToken);
-            set({ status: 'authenticated', user, accessToken, refreshToken });
+            const preferences = await fetchUserPreferences(accessToken, user.id);
+            set({ status: 'authenticated', user, preferences, accessToken, refreshToken });
         } catch {
             clearTokens();
-            set({ status: 'unauthenticated', user: null, accessToken: null, refreshToken: null });
+            set({ status: 'unauthenticated', user: null, preferences: null, accessToken: null, refreshToken: null });
         }
     },
 
@@ -70,9 +76,11 @@ export const useAuthStore = create<AuthState & AuthActions>((set, get) => ({
         try {
             const session = await signInWithPassword(email, password);
             persistTokens(session.accessToken, session.refreshToken);
+            const preferences = await fetchUserPreferences(session.accessToken, session.user.id);
             set({
                 status: 'authenticated',
                 user: session.user,
+                preferences,
                 accessToken: session.accessToken,
                 refreshToken: session.refreshToken,
                 error: null,
@@ -80,6 +88,7 @@ export const useAuthStore = create<AuthState & AuthActions>((set, get) => ({
         } catch (err) {
             set({
                 status: 'unauthenticated',
+                preferences: null,
                 error: err instanceof Error ? err.message : 'Sign in failed.',
             });
             throw err;
@@ -91,9 +100,11 @@ export const useAuthStore = create<AuthState & AuthActions>((set, get) => ({
         try {
             const session = await signUpWithPassword(email, password);
             persistTokens(session.accessToken, session.refreshToken);
+            const preferences = await fetchUserPreferences(session.accessToken, session.user.id);
             set({
                 status: 'authenticated',
                 user: session.user,
+                preferences,
                 accessToken: session.accessToken,
                 refreshToken: session.refreshToken,
                 error: null,
@@ -101,6 +112,7 @@ export const useAuthStore = create<AuthState & AuthActions>((set, get) => ({
         } catch (err) {
             set({
                 status: 'unauthenticated',
+                preferences: null,
                 error: err instanceof Error ? err.message : 'Sign up failed.',
             });
             throw err;
@@ -117,8 +129,28 @@ export const useAuthStore = create<AuthState & AuthActions>((set, get) => ({
             }
         } finally {
             clearTokens();
-            set({ status: 'unauthenticated', user: null, accessToken: null, refreshToken: null, error: null });
+            set({ status: 'unauthenticated', user: null, preferences: null, accessToken: null, refreshToken: null, error: null });
         }
+    },
+
+    loadPreferences: async () => {
+        const { accessToken, user } = get();
+        if (!accessToken || !user) {
+            return;
+        }
+
+        const preferences = await fetchUserPreferences(accessToken, user.id);
+        set({ preferences });
+    },
+
+    savePreferences: async (preferences) => {
+        const { accessToken, user } = get();
+        if (!accessToken || !user) {
+            throw new Error('Cannot save preferences without an authenticated user.');
+        }
+
+        const saved = await upsertUserPreferences(accessToken, user.id, preferences);
+        set({ preferences: saved ?? preferences });
     },
 
     clearError: () => set({ error: null }),
