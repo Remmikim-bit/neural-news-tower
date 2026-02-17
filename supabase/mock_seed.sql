@@ -52,6 +52,8 @@ INSERT INTO public.article_localizations (
   summary,
   content_markdown,
   ai_summary,
+  ai_insight,
+  contention_points,
   translated_from_locale,
   quality_score
 )
@@ -62,6 +64,19 @@ SELECT
   '이것은 번역된 요약문입니다. Translated Summary.',
   E'## 번역된 본문\n\n내용이 번역되었습니다.',
   'AI가 요약한 내용입니다.',
+  jsonb_build_object(
+    'tilt_score', round((random() * 100)::numeric, 0),
+    'polarization_index', round((random() * 100)::numeric, 0),
+    'keywords', jsonb_build_array('위기', '대응', '정책')
+  ),
+  jsonb_build_array(
+    jsonb_build_object(
+      'fact', '공식 발표가 있었다.',
+      'left_view', '사회적 안전망 강화 필요',
+      'right_view', '재정 건전성 우선',
+      'ai_verdict', '양측 쟁점 모두 근거 비교가 필요'
+    )
+  ),
   ga.original_locale,
   95.5
 FROM generated_articles ga;

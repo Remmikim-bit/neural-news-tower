@@ -61,12 +61,17 @@ create table if not exists public.article_localizations (
   summary text,
   content_markdown text,
   ai_summary text,
+  ai_insight jsonb not null default '{}'::jsonb,
+  contention_points jsonb not null default '[]'::jsonb,
   translated_from_locale text check (translated_from_locale in ('ko', 'en')),
   quality_score numeric(5,2),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   primary key (article_id, locale)
 );
+
+alter table public.article_localizations add column if not exists ai_insight jsonb not null default '{}'::jsonb;
+alter table public.article_localizations add column if not exists contention_points jsonb not null default '[]'::jsonb;
 
 create index if not exists idx_article_localizations_locale
   on public.article_localizations (locale);
@@ -128,28 +133,12 @@ returns table (
 language sql
 stable
 as $$
-  with ranked_localizations as (
-    select
-      l.*,
-      row_number() over (
-        partition by l.article_id
-        order by
-          case
-            when l.locale = p_locale then 0
-            when l.locale = p_fallback_locale then 1
-            else 2
-          end,
-          l.updated_at desc
-      ) as rn
-    from public.article_localizations l
-    where l.locale in (p_locale, p_fallback_locale)
-  )
   select
     a.id,
     a.slug,
-    coalesce(l.title, a.title) as title,
-    coalesce(l.summary, a.summary) as summary,
-    coalesce(l.content_markdown, a.content_markdown) as content_markdown,
+    coalesce(lp.title, case when a.original_locale = p_locale then a.title end, lf.title, a.title) as title,
+    coalesce(lp.summary, case when a.original_locale = p_locale then a.summary end, lf.summary, a.summary) as summary,
+    coalesce(lp.content_markdown, case when a.original_locale = p_locale then a.content_markdown end, lf.content_markdown, a.content_markdown) as content_markdown,
     a.category,
     a.source,
     a.timestamp as "timestamp",
@@ -166,11 +155,29 @@ as $$
     a.event_id,
     a.source_url,
     a.original_locale,
-    l.locale
+    case
+      when lp.locale is not null then lp.locale
+      when a.original_locale = p_locale then p_locale
+      when lf.locale is not null then lf.locale
+      else a.original_locale
+    end as locale
   from public.articles a
-  left join ranked_localizations l
-    on l.article_id = a.id
-    and l.rn = 1
+  left join lateral (
+    select l.article_id, l.locale, l.title, l.summary, l.content_markdown
+    from public.article_localizations l
+    where l.article_id = a.id
+      and l.locale = p_locale
+    order by l.updated_at desc
+    limit 1
+  ) lp on true
+  left join lateral (
+    select l.article_id, l.locale, l.title, l.summary, l.content_markdown
+    from public.article_localizations l
+    where l.article_id = a.id
+      and l.locale = p_fallback_locale
+    order by l.updated_at desc
+    limit 1
+  ) lf on true
   order by a.timestamp desc nulls last
   limit greatest(p_limit, 1);
 $$;

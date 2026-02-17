@@ -9,3 +9,4 @@ export * from './types/event';
 export * from './types/entity';
 export * from './types/user';
 export * from './types/ui';
+export * from './types/auth';

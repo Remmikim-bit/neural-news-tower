@@ -70,47 +70,38 @@ const EventDetail: React.FC<EventDetailProps> = ({ eventId, onBack }) => {
     };
 
     return (
-        <div className="min-h-screen bg-[#0f1115] pb-20">
-            {/* Hero Header */}
-            <div className="relative h-[40vh] overflow-hidden">
-                <img
-                    src={event.imageUrl}
-                    className="w-full h-full object-cover"
-                    alt={event.title}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div className="min-h-screen bg-white dark:bg-[#09090b] pb-20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+                <button
+                    onClick={onBack}
+                    className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 mb-6"
+                >
+                    <ChevronLeft size={18} /> 사건 목록으로
+                </button>
 
-                <div className="absolute bottom-0 left-0 right-0 p-8 max-w-7xl mx-auto">
-                    <button
-                        onClick={onBack}
-                        className="flex items-center gap-2 text-white/80 hover:text-white mb-6 text-sm font-bold uppercase tracking-widest"
-                    >
-                        <ChevronLeft size={18} /> 사건 목록으로
-                    </button>
-
-                    <div className="flex items-center gap-3 mb-4">
-                        <span className="bg-blue-600 text-white text-[10px] font-black px-2 py-1 rounded uppercase tracking-tighter">
+                <header className="border-y border-slate-300 dark:border-slate-700 py-4 mb-8">
+                    <div className="flex items-center gap-3 mb-3">
+                        <span className="border border-blue-600 text-blue-700 dark:text-blue-300 text-[10px] font-black px-2 py-1 uppercase tracking-widest">
                             {event.status}
                         </span>
-                        <span className="text-white/60 text-xs font-mono">
+                        <span className="text-slate-500 text-xs font-mono">
                             시작일: {event.startDate}
                         </span>
                     </div>
-
-                    <h1 className="text-4xl md:text-6xl font-black text-white mb-4 font-serif leading-tight">
+                    <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-3 font-serif leading-tight">
                         {event.title}
                     </h1>
-                    <p className="text-white/80 text-lg max-w-3xl font-serif italic">
+                    <p className="text-slate-600 dark:text-slate-400 text-lg max-w-4xl font-serif italic">
                         {event.summary}
                     </p>
-                </div>
+                </header>
             </div>
 
-            <div className="max-w-7xl mx-auto px-4 mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 border border-slate-300 dark:border-slate-700 divide-y lg:divide-y-0 lg:divide-x divide-slate-300 dark:divide-slate-700">
                 {/* Left Sidebar: Timeline */}
-                <div className="lg:col-span-3">
+                <div className="lg:col-span-3 p-4">
                     <div className="sticky top-24">
-                        <h3 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">
+                        <h3 className="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-[0.2em] mb-6 border-b border-slate-200 dark:border-slate-800 pb-2">
                             Timeline Updates
                         </h3>
                         <div className="space-y-0 relative">
@@ -143,8 +134,8 @@ const EventDetail: React.FC<EventDetailProps> = ({ eventId, onBack }) => {
                 </div>
 
                 {/* Main Content Area: Detailed View */}
-                <div className="lg:col-span-6">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xl shadow-black/5 animate-in slide-in-from-right-4 duration-500">
+                <div className="lg:col-span-6 p-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden animate-in slide-in-from-right-4 duration-500">
                         <div className="p-8 md:p-12">
                             <div className="flex justify-between items-start mb-8">
                                 <div>
@@ -209,7 +200,7 @@ const EventDetail: React.FC<EventDetailProps> = ({ eventId, onBack }) => {
                 </div>
 
                 {/* Right Sidebar: Entities & Metadata */}
-                <div className="lg:col-span-3 space-y-8">
+                <div className="lg:col-span-3 p-4 space-y-8">
                     <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
                         <h3 className="font-black text-sm text-slate-900 dark:text-white uppercase mb-4 tracking-wider">
                             관련 인물 및 조직
@@ -236,8 +227,10 @@ const EventDetail: React.FC<EventDetailProps> = ({ eventId, onBack }) => {
 
                     <BiasAnalyzerPanel
                         perspectives={activePhase.perspectives ?? []}
+                        articleTitle={`${event.title} - ${activePhase.title}`}
+                        articleSummary={activePhase.description}
+                        articleContent={activePhase.contentMarkdown}
                         fallbackScore={activePhase.biasStatistics?.averageScore}
-                        fallbackLabel={activePhase.biasStatistics?.label}
                     />
 
                     {activePhase.perspectives && activePhase.perspectives.length > 0 && (

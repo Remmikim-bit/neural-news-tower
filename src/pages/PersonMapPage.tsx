@@ -9,29 +9,33 @@ export const PersonMapPage = () => {
     const { articles } = useNews(locale);
 
     return (
-        <div className="fixed inset-0 bg-[#0f1115] z-[100] flex flex-col">
-            <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
-                <button
-                    onClick={() => navigate('/')}
-                    className="px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white text-sm font-bold"
-                >
-                    피드
-                </button>
-                <button
-                    onClick={() => navigate('/graph')}
-                    className="px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white text-sm font-bold"
-                >
-                    엔티티 맵
-                </button>
-            </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div className="border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+                <div className="px-5 py-4 border-b border-slate-300 dark:border-slate-700 flex items-end justify-between gap-4">
+                    <div>
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 font-black mb-1">People Intelligence</p>
+                        <h2 className="font-black text-2xl text-slate-900 dark:text-white">Person Node Map</h2>
+                        <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">공동 출현 인물 관계를 중심으로 사건 축을 파악합니다.</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <button
+                            onClick={() => navigate('/')}
+                            className="px-3 py-2 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-black uppercase tracking-wider"
+                        >
+                            피드
+                        </button>
+                        <button
+                            onClick={() => navigate('/graph')}
+                            className="px-3 py-2 border border-blue-600 text-blue-700 dark:text-blue-300 text-xs font-black uppercase tracking-wider"
+                        >
+                            엔티티 맵
+                        </button>
+                    </div>
+                </div>
 
-            <div className="absolute top-4 right-4 z-10 bg-black/40 border border-white/10 rounded-xl p-4 text-slate-200">
-                <h2 className="font-black text-sm uppercase tracking-wider">Person Node Map</h2>
-                <p className="text-xs text-slate-400 mt-1">공동 출현 인물 관계 + 물리 엔진 기반 배치</p>
-            </div>
-
-            <div className="flex-1">
-                <PersonGraph articles={articles} />
+                <div className="h-[72vh]">
+                    <PersonGraph articles={articles} />
+                </div>
             </div>
         </div>
     );

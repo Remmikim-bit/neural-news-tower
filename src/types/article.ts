@@ -44,6 +44,16 @@ export interface ArticlePerspective {
     summary: string;
     link: string;
     bias: number;
+    frame?: string;
+    factClaim?: string;
+    aiFrameSummary?: string;
+}
+
+export interface ContentionPoint {
+    fact: string;
+    leftView: string;
+    rightView: string;
+    aiVerdict: string;
 }
 
 export const ArticleCategory = {

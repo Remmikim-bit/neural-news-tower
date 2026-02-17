@@ -68,7 +68,7 @@ export const BookmarksPage = () => {
     return (
         <div className="min-h-screen bg-white dark:bg-[#09090b] text-slate-900 dark:text-slate-100">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-                <div className="flex items-center justify-between mb-10">
+                <div className="flex items-center justify-between mb-8 border-y border-slate-300 dark:border-slate-700 py-4">
                     <div>
                         <p className="text-[11px] uppercase tracking-[0.25em] text-slate-500">Library</p>
                         <h1 className="text-3xl md:text-4xl font-black mt-2">북마크 목록</h1>
@@ -91,11 +91,11 @@ export const BookmarksPage = () => {
                             저장된 기사 북마크가 없습니다.
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 border border-slate-300 dark:border-slate-700 divide-y md:divide-y-0 md:divide-x divide-slate-300 dark:divide-slate-700">
                             {bookmarkedArticleList.map((article) => (
                                 <article
                                     key={article.id}
-                                    className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60"
+                                    className="p-5 bg-white dark:bg-slate-900/60"
                                 >
                                     <p className="text-[11px] uppercase text-blue-600 font-bold mb-2">{article.category}</p>
                                     <h3 className="font-bold text-lg leading-snug mb-3">{article.title}</h3>
@@ -134,7 +134,7 @@ export const BookmarksPage = () => {
                             {bookmarkedPhases.map((phase) => (
                                 <div
                                     key={phase.id}
-                                    className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 flex items-center justify-between gap-3"
+                                    className="p-4 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/60 flex items-center justify-between gap-3"
                                 >
                                     <div>
                                         <p className="text-xs text-slate-500 mb-1">{phase.date}</p>

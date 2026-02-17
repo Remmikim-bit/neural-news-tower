@@ -1,8 +1,9 @@
-import React from 'react';
-import { TrendingUp, Clock, ArrowDownNarrowWide as SortDesc, ChevronRight, Bookmark } from '../../lib/icons';
+import React, { useEffect, useMemo, useState } from 'react';
+import { TrendingUp, ArrowDownNarrowWide as SortDesc, ChevronRight, ChevronLeft, Bookmark } from '../../lib/icons';
 import type { NewsArticle, TrendKeyword } from '../../types';
 import { SortOption } from '../../types';
-import { CONFIG, getText, type SupportedLocale } from '../../config/constants';
+import { getText, type SupportedLocale } from '../../config/constants';
+import { AnimatePresence, motion } from 'framer-motion';
 
 interface NewsFeedProps {
     articles: NewsArticle[];
@@ -18,86 +19,147 @@ interface NewsFeedProps {
     locale: SupportedLocale;
 }
 
-export const NewsFeed: React.FC<NewsFeedProps> = ({ articles, onSelectArticle, topTimelineArticles, onOpenTimeline, onTrendClick, sortBy, onSortChange, trendData, bookmarks, onToggleBookmark, locale }) => {
+const fallbackImage = 'https://images.unsplash.com/photo-1495020689067-958852a7765e?q=80&w=1200&auto=format&fit=crop';
+
+export const NewsFeed: React.FC<NewsFeedProps> = ({
+    articles,
+    onSelectArticle,
+    topTimelineArticles,
+    onOpenTimeline,
+    onTrendClick,
+    sortBy,
+    onSortChange,
+    trendData,
+    bookmarks,
+    onToggleBookmark,
+    locale,
+}) => {
     const TEXT = getText(locale);
+    const [activeSlide, setActiveSlide] = useState(0);
+    const [isAutoPlayPaused, setIsAutoPlayPaused] = useState(false);
+
+    const topTen = useMemo(() => topTimelineArticles.slice(0, 10), [topTimelineArticles]);
+    const dailyBriefing = useMemo(() => topTen.slice(0, 5), [topTen]);
+
+    const otherMediaMostViewed = useMemo(() => {
+        const used = new Set<string>();
+        return [...articles]
+            .filter((article) => {
+                if (used.has(article.source)) {
+                    return false;
+                }
+                used.add(article.source);
+                return true;
+            })
+            .sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0))
+            .slice(0, 6);
+    }, [articles]);
+
+    const personalizedPicks = useMemo(() => [...articles].slice(0, 3), [articles]);
+    const localNews = useMemo(() => [...articles].filter((article) => article.relatedCountries.includes('KR')).slice(0, 3), [articles]);
+    const socialBuzz = useMemo(() => trendData.slice(0, 6), [trendData]);
+
+    const myBiasStats = useMemo(() => {
+        const consumed = articles.filter((article) => bookmarks.has(article.id));
+        const base = consumed.length > 0 ? consumed : articles.slice(0, 12);
+        if (base.length === 0) {
+            return { progressive: 33, neutral: 34, conservative: 33 };
+        }
+
+        let progressive = 0;
+        let neutral = 0;
+        let conservative = 0;
+
+        base.forEach((article) => {
+            if (article.bias < 45) {
+                progressive += 1;
+                return;
+            }
+            if (article.bias > 55) {
+                conservative += 1;
+                return;
+            }
+            neutral += 1;
+        });
+
+        const total = Math.max(1, progressive + neutral + conservative);
+        return {
+            progressive: Math.round((progressive / total) * 100),
+            neutral: Math.round((neutral / total) * 100),
+            conservative: Math.round((conservative / total) * 100),
+        };
+    }, [articles, bookmarks]);
+
+    const labels = locale === 'ko'
+        ? {
+            topTimeline: 'TOP 10 TIMELINE',
+            dailyBriefing: 'DAILY BRIEFING',
+            realtimeRanking: '실시간 랭킹',
+            mostViewedOtherMedia: '가장 많이 본 타 언론사',
+            subscribeTitle: '뉴스레터 구독',
+            subscribeDesc: '핵심 이슈와 편향 분석 요약',
+            myBias: '나의 언론 편향도',
+            myInterest: '내 관심사 뉴스',
+            myLocal: '내 지역 뉴스',
+            socialNews: 'SNS 뉴스',
+            hotNow: '지금 가장 뜨거운 사건',
+            slideCta: '타임라인 보기',
+            progressive: '진보',
+            neutral: '중립',
+            conservative: '보수',
+        }
+        : {
+            topTimeline: 'TOP 10 TIMELINE',
+            dailyBriefing: 'DAILY BRIEFING',
+            realtimeRanking: 'Realtime Ranking',
+            mostViewedOtherMedia: 'Most Viewed in Other Media',
+            subscribeTitle: 'Subscribe',
+            subscribeDesc: 'Daily digest of key events and bias analysis',
+            myBias: 'My Media Bias',
+            myInterest: 'My Interest News',
+            myLocal: 'My Local News',
+            socialNews: 'SNS News',
+            hotNow: 'Hottest event right now',
+            slideCta: 'Open timeline',
+            progressive: 'Progressive',
+            neutral: 'Neutral',
+            conservative: 'Conservative',
+        };
+
+    const maxSlideIndex = Math.max(0, topTen.length - 1);
+    const goPrev = () => setActiveSlide((prev) => (prev <= 0 ? maxSlideIndex : prev - 1));
+    const goNext = () => setActiveSlide((prev) => (prev >= maxSlideIndex ? 0 : prev + 1));
+    const normalizedSlideIndex = Math.min(activeSlide, maxSlideIndex);
+    const activeArticle = topTen[normalizedSlideIndex];
+
+    useEffect(() => {
+        if (topTen.length <= 1 || isAutoPlayPaused) {
+            return;
+        }
+
+        const timer = window.setInterval(() => {
+            setActiveSlide((prev) => (prev >= topTen.length - 1 ? 0 : prev + 1));
+        }, 5000);
+
+        return () => {
+            window.clearInterval(timer);
+        };
+    }, [topTen.length, isAutoPlayPaused]);
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Left Sidebar */}
-            <div className="hidden lg:block lg:col-span-3 space-y-6">
-                {/* Top 10 Timeline */}
-                <div className="space-y-4">
-                    <h3 className="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest px-1">
-                        Top 10 Timeline
-                    </h3>
-
-                    {topTimelineArticles.map((article, index) => (
-                        <button
-                            key={article.id}
-                            onClick={() => onOpenTimeline(article.id)}
-                            className="w-full text-left bg-[#1e1e1e] border border-white/5 p-4 rounded-xl shadow-lg cursor-pointer hover:border-blue-500/50 transition-all group"
-                        >
-                            <div className="flex items-center justify-between mb-2">
-                                <span className="bg-blue-500/20 text-blue-300 text-[10px] font-bold px-2 py-0.5 rounded border border-blue-500/30">
-                                    #{String(index + 1).padStart(2, '0')}
-                                </span>
-                                <span className="text-[10px] text-slate-500 flex items-center gap-1">
-                                    <Clock size={10} /> {article.timestamp}
-                                </span>
-                            </div>
-                            <h4 className="text-white font-bold mb-2 leading-snug group-hover:text-blue-400 transition-colors line-clamp-2">
-                                {article.title}
-                            </h4>
-                            <div className="flex items-center justify-between text-[10px] text-slate-400 mt-3">
-                                <span>{article.source}</span>
-                                <span className="flex items-center gap-1 group-hover:text-white transition-colors">
-                                    View Timeline <ChevronRight size={10} />
-                                </span>
-                            </div>
-                        </button>
-                    ))}
-                </div>
-
-                <div className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-gray-700 rounded p-4">
-                    <div className="flex items-center gap-2 mb-4">
-                        <TrendingUp size={18} className="text-red-600" />
-                        <h3 className="font-bold text-slate-900 dark:text-white">{TEXT.trendKeyword}</h3>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <header className="border-y border-slate-300 dark:border-slate-700 py-4 mb-6">
+                <div className="flex items-end justify-between gap-4">
+                    <div>
+                        <p className="text-[10px] uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400 font-black">{labels.hotNow}</p>
+                        <h2 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight mt-1">{labels.topTimeline}</h2>
                     </div>
-                    <ul className="space-y-3">
-                        {trendData.map((item, idx) => (
-                            <li
-                                key={idx}
-                                className="flex items-center justify-between text-sm group cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-700 p-1 rounded transition-all"
-                                onClick={() => onTrendClick(item.text)}
-                            >
-                                <span className="font-bold text-gray-400 w-6">0{item.rank}</span>
-                                <span className="flex-1 font-medium text-gray-700 group-hover:text-black dark:text-gray-300 dark:group-hover:text-white">{item.text}</span>
-                                <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${item.changeAmount && item.changeAmount > 0 ? 'text-red-600 bg-red-50 dark:bg-red-900/30' : item.changeAmount && item.changeAmount < 0 ? 'text-blue-600 bg-blue-50 dark:bg-blue-900/30' : 'text-gray-400 bg-gray-100 dark:bg-slate-700'}`}>
-                                    {item.changeAmount && item.changeAmount > 0 ? `+${item.changeAmount}` : item.changeAmount && item.changeAmount < 0 ? item.changeAmount : '—'}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-
-                <div className="bg-slate-900 text-white p-6 rounded text-center">
-                    <h3 className="font-serif text-xl font-bold mb-2">Subscribe to Neural News</h3>
-                    <p className="text-xs text-gray-400 mb-4">Get bias-free analysis delivered to your inbox.</p>
-                    <input type="email" placeholder={TEXT.subscribeEmail} className="w-full bg-slate-800 border-none text-sm px-3 py-2 rounded mb-2 text-white" />
-                    <button className="w-full bg-white text-slate-900 font-bold text-xs py-2 rounded hover:bg-gray-200 transition">{TEXT.joinNow}</button>
-                </div>
-            </div>
-
-            {/* Main Feed */}
-            <div className="lg:col-span-9 space-y-6">
-                <div className="flex items-center justify-between border-b border-slate-900 dark:border-slate-800 pb-2 mb-4">
-                    <h2 className="text-xl font-bold font-serif text-slate-900 dark:text-white uppercase tracking-tight">Top Stories</h2>
                     <div className="flex items-center gap-2">
                         <SortDesc size={16} className="text-gray-500" />
                         <select
                             value={sortBy}
                             onChange={(e) => onSortChange(e.target.value as SortOption)}
-                            className="text-xs font-bold text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 rounded px-2 py-1 cursor-pointer hover:border-gray-400 transition-colors"
+                            className="text-xs font-bold text-gray-700 dark:text-gray-300 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1"
                         >
                             <option value={SortOption.IMPACT}>{TEXT.sortByImpact}</option>
                             <option value={SortOption.DATE}>{TEXT.sortByDate}</option>
@@ -105,86 +167,179 @@ export const NewsFeed: React.FC<NewsFeedProps> = ({ articles, onSelectArticle, t
                         </select>
                     </div>
                 </div>
+            </header>
 
-                {/* Hero Card */}
-                {articles.length > 0 && (
-                    <div
-                        onClick={() => onSelectArticle(articles[0])}
-                        className="group cursor-pointer grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-gray-200 dark:border-slate-800 hover:shadow-2xl transition-all duration-300"
-                    >
-                        <div className="overflow-hidden rounded-lg aspect-video md:aspect-auto border border-gray-100 dark:border-slate-700/50">
-                            <img src={articles[0].imageUrl} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Headline" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 border border-slate-300 dark:border-slate-700 divide-y lg:divide-y-0 lg:divide-x divide-slate-300 dark:divide-slate-700">
+                <aside className="lg:col-span-3 p-5 order-2 lg:order-1">
+                    <h3 className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400 mb-4">{labels.dailyBriefing}</h3>
+                    <div className="space-y-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+                        {dailyBriefing.map((article, idx) => (
+                            <button key={article.id} onClick={() => onSelectArticle(article)} className="w-full text-left group">
+                                <p className="text-[10px] font-black text-slate-400 mb-1">{String(idx + 1).padStart(2, '0')} · {article.source}</p>
+                                <p className="text-[15px] leading-snug font-semibold text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400 line-clamp-2">
+                                    {article.title}
+                                </p>
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="pt-5">
+                        <div className="flex items-center gap-2 mb-3">
+                            <TrendingUp size={14} className="text-red-600" />
+                            <h4 className="text-[11px] font-black uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">{labels.realtimeRanking}</h4>
                         </div>
-                        <div className="flex flex-col justify-center">
-                            <div className="flex items-center justify-between mb-3">
-                                <span className="text-blue-700 dark:text-blue-400 font-black text-[10px] tracking-widest uppercase block">{articles[0].category}</span>
-                                <button
+                        <ul className="space-y-2">
+                            {trendData.slice(0, 6).map((item) => (
+                                <li key={item.rank} onClick={() => onTrendClick(item.text)} className="cursor-pointer flex gap-2 text-sm hover:text-blue-700 dark:hover:text-blue-400">
+                                    <span className="font-black text-slate-400 w-5">{item.rank}</span>
+                                    <span className="line-clamp-1 text-slate-700 dark:text-slate-300">{item.text}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </aside>
+
+                <section className="lg:col-span-6 p-5 order-1 lg:order-2" onMouseEnter={() => setIsAutoPlayPaused(true)} onMouseLeave={() => setIsAutoPlayPaused(false)}>
+                    {activeArticle ? (
+                        <>
+                            <AnimatePresence mode="wait">
+                                <motion.button
+                                    key={activeArticle.id}
                                     type="button"
-                                    onClick={(event) => {
-                                        event.stopPropagation();
-                                        onToggleBookmark(articles[0].id);
-                                    }}
-                                    className={`p-2 rounded-full transition-colors ${bookmarks.has(articles[0].id)
-                                        ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300'
-                                        : 'bg-slate-100 text-slate-500 hover:text-blue-600 dark:bg-slate-800 dark:text-slate-400'
-                                        }`}
-                                    aria-label={bookmarks.has(articles[0].id) ? TEXT.bookmarked : TEXT.bookmark}
+                                    onClick={() => onOpenTimeline(activeArticle.id)}
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -10 }}
+                                    transition={{ duration: 0.28, ease: 'easeOut' }}
+                                    className="w-full text-left"
                                 >
-                                    <Bookmark size={16} />
+                                    <img src={activeArticle.imageUrl || fallbackImage} alt={activeArticle.title} className="w-full h-72 md:h-[22rem] object-cover mb-4" />
+                                    <p className="text-[10px] uppercase tracking-[0.2em] font-black text-slate-500 dark:text-slate-400 mb-2">
+                                        #{String(normalizedSlideIndex + 1).padStart(2, '0')} · {activeArticle.source}
+                                    </p>
+                                    <h3 className="text-2xl md:text-[2rem] leading-tight font-black text-slate-900 dark:text-white mb-3">
+                                        {activeArticle.title}
+                                    </h3>
+                                    <p className="text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-3 mb-3">{activeArticle.summary}</p>
+                                </motion.button>
+                            </AnimatePresence>
+
+                            <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 pt-3">
+                                <button onClick={goPrev} className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-blue-700 dark:hover:text-blue-400">
+                                    <ChevronLeft size={14} /> Prev
                                 </button>
+                                <div className="flex items-center gap-3">
+                                    <button onClick={() => onOpenTimeline(activeArticle.id)} className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-widest text-blue-700 dark:text-blue-400">
+                                        {labels.slideCta} <ChevronRight size={14} />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => onToggleBookmark(activeArticle.id)}
+                                        className={`p-1.5 border ${bookmarks.has(activeArticle.id)
+                                            ? 'border-blue-600 text-blue-600 dark:text-blue-300'
+                                            : 'border-slate-300 dark:border-slate-700 text-slate-500'
+                                            }`}
+                                        aria-label={bookmarks.has(activeArticle.id) ? TEXT.bookmarked : TEXT.bookmark}
+                                    >
+                                        <Bookmark size={13} />
+                                    </button>
+                                    <button onClick={goNext} className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-blue-700 dark:hover:text-blue-400">
+                                        Next <ChevronRight size={14} />
+                                    </button>
+                                </div>
                             </div>
-                            <h2 className={`text-2xl md:text-4xl font-black text-slate-900 dark:text-white mb-4 group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors leading-tight ${CONFIG.theme.fontSerif}`}>
-                                {articles[0].title}
-                            </h2>
-                            <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                                {articles[0].summary}
-                            </p>
-                            <div className="mt-auto flex items-center text-[10px] text-gray-400 font-bold uppercase tracking-tight">
-                                <span>{articles[0].source}</span>
-                                <span className="mx-2 opacity-30">•</span>
-                                <span>{articles[0].timestamp}</span>
-                            </div>
+                        </>
+                    ) : (
+                        <p className="text-sm text-slate-500">No timeline data available.</p>
+                    )}
+
+                    <div className="mt-4 border-t border-slate-200 dark:border-slate-800 pt-3 overflow-x-auto">
+                        <div className="flex gap-2 min-w-max">
+                            {topTen.map((article, idx) => (
+                                <button
+                                    key={article.id}
+                                    onClick={() => setActiveSlide(idx)}
+                                    className={`relative w-16 h-11 border ${normalizedSlideIndex === idx ? 'border-blue-600' : 'border-slate-300 dark:border-slate-700 opacity-75'}`}
+                                >
+                                    <img src={article.imageUrl || fallbackImage} alt={article.title} className="w-full h-full object-cover" />
+                                    <span className="absolute inset-x-0 bottom-0 text-[9px] font-black text-white bg-black/45">{idx + 1}</span>
+                                </button>
+                            ))}
                         </div>
                     </div>
-                )}
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {articles.slice(1).map((article) => (
-                        <div
-                            key={article.id}
-                            onClick={() => onSelectArticle(article)}
-                            className="group cursor-pointer bg-white dark:bg-slate-800/40 border border-gray-200 dark:border-slate-800 p-6 rounded-xl hover:shadow-xl hover:translate-y-[-2px] transition-all duration-300 flex flex-col h-full"
-                        >
-                            <div className="flex items-start justify-between mb-4">
-                                <span className="text-[9px] font-black bg-gray-100 dark:bg-slate-700/50 px-2 py-1 rounded text-blue-700 dark:text-blue-400 uppercase tracking-widest">{article.category}</span>
-                                <button
-                                    type="button"
-                                    onClick={(event) => {
-                                        event.stopPropagation();
-                                        onToggleBookmark(article.id);
-                                    }}
-                                    className={`p-1.5 rounded-full transition-colors ${bookmarks.has(article.id)
-                                        ? 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300'
-                                        : 'bg-slate-100 text-slate-500 hover:text-blue-600 dark:bg-slate-800 dark:text-slate-400'
-                                        }`}
-                                    aria-label={bookmarks.has(article.id) ? TEXT.bookmarked : TEXT.bookmark}
-                                >
-                                    <Bookmark size={14} />
-                                </button>
-                            </div>
-                            <h3 className={`text-xl font-bold text-slate-900 dark:text-white mb-3 leading-tight group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors ${CONFIG.theme.fontSerif}`}>
+                    <div className="mt-5 border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
+                        {topTen.map((article, idx) => (
+                            <button key={`${article.id}-line`} onClick={() => onOpenTimeline(article.id)} className="w-full text-left group flex items-start gap-3">
+                                <span className="text-xs font-black text-slate-400 mt-0.5">{String(idx + 1).padStart(2, '0')}</span>
+                                <span className="text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-blue-700 dark:group-hover:text-blue-400 line-clamp-1">{article.title}</span>
+                            </button>
+                        ))}
+                    </div>
+                </section>
+
+                <aside className="lg:col-span-3 p-5 order-3">
+                    <h3 className="text-[11px] font-black uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400 mb-4">{labels.mostViewedOtherMedia}</h3>
+                    <div className="space-y-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+                        {otherMediaMostViewed.map((article) => (
+                            <button key={article.id} onClick={() => onSelectArticle(article)} className="w-full text-left group">
+                                <p className="text-[10px] font-black text-slate-400 mb-1">{article.source}</p>
+                                <p className="text-[15px] leading-snug font-semibold text-slate-900 dark:text-white line-clamp-2 group-hover:text-blue-700 dark:group-hover:text-blue-400">
+                                    {article.title}
+                                </p>
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="pt-5">
+                        <h4 className="text-[11px] font-black uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 mb-2">{labels.subscribeTitle}</h4>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">{labels.subscribeDesc}</p>
+                        <input type="email" placeholder={TEXT.subscribeEmail} className="w-full text-sm px-3 py-2 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                        <button className="w-full mt-2 px-3 py-2 text-xs font-black uppercase tracking-widest bg-slate-900 dark:bg-white text-white dark:text-slate-900">
+                            {TEXT.joinNow}
+                        </button>
+                    </div>
+                </aside>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 border-x border-b border-slate-300 dark:border-slate-700 divide-y md:divide-y-0 md:divide-x divide-slate-300 dark:divide-slate-700">
+                <section className="p-4">
+                    <h4 className="text-[11px] font-black uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 mb-2">{labels.myBias}</h4>
+                    <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        {labels.progressive} {myBiasStats.progressive}% · {labels.neutral} {myBiasStats.neutral}% · {labels.conservative} {myBiasStats.conservative}%
+                    </p>
+                </section>
+                <section className="p-4">
+                    <h4 className="text-[11px] font-black uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 mb-2">{labels.myInterest}</h4>
+                    <div className="space-y-1.5">
+                        {personalizedPicks.map((article) => (
+                            <button key={article.id} onClick={() => onSelectArticle(article)} className="w-full text-left text-sm text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 line-clamp-1">
                                 {article.title}
-                            </h3>
-                            <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-3 mb-6 flex-1 leading-relaxed">
-                                {article.summary}
-                            </p>
-                            <div className="pt-5 border-t border-gray-100 dark:border-slate-700 flex items-center justify-between">
-                                <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">{article.source}</span>
-                                <ChevronRight size={16} className="text-gray-300 group-hover:text-blue-700 dark:group-hover:text-blue-400 group-hover:translate-x-1 transition-all" />
-                            </div>
-                        </div>
-                    ))}
-                </div>
+                            </button>
+                        ))}
+                    </div>
+                </section>
+                <section className="p-4">
+                    <h4 className="text-[11px] font-black uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 mb-2">{labels.myLocal}</h4>
+                    <div className="space-y-1.5">
+                        {localNews.length === 0 && <p className="text-sm text-slate-500">지역 뉴스 데이터를 수집 중입니다.</p>}
+                        {localNews.map((article) => (
+                            <button key={article.id} onClick={() => onSelectArticle(article)} className="w-full text-left text-sm text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 line-clamp-1">
+                                {article.title}
+                            </button>
+                        ))}
+                    </div>
+                </section>
+                <section className="p-4">
+                    <h4 className="text-[11px] font-black uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400 mb-2">{labels.socialNews}</h4>
+                    <div className="space-y-1.5">
+                        {socialBuzz.map((item) => (
+                            <button key={item.rank} onClick={() => onTrendClick(item.text)} className="w-full text-left text-sm text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 line-clamp-1">
+                                #{item.rank} {item.text}
+                            </button>
+                        ))}
+                    </div>
+                </section>
             </div>
         </div>
     );

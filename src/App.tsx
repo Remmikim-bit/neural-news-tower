@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
 import { CONFIG, getBreakingNewsItems } from './config/constants';
 import { BreakingTicker } from './components/layout/BreakingTicker';
 import { Header } from './components/layout/Header';
@@ -12,6 +13,7 @@ import { PersonMapPage } from './pages/PersonMapPage';
 import { BookmarksPage } from './pages/BookmarksPage';
 import { TimelinePage } from './pages/TimelinePage';
 import { useUIStore } from './store/useUIStore';
+import { useAuthStore } from './store/useAuthStore';
 import { useNavigate } from 'react-router-dom';
 
 function AppContent() {
@@ -29,6 +31,11 @@ function AppContent() {
     locale,
     setLocale,
   } = useUIStore();
+  const hydrateAuth = useAuthStore((state) => state.hydrate);
+
+  useEffect(() => {
+    void hydrateAuth();
+  }, [hydrateAuth]);
 
   return (
     <div className={`min-h-screen bg-white dark:bg-[#09090b] text-slate-900 dark:text-slate-100 selection:bg-blue-100 dark:selection:bg-blue-900/30 overflow-x-hidden transition-colors duration-300 ${CONFIG.theme.fontSans}`}>

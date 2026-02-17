@@ -5,6 +5,7 @@ import { CONFIG } from '../config/constants';
 
 const BOOKMARK_STORAGE_KEY = 'nn.bookmarks.v1';
 const LOCALE_STORAGE_KEY = 'nn.locale.v1';
+const THEME_STORAGE_KEY = 'theme';
 
 const readBookmarkIds = (): Set<string> => {
     if (typeof window === 'undefined') {
@@ -49,6 +50,30 @@ const readLocale = (): SupportedLocale => {
     return CONFIG.defaultLang;
 };
 
+const readTheme = (): 'dark' | 'light' => {
+    if (typeof window === 'undefined') {
+        return 'light';
+    }
+
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    return stored === 'dark' ? 'dark' : 'light';
+};
+
+const applyThemeClass = (theme: 'dark' | 'light'): void => {
+    if (typeof window === 'undefined') {
+        return;
+    }
+
+    if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+    } else {
+        document.documentElement.classList.remove('dark');
+    }
+};
+
+const initialTheme = readTheme();
+applyThemeClass(initialTheme);
+
 interface UIState {
     isDarkMode: boolean;
     searchModalOpen: boolean;
@@ -71,10 +96,7 @@ interface UIState {
 }
 
 export const useUIStore = create<UIState>((set, get) => ({
-    isDarkMode: typeof window !== 'undefined' ? (
-        document.documentElement.classList.contains('dark') ||
-        localStorage.getItem('theme') === 'dark'
-    ) : false,
+    isDarkMode: initialTheme === 'dark',
     searchModalOpen: false,
     menuOpen: false,
     activeCategory: null,
@@ -86,11 +108,11 @@ export const useUIStore = create<UIState>((set, get) => ({
     toggleDarkMode: () => set((state) => {
         const nextMode = !state.isDarkMode;
         if (nextMode) {
-            document.documentElement.classList.add('dark');
-            localStorage.setItem('theme', 'dark');
+            applyThemeClass('dark');
+            localStorage.setItem(THEME_STORAGE_KEY, 'dark');
         } else {
-            document.documentElement.classList.remove('dark');
-            localStorage.setItem('theme', 'light');
+            applyThemeClass('light');
+            localStorage.setItem(THEME_STORAGE_KEY, 'light');
         }
         return { isDarkMode: nextMode };
     }),

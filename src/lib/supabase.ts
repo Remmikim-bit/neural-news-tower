@@ -189,7 +189,7 @@ export async function fetchLatestArticles(
     body: JSON.stringify({
       p_locale: locale,
       p_limit: limit,
-      p_fallback_locale: 'en',
+      p_fallback_locale: locale === 'ko' ? 'en' : 'ko',
     }),
   });
 
