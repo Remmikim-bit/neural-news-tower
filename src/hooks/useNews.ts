@@ -57,29 +57,16 @@ const loadNews = async (locale: SupportedLocale): Promise<SharedNewsState> => {
 };
 
 export function useNews(locale: SupportedLocale) {
-  const initial = cachedNewsState.get(locale);
-  const [articles, setArticles] = useState<NewsArticle[]>(initial?.articles ?? []);
-  const [loading, setLoading] = useState(!initial);
-  const [error, setError] = useState<Error | null>(initial?.error ?? null);
-  const [source, setSource] = useState<NewsSource>(initial?.source ?? 'mock');
-  const [hint, setHint] = useState<string | null>(initial?.hint ?? null);
+  const [sessionStateByLocale, setSessionStateByLocale] = useState<Partial<Record<SupportedLocale, SharedNewsState>>>({});
 
   useEffect(() => {
     let cancelled = false;
 
-    const cached = cachedNewsState.get(locale);
-    if (cached) {
-      setArticles(cached.articles);
-      setSource(cached.source);
-      setError(cached.error);
-      setHint(cached.hint);
-      setLoading(false);
+    if (cachedNewsState.has(locale)) {
       return () => {
         cancelled = true;
       };
     }
-
-    setLoading(true);
 
     if (!inFlightLoad.has(locale)) {
       inFlightLoad.set(locale, loadNews(locale).then((result) => {
@@ -92,7 +79,6 @@ export function useNews(locale: SupportedLocale) {
 
     const request = inFlightLoad.get(locale);
     if (!request) {
-      setLoading(false);
       return () => {
         cancelled = true;
       };
@@ -106,11 +92,7 @@ export function useNews(locale: SupportedLocale) {
         if (result.error) {
           console.error('Supabase error:', result.error);
         }
-        setArticles(result.articles);
-        setSource(result.source);
-        setError(result.error);
-        setHint(result.hint);
-        setLoading(false);
+        setSessionStateByLocale((previous) => ({ ...previous, [locale]: result }));
       })
       .catch((unexpected) => {
         if (cancelled) {
@@ -118,11 +100,15 @@ export function useNews(locale: SupportedLocale) {
         }
         const normalized = unexpected instanceof Error ? unexpected : new Error('Unexpected news loading error');
         console.error('Unexpected news error:', normalized);
-        setArticles(MOCK_NEWS.map(ensureArticlePerspectives));
-        setSource('mock');
-        setError(normalized);
-        setHint(normalized.message);
-        setLoading(false);
+        setSessionStateByLocale((previous) => ({
+          ...previous,
+          [locale]: {
+            articles: MOCK_NEWS.map(ensureArticlePerspectives),
+            source: 'mock',
+            error: normalized,
+            hint: normalized.message,
+          },
+        }));
       });
 
     return () => {
@@ -130,7 +116,15 @@ export function useNews(locale: SupportedLocale) {
     };
   }, [locale]);
 
-  return { articles, loading, error, source, hint };
+  const resolved = cachedNewsState.get(locale) ?? sessionStateByLocale[locale];
+
+  return {
+    articles: resolved?.articles ?? [],
+    loading: !resolved,
+    error: resolved?.error ?? null,
+    source: resolved?.source ?? 'mock',
+    hint: resolved?.hint ?? null,
+  };
 }
 
 export function clearNewsCache() {

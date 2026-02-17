@@ -63,6 +63,12 @@
 - 인물 노드 맵(`/people-map`) 추가: 기사 엔티티 기반 노드/링크 생성 + ForceGraph 물리 파라미터 구성
 - 그래프 페이지에서 인물 노드 맵으로 전환 버튼 제공
 
+## ✅ 2026-02-17 진행 업데이트
+- KR/EN 언어 토글을 전역 상태(`locale`)와 실제 뉴스 조회에 연결
+- Supabase locale RPC(`get_latest_articles_localized`) + `ko -> en` fallback 조회 반영
+- Supabase 목업 시드 SQL(`supabase/mock_seed.sql`) 추가 및 스키마 동기화 원칙 문서화
+- `useNews` 훅을 locale별 상태 맵 구조로 개선하여 effect 내 동기 setState 경고 제거
+
 ---
 
 ## 🧪 Phase 3: 테스트 및 안정화
@@ -92,9 +98,16 @@
 - [x] 목업 시드 SQL(`supabase/mock_seed.sql`) 추가 및 스키마 동기화 원칙 문서화
 
 ### 4.3 n8n 파이프라인 정리
-- [ ] Firestore 용어/절차 제거 및 Supabase 업서트 절차로 통일
+- [x] Firestore 용어/절차 제거 및 Supabase 업서트 절차로 통일
 - [ ] 원문 언어 + 번역 결과(`ko`, `en`) 저장 플로우 정의
 - [ ] 중복 방지 키(`source_url + published_at`) 정책 정의
+
+---
+
+## 🧹 효율성 점검 메모
+- [x] `useNews`의 불필요한 동기 상태 갱신 제거 (렌더링 안정화)
+- [ ] 미사용 컴포넌트/타입 정리 후보 점검 (`src/components/report/DeepDiveReport.tsx`, `src/types/ui.ts` 일부 타입)
+- [ ] 피드/타임라인 라우트 단위 코드 스플리팅 적용 (현재 번들 500KB+ 경고)
 
 ---
 
