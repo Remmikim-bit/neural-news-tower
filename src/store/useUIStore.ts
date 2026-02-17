@@ -1,7 +1,10 @@
 import { create } from 'zustand';
 import { ArticleCategory, SortOption } from '../types';
+import type { SupportedLocale } from '../config/constants';
+import { CONFIG } from '../config/constants';
 
 const BOOKMARK_STORAGE_KEY = 'nn.bookmarks.v1';
+const LOCALE_STORAGE_KEY = 'nn.locale.v1';
 
 const readBookmarkIds = (): Set<string> => {
     if (typeof window === 'undefined') {
@@ -33,11 +36,25 @@ const persistBookmarkIds = (bookmarkIds: Set<string>): void => {
     localStorage.setItem(BOOKMARK_STORAGE_KEY, JSON.stringify([...bookmarkIds]));
 };
 
+const readLocale = (): SupportedLocale => {
+    if (typeof window === 'undefined') {
+        return CONFIG.defaultLang;
+    }
+
+    const raw = localStorage.getItem(LOCALE_STORAGE_KEY);
+    if (raw === 'ko' || raw === 'en') {
+        return raw;
+    }
+
+    return CONFIG.defaultLang;
+};
+
 interface UIState {
     isDarkMode: boolean;
     searchModalOpen: boolean;
     menuOpen: boolean;
     activeCategory: ArticleCategory | null;
+    locale: SupportedLocale;
     searchQuery: string;
     sortBy: SortOption;
     bookmarks: Set<string>;
@@ -46,6 +63,7 @@ interface UIState {
     setSearchModalOpen: (open: boolean) => void;
     setMenuOpen: (open: boolean) => void;
     setActiveCategory: (category: ArticleCategory | null) => void;
+    setLocale: (locale: SupportedLocale) => void;
     setSearchQuery: (query: string) => void;
     setSortBy: (sort: SortOption) => void;
     toggleBookmark: (id: string) => void;
@@ -60,6 +78,7 @@ export const useUIStore = create<UIState>((set, get) => ({
     searchModalOpen: false,
     menuOpen: false,
     activeCategory: null,
+    locale: readLocale(),
     searchQuery: '',
     sortBy: SortOption.IMPACT,
     bookmarks: readBookmarkIds(),
@@ -78,6 +97,12 @@ export const useUIStore = create<UIState>((set, get) => ({
     setSearchModalOpen: (open) => set({ searchModalOpen: open }),
     setMenuOpen: (open) => set({ menuOpen: open }),
     setActiveCategory: (category) => set({ activeCategory: category }),
+    setLocale: (locale) => {
+        if (typeof window !== 'undefined') {
+            localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+        }
+        set({ locale });
+    },
     setSearchQuery: (query) => set({ searchQuery: query }),
     setSortBy: (sort) => set({ sortBy: sort }),
     toggleBookmark: (id) => set((state) => {

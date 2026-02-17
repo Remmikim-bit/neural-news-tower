@@ -1,7 +1,7 @@
 import React from 'react';
 import { Menu, Search, Share2, Sun, Moon, Bookmark } from '../../lib/icons';
 import { ArticleCategory } from '../../types';
-import { CONFIG, TEXT, CATEGORY_MAP } from '../../config/constants';
+import { CONFIG, getNavItems, getText, type SupportedLocale } from '../../config/constants';
 
 interface HeaderProps {
     onMenuClick: () => void;
@@ -11,12 +11,18 @@ interface HeaderProps {
     onThemeToggle: () => void;
     onViewGraph: () => void;
     onViewBookmarks: () => void;
+    onLocaleChange: (locale: SupportedLocale) => void;
     isDarkMode: boolean;
     activeCategory: ArticleCategory | null;
+    locale: SupportedLocale;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onMenuClick, onSearchClick, onCategorySelect, onLogoClick, onThemeToggle, onViewGraph, onViewBookmarks, isDarkMode, activeCategory }) => (
-    <header className="border-b border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900/95 backdrop-blur-md sticky top-0 z-40 transition-colors duration-300">
+export const Header: React.FC<HeaderProps> = ({ onMenuClick, onSearchClick, onCategorySelect, onLogoClick, onThemeToggle, onViewGraph, onViewBookmarks, onLocaleChange, isDarkMode, activeCategory, locale }) => {
+    const TEXT = getText(locale);
+    const navItems = getNavItems(locale);
+
+    return (
+        <header className="border-b border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900/95 backdrop-blur-md sticky top-0 z-40 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center h-16 relative">
                 <div className="flex items-center gap-2">
@@ -57,9 +63,21 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick, onSearchClick, onCa
                         <Bookmark size={20} />
                     </button>
                     <div className="hidden md:flex gap-2 text-xs font-bold text-gray-500 dark:text-gray-400">
-                        <span className="cursor-pointer hover:text-black dark:hover:text-white transition-colors">KR</span>
+                        <button
+                            type="button"
+                            onClick={() => onLocaleChange('ko')}
+                            className={`cursor-pointer transition-colors ${locale === 'ko' ? 'text-black dark:text-white' : 'hover:text-black dark:hover:text-white'}`}
+                        >
+                            KR
+                        </button>
                         <span className="w-[1px] bg-gray-300 dark:bg-gray-600 h-3 self-center"></span>
-                        <span className="cursor-pointer hover:text-black dark:hover:text-white transition-colors">EN</span>
+                        <button
+                            type="button"
+                            onClick={() => onLocaleChange('en')}
+                            className={`cursor-pointer transition-colors ${locale === 'en' ? 'text-black dark:text-white' : 'hover:text-black dark:hover:text-white'}`}
+                        >
+                            EN
+                        </button>
                     </div>
                     <button className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-3 py-1.5 rounded text-xs font-bold hover:bg-slate-800 dark:hover:bg-gray-200 transition-colors">
                         Subscribe
@@ -78,20 +96,21 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick, onSearchClick, onCa
                     >
                         {TEXT.allCategories}
                     </span>
-                    {TEXT.nav.map((item, idx) => (
+                    {navItems.map((item) => (
                         <span
-                            key={idx}
-                            className={`text-[11px] font-black uppercase tracking-widest cursor-pointer transition-all duration-200 py-1 border-b-2 hover:scale-105 active:scale-95 ${activeCategory === CATEGORY_MAP[item]
+                            key={item.category}
+                            className={`text-[11px] font-black uppercase tracking-widest cursor-pointer transition-all duration-200 py-1 border-b-2 hover:scale-105 active:scale-95 ${activeCategory === item.category
                                 ? 'text-blue-700 dark:text-blue-400 border-blue-700 dark:border-blue-400'
                                 : 'text-gray-400 border-transparent hover:text-black dark:hover:text-white hover:border-gray-200 dark:hover:border-slate-700'
                                 }`}
-                            onClick={() => onCategorySelect(CATEGORY_MAP[item])}
+                            onClick={() => onCategorySelect(item.category)}
                         >
-                            {item}
+                            {item.label}
                         </span>
                     ))}
                 </div>
             </nav>
         </div>
     </header>
-);
+    );
+};

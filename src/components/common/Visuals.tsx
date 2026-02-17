@@ -1,8 +1,12 @@
 import { Share2 } from '../../lib/icons';
-import { TEXT } from '../../config/constants';
+import { getText } from '../../config/constants';
+import { useUIStore } from '../../store/useUIStore';
 
 // Bias Meter
 export const BiasMeter = ({ score, label }: { score: number, label?: string }) => {
+    const locale = useUIStore((state) => state.locale);
+    const TEXT = getText(locale);
+
     return (
         <div className="w-full">
             <div className="flex justify-between text-[10px] text-gray-500 dark:text-gray-400 font-bold uppercase mb-1 tracking-wider">
@@ -88,6 +92,9 @@ export const WorldMap = ({ highlights }: { highlights: string[] }) => {
 
 // Entity Network Placeholder
 export const EntityNetworkBlock = () => {
+    const locale = useUIStore((state) => state.locale);
+    const TEXT = getText(locale);
+
     return (
         <div className="w-full h-64 bg-slate-50 border border-slate-200 rounded flex items-center justify-center relative overflow-hidden">
             <div className="absolute inset-0 grid grid-cols-6 grid-rows-6 opacity-10">

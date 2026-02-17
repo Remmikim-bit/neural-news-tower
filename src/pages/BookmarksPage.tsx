@@ -28,7 +28,8 @@ const parseEventBookmark = (value: string): { eventId: string; phaseId: string }
 
 export const BookmarksPage = () => {
     const navigate = useNavigate();
-    const { articles } = useNews();
+    const locale = useUIStore((state) => state.locale);
+    const { articles } = useNews(locale);
     const { bookmarks, toggleBookmark } = useUIStore();
 
     const bookmarkedArticleList = useMemo(

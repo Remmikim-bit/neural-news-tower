@@ -81,14 +81,15 @@
 ## 🌐 Phase 4: 다국어(한국어/영어) + Supabase + N8N 연동
 
 ### 4.1 언어 선택 기능 작동
-- [ ] 전역 UI 상태에 `locale(ko/en)` 추가 및 로컬 저장
-- [ ] Header의 `KR | EN` 토글을 실제 상태 변경과 연결
-- [ ] 고정 `TEXT` 상수를 런타임 언어 선택 구조로 전환
+- [x] 전역 UI 상태에 `locale(ko/en)` 추가 및 로컬 저장
+- [x] Header의 `KR | EN` 토글을 실제 상태 변경과 연결
+- [x] 고정 `TEXT` 상수를 런타임 언어 선택 구조로 전환
 
 ### 4.2 Supabase 스키마 확장
-- [ ] `articles` 다국어 확장 전략 확정 (`article_localizations` 분리 구조 우선)
+- [x] `articles` 다국어 확장 전략 확정 (`article_localizations` 분리 구조 우선)
 - [x] 마이그레이션 SQL 작성 및 문서 반영
-- [ ] 언어별 조회 + fallback(`ko -> en`) 쿼리 설계
+- [x] 언어별 조회 + fallback(`ko -> en`) 쿼리 설계
+- [x] 목업 시드 SQL(`supabase/mock_seed.sql`) 추가 및 스키마 동기화 원칙 문서화
 
 ### 4.3 n8n 파이프라인 정리
 - [ ] Firestore 용어/절차 제거 및 Supabase 업서트 절차로 통일

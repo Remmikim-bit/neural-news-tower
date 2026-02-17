@@ -1,10 +1,12 @@
 import { useNavigate } from 'react-router-dom';
 import { PersonGraph } from '../components/viz/PersonGraph';
 import { useNews } from '../hooks/useNews';
+import { useUIStore } from '../store/useUIStore';
 
 export const PersonMapPage = () => {
     const navigate = useNavigate();
-    const { articles } = useNews();
+    const locale = useUIStore((state) => state.locale);
+    const { articles } = useNews(locale);
 
     return (
         <div className="fixed inset-0 bg-[#0f1115] z-[100] flex flex-col">

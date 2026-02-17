@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { CONFIG, BREAKING_NEWS_ITEMS } from './config/constants';
+import { CONFIG, getBreakingNewsItems } from './config/constants';
 import { BreakingTicker } from './components/layout/BreakingTicker';
 import { Header } from './components/layout/Header';
 import { MobileMenu } from './components/layout/MobileMenu';
@@ -26,6 +26,8 @@ function AppContent() {
     activeCategory,
     setActiveCategory,
     setSearchQuery,
+    locale,
+    setLocale,
   } = useUIStore();
 
   return (
@@ -49,10 +51,11 @@ function AppContent() {
           navigate('/');
         }}
         activeCategory={activeCategory}
+        locale={locale}
       />
 
       {/* Global Ticker */}
-      <BreakingTicker items={BREAKING_NEWS_ITEMS} />
+      <BreakingTicker items={getBreakingNewsItems(locale)} />
 
       {/* Navigation Header */}
       <Header
@@ -69,8 +72,10 @@ function AppContent() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onThemeToggle={toggleDarkMode}
+        onLocaleChange={setLocale}
         isDarkMode={isDarkMode}
         activeCategory={activeCategory}
+        locale={locale}
         onViewGraph={() => navigate('/graph')}
         onViewBookmarks={() => navigate('/bookmarks')}
       />

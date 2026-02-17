@@ -17,8 +17,8 @@ const getTimelineScore = (article: NewsArticle): number => {
 
 export const FeedPage = () => {
     const navigate = useNavigate();
-    const { articles: liveArticles, source, hint } = useNews();
     const {
+        locale,
         activeCategory,
         searchQuery,
         sortBy,
@@ -27,6 +27,7 @@ export const FeedPage = () => {
         bookmarks,
         toggleBookmark,
     } = useUIStore();
+    const { articles: liveArticles, source, hint } = useNews(locale);
 
     const [trendData, setTrendData] = useState(TREND_KEYWORDS);
 
@@ -113,6 +114,7 @@ export const FeedPage = () => {
                 onSortChange={setSortBy}
                 bookmarks={bookmarks}
                 onToggleBookmark={toggleBookmark}
+                locale={locale}
             />
         </>
     );

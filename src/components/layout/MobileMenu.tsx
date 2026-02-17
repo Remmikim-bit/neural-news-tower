@@ -1,16 +1,20 @@
 import React from 'react';
 import { X } from '../../lib/icons';
 import { ArticleCategory } from '../../types';
-import { TEXT, CATEGORY_MAP } from '../../config/constants';
+import { getNavItems, getText, type SupportedLocale } from '../../config/constants';
 
 interface MobileMenuProps {
     isOpen: boolean;
     onClose: () => void;
     onCategorySelect: (category: ArticleCategory | null) => void;
     activeCategory: ArticleCategory | null;
+    locale: SupportedLocale;
 }
 
-export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onCategorySelect, activeCategory }) => {
+export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onCategorySelect, activeCategory, locale }) => {
+    const TEXT = getText(locale);
+    const navItems = getNavItems(locale);
+
     if (!isOpen) return null;
 
     return (
@@ -34,16 +38,15 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onCateg
                         >
                             {TEXT.allCategories}
                         </button>
-                        {TEXT.nav.map((item, idx) => {
-                            const category = CATEGORY_MAP[item];
+                        {navItems.map((item) => {
                             return (
                                 <button
-                                    key={idx}
-                                    onClick={() => { onCategorySelect(category); onClose(); }}
-                                    className={`w-full text-left px-4 py-3 rounded font-bold transition-colors ${activeCategory === category ? 'bg-blue-700 text-white' : 'text-gray-700 hover:bg-gray-100'
+                                    key={item.category}
+                                    onClick={() => { onCategorySelect(item.category); onClose(); }}
+                                    className={`w-full text-left px-4 py-3 rounded font-bold transition-colors ${activeCategory === item.category ? 'bg-blue-700 text-white' : 'text-gray-700 hover:bg-gray-100'
                                         }`}
                                 >
-                                    {item}
+                                    {item.label}
                                 </button>
                             );
                         })}

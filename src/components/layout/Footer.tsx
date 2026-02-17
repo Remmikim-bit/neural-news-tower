@@ -1,6 +1,10 @@
-import { TEXT } from '../../config/constants';
+import { getText } from '../../config/constants';
+import { useUIStore } from '../../store/useUIStore';
 
 export const Footer = () => {
+    const locale = useUIStore((state) => state.locale);
+    const TEXT = getText(locale);
+
     return (
         <footer className="bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 mt-12 py-12 transition-colors duration-300">
             <div className="max-w-7xl mx-auto px-4 text-center">

@@ -1,4 +1,5 @@
 import type { NewsArticle } from '../types';
+import type { SupportedLocale } from '../config/constants';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -32,6 +33,7 @@ interface SupabaseArticleRow {
   published_at?: string | null;
   created_at?: string;
   updated_at?: string;
+  locale?: SupportedLocale | null;
 }
 
 export const isSupabaseConfigured = (): boolean => {
@@ -105,6 +107,7 @@ const mapRowToArticle = (row: SupabaseArticleRow): NewsArticle => {
     featured: row.featured ?? false,
     publishedAt: row.published_at ?? undefined,
     updatedAt: row.updated_at ?? undefined,
+    locale: row.locale ?? undefined,
   };
 };
 
@@ -124,7 +127,11 @@ async function queryArticles(select: string[], order: string, limit: number, sig
   return response;
 }
 
-export async function fetchLatestArticles(limit = 20, signal?: AbortSignal): Promise<NewsArticle[]> {
+export async function fetchLatestArticles(
+  limit = 20,
+  signal?: AbortSignal,
+  locale: SupportedLocale = 'en',
+): Promise<NewsArticle[]> {
   if (!isSupabaseConfigured()) {
     throw new Error('Supabase is not configured.');
   }
@@ -174,6 +181,22 @@ export async function fetchLatestArticles(limit = 20, signal?: AbortSignal): Pro
     'category',
     'created_at',
   ];
+
+  const localizedResponse = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_latest_articles_localized`, {
+    method: 'POST',
+    headers: getHeaders(),
+    signal,
+    body: JSON.stringify({
+      p_locale: locale,
+      p_limit: limit,
+      p_fallback_locale: 'en',
+    }),
+  });
+
+  if (localizedResponse.ok) {
+    const localizedRows = (await localizedResponse.json()) as SupabaseArticleRow[];
+    return localizedRows.map(mapRowToArticle);
+  }
 
   let response = await queryArticles(modernSelect, 'timestamp.desc.nullslast', limit, signal);
   if (!response.ok) {

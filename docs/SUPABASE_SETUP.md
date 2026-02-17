@@ -42,3 +42,9 @@ npm run dev
 - Current frontend reads via Supabase REST (`/rest/v1/articles`) in `src/lib/supabase.ts`.
 - Current policy is read-open (`select`) for `anon/authenticated`.
 - Keep write operations restricted to server/service role in production.
+
+## 5. Optional mock seed data
+If you want sample rows for local verification, run `supabase/mock_seed.sql` in SQL Editor after applying `supabase/schema.sql`.
+
+Important: keep `supabase/mock_seed.sql` synchronized with `supabase/schema.sql`.
+Whenever schema columns/constraints/functions change, update both files together.

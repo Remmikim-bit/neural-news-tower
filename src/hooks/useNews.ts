@@ -3,6 +3,7 @@ import type { NewsArticle } from '../types';
 import { MOCK_NEWS } from '../data/mockNews';
 import { fetchLatestArticles, getSupabaseConfigStatus } from '../lib/supabase';
 import { ensureArticlePerspectives } from '../lib/perspectives';
+import type { SupportedLocale } from '../config/constants';
 
 type NewsSource = 'supabase' | 'mock';
 
@@ -13,10 +14,10 @@ interface SharedNewsState {
   hint: string | null;
 }
 
-let cachedNewsState: SharedNewsState | null = null;
-let inFlightLoad: Promise<SharedNewsState> | null = null;
+const cachedNewsState = new Map<SupportedLocale, SharedNewsState>();
+const inFlightLoad = new Map<SupportedLocale, Promise<SharedNewsState>>();
 
-const loadNews = async (): Promise<SharedNewsState> => {
+const loadNews = async (locale: SupportedLocale): Promise<SharedNewsState> => {
   const config = getSupabaseConfigStatus();
   if (!config.ok) {
     return {
@@ -28,7 +29,7 @@ const loadNews = async (): Promise<SharedNewsState> => {
   }
 
   try {
-    const latest = await fetchLatestArticles(20);
+    const latest = await fetchLatestArticles(20, undefined, locale);
     if (latest.length > 0) {
       return {
         articles: latest.map(ensureArticlePerspectives),
@@ -55,8 +56,8 @@ const loadNews = async (): Promise<SharedNewsState> => {
   }
 };
 
-export function useNews() {
-  const initial = cachedNewsState;
+export function useNews(locale: SupportedLocale) {
+  const initial = cachedNewsState.get(locale);
   const [articles, setArticles] = useState<NewsArticle[]>(initial?.articles ?? []);
   const [loading, setLoading] = useState(!initial);
   const [error, setError] = useState<Error | null>(initial?.error ?? null);
@@ -66,22 +67,38 @@ export function useNews() {
   useEffect(() => {
     let cancelled = false;
 
-    if (cachedNewsState) {
+    const cached = cachedNewsState.get(locale);
+    if (cached) {
+      setArticles(cached.articles);
+      setSource(cached.source);
+      setError(cached.error);
+      setHint(cached.hint);
+      setLoading(false);
       return () => {
         cancelled = true;
       };
     }
 
-    if (!inFlightLoad) {
-      inFlightLoad = loadNews().then((result) => {
-        cachedNewsState = result;
+    setLoading(true);
+
+    if (!inFlightLoad.has(locale)) {
+      inFlightLoad.set(locale, loadNews(locale).then((result) => {
+        cachedNewsState.set(locale, result);
         return result;
       }).finally(() => {
-        inFlightLoad = null;
-      });
+        inFlightLoad.delete(locale);
+      }));
     }
 
-    inFlightLoad
+    const request = inFlightLoad.get(locale);
+    if (!request) {
+      setLoading(false);
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    request
       .then((result) => {
         if (cancelled) {
           return;
@@ -111,12 +128,12 @@ export function useNews() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [locale]);
 
   return { articles, loading, error, source, hint };
 }
 
 export function clearNewsCache() {
-  cachedNewsState = null;
-  inFlightLoad = null;
+  cachedNewsState.clear();
+  inFlightLoad.clear();
 }

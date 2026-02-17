@@ -34,6 +34,7 @@ export interface NewsArticle {
     hotness?: number;
     sourceUrl?: string;
     aiSummary?: string;
+    locale?: 'ko' | 'en';
 }
 
 export interface ArticlePerspective {

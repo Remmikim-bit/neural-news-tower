@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ChevronLeft, Clock, MessageSquare } from '../lib/icons';
 import { useNews } from '../hooks/useNews';
+import { useUIStore } from '../store/useUIStore';
 import { MarkdownViewer } from '../components/common/Visuals';
 import { PersonGraph } from '../components/viz/PersonGraph';
 
@@ -38,7 +39,8 @@ const extractTimelinePhases = (contentMarkdown: string, baseDate: string): Timel
 export const TimelinePage = () => {
     const { articleId } = useParams<{ articleId: string }>();
     const navigate = useNavigate();
-    const { articles, loading } = useNews();
+    const locale = useUIStore((state) => state.locale);
+    const { articles, loading } = useNews(locale);
     const [selectedPhaseId, setSelectedPhaseId] = useState<string>('phase-1');
 
     const article = useMemo(
@@ -163,4 +165,3 @@ export const TimelinePage = () => {
         </div>
     );
 };
-

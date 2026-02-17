@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X } from '../../lib/icons';
-import { TEXT } from '../../config/constants';
+import { getText } from '../../config/constants';
+import { useUIStore } from '../../store/useUIStore';
 
 interface SearchModalProps {
     isOpen: boolean;
@@ -10,6 +11,8 @@ interface SearchModalProps {
 
 export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onSearch }) => {
     const [query, setQuery] = useState('');
+    const locale = useUIStore((state) => state.locale);
+    const TEXT = getText(locale);
 
     if (!isOpen) return null;
 
@@ -40,7 +43,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onSea
                         />
                     </form>
                     <div className="mt-4 text-sm text-gray-500">
-                        <p>팁: 키워드, 카테고리, 출처 등으로 검색할 수 있습니다.</p>
+                        <p>{TEXT.searchTip}</p>
                     </div>
                 </div>
             </div>

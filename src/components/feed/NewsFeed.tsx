@@ -2,7 +2,7 @@ import React from 'react';
 import { TrendingUp, Clock, ArrowDownNarrowWide as SortDesc, ChevronRight, Bookmark } from '../../lib/icons';
 import type { NewsArticle, TrendKeyword } from '../../types';
 import { SortOption } from '../../types';
-import { CONFIG, TEXT } from '../../config/constants';
+import { CONFIG, getText, type SupportedLocale } from '../../config/constants';
 
 interface NewsFeedProps {
     articles: NewsArticle[];
@@ -15,9 +15,12 @@ interface NewsFeedProps {
     trendData: TrendKeyword[];
     bookmarks: Set<string>;
     onToggleBookmark: (id: string) => void;
+    locale: SupportedLocale;
 }
 
-export const NewsFeed: React.FC<NewsFeedProps> = ({ articles, onSelectArticle, topTimelineArticles, onOpenTimeline, onTrendClick, sortBy, onSortChange, trendData, bookmarks, onToggleBookmark }) => {
+export const NewsFeed: React.FC<NewsFeedProps> = ({ articles, onSelectArticle, topTimelineArticles, onOpenTimeline, onTrendClick, sortBy, onSortChange, trendData, bookmarks, onToggleBookmark, locale }) => {
+    const TEXT = getText(locale);
+
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Left Sidebar */}
@@ -80,8 +83,8 @@ export const NewsFeed: React.FC<NewsFeedProps> = ({ articles, onSelectArticle, t
                 <div className="bg-slate-900 text-white p-6 rounded text-center">
                     <h3 className="font-serif text-xl font-bold mb-2">Subscribe to Neural News</h3>
                     <p className="text-xs text-gray-400 mb-4">Get bias-free analysis delivered to your inbox.</p>
-                    <input type="email" placeholder="Email address" className="w-full bg-slate-800 border-none text-sm px-3 py-2 rounded mb-2 text-white" />
-                    <button className="w-full bg-white text-slate-900 font-bold text-xs py-2 rounded hover:bg-gray-200 transition">JOIN NOW</button>
+                    <input type="email" placeholder={TEXT.subscribeEmail} className="w-full bg-slate-800 border-none text-sm px-3 py-2 rounded mb-2 text-white" />
+                    <button className="w-full bg-white text-slate-900 font-bold text-xs py-2 rounded hover:bg-gray-200 transition">{TEXT.joinNow}</button>
                 </div>
             </div>
 
