@@ -11,13 +11,17 @@ interface HeaderProps {
     onThemeToggle: () => void;
     onViewGraph: () => void;
     onViewBookmarks: () => void;
+    onAuthClick: () => void;
+    onLogout: () => void;
     onLocaleChange: (locale: SupportedLocale) => void;
     isDarkMode: boolean;
     activeCategory: ArticleCategory | null;
     locale: SupportedLocale;
+    authStatus: 'idle' | 'loading' | 'authenticated' | 'unauthenticated';
+    userEmail: string | null;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onMenuClick, onSearchClick, onCategorySelect, onLogoClick, onThemeToggle, onViewGraph, onViewBookmarks, onLocaleChange, isDarkMode, activeCategory, locale }) => {
+export const Header: React.FC<HeaderProps> = ({ onMenuClick, onSearchClick, onCategorySelect, onLogoClick, onThemeToggle, onViewGraph, onViewBookmarks, onAuthClick, onLogout, onLocaleChange, isDarkMode, activeCategory, locale, authStatus, userEmail }) => {
     const TEXT = getText(locale);
     const navItems = getNavItems(locale);
 
@@ -79,9 +83,22 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick, onSearchClick, onCa
                             EN
                         </button>
                     </div>
-                    <button className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-3 py-1.5 rounded text-xs font-bold hover:bg-slate-800 dark:hover:bg-gray-200 transition-colors">
-                        Subscribe
-                    </button>
+                    {authStatus === 'authenticated' ? (
+                        <button
+                            onClick={onLogout}
+                            className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-3 py-1.5 rounded text-xs font-bold hover:bg-slate-800 dark:hover:bg-gray-200 transition-colors"
+                            title={userEmail ?? undefined}
+                        >
+                            Logout
+                        </button>
+                    ) : (
+                        <button
+                            onClick={onAuthClick}
+                            className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-3 py-1.5 rounded text-xs font-bold hover:bg-slate-800 dark:hover:bg-gray-200 transition-colors"
+                        >
+                            Login
+                        </button>
+                    )}
                 </div>
             </div>
 

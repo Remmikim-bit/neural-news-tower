@@ -9,6 +9,7 @@ import { SearchModal } from './components/common/SearchModal';
 import { FeedPage } from './pages/FeedPage';
 import { useUIStore } from './store/useUIStore';
 import { useAuthStore } from './store/useAuthStore';
+import { ProtectedRoute } from './components/common/ProtectedRoute';
 import { useNavigate } from 'react-router-dom';
 
 const EventPage = lazy(() => import('./pages/EventPage').then((module) => ({ default: module.EventPage })));
@@ -16,6 +17,7 @@ const GraphPage = lazy(() => import('./pages/GraphPage').then((module) => ({ def
 const PersonMapPage = lazy(() => import('./pages/PersonMapPage').then((module) => ({ default: module.PersonMapPage })));
 const BookmarksPage = lazy(() => import('./pages/BookmarksPage').then((module) => ({ default: module.BookmarksPage })));
 const TimelinePage = lazy(() => import('./pages/TimelinePage').then((module) => ({ default: module.TimelinePage })));
+const AuthPage = lazy(() => import('./pages/AuthPage').then((module) => ({ default: module.AuthPage })));
 
 function AppContent() {
   const navigate = useNavigate();
@@ -33,6 +35,9 @@ function AppContent() {
     setLocale,
   } = useUIStore();
   const hydrateAuth = useAuthStore((state) => state.hydrate);
+  const authStatus = useAuthStore((state) => state.status);
+  const authUser = useAuthStore((state) => state.user);
+  const logout = useAuthStore((state) => state.logout);
 
   useEffect(() => {
     void hydrateAuth();
@@ -86,6 +91,10 @@ function AppContent() {
         locale={locale}
         onViewGraph={() => navigate('/graph')}
         onViewBookmarks={() => navigate('/bookmarks')}
+        onAuthClick={() => navigate('/auth')}
+        onLogout={() => void logout()}
+        authStatus={authStatus}
+        userEmail={authUser?.email ?? null}
       />
 
       {/* Main Content */}
@@ -98,7 +107,15 @@ function AppContent() {
             <Route path="/article/:articleId" element={<TimelinePage />} />
             <Route path="/graph" element={<GraphPage />} />
             <Route path="/people-map" element={<PersonMapPage />} />
-            <Route path="/bookmarks" element={<BookmarksPage />} />
+            <Route
+              path="/bookmarks"
+              element={(
+                <ProtectedRoute>
+                  <BookmarksPage />
+                </ProtectedRoute>
+              )}
+            />
+            <Route path="/auth" element={<AuthPage />} />
           </Routes>
         </Suspense>
       </main>
