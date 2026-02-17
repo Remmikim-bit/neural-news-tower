@@ -1,14 +1,5 @@
 import React from 'react';
-import { NewsArticle } from '../../types';
-import { ChevronRight } from 'lucide-react'; // Assuming lucide-react or similar is available or use the project's icon lib
-
-// Fallback icon if not available
-const ArrowRight = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M5 12h14" />
-        <path d="m12 5 7 7-7 7" />
-    </svg>
-);
+import type { NewsArticle } from '../../types';
 
 interface CenterColumnProps {
     heroArticle?: NewsArticle;
@@ -77,7 +68,7 @@ export const CenterColumn: React.FC<CenterColumnProps> = ({
                         <span className="text-white/80 text-xs font-medium">
                             {heroArticle.stats?.views ? `${(heroArticle.stats.views / 1000).toFixed(1)}k reads` : 'Just in'}
                         </span>
-                        <span className="text-white/80 text-xs font-medium">• {heroArticle.runningTime || '6m read'}</span>
+                        <span className="text-white/80 text-xs font-medium">• {heroArticle.readingTime ? `${heroArticle.readingTime}m read` : '6m read'}</span>
                     </div>
                     
                     <h1 className="text-2xl md:text-3xl lg:text-4xl font-black text-white leading-tight mb-4 drop-shadow-sm">

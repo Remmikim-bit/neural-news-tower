@@ -1,5 +1,5 @@
 import React from 'react';
-import { NewsArticle } from '../../types';
+import type { NewsArticle } from '../../types';
 
 interface RightColumnProps {
     blindspotArticles: NewsArticle[];
