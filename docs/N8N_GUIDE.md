@@ -23,6 +23,9 @@ graph LR
 - `content_markdown`
 - `category`
 - `source`
+- `author` (선택)
+- `editor` (선택)
+- `source_trust_score` (선택, 0-100)
 - `timestamp`
 - `published_at`
 - `source_url`

@@ -12,6 +12,9 @@ create table if not exists public.articles (
   content_markdown text,
   category text not null default 'WORLD',
   source text not null,
+  author text,
+  editor text,
+  source_trust_score numeric(5,2),
   timestamp timestamptz not null default now(),
   published_at timestamptz,
   updated_at timestamptz not null default now(),
@@ -48,6 +51,9 @@ create unique index if not exists idx_articles_source_external_id_unique
 
 -- Backward-safe migrations for already-provisioned projects
 alter table public.articles add column if not exists source_external_id text;
+alter table public.articles add column if not exists author text;
+alter table public.articles add column if not exists editor text;
+alter table public.articles add column if not exists source_trust_score numeric(5,2);
 alter table public.articles add column if not exists original_locale text not null default 'en';
 alter table public.articles add column if not exists metadata jsonb not null default '{}'::jsonb;
 alter table public.articles
@@ -117,6 +123,9 @@ returns table (
   content_markdown text,
   category text,
   source text,
+  author text,
+  editor text,
+  source_trust_score numeric(5,2),
   "timestamp" timestamptz,
   published_at timestamptz,
   updated_at timestamptz,
@@ -144,6 +153,9 @@ as $$
     coalesce(lp.content_markdown, case when a.original_locale = p_locale then a.content_markdown end, lf.content_markdown, a.content_markdown) as content_markdown,
     a.category,
     a.source,
+    a.author,
+    a.editor,
+    a.source_trust_score,
     a.timestamp as "timestamp",
     a.published_at,
     a.updated_at,

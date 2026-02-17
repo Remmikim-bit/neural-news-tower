@@ -12,6 +12,8 @@ export interface NewsArticle {
     keywords?: string[];
     source: string;
     author?: string;
+    editor?: string;
+    sourceTrustScore?: number;
     timestamp: string;
     publishedAt?: string;
     updatedAt?: string;

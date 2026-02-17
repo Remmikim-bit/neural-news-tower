@@ -18,6 +18,9 @@ interface SupabaseArticleRow {
   content?: string | null;
   category?: string | null;
   source?: string | null;
+  author?: string | null;
+  editor?: string | null;
+  source_trust_score?: number | string | null;
   timestamp?: string | null;
   bias?: number | string | null;
   tags?: string[] | null;
@@ -83,7 +86,12 @@ const mapRowToArticle = (row: SupabaseArticleRow): NewsArticle => {
   const timestamp = row.timestamp || row.published_at || row.created_at || new Date().toISOString();
   const parsedBias =
     typeof row.bias === 'string' ? Number.parseFloat(row.bias) : row.bias;
+  const parsedTrustScore =
+    typeof row.source_trust_score === 'string' ? Number.parseFloat(row.source_trust_score) : row.source_trust_score;
   const bias = typeof parsedBias === 'number' && Number.isFinite(parsedBias) ? parsedBias : 50;
+  const sourceTrustScore = typeof parsedTrustScore === 'number' && Number.isFinite(parsedTrustScore)
+    ? parsedTrustScore
+    : undefined;
 
   return {
     id: row.id,
@@ -93,6 +101,9 @@ const mapRowToArticle = (row: SupabaseArticleRow): NewsArticle => {
     contentMarkdown: row.content_markdown ?? row.content ?? '',
     category: (row.category ?? 'WORLD') as NewsArticle['category'],
     source: row.source ?? 'Unknown Source',
+    author: row.author ?? undefined,
+    editor: row.editor ?? undefined,
+    sourceTrustScore,
     bias,
     timestamp,
     tags: row.tags ?? [],
@@ -144,6 +155,9 @@ export async function fetchLatestArticles(
     'content_markdown',
     'category',
     'source',
+    'author',
+    'editor',
+    'source_trust_score',
     'timestamp',
     'bias',
     'tags',
