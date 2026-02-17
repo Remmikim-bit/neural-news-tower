@@ -87,7 +87,7 @@
 
 ### 4.2 Supabase 스키마 확장
 - [ ] `articles` 다국어 확장 전략 확정 (`article_localizations` 분리 구조 우선)
-- [ ] 마이그레이션 SQL 작성 및 문서 반영
+- [x] 마이그레이션 SQL 작성 및 문서 반영
 - [ ] 언어별 조회 + fallback(`ko -> en`) 쿼리 설계
 
 ### 4.3 n8n 파이프라인 정리

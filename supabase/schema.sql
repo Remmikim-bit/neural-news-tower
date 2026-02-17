@@ -25,7 +25,10 @@ create table if not exists public.articles (
   featured boolean not null default false,
   event_id text,
   source_url text,
+  source_external_id text,
+  original_locale text not null default 'en' check (original_locale in ('ko', 'en')),
   ai_summary text,
+  metadata jsonb not null default '{}'::jsonb,
   embedding vector(1536),
   created_at timestamptz not null default now()
 );
@@ -34,6 +37,143 @@ create index if not exists idx_articles_timestamp_desc on public.articles (times
 create index if not exists idx_articles_category on public.articles (category);
 create index if not exists idx_articles_tags on public.articles using gin (tags);
 create index if not exists idx_articles_entities on public.articles using gin (entities);
+create index if not exists idx_articles_original_locale on public.articles (original_locale);
+create index if not exists idx_articles_source_url on public.articles (source_url);
+create unique index if not exists idx_articles_source_external_id_unique
+  on public.articles (source, source_external_id)
+  where source_external_id is not null;
+
+-- Backward-safe migrations for already-provisioned projects
+alter table public.articles add column if not exists source_external_id text;
+alter table public.articles add column if not exists original_locale text not null default 'en';
+alter table public.articles add column if not exists metadata jsonb not null default '{}'::jsonb;
+alter table public.articles
+  drop constraint if exists articles_original_locale_check;
+alter table public.articles
+  add constraint articles_original_locale_check
+  check (original_locale in ('ko', 'en'));
+
+-- Localized content per article (ko/en)
+create table if not exists public.article_localizations (
+  article_id uuid not null references public.articles(id) on delete cascade,
+  locale text not null check (locale in ('ko', 'en')),
+  title text not null,
+  summary text,
+  content_markdown text,
+  ai_summary text,
+  translated_from_locale text check (translated_from_locale in ('ko', 'en')),
+  quality_score numeric(5,2),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (article_id, locale)
+);
+
+create index if not exists idx_article_localizations_locale
+  on public.article_localizations (locale);
+create index if not exists idx_article_localizations_updated_at
+  on public.article_localizations (updated_at desc);
+
+-- Keep updated_at fresh
+create or replace function public.set_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_articles_set_updated_at on public.articles;
+create trigger trg_articles_set_updated_at
+before update on public.articles
+for each row execute function public.set_updated_at();
+
+drop trigger if exists trg_article_localizations_set_updated_at on public.article_localizations;
+create trigger trg_article_localizations_set_updated_at
+before update on public.article_localizations
+for each row execute function public.set_updated_at();
+
+-- Locale-aware read helper with fallback.
+-- preferred locale row first, fallback locale second.
+create or replace function public.get_latest_articles_localized(
+  p_locale text default 'en',
+  p_limit integer default 20,
+  p_fallback_locale text default 'en'
+)
+returns table (
+  id uuid,
+  slug text,
+  title text,
+  summary text,
+  content_markdown text,
+  category text,
+  source text,
+  timestamp timestamptz,
+  published_at timestamptz,
+  updated_at timestamptz,
+  reading_time integer,
+  bias numeric(5,2),
+  tags text[],
+  related_countries text[],
+  entities text[],
+  image_url text,
+  priority integer,
+  featured boolean,
+  event_id text,
+  source_url text,
+  original_locale text,
+  locale text
+)
+language sql
+stable
+as $$
+  with ranked_localizations as (
+    select
+      l.*,
+      row_number() over (
+        partition by l.article_id
+        order by
+          case
+            when l.locale = p_locale then 0
+            when l.locale = p_fallback_locale then 1
+            else 2
+          end,
+          l.updated_at desc
+      ) as rn
+    from public.article_localizations l
+    where l.locale in (p_locale, p_fallback_locale)
+  )
+  select
+    a.id,
+    a.slug,
+    coalesce(l.title, a.title) as title,
+    coalesce(l.summary, a.summary) as summary,
+    coalesce(l.content_markdown, a.content_markdown) as content_markdown,
+    a.category,
+    a.source,
+    a.timestamp,
+    a.published_at,
+    a.updated_at,
+    a.reading_time,
+    a.bias,
+    a.tags,
+    a.related_countries,
+    a.entities,
+    a.image_url,
+    a.priority,
+    a.featured,
+    a.event_id,
+    a.source_url,
+    a.original_locale,
+    l.locale
+  from public.articles a
+  left join ranked_localizations l
+    on l.article_id = a.id
+    and l.rn = 1
+  order by a.timestamp desc nulls last
+  limit greatest(p_limit, 1);
+$$;
 
 create table if not exists public.timelines (
   id uuid primary key default gen_random_uuid(),
@@ -50,6 +190,7 @@ create table if not exists public.timeline_articles (
 );
 
 alter table public.articles enable row level security;
+alter table public.article_localizations enable row level security;
 alter table public.timelines enable row level security;
 alter table public.timeline_articles enable row level security;
 
@@ -57,6 +198,13 @@ alter table public.timeline_articles enable row level security;
 drop policy if exists "articles_select_public" on public.articles;
 create policy "articles_select_public"
   on public.articles
+  for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "article_localizations_select_public" on public.article_localizations;
+create policy "article_localizations_select_public"
+  on public.article_localizations
   for select
   to anon, authenticated
   using (true);
