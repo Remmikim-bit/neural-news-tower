@@ -39,7 +39,7 @@ npm run dev
 - If empty/misconfigured, app falls back to `MOCK_NEWS`.
 
 ## Notes
-- Current frontend reads via Supabase REST (`/rest/v1/articles`) in `src/lib/supabase.ts`.
+- Current frontend reads via Supabase RPC (`/rest/v1/rpc/get_latest_articles_localized`) first, then falls back to `/rest/v1/articles` when needed (`src/lib/supabase.ts`).
 - Current policy is read-open (`select`) for `anon/authenticated`.
 - Keep write operations restricted to server/service role in production.
 

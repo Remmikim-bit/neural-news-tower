@@ -39,6 +39,9 @@ create index if not exists idx_articles_tags on public.articles using gin (tags)
 create index if not exists idx_articles_entities on public.articles using gin (entities);
 create index if not exists idx_articles_original_locale on public.articles (original_locale);
 create index if not exists idx_articles_source_url on public.articles (source_url);
+create unique index if not exists idx_articles_source_url_published_at_unique
+  on public.articles (source_url, published_at)
+  where source_url is not null and published_at is not null;
 create unique index if not exists idx_articles_source_external_id_unique
   on public.articles (source, source_external_id)
   where source_external_id is not null;
