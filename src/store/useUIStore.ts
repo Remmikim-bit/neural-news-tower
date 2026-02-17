@@ -5,7 +5,8 @@ import { CONFIG } from '../config/constants';
 
 const BOOKMARK_STORAGE_KEY = 'nn.bookmarks.v1';
 const LOCALE_STORAGE_KEY = 'nn.locale.v1';
-const THEME_STORAGE_KEY = 'theme';
+const THEME_STORAGE_KEY = 'nn.theme.v1';
+const LEGACY_THEME_STORAGE_KEY = 'theme';
 
 const readBookmarkIds = (): Set<string> => {
     if (typeof window === 'undefined') {
@@ -50,13 +51,31 @@ const readLocale = (): SupportedLocale => {
     return CONFIG.defaultLang;
 };
 
+const getSystemTheme = (): 'dark' | 'light' => {
+    if (typeof window === 'undefined') {
+        return 'light';
+    }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
+
 const readTheme = (): 'dark' | 'light' => {
     if (typeof window === 'undefined') {
         return 'light';
     }
 
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    return stored === 'dark' ? 'dark' : 'light';
+    if (stored === 'dark' || stored === 'light') {
+        return stored;
+    }
+
+    const legacy = localStorage.getItem(LEGACY_THEME_STORAGE_KEY);
+    if (legacy === 'dark' || legacy === 'light') {
+        localStorage.setItem(THEME_STORAGE_KEY, legacy);
+        localStorage.removeItem(LEGACY_THEME_STORAGE_KEY);
+        return legacy;
+    }
+
+    return getSystemTheme();
 };
 
 const applyThemeClass = (theme: 'dark' | 'light'): void => {
@@ -69,6 +88,7 @@ const applyThemeClass = (theme: 'dark' | 'light'): void => {
     } else {
         document.documentElement.classList.remove('dark');
     }
+    document.documentElement.style.colorScheme = theme;
 };
 
 const initialTheme = readTheme();
@@ -110,9 +130,11 @@ export const useUIStore = create<UIState>((set, get) => ({
         if (nextMode) {
             applyThemeClass('dark');
             localStorage.setItem(THEME_STORAGE_KEY, 'dark');
+            localStorage.removeItem(LEGACY_THEME_STORAGE_KEY);
         } else {
             applyThemeClass('light');
             localStorage.setItem(THEME_STORAGE_KEY, 'light');
+            localStorage.removeItem(LEGACY_THEME_STORAGE_KEY);
         }
         return { isDarkMode: nextMode };
     }),
