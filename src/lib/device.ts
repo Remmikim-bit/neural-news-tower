@@ -24,7 +24,6 @@ type IOSOrientation = typeof DeviceOrientationEvent & { requestPermission?: () =
 
 export async function enableGyro(): Promise<boolean> {
   if (listening || typeof window === 'undefined' || !('DeviceOrientationEvent' in window)) return listening
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
   const D = window.DeviceOrientationEvent as IOSOrientation
   try {
     if (typeof D.requestPermission === 'function' && (await D.requestPermission()) !== 'granted') return false

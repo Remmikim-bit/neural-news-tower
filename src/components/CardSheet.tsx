@@ -47,7 +47,7 @@ export function CardSheet() {
           transition={{ duration: 0.26, ease: SHEET_EASE }} onClick={() => setOpenCard(null)}>
           <motion.div className="drawer" role="dialog" aria-modal="true" aria-label={card.title}
             initial={reduce ? { opacity: 0 } : { y: '100%' }}
-            animate={reduce ? { opacity: 1 } : { y: 0, transition: { duration: 0.44, ease: SHEET_EASE } }}
+            animate={reduce ? { opacity: 1 } : { y: 0, transition: { type: 'spring', stiffness: 380, damping: 34 } }}
             exit={reduce ? { opacity: 0 } : { y: '100%', transition: { duration: 0.26, ease: SHEET_EASE } }}
             onClick={e => e.stopPropagation()}>
             <div className="drawer__bar">

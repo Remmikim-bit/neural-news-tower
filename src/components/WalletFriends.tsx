@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import { motion } from 'framer-motion'
+import { Send } from 'lucide-react'
 import { packsOf } from '../lib/tier'
 import { FRIENDS, friendStates, useStore } from '../store'
 import { MiniCard } from './MiniCard'
@@ -98,7 +100,7 @@ export function Friends() {
                 </li>
               ))}
             </ul>
-            <button type="button" className="act act--small" onClick={() => share(c)}>나도 보내기</button>
+            <motion.button type="button" className="pill pill--send" onClick={() => share(c)} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.92 }} transition={{ type: 'spring', stiffness: 500, damping: 24 }}><Send size={14} strokeWidth={2.4} aria-hidden="true" />나도 보내기</motion.button>
           </div>
         ))}
       </div>

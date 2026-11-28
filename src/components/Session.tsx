@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  AnimatePresence, motion, type Variants, useMotionTemplate, useMotionValue, useReducedMotion, useTransform, type PanInfo,
+  AnimatePresence, motion, useMotionTemplate, useMotionValue, useReducedMotion, useTransform,
+  type PanInfo, type Variants,
 } from 'framer-motion'
+import { BookOpen, Bookmark, ChevronLeft, Send, X } from 'lucide-react'
 import type { NewsCard } from '../types'
 import { packsOf, type Pack } from '../lib/tier'
 import { useStore } from '../store'
@@ -10,149 +12,136 @@ import { MiniCard } from './MiniCard'
 import { useShare } from './ShareSheet'
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const
-const SPRING = { type: 'spring' as const, stiffness: 320, damping: 26 }
+const DEAL = { type: 'spring' as const, stiffness: 340, damping: 26 }
+const PRESS = { type: 'spring' as const, stiffness: 500, damping: 24 }
 
-/** Full-screen deck session: the opening fan, one card at a time, then the deck's summary. */
+/** Full-screen deck session: open, deal, decide card by card, then the deck's summary. */
 export function Session({ pack, onClose, onNext }: { pack: Pack; onClose: () => void; onNext: (p: Pack) => void }) {
   const { deck, seen } = useStore()
-  const reduce = !!useReducedMotion()
   const startAt = Math.max(0, pack.cards.findIndex(c => !seen[c.id]))
-  const [phase, setPhase] = useState<'opening' | 'play' | 'done'>(reduce || startAt > 0 ? 'play' : 'opening')
+  const [phase, setPhase] = useState<'opening' | 'play' | 'done'>(startAt > 0 ? 'play' : 'opening')
   const [i, setI] = useState(startAt)
 
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('[role="dialog"]')) onClose() }
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && document.querySelectorAll('[role="dialog"]').length === 1) onClose() }
     window.addEventListener('keydown', k)
     document.documentElement.style.overflow = 'hidden'
     return () => { window.removeEventListener('keydown', k); document.documentElement.style.overflow = '' }
   }, [onClose])
 
   if (!deck) return null
-  const packs = packsOf(deck)
-  const nextPack = packs.find(p => p.id !== pack.id && p.cards.some(c => !seen[c.id]))
+  const nextPack = packsOf(deck).find(p => p.id !== pack.id && p.cards.some(c => !seen[c.id]))
 
   return (
     <motion.div className="session" role="dialog" aria-modal="true" aria-label={`${pack.label} 덱`}
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}>
       <header className="session__bar">
-        <button type="button" className="session__close" onClick={onClose}>선반으로</button>
+        <motion.button type="button" className="icon-btn" onClick={onClose} aria-label="선반으로" whileTap={{ scale: 0.92 }} transition={PRESS}>
+          <ChevronLeft size={20} />
+        </motion.button>
         <span className="session__title">{pack.label}</span>
         <span className="session__count mono">{Math.min(i + 1, pack.cards.length)}/{pack.cards.length}</span>
       </header>
-      <div className="session__track" aria-hidden="true"><i style={{ transform: `scaleX(${Math.min(i, pack.cards.length) / pack.cards.length})` }} /></div>
+      <div className="session__track" aria-hidden="true">
+        <motion.i animate={{ scaleX: Math.min(i, pack.cards.length) / pack.cards.length }} transition={{ type: 'spring', stiffness: 200, damping: 30 }} />
+      </div>
 
-      {phase === 'opening' && <Opening pack={pack} onDone={() => setPhase('play')} />}
-      {phase === 'play' && (
-        <Play pack={pack} date={deck.date} i={i} setI={setI} onDone={() => setPhase('done')} />
-      )}
-      {phase === 'done' && <DeckDone pack={pack} next={nextPack} onNext={onNext} onClose={onClose} />}
+      <AnimatePresence mode="wait">
+        {phase === 'opening' && <Opening key="o" pack={pack} onDone={() => setPhase('play')} />}
+        {phase === 'play' && <Play key="p" pack={pack} date={deck.date} i={i} setI={setI} onDone={() => setPhase('done')} />}
+        {phase === 'done' && <DeckDone key="d" pack={pack} next={nextPack} onNext={onNext} onClose={onClose} />}
+      </AnimatePresence>
     </motion.div>
   )
 }
 
-/* ------------------------------------------------------------------ opening: fan, hold, gather */
+/* ------------------------------------------------------------------ opening: zoom in, split, (SIR) shockwave */
 function Opening({ pack, onDone }: { pack: Pack; onDone: () => void }) {
-  const n = Math.min(pack.cards.length, 7)
-  const mid = (n - 1) / 2
-  const [stage, setStage] = useState<'stack' | 'fan' | 'gather'>('stack')
+  const [split, setSplit] = useState(false)
   const done = useRef(false)
   const finish = () => { if (!done.current) { done.current = true; onDone() } }
-
   useEffect(() => {
-    const t = [
-      window.setTimeout(() => setStage('fan'), 120),
-      window.setTimeout(() => setStage('gather'), 120 + 380 + 260 + (pack.godPack ? 240 : 0)),
-      window.setTimeout(finish, 120 + 380 + 260 + 300 + (pack.godPack ? 240 : 0)),
-    ]
-    return () => t.forEach(clearTimeout)
+    const a = window.setTimeout(() => setSplit(true), 380)
+    const b = window.setTimeout(finish, 380 + 420 + (pack.godPack ? 160 : 0))
+    return () => { clearTimeout(a); clearTimeout(b) }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const half = (side: 'l' | 'r') => (
+    <motion.span className={`opening__half opening__half--${side}`} aria-hidden="true"
+      animate={split ? { x: side === 'l' ? -90 : 90, rotate: side === 'l' ? -8 : 8, opacity: 0 } : { x: 0, rotate: 0, opacity: 1 }}
+      transition={{ duration: 0.42, ease: EASE_OUT }}>
+      {pack.art ? <img src={pack.art} alt="" /> : <i />}
+    </motion.span>
+  )
+
   return (
-    <div className="opening" onClick={finish} role="presentation">
-      <div className="opening__stage">
-        {pack.godPack && stage !== 'stack' && (
-          <motion.span className="opening__flare" aria-hidden="true" initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: [0, 0.9, 0], scale: [0.6, 1.3, 1.6] }} transition={{ duration: 1.1, ease: EASE_OUT }} />
+    <motion.div className="opening" onClick={finish} role="presentation" exit={{ opacity: 0, transition: { duration: 0.15 } }}>
+      <motion.div className="opening__deck" initial={{ scale: 0.82, opacity: 0 }} animate={{ scale: split ? 1.12 : 1.04, opacity: 1 }} transition={DEAL}>
+        {pack.godPack && split && (
+          <>
+            <motion.span className="shockwave" aria-hidden="true" initial={{ scale: 0.3, opacity: 0.95 }} animate={{ scale: 2.6, opacity: 0 }} transition={{ duration: 0.8, ease: EASE_OUT }} />
+            <motion.span className="shockwave shockwave--2" aria-hidden="true" initial={{ scale: 0.3, opacity: 0.8 }} animate={{ scale: 2.1, opacity: 0 }} transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.1 }} />
+          </>
         )}
-        {Array.from({ length: n }, (_, k) => {
-          const off = k - mid
-          const fan = { rotate: off * 9, x: off * 30, y: Math.abs(off) * 10 }
-          return (
-            <motion.span key={k} className="opening__card" aria-hidden="true"
-              style={{ zIndex: n - Math.abs(Math.round(off)) }}
-              initial={{ rotate: 0, x: 0, y: k * -2, opacity: 0, scale: 0.92 }}
-              animate={stage === 'fan' ? { ...fan, opacity: 1, scale: 1 } : stage === 'gather' ? { rotate: 0, x: 0, y: 0, opacity: k === n - 1 ? 1 : 0.6, scale: 1 } : { opacity: 1, scale: 0.96 }}
-              transition={{ ...SPRING, delay: stage === 'fan' ? Math.abs(off) * 0.04 : 0 }}>
-              {pack.art ? <img src={pack.art} alt="" /> : <i />}
-            </motion.span>
-          )
-        })}
-        {pack.godPack && stage === 'fan' && (
-          <motion.span className="opening__sweep" aria-hidden="true" initial={{ x: '-120%' }} animate={{ x: '120%' }} transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.15 }} />
-        )}
-      </div>
+        {half('l')}
+        {half('r')}
+      </motion.div>
       <p className="opening__label">{pack.label} <span className="mono">{pack.cards.length}</span>장{pack.godPack ? ', SIR 포함' : ''}</p>
-      <p className="opening__skip">탭하면 바로 시작</p>
-    </div>
+    </motion.div>
   )
 }
 
-/* ------------------------------------------------------------------ play: keep left, pass right */
+/* ------------------------------------------------------------------ play */
 type Via = 'pointer' | 'key'
-interface Exit { kind: 'keep' | 'pass'; via: Via; vault: { x: number; y: number }; reduce: boolean; first: boolean }
+type Kind = 'keep' | 'pass'
+interface Exit { kind: Kind; via: Via }
 
-const FLIP_EASE = [0.77, 0, 0.175, 1] as const
-const variants: Variants = {
-  enter: (e: Exit) => (e.reduce || e.via === 'key' ? { opacity: 0 } : e.first ? { opacity: 0, rotateY: 90, scale: 0.96 } : { opacity: 0, y: 60, scale: 0.94 }),
-  in: (e: Exit) => ({ opacity: 1, y: 0, scale: 1, rotateY: 0, transition: e.via === 'key' ? { duration: 0.1 } : e.first ? { duration: 0.3, ease: FLIP_EASE } : SPRING }),
-  out: (e: Exit) => {
-    if (e.via === 'key') return { opacity: 0, transition: { duration: 0 } }
-    if (e.reduce) return { opacity: 0, transition: { duration: 0.2 } }
-    if (e.kind === 'keep') return {
-      x: e.vault.x, y: e.vault.y, scale: 0.16, opacity: 0.3, rotate: -10,
-      transition: { type: 'spring' as const, stiffness: 240, damping: 28, opacity: { duration: 0.35, delay: 0.18 } },
-    }
-    return {
-      x: 520, y: 420, rotate: 26, opacity: 0,
-      transition: { x: { type: 'spring' as const, stiffness: 120, damping: 20 }, y: { duration: 0.55, ease: [0.55, 0, 1, 0.45] }, rotate: { duration: 0.55 }, opacity: { duration: 0.5 } },
-    }
-  },
+// the card that leaves flies the way it was sent; a key press swaps without motion
+const exitFor = (e: Exit) =>
+  e.via === 'key' ? { opacity: 0, transition: { duration: 0 } }
+    : e.kind === 'keep'
+      ? { x: -440, y: 40, rotate: -16, scale: 0.8, opacity: 0, transition: { type: 'spring' as const, stiffness: 220, damping: 26, opacity: { duration: 0.35 } } }
+      : { x: 440, y: 50, rotate: 16, opacity: 0, filter: 'grayscale(1)', transition: { type: 'spring' as const, stiffness: 220, damping: 26, opacity: { duration: 0.35 } } }
+
+const cardVariants: Variants = {
+  dealt: (c: { depth: number; first: boolean }) => ({ opacity: 0, y: c.first ? 160 : 28, scale: c.first ? 0.86 : 0.79, rotate: c.first ? -6 : 0 }),
+  stack: (c: { depth: number; first: boolean }) => ({
+    opacity: c.depth > 1 ? 0.55 : 1, y: c.depth * 14, scale: 1 - c.depth * 0.07, rotate: 0,
+    transition: { ...DEAL, delay: c.first ? (2 - c.depth) * 0.05 : 0 },
+  }),
+  // when leaving, AnimatePresence swaps in its own custom: the latest Exit
+  out: (e: Exit) => exitFor(e),
 }
-
 function Play({ pack, date, i, setI, onDone }: { pack: Pack; date: string; i: number; setI: (n: number) => void; onDone: () => void }) {
-  const { markSeen, keep, pass, starred } = useStore()
+  const { markSeen, keep, pass, starred, setOpenCard } = useStore()
   const { share } = useShare()
-  const reduce = !!useReducedMotion()
   const [flipped, setFlipped] = useState(false)
-  const [exit, setExit] = useState<Exit>({ kind: 'pass', via: 'pointer', vault: { x: -150, y: 320 }, reduce, first: true })
-  const [bump, setBump] = useState(0)
-  const stageRef = useRef<HTMLDivElement>(null)
-  const vaultRef = useRef<HTMLSpanElement>(null)
+  const [exit, setExit] = useState<Exit>({ kind: 'pass', via: 'pointer' })
+  const [leaving, setLeaving] = useState<Kind | null>(null)
+  const first = useRef(true)
   const card = pack.cards[i]
-  const keptHere = useMemo(() => pack.cards.filter(c => starred[c.id]).length, [pack, starred])
+  const kept = useMemo(() => pack.cards.filter(c => starred[c.id]).length, [pack, starred])
 
   useEffect(() => { if (card) markSeen(card.id) }, [card, markSeen])
+  useEffect(() => { const t = window.setTimeout(() => { first.current = false }, 600); return () => clearTimeout(t) }, [])
 
-  const vaultDelta = () => {
-    const s = stageRef.current?.getBoundingClientRect()
-    const v = vaultRef.current?.getBoundingClientRect()
-    if (!s || !v) return { x: -150, y: 320 }
-    return { x: v.left + v.width / 2 - (s.left + s.width / 2), y: v.top + v.height / 2 - (s.top + s.height / 2) }
-  }
-
-  const decide = (kind: 'keep' | 'pass', via: Via) => {
-    if (!card) return
-    if (kind === 'keep') { keep(card.id); window.setTimeout(() => setBump(b => b + 1), via === 'key' || reduce ? 0 : 260) }
-    else pass(card.id)
-    setExit({ kind, via, vault: vaultDelta(), reduce, first: false })
+  const decide = (kind: Kind, via: Via) => {
+    if (!card || leaving) return
+    if (kind === 'keep') keep(card.id); else pass(card.id)
+    setExit({ kind, via })
     setFlipped(false)
-    setI(i + 1)
-    if (i + 1 >= pack.cards.length) window.setTimeout(onDone, via === 'key' || reduce ? 60 : 480)
+    const advance = () => {
+      setLeaving(null)
+      setI(i + 1)
+      if (i + 1 >= pack.cards.length) window.setTimeout(onDone, via === 'key' ? 60 : 520)
+    }
+    if (via === 'key') advance()
+    else { setLeaving(kind); window.setTimeout(advance, 110) } // the stamp lands, then the card flies
   }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (document.querySelectorAll('[role="dialog"]').length > 1) return // a sheet on top of the session
+      if (document.querySelectorAll('[role="dialog"]').length > 1) return
       const k = e.key.toLowerCase()
       if (k === 'arrowleft' || k === 'a') { e.preventDefault(); decide('keep', 'key') }
       else if (k === 'arrowright' || k === 'd') { e.preventDefault(); decide('pass', 'key') }
@@ -162,50 +151,40 @@ function Play({ pack, date, i, setI, onDone }: { pack: Pack; date: string; i: nu
     return () => window.removeEventListener('keydown', onKey)
   })
 
+  const visible = pack.cards.slice(i, i + 3)
+
   return (
-    <div className="play" data-reading={flipped || undefined}>
-      <div className="play__stage" ref={stageRef}>
-        {pack.cards[i + 1] && <div className="play__under" aria-hidden="true" />}
-        <AnimatePresence initial={true} custom={exit}>
-          {card && (
-            <SwipeCard key={card.id} card={card} exit={exit} flipped={flipped}
-              serial={`${String(i + 1).padStart(2, '0')}/${String(pack.cards.length).padStart(2, '0')}`} date={date}
-              onFlip={() => setFlipped(f => !f)} onDecide={k => decide(k, 'pointer')} onShare={() => share(card)} />
-          )}
+    <motion.div className="play" data-reading={flipped || undefined} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
+      <div className="play__stage">
+        <AnimatePresence mode="popLayout" custom={exit}>
+          {visible.map((c, depth) => (
+            <StackCard key={c.id} card={c} depth={depth} first={first.current}
+              serial={`${String(i + depth + 1).padStart(2, '0')}/${String(pack.cards.length).padStart(2, '0')}`} date={date}
+              flipped={depth === 0 && flipped} leaving={depth === 0 ? leaving : null}
+              onFlip={() => setFlipped(f => !f)} onDecide={k => decide(k, 'pointer')} onShare={() => share(c)} />
+          )).reverse()}
         </AnimatePresence>
       </div>
 
-      <div className="play__controls">
-        <button type="button" className="ctl ctl--keep" onClick={() => decide('keep', 'pointer')}>
-          <span ref={vaultRef} className="ctl__vault" aria-hidden="true">
-            <motion.b key={bump} className="mono" initial={bump ? { scale: 1.7 } : false} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 500, damping: 14 }}>{keptHere}</motion.b>
-          </span>
-          <span className="ctl__label">킵</span>
-          <span className="ctl__hint">왼쪽으로 밀기</span>
-        </button>
-        <button type="button" className="ctl ctl--share" onClick={() => card && share(card)} aria-label="친구에게 보내기">보내기</button>
-        <button type="button" className="ctl ctl--pass" onClick={() => decide('pass', 'pointer')}>
-          <span className="ctl__label">패스</span>
-          <span className="ctl__hint">오른쪽으로 밀기</span>
-        </button>
-      </div>
-    </div>
+      <Dock kept={kept} disabled={!card}
+        onKeep={() => decide('keep', 'pointer')} onPass={() => decide('pass', 'pointer')}
+        onRead={() => card && setOpenCard(card)} onShare={() => card && share(card)} />
+    </motion.div>
   )
 }
 
-function SwipeCard({ card, serial, date, exit, flipped, onFlip, onDecide, onShare }: {
-  card: NewsCard; serial: string; date: string; exit: Exit; flipped: boolean
-  onFlip: () => void; onDecide: (k: 'keep' | 'pass') => void; onShare: () => void
+function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip, onDecide, onShare }: {
+  card: NewsCard; depth: number; first: boolean; serial: string; date: string; flipped: boolean; leaving: Kind | null
+  onFlip: () => void; onDecide: (k: Kind) => void; onShare: () => void
 }) {
+  const top = depth === 0
   const x = useMotionValue(0)
   const rotate = useTransform(x, [-260, 0, 260], [-14, 0, 14])
-  const keepAmt = useTransform(x, [-30, -130], [0, 1])
-  const passAmt = useTransform(x, [30, 130], [0, 1])
-  const keepScale = useTransform(keepAmt, [0, 1], [1.3, 1])
-  const passScale = useTransform(passAmt, [0, 1], [1.3, 1])
+  const keepDrag = useTransform(x, [-30, -130], [0, 1])
+  const passDrag = useTransform(x, [30, 130], [0, 1])
   const gray = useTransform(x, [30, 200], [0, 1])
   const filter = useMotionTemplate`grayscale(${gray})`
-  const edge = useTransform(keepAmt, v => `0 0 0 2px color-mix(in srgb, var(--signal-keep) ${Math.round(v * 100)}%, transparent), 0 0 48px 6px color-mix(in srgb, var(--keep-glow) ${Math.round(v * 100)}%, transparent)`)
+  const edge = useTransform(keepDrag, v => `0 0 0 2px color-mix(in srgb, var(--signal-keep) ${Math.round(v * 100)}%, transparent), 0 0 48px 6px color-mix(in srgb, var(--keep-glow) ${Math.round(v * 100)}%, transparent)`)
 
   const end = (_: unknown, info: PanInfo) => {
     const { offset, velocity } = info
@@ -215,14 +194,58 @@ function SwipeCard({ card, serial, date, exit, flipped, onFlip, onDecide, onShar
   }
 
   return (
-    <motion.div className="swipe" style={{ x, rotate, filter }} drag={flipped ? false : 'x'} dragSnapToOrigin dragElastic={0.85}
-      onDragEnd={end} custom={exit} variants={variants} initial="enter" animate="in" exit="out">
-      <motion.div className="swipe__edge" style={{ boxShadow: edge }} aria-hidden="true" />
-      <motion.span className="stamp stamp--keep" style={{ opacity: keepAmt, scale: keepScale }} aria-hidden="true">킵</motion.span>
-      <motion.span className="stamp stamp--pass" style={{ opacity: passAmt, scale: passScale }} aria-hidden="true">패스</motion.span>
-      <HoloCard card={card} serial={serial} date={date} flipped={flipped} onFlip={onFlip}
-        onKeep={() => onDecide('keep')} onPass={() => onDecide('pass')} onShare={onShare} />
+    <motion.div className="swipe" data-depth={depth}
+      style={top ? { x, rotate, filter, zIndex: 10 } : { zIndex: 10 - depth }}
+      drag={top && !flipped ? 'x' : false} dragSnapToOrigin dragElastic={0.85} onDragEnd={end}
+      custom={{ depth, first }} variants={cardVariants} initial="dealt" animate="stack" exit="out">
+      {top && <motion.div className="swipe__edge" style={{ boxShadow: edge }} aria-hidden="true" />}
+      {top && (
+        <>
+          <motion.span className="stamp stamp--keep" style={{ opacity: leaving === 'keep' ? 1 : keepDrag }} aria-hidden="true">KEEP</motion.span>
+          <motion.span className="stamp stamp--pass" style={{ opacity: leaving === 'pass' ? 1 : passDrag }} aria-hidden="true">PASS</motion.span>
+        </>
+      )}
+      <HoloCard card={card} serial={serial} date={date} flipped={flipped} live={top}
+        onFlip={onFlip} onKeep={() => onDecide('keep')} onPass={() => onDecide('pass')} onShare={onShare} />
     </motion.div>
+  )
+}
+
+/* ------------------------------------------------------------------ the floating glass dock */
+function Dock({ kept, disabled, onKeep, onPass, onRead, onShare }: {
+  kept: number; disabled: boolean; onKeep: () => void; onPass: () => void; onRead: () => void; onShare: () => void
+}) {
+  const reduce = useReducedMotion()
+  const [pulse, setPulse] = useState(0)
+  const prev = useRef(kept)
+  useEffect(() => { if (kept > prev.current) setPulse(p => p + 1); prev.current = kept }, [kept])
+  const press = { whileHover: { scale: 1.04 }, whileTap: { scale: 0.92 }, transition: PRESS }
+
+  return (
+    <div className="dock-glass" role="group" aria-label="카드 결정">
+      <motion.button type="button" className="dock-glass__keep" onClick={onKeep} disabled={disabled} {...press}>
+        <Bookmark size={18} strokeWidth={2.2} aria-hidden="true" />
+        <span>킵</span>
+        <span className="count" aria-label={`보관 ${kept}장`}>
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.b key={kept} className="mono" initial={{ y: reduce ? 0 : 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: reduce ? 0 : -14, opacity: 0 }} transition={PRESS}>{kept}</motion.b>
+          </AnimatePresence>
+          <AnimatePresence>
+            {pulse > 0 && <motion.i key={pulse} className="count__ring" aria-hidden="true" initial={{ scale: 0.6, opacity: 0.9 }} animate={{ scale: 2.4, opacity: 0 }} transition={{ duration: 0.6, ease: EASE_OUT }} />}
+          </AnimatePresence>
+        </span>
+      </motion.button>
+      <motion.button type="button" className="dock-glass__round" onClick={onRead} disabled={disabled} aria-label="전문 읽기" {...press}>
+        <BookOpen size={18} strokeWidth={2.2} />
+      </motion.button>
+      <motion.button type="button" className="dock-glass__round" onClick={onShare} disabled={disabled} aria-label="친구에게 보내기" {...press}>
+        <Send size={17} strokeWidth={2.2} />
+      </motion.button>
+      <motion.button type="button" className="dock-glass__pass" onClick={onPass} disabled={disabled} {...press}>
+        <span>패스</span>
+        <X size={18} strokeWidth={2.4} aria-hidden="true" />
+      </motion.button>
+    </div>
   )
 }
 
@@ -231,21 +254,22 @@ function DeckDone({ pack, next, onNext, onClose }: { pack: Pack; next?: Pack; on
   const { starred, setOpenCard } = useStore()
   const kept = pack.cards.filter(c => starred[c.id])
   return (
-    <motion.div className="done" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: EASE_OUT }}>
+    <motion.div className="done" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={DEAL}>
       <p className="done__kicker">{pack.label} 덱을 다 넘겼어요</p>
       <h2 className="done__title"><span className="mono">{kept.length}</span>장 보관, <span className="mono">{pack.cards.length - kept.length}</span>장 패스</h2>
       {kept.length > 0 && (
-        <div className="rail" role="list">
+        <motion.div className="rail" role="list" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.05 } } }}>
           {kept.map(c => (
-            <button key={c.id} type="button" role="listitem" className="rail__item" onClick={() => setOpenCard(c)} aria-label={c.title}>
+            <motion.button key={c.id} type="button" role="listitem" className="rail__item" onClick={() => setOpenCard(c)} aria-label={c.title}
+              variants={{ h: { opacity: 0, y: 20 }, s: { opacity: 1, y: 0, transition: DEAL } }} whileHover={{ y: -4 }}>
               <MiniCard card={c} />
-            </button>
+            </motion.button>
           ))}
-        </div>
+        </motion.div>
       )}
       <div className="done__actions">
-        {next && <button type="button" className="act act--primary act--wide" onClick={() => onNext(next)}>다음 덱 열기: {next.label} {next.cards.length}장</button>}
-        <button type="button" className="act act--wide" onClick={onClose}>선반으로</button>
+        {next && <motion.button type="button" className="cta" onClick={() => onNext(next)} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.96 }} transition={PRESS}>다음 덱 열기: {next.label} {next.cards.length}장</motion.button>}
+        <motion.button type="button" className="pill pill--wide" onClick={onClose} whileTap={{ scale: 0.96 }} transition={PRESS}>선반으로</motion.button>
       </div>
     </motion.div>
   )

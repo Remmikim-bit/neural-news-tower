@@ -1,25 +1,30 @@
+import { motion, type Variants } from 'framer-motion'
 import type { NewsCard } from '../types'
 import { STANCE } from '../data/meta'
 import { outletShort, outletsOf } from '../lib/tier'
 import { friendStates } from '../store'
+
+// paragraphs float up one after another as the reading view opens
+const list: Variants = { h: {}, s: { transition: { staggerChildren: 0.045, delayChildren: 0.08 } } }
+const item: Variants = { h: { opacity: 0, y: 12 }, s: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 300, damping: 30 } } }
 
 /** The article as read on the back of a card and in the detail sheet. */
 export function ReadingBody({ card, date }: { card: NewsCard; date: string }) {
   const [, m, d] = date.split('-')
   const friends = friendStates(card)
   return (
-    <>
-      <h2 className="read__title">{card.title}</h2>
-      <p className="read__src">{outletsOf(card).join(', ')} 지면, {Number(m)}월 {Number(d)}일</p>
+    <motion.div initial="h" animate="s" variants={list}>
+      <motion.h2 className="read__title" variants={item}>{card.title}</motion.h2>
+      <motion.p className="read__src" variants={item}>{outletsOf(card).join(', ')} 지면, {Number(m)}월 {Number(d)}일</motion.p>
       {card.korea && (
-        <section className="why">
+        <motion.section className="why" variants={item}>
           <h3>한국에 미치는 영향</h3>
           <p>{card.korea}</p>
-        </section>
+        </motion.section>
       )}
-      <div className="read__body">{card.bullets.map((b, i) => <p key={i}>{b}</p>)}</div>
+      <div className="read__body">{card.bullets.map((b, i) => <motion.p key={i} variants={item}>{b}</motion.p>)}</div>
 
-      <section className="read__section">
+      <motion.section className="read__section" variants={item}>
         <h3>언론사마다 다르게 읽었다</h3>
         <ul className="views-list">
           {card.perspectives.map((p, i) => (
@@ -34,18 +39,18 @@ export function ReadingBody({ card, date }: { card: NewsCard; date: string }) {
           ))}
         </ul>
         {card.numberClash && <p className="clash-note">숫자가 엇갈립니다. {card.numberClash}</p>}
-      </section>
+      </motion.section>
 
       {card.evolution && (
-        <section className="read__section">
+        <motion.section className="read__section" variants={item}>
           <h3>이야기가 자라는 중</h3>
           <ol className="evo-list">
             {card.evolution.steps.map((s, i) => <li key={i} aria-current={i + 1 === card.evolution!.stage ? 'step' : undefined}>{s}</li>)}
           </ol>
-        </section>
+        </motion.section>
       )}
 
-      <section className="read__section">
+      <motion.section className="read__section" variants={item}>
         <h3>근거</h3>
         <ul className="facts-list">
           {card.facts.map((f, i) => (
@@ -56,10 +61,10 @@ export function ReadingBody({ card, date }: { card: NewsCard; date: string }) {
             </li>
           ))}
         </ul>
-      </section>
+      </motion.section>
 
       {friends.length > 0 && (
-        <section className="read__section">
+        <motion.section className="read__section" variants={item}>
           <h3>친구들</h3>
           <ul className="people">
             {friends.map(f => (
@@ -69,8 +74,8 @@ export function ReadingBody({ card, date }: { card: NewsCard; date: string }) {
               </li>
             ))}
           </ul>
-        </section>
+        </motion.section>
       )}
-    </>
+    </motion.div>
   )
 }

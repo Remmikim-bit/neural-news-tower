@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "framer-motion": "14.13.0",
+    "lucide-react": "1.72.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-globe.gl": "^2.37.0",

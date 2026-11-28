@@ -9,7 +9,7 @@ abstract pack image per category, and writes the site's static files:
 Runs inside the news-bot image (httpx + pymupdf), see build_deck.sh.
     python deck_builder.py [--date YYYY-MM-DD] [--days 1] [--no-art] [--dry-run]
 """
-import argparse, base64, json, os, re, sys, time
+import argparse, base64, hashlib, json, os, re, sys, time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -145,7 +145,7 @@ SYSTEM = f"""너는 한국 독자를 위한 국제 뉴스 편집장이다. 해�
 5. category: {", ".join(f"{k}={v}" for k, v in CATEGORIES.items())}. 가장 잘 맞는 하나.
 6. country: 사건이 일어난 나라 ISO 3166-1 alpha-2 코드와 한국어 이름. 국가 간 사건은 중심 국가. location: 사건 장소 이름(한국어)과 위도·경도.
 7. rarity: legendary는 하루 최대 2장(여러 매체 1면 톱이거나 시장·한국에 가장 큰 영향), holo 최대 5장, rare는 의미 있는 주요 기사, 나머지 common.
-8. solemn: 사망·전쟁 피해·재난이 중심인 기사면 true.
+8. solemn: 기사의 중심이 사람의 죽음·대량 인명 피해·재난 희생 그 자체일 때만 true(예: 사망자 집계, 참사). 공격·타격·제재처럼 경제·안보 영향이 중심이면 부상자가 언급돼도 false.
 9. korea: 한국 경제·안보와 실제 연결이 있을 때만 한두 문장. 없으면 빈 문자열.
 10. facts: 숫자와 고유명사의 근거. src는 '매체 p.쪽' 형식(예: "FT p.1", "NYT B2"). quote는 원문 영어 짧은 인용(있을 때만).
 11. stance: critical(비판), alarm(경고·우려), neutral(중립 전달), supportive(옹호).
@@ -156,8 +156,10 @@ SYSTEM = f"""너는 한국 독자를 위한 국제 뉴스 편집장이다. 해�
 """
 
 
-def build_cards(cli: httpx.Client, summaries: list[dict], yesterday: list[str]) -> dict:
+def build_cards(cli: httpx.Client, summaries: list[dict], yesterday: list[str], existing: list[dict]) -> dict:
     parts = [{"text": f"어제 덱의 카드 제목: {json.dumps(yesterday, ensure_ascii=False)}"}]
+    if existing:  # same-day rebuild: keep ids stable so readers keep what they read and kept
+        parts.append({"text": "오늘 이미 만든 카드(id, 제목). 같은 이야기면 반드시 같은 id를 다시 쓴다: " + json.dumps(existing, ensure_ascii=False)})
     for s in summaries:
         parts.append({"text": f"=== {s['outlet']} | 발행일 {s['pub_date']} | {s['format']} ===\n{s['text']}"})
     payload = {
@@ -239,6 +241,7 @@ def main():
     ap.add_argument("--days", type=int, default=1, help="also include papers dated this many days earlier")
     ap.add_argument("--no-art", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--force", action="store_true", help="rebuild even if the inputs did not change")
     a = ap.parse_args()
 
     edition = date.fromisoformat(a.date) if a.date else datetime.now(KST).date()
@@ -246,10 +249,25 @@ def main():
     if not summaries:
         print(f"no summaries dated {edition - timedelta(days=a.days)}..{edition}; nothing to build", flush=True)
         return 2
+    fingerprint = hashlib.sha256("|".join(sorted(f"{s['file']}:{len(s['text'])}" for s in summaries)).encode()).hexdigest()[:16]
+    deck_path = SITE / "decks" / f"{edition.isoformat()}.json"
+    if deck_path.exists() and not a.force:
+        try:
+            if json.loads(deck_path.read_text(encoding="utf-8")).get("sourceHash") == fingerprint:
+                print(f"edition {edition}: inputs unchanged ({fingerprint}); nothing to rebuild", flush=True)
+                return 3
+        except ValueError:
+            pass
     print(f"edition {edition}: {len(summaries)} summaries: " + ", ".join(f"{s['outlet']} {s['pub_date']} ({s['format']})" for s in summaries), flush=True)
 
     with httpx.Client(timeout=httpx.Timeout(connect=30, read=600, write=120, pool=30)) as cli:
-        raw = build_cards(cli, summaries, previous_titles(edition))
+        existing = []
+        if deck_path.exists():
+            try:
+                existing = [{"id": c["id"], "title": c["title"]} for c in json.loads(deck_path.read_text(encoding="utf-8")).get("cards", [])]
+            except (ValueError, KeyError):
+                existing = []
+        raw = build_cards(cli, summaries, previous_titles(edition), existing)
         cards = normalise(raw, edition)
         outlets = sorted({s["outlet"] for s in summaries})
         packs = []
@@ -260,9 +278,9 @@ def main():
             pack = {"category": cat, "label": label, "count": n}
             motif = next((p["motif"] for p in raw.get("packArt", []) if p.get("category") == cat), "")
             rel = f"packs/{edition.isoformat()}/{cat}.jpg"
-            if not a.no_art and not a.dry_run and motif and pack_image(cli, cat, motif, SITE / rel):
+            if (SITE / rel).exists():          # one image per category per day: later runs reuse it
                 pack["art"] = "/" + rel
-            elif (SITE / rel).exists():
+            elif not a.no_art and not a.dry_run and motif and pack_image(cli, cat, motif, SITE / rel):
                 pack["art"] = "/" + rel
             packs.append(pack)
 
@@ -270,6 +288,7 @@ def main():
         "date": edition.isoformat(),
         "editionNote": f"{', '.join(outlets)} 지면 요약으로 만든 덱",
         "generatedAt": datetime.now(KST).isoformat(timespec="seconds"),
+        "sourceHash": fingerprint,
         "sources": [{"outlet": s["outlet"], "pubDate": s["pub_date"], "format": s["format"]} for s in summaries],
         "packs": packs,
         "cards": cards,

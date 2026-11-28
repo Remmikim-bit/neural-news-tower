@@ -47,24 +47,28 @@ Foil inks: rose, gold, mint, cyan — never violet next to blue. All values live
 
 | Tier | From data | Front |
 |---|---|---|
-| 일반 | common, rare, solemn | matte; a thin silver rim light follows the tilt |
-| 홀로 포일 | holo | foil on the frame and the art window |
-| SIR | legendary (≤2 a day) | full-art prism: etching + spectrum + light, gold frame |
+| 일반 | common, rare | **paper**: warm off-white `#F4F1EA`, ink `#111318`, a soft gloss that follows the light |
+| 홀로 포일 | holo | **dark chrome**: silver rim, fine etching, a white specular band drifting diagonally |
+| SIR | legendary (≤2 a day) | dark chrome with a gold edge, stronger specular, gold figure |
+| 추모 | solemn: only when people's deaths are the story (not strikes or sanctions) | paper in greyscale |
 
-Front, top to bottom: tier and serial · country flag and name · the key figure (art) · category · headline (≤3 lines) · hook · outlets and friends who kept it.
-Back (reading mode): meta + `앞면` · why it matters · body · outlet views · evolution · facts · sticky `킵` `공유` `버리기`.
+Front, top to bottom: one meta line (tier · flag + country · serial) → category, headline (≤4 lines), sub-headline → a bordered impact box (figure + what it is) → source · date · 탭하여 전문 읽기.
+No rainbow inks: chrome cards use silver and white specular light only. Foil never covers the headline (masked off the lower half).
+Back (reading mode): meta + 앞면 · why it matters · body (paragraphs float in, 45ms apart) · outlet views · evolution · facts · sticky 킵 / 보내기 / 패스.
 
-**Tilt.** Mouse: pointer position. Phone: the gyroscope (asked for on the first deck tap on iOS). A finger on the glass never moves the foil. Back face: tilt and foil locked to zero.
+**Tilt.** ±10° / ±12°, perspective 1200px, spring 260/22, driven by motion values (no React renders). Mouse on desktop; gyroscope on phones (a finger on the glass is for swiping, so it never drives the light). The top card breathes (y 0 → −4 → 0, 3.6s). Back face: flat.
 
-## 6. Gestures
+## 6. Gestures and controls
 
 | | Input | Feedback | Result |
 |---|---|---|---|
-| Keep | drag left, `←`, `A` | mint edge from −30px, stamp `킵` | card flies into the vault counter |
-| Pass | drag right, `→`, `D` | greys out from +30px, stamp `패스` | card falls away right |
-| Flip | tap the card (either face), `Space` | — | 300ms turn, ease-in-out |
+| Keep | drag left, the dock's 킵, `←`, `A` | mint edge from −30px, KEEP stamp | flies to x −440, rotate −16°, scale 0.8; the count rolls up with a mint ring |
+| Pass | drag right, the dock's 패스, `→`, `D` | greys out from +30px, PASS stamp | flies to x 440, rotate 16°, greyscale |
+| Flip | tap either face, `Space` | — | 300ms turn, ease-in-out |
+| Read / send | the dock's 📖 / ✈ buttons (lucide BookOpen / Send) | — | detail sheet / share sheet |
 
-Scrolling the back never flips or swipes: a tap is under 10px and 300ms.
+Buttons fly the card exactly like a drag. The card below springs from scale 0.93, y 14 to 1, 0. Keyboard swaps without motion.
+**Floating glass dock:** one capsule (pill radius, 8px padding, `--glass` with 20px blur, 1px edge, inset top highlight): 킵 + count · 📖 · ✈ · 패스 ✕. Press: scale 0.92 spring.
 
 ## 7. Screens
 
@@ -82,9 +86,11 @@ Scrolling the back never flips or swipes: a tap is under 10px and 300ms.
 | Flip, morphs on screen | `--ease-in-out` | 300ms |
 | Sheets | `--ease-drawer` | 260–440ms |
 | Released by a finger | spring (keeps the release velocity) | — |
-| Deck opening | fan 380ms, hold 260ms, gather 300ms, flip 300ms; tap skips | ~1.3s |
+| Deck opening | cover zooms in 380ms, splits 420ms (SIR: silver + gold shockwave rings), then the stack deals in: y 160, scale 0.86, rotate −6° → rest, spring 340/26, 50ms apart; tap skips | ~1s |
+| Sheets | spring 380/34, dim with 8px blur | — |
+| Tabs | sliding pill (`layoutId`), screens fade-rise | spring |
 
-Keyboard actions do not animate. Decorative loops only on the card in hand. Hover shifts only on fine pointers.
+Keyboard actions do not animate. Decorative loops only on the card in hand and the CTA sheen. Hover shifts only on fine pointers. Reduced motion never switches motion off: tilt angles drop to 40%, loops slow down.
 
 ## 9. Data
 

@@ -7,8 +7,8 @@ import './styles.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {/* framer ignores the CSS media query; this makes every motion component honour it */}
-    <MotionConfig reducedMotion="user">
+    {/* springs always run; loops check useReducedMotion themselves and go gentler */}
+    <MotionConfig reducedMotion="never">
       <StoreProvider>
         <App />
       </StoreProvider>

@@ -64,3 +64,14 @@ export function packsOf(deck: DailyDeck): Pack[] {
     return { id: `${deck.date}:${k}`, category: k, label: meta?.label ?? CATEGORY_LABEL[k], art: meta?.art, cards, godPack: cards.some(c => tierOf(c) === 'SIR') }
   })
 }
+
+/** Shorten big plain numbers for small cards: "700,000+" → "70만+", "1,200,000,000" → "12억". Symbols and units stay. */
+export function shortFigure(fig: string): string {
+  const m = fig.match(/^([+−-]?)([\d,]+)(\+?)$/)
+  if (!m) return fig
+  const n = Number(m[2].replace(/,/g, ''))
+  if (!Number.isFinite(n) || n < 10000) return fig
+  const fmt = (v: number) => (v >= 100 ? Math.round(v).toString() : (Math.round(v * 10) / 10).toString())
+  const body = n >= 1e8 ? `${fmt(n / 1e8)}억` : `${fmt(n / 1e4)}만`
+  return `${m[1]}${body}${m[3]}`
+}

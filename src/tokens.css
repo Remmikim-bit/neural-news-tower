@@ -39,6 +39,29 @@
   --etch-b: rgba(255, 255, 255, 0.06);
 
   --mask: #000;
+
+  /* paper card (일반): warm off-white stock on the obsidian stage */
+  --paper: #F4F1EA;
+  --paper-2: #E9E4D8;
+  --paper-ink: #111318;
+  --paper-ink-2: #4A4E58;
+  --paper-line: rgba(17, 19, 24, 0.12);
+  --paper-gloss: rgba(255, 255, 255, 0.55);
+
+  /* chrome card (홀로, SIR): silver and white specular, fine etching */
+  --chrome-1: #1A1D26;
+  --chrome-2: #2A2F3C;
+  --chrome-3: #8C93A3;
+  --spec-hot: rgba(255, 255, 255, 0.85);
+  --spec-warm: rgba(226, 232, 240, 0.35);
+  --spec-band: rgba(255, 255, 255, 0.5);
+  --spec-band-2: rgba(203, 213, 225, 0.22);
+
+  /* floating glass dock */
+  --glass: rgba(18, 21, 30, 0.78);
+  --glass-edge: rgba(255, 255, 255, 0.1);
+  --glass-top: rgba(255, 255, 255, 0.14);
+  --metal-hi: rgba(255, 255, 255, 0.22);
   --veil: rgba(6, 7, 10, 0.9);
   --veil-soft: rgba(6, 7, 10, 0.55);
   --scrim: rgba(3, 4, 6, 0.74);

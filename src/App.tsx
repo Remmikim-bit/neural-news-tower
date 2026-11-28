@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useStore } from './store'
 import type { Pack } from './lib/tier'
 import { Today } from './components/Today'
@@ -34,20 +34,27 @@ export default function App() {
             </div>
           )}
           {!deck && !error && <div className="state state--loading" aria-busy="true"><div className="skeleton-deck" /></div>}
-          {deck && tab === 'today' && <Today onOpen={setPack} />}
-          {deck && tab === 'globe' && (
-            <Suspense fallback={<div className="state state--loading" aria-busy="true"><p>지도를 펴는 중</p></div>}>
-              <GlobeView />
-            </Suspense>
+          {deck && (
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ type: 'spring', stiffness: 380, damping: 34 }}>
+                  {tab === 'today' && <Today onOpen={setPack} />}
+                  {tab === 'globe' && (
+                    <Suspense fallback={<div className="state state--loading" aria-busy="true"><p>지도를 펴는 중</p></div>}>
+                      <GlobeView />
+                    </Suspense>
+                  )}
+                  {tab === 'vault' && <Wallet />}
+                  {tab === 'friends' && <Friends />}
+              </motion.div>
+            </AnimatePresence>
           )}
-          {deck && tab === 'vault' && <Wallet />}
-          {deck && tab === 'friends' && <Friends />}
         </main>
 
         <nav className="dock" aria-label="화면" inert={pack ? true : undefined}>
           {TABS.map(t => (
             <button key={t.key} type="button" aria-current={tab === t.key ? 'page' : undefined} onClick={() => setTab(t.key)}>
-              {t.label}
+              {tab === t.key && <motion.span layoutId="activeTabIndicator" className="dock__pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+              <span className="dock__label">{t.label}</span>
             </button>
           ))}
         </nav>

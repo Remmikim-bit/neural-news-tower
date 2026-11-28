@@ -60,7 +60,7 @@ function ShareSheet({ card, onClose, toast }: { card: NewsCard | null; onClose: 
           transition={{ duration: 0.26, ease: SHEET_EASE }} onClick={onClose}>
           <motion.div className="share" role="dialog" aria-modal="true" aria-label="친구에게 보내기"
             initial={reduce ? { opacity: 0 } : { y: '100%' }} animate={reduce ? { opacity: 1 } : { y: 0 }} exit={reduce ? { opacity: 0 } : { y: '100%' }}
-            transition={{ duration: 0.36, ease: SHEET_EASE }} onClick={e => e.stopPropagation()}>
+            transition={{ type: 'spring', stiffness: 380, damping: 34 }} onClick={e => e.stopPropagation()}>
             <div className="share__head">
               <MiniCard card={card} />
               <div>
