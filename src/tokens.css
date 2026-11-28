@@ -1,54 +1,65 @@
-/* Obsidian Stage tokens — see DESIGN.md §2. Component CSS uses these, never literals. */
+/* NewsDeck tokens — DESIGN.md §3. Component CSS uses these, never literals. */
 :root {
   color-scheme: dark;
 
-  /* stage */
   --bg-void: #06070A;
-  --bg-spotlight: radial-gradient(circle at 50% 45%, #151926 0%, #06070A 68%);
+  --bg-spotlight: radial-gradient(circle at 50% 38%, #151926 0%, #06070A 68%);
   --card-front: #0E1017;
   --card-back: #12151E;
-  --surface-2: #181C27;
+  --surface-2: #171B26;
   --surface-3: #202534;
-  --line: #232838;
-  --line-strong: #353B4F;
+  --line: #222737;
+  --line-strong: #343A4E;
 
-  /* ink */
-  --ink-headline: #F8FAFC;
+  --ink-headline: oklch(98.2% 0.005 255);
   --ink-body: #CBD5E1;
-  --ink-meta: #64748B;
+  --ink-meta: oklch(56% 0.035 258);
   --ink-dim: #475569;
 
-  /* signals */
   --signal-keep: #00F5A0;
   --signal-drop: #FF3B5C;
-  --signal-keep-glow: rgba(0, 245, 160, 0.55);
-  --signal-drop-glow: rgba(255, 59, 92, 0.45);
+  --keep-wash: rgba(0, 245, 160, 0.08);
+  --keep-edge: rgba(0, 245, 160, 0.45);
+  --keep-glow: rgba(0, 245, 160, 0.5);
+  --drop-wash: rgba(255, 59, 92, 0.08);
+  --drop-edge: rgba(255, 59, 92, 0.45);
 
-  /* foil */
-  --foil-silver: rgba(226, 232, 240, 0.9);
+  --sir-gold: #F5D06B;
+  --sir-edge: rgba(245, 208, 107, 0.5);
+  --sir-glow: rgba(245, 208, 107, 0.32);
+
+  /* foil inks: rose, gold, mint, cyan */
   --foil-1: #FF7AA8;
   --foil-2: #FFD36E;
   --foil-3: #7CFFB2;
   --foil-4: #6EE7FF;
-  --foil-5: #A78BFA;
-  --sir-gold: #F5D06B;
+  --foil-silver: rgba(226, 232, 240, 0.9);
+  --foil-light: rgba(255, 255, 255, 0.7);
+  --etch-a: rgba(255, 255, 255, 0.16);
+  --etch-b: rgba(255, 255, 255, 0.06);
 
-  /* type */
+  --mask: #000;
+  --veil: rgba(6, 7, 10, 0.9);
+  --veil-soft: rgba(6, 7, 10, 0.55);
+  --scrim: rgba(3, 4, 6, 0.74);
+  --grid-line: rgba(255, 255, 255, 0.025);
+  --mesh-a: rgba(110, 231, 255, 0.14);
+  --mesh-b: rgba(124, 255, 178, 0.1);
+
   --font-ui: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* scale */
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
-  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem;
+  --text-xs: 0.75rem; --text-sm: 0.8125rem; --text-md: 1rem; --text-lg: 1.125rem;
   --radius-card: 18px; --radius-sm: 10px; --radius-pill: 999px;
 
-  /* motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --dur-micro: 120ms; --dur-short: 220ms;
 
-  --z-raised: 10; --z-sticky: 200; --z-modal: 400;
+  --z-raised: 10; --z-sticky: 200; --z-session: 300; --z-modal: 400; --z-toast: 500;
 
   --shadow-card: 0 30px 60px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-lift: 0 18px 40px -16px rgba(0, 0, 0, 0.9);
 }

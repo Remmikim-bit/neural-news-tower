@@ -1,118 +1,123 @@
 import { useMemo, useState } from 'react'
-import type { TypeKey } from '../types'
-import { RARITY, TYPES } from '../data/meta'
-import { FRIENDS, streakCount, useStore } from '../store'
-import { NewsCardView, useCardNo } from './NewsCardView'
-import type { NewsCard } from '../types'
+import { packsOf } from '../lib/tier'
+import { FRIENDS, friendStates, useStore } from '../store'
+import { MiniCard } from './MiniCard'
+import { useShare } from './ShareSheet'
 
+/** 보관함: kept cards by category; everything read on the second tab. */
 export function Wallet() {
-  const { deck, seen, starred, setOpenCard, streakDays, resetProgress } = useStore()
-  const [filter, setFilter] = useState<TypeKey | 'all' | 'star'>('all')
+  const { deck, seen, starred, setOpenCard, resetProgress } = useStore()
+  const [tab, setTab] = useState<'kept' | 'read'>('kept')
+  const packs = useMemo(() => (deck ? packsOf(deck) : []), [deck])
   if (!deck) return null
-  const cards = [...deck.cards].sort((a, b) => RARITY[b.rarity].order - RARITY[a.rarity].order)
-  const got = cards.filter(c => seen[c.id]).length
-  const typeKeys = (Object.keys(TYPES) as TypeKey[]).filter(t => cards.some(c => c.types.includes(t)))
-  const shown = cards.filter(c => filter === 'all' || (filter === 'star' ? starred[c.id] : c.types.includes(filter)))
+  const pick = tab === 'kept' ? starred : seen
+  const total = deck.cards.filter(c => pick[c.id]).length
 
   return (
     <div className="page">
       <header className="page__head">
-        <h1 className="page__title">지갑</h1>
-        <p className="page__sub"><b className="num">{got}</b>/{cards.length}장 모음, <b className="num">{streakCount(streakDays)}</b>일째 연속</p>
+        <h1 className="page__title">보관함</h1>
+        <p className="page__sub">킵한 카드 <b className="mono">{Object.keys(starred).length}</b>장, 읽은 카드 <b className="mono">{Object.keys(seen).length}</b>장</p>
       </header>
-
-      <div className="tabs-filter" role="tablist" aria-label="카드 거르기">
-        <button role="tab" aria-selected={filter === 'all'} onClick={() => setFilter('all')}>전체</button>
-        <button role="tab" aria-selected={filter === 'star'} onClick={() => setFilter('star')}>킵한 카드</button>
+      <div className="seg" role="tablist" aria-label="보관함 보기">
+        <button role="tab" aria-selected={tab === 'kept'} onClick={() => setTab('kept')}>킵한 카드</button>
+        <button role="tab" aria-selected={tab === 'read'} onClick={() => setTab('read')}>읽은 카드</button>
       </div>
 
-      <div className="wallet-grid">
-        {shown.map(c => seen[c.id] ? (
-          <button key={c.id} className="mini-btn" onClick={() => setOpenCard(c)} aria-label={c.title}>
-            <NewsCardView card={c} size="mini" interactive={false} />
-          </button>
-        ) : (
-          <Unseen key={c.id} card={c} onOpen={() => setOpenCard(c)} />
-        ))}
-        {shown.length === 0 && <p className="quiet">아직 킵한 카드가 없습니다. 팩에서 오른쪽으로 밀면 여기에 쌓여요.</p>}
-      </div>
-
-      <h2 className="section-head">분야별로 모은 정도</h2>
-      <table className="dex">
-        <tbody>
-          {typeKeys.map(t => {
-            const all = cards.filter(c => c.types.includes(t))
-            const n = all.filter(c => seen[c.id]).length
-            return (
-              <tr key={t} aria-selected={filter === t} onClick={() => setFilter(filter === t ? 'all' : t)}>
-                <th scope="row"><button className="link" onClick={e => { e.stopPropagation(); setFilter(filter === t ? 'all' : t) }}>{TYPES[t].label}</button></th>
-                <td className="dex__bar"><span style={{ transform: `scaleX(${n / all.length})` }} /></td>
-                <td className="num dex__n">{n}/{all.length}</td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
-
-      <button className="link link--quiet" onClick={() => { if (confirm('모은 기록을 모두 지울까요? 되돌릴 수 없습니다.')) resetProgress() }}>모은 기록 지우기</button>
+      {total === 0 && (
+        <div className="empty">
+          <p>{tab === 'kept' ? '아직 킵한 카드가 없어요. 덱에서 카드를 왼쪽으로 밀면 여기 쌓입니다.' : '아직 읽은 카드가 없어요.'}</p>
+        </div>
+      )}
+      {packs.map(p => {
+        const cards = p.cards.filter(c => pick[c.id])
+        if (!cards.length) return null
+        return (
+          <section key={p.id} className="vault-group">
+            <h2 className="vault-group__head">{p.label} <span className="mono">{cards.length}</span></h2>
+            <div className="vault-grid">
+              {cards.map(c => (
+                <button key={c.id} type="button" className="vault-grid__item" onClick={() => setOpenCard(c)} aria-label={c.title}>
+                  <MiniCard card={c} />
+                </button>
+              ))}
+            </div>
+          </section>
+        )
+      })}
+      <button type="button" className="link link--quiet" onClick={() => { if (confirm('읽고 킵한 기록을 모두 지울까요? 되돌릴 수 없습니다.')) resetProgress() }}>기록 지우기</button>
     </div>
   )
 }
 
-function Unseen({ card, onOpen }: { card: NewsCard; onOpen: () => void }) {
-  const { no } = useCardNo(card)
-  return (
-    <button className="unseen" onClick={onOpen} aria-label={`아직 안 본 ${RARITY[card.rarity].label} 카드 ${no}번`}>
-      <span className="unseen__no num">{no}</span>
-      <span className="unseen__r">{RARITY[card.rarity].label}</span>
-    </button>
-  )
-}
-
+/** 친구: who kept or read what, five cards as a slider, and what I sent. */
 export function Friends() {
-  const { deck, setOpenCard, seen } = useStore()
-  const ranking = useMemo(() => {
+  const { deck, sent, setOpenCard } = useStore()
+  const { share } = useShare()
+  const picks = useMemo(() => {
     if (!deck) return []
     return deck.cards
-      .map(c => ({ c, n: FRIENDS.filter(f => f.seen.includes(c.id)).length }))
-      .filter(x => x.n > 0)
-      .sort((a, b) => b.n - a.n)
+      .map(c => ({ c, states: friendStates(c) }))
+      .filter(x => x.states.length)
+      .sort((a, b) => b.states.filter(s => s.state === 'kept').length - a.states.filter(s => s.state === 'kept').length || b.states.length - a.states.length)
+      .slice(0, 5)
   }, [deck])
   if (!deck) return null
+  const mySent = deck.cards.filter(c => sent[c.id]?.length)
+  const keptToday = (fid: string) => deck.cards.filter(c => friendStates(c).some(s => s.friend.id === fid && s.state === 'kept')).length
 
   return (
     <div className="page">
       <header className="page__head">
-        <h1 className="page__title">친구들이 본 카드</h1>
-        <p className="page__sub">아직 샘플 친구 네 명입니다. 로그인을 붙이면 실제 친구로 바뀝니다.</p>
+        <h1 className="page__title">친구</h1>
+        <p className="page__sub">아직 샘플 친구예요. 로그인을 붙이면 실제 친구로 바뀝니다.</p>
       </header>
 
-      <ol className="rank">
-        {ranking.map(({ c, n }, i) => (
-          <li key={c.id}>
-            <button className="rank__row" onClick={() => setOpenCard(c)}>
-              <span className="rank__i num">{i + 1}</span>
-              <span className="rank__title">{c.title}{!seen[c.id] && <span className="rank__new">안 봄</span>}</span>
-              <span className="rank__n"><b className="num">{n}</b>명</span>
-            </button>
+      <ul className="circle">
+        {FRIENDS.map(f => (
+          <li key={f.id}>
+            <span className="avatar avatar--lg" aria-hidden="true">{f.name[0]}</span>
+            <span className="circle__name">{f.name}</span>
+            <span className="circle__n">오늘 <b className="mono">{keptToday(f.id)}</b>장 킵</span>
           </li>
         ))}
-      </ol>
-
-      <h2 className="section-head">친구 반응</h2>
-      <ul className="feed">
-        {FRIENDS.flatMap(f => Object.entries(f.reactions).map(([id, r]) => {
-          const c = deck.cards.find(x => x.id === id)
-          return c ? (
-            <li key={f.id + id}>
-              <button className="feed__row" onClick={() => setOpenCard(c)}>
-                <span className="avatar" aria-hidden="true">{f.name.slice(0, 1)}</span>
-                <span><b>{f.name}</b> “{r}” <span className="feed__on">{c.title}</span></span>
-              </button>
-            </li>
-          ) : null
-        }))}
       </ul>
+
+      <h2 className="rail__head">친구들이 본 카드</h2>
+      <div className="rail rail--big" role="list">
+        {picks.map(({ c, states }) => (
+          <div key={c.id} className="rail__slide" role="listitem">
+            <button type="button" className="rail__card" onClick={() => setOpenCard(c)} aria-label={c.title}>
+              <MiniCard card={c} size="md" />
+            </button>
+            <ul className="rail__who">
+              {states.map(s => (
+                <li key={s.friend.id} data-state={s.state}>
+                  <span className="avatar" aria-hidden="true">{s.friend.name[0]}</span>
+                  {s.friend.name}<span className="rail__state">{s.state === 'kept' ? '킵' : '읽음'}</span>
+                </li>
+              ))}
+            </ul>
+            <button type="button" className="act act--small" onClick={() => share(c)}>나도 보내기</button>
+          </div>
+        ))}
+      </div>
+
+      <h2 className="rail__head">내가 보낸 카드</h2>
+      {mySent.length === 0
+        ? <p className="quiet">카드 뒷면이나 덱 화면의 보내기로 친구에게 카드를 보낼 수 있어요.</p>
+        : (
+          <ul className="sent">
+            {mySent.map(c => (
+              <li key={c.id}>
+                <button type="button" className="sent__row" onClick={() => setOpenCard(c)}>
+                  <span className="sent__title">{c.title}</span>
+                  <span className="sent__to">{sent[c.id].map(id => FRIENDS.find(f => f.id === id)?.name).join(', ')}에게</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
     </div>
   )
 }

@@ -1,96 +1,93 @@
-# NewsDeck — Design System: "Obsidian Stage × Tactical TCG"
+# NewsDeck — Design System
 
-뉴스를 트레이딩 카드 팩처럼 뜯고, 한 장씩 넘기고, 중요한 것만 보관하는 앱.
-이 문서가 디자인의 기준이다. 코드와 이 문서가 다르면 이 문서를 고치거나 코드를 고친다 — 둘 중 하나만 맞는 상태로 두지 않는다.
+Locked system for the app. Code and this file must agree; change one, change the other.
+Built under Hallmark's Floor (`/hallmark`, app scope): tokens only, no tracked-caps labels, no emoji icons,
+no purple-to-blue gradient, every animation has a reduced-motion path.
 
-## 1. 원칙
+## 1. What it is
 
-1. **Darkness creates focus.** 극장 조명을 끈 무대. 화면의 명도는 카드 한 장에만 모인다. 카드 밖 요소(헤더, 도크, 힌트)는 존재감을 최소로 둔다.
-2. **Foil signals news value.** 모든 카드가 번쩍이지 않는다. 뉴스 중요도에 따라 3단계로 광택 강도가 다르다. 광택이 강할수록 중요한 뉴스다.
-3. **Front for dopamine, back for deep reading.** 앞면은 3D 기울기와 프리즘으로 수집 욕구와 헤드라인 타격감. 뒷면으로 뒤집는 순간 기울기와 광택은 0으로 잠기고, 읽기에만 집중한다.
-4. **Readability is not negotiable.** 홀로그램은 헤드라인 글자 위로 절대 올라오지 않는다(마스크로 격리).
+해외 종이신문 하루치를 **분야별 카드 덱**으로 받는다. 덱을 열고, 한 장씩 넘기며 킵하거나 버리고,
+뒤집어서 정독하고, 친구에게 보낸다.
 
-## 2. 색 토큰 (다크 전용)
+**Signature:** the deck shelf. Each category is a physical stack whose thickness is its card count,
+wearing that day's generated artwork, with the date and the count set large. Opening one fans the cards out.
 
-| 토큰 | 값 | 쓰임 |
+## 2. Principles
+
+1. **Darkness creates focus.** One lit object per screen: the shelf's next deck, or the card in hand.
+2. **Foil signals news value.** Three tiers, and the brightest foil only on the day's two biggest stories.
+3. **Front for the hit, back for reading.** The front tilts and shines; the back is flat, matte and quiet.
+4. **The headline is never under foil.** Foil layers are masked off the lower 45% of the card.
+5. **One gesture language.** Tap flips, both ways. Left keeps, right passes. Nothing else is a gesture.
+
+## 3. Colour
+
+| Token | Value | Use |
 |---|---|---|
-| `--bg-void` | `#06070A` | 최외곽 캔버스 |
-| `--bg-spotlight` | `radial-gradient(circle at 50% 45%, #151926 0%, #06070A 68%)` | 카드 뒤 무대 조명 |
-| `--card-front` | `#0E1017` | 앞면 바탕(가산 혼합이 가장 선명) |
-| `--card-back` | `#12151E` | 뒷면 무광 독서 표면 |
-| `--ink-headline` | `#F8FAFC` | 앞면 헤드라인 |
-| `--ink-body` | `#CBD5E1` | 뒷면 본문 |
-| `--ink-meta` | `#64748B` | 언론사, 시간, 시리얼 |
-| `--signal-keep` | `#00F5A0` | 킵(왼쪽) 전용 |
-| `--signal-drop` | `#FF3B5C` | 패스(오른쪽) 전용 |
+| `--bg-void` | `#06070A` | canvas |
+| `--bg-spotlight` | radial `#151926 → #06070A` | the light behind the lit object |
+| `--card-front` | `#0E1017` | card front (foil reads best here) |
+| `--card-back` | `#12151E` | card back, sheets |
+| `--ink-headline` | `oklch(98.2% 0.005 255)` (≈ `#F8FAFC`) | headlines |
+| `--ink-body` | `#CBD5E1` | reading text |
+| `--ink-meta` | `oklch(56% 0.035 258)` (≈ `#64748B`) | outlet, date, serial |
+| `--signal-keep` | `#00F5A0` | keep, the vault, focus |
+| `--signal-drop` | `#FF3B5C` | pass |
+| `--sir-gold` | `#F5D06B` | SIR tier only |
 
-보조 토큰(`--line`, `--surface-2`, `--foil-*`)은 `src/tokens.css`에 있다. 컴포넌트 CSS에는 색 리터럴을 쓰지 않는다.
+Foil inks: rose, gold, mint, cyan — never violet next to blue. All values live in `src/tokens.css`.
 
-## 3. 타이포그래피
+## 4. Type
 
-| 역할 | 서체 | 크기 / 굵기 | 비고 |
-|---|---|---|---|
-| 앞면 헤드라인 | Pretendard Variable | 24–28px / 800 | `letter-spacing -0.03em`, `line-height 1.28`, 최대 3줄 |
-| 배지·시리얼·HUD | JetBrains Mono | 11–12px / 500 | 대문자, `letter-spacing 0.08em` — 실물 카드의 각인 |
-| 뒷면 본문 | Pretendard Variable | 16px / 400 | `line-height 1.75`, 단락 간 여백 |
-| 핵심 숫자(figure) | Pretendard Variable | 56–72px / 800 | `tabular-nums` |
+- **Pretendard Variable** for everything people read. Headline 800, −0.03em, 1.28; body 400, 16px, 1.75.
+- **JetBrains Mono** only for numbers that are the material: card serials and figures in the HUD. Untracked, never uppercase labels.
+- Labels and meta: Pretendard 13px, sentence case, `--ink-meta`.
 
-## 4. 카드 등급 (Tier)
+## 5. Card
 
-데이터의 `rarity`를 3단계로 매핑한다 (`src/lib/tier.ts`). 필드가 없으면 키워드·매체 수·한국 관련성으로 점수를 내 자동 배정한다.
-
-| Tier | 매핑 | 앞면 |
+| Tier | From data | Front |
 |---|---|---|
-| `COMMON` | common, rare | 매트 다크. 기울일 때 외곽에만 얇은 실버 림 라이트 |
-| `HOLO FOIL` | holo | 프레임, 카테고리 배지, 아트 영역에 대각선 포일 반사 |
-| `BREAKING SIR` | legendary | 풀아트 프리즘: `color-dodge` 레이어에 ① 미세 사선 에칭 ② 커서 연동 무지개 스펙트럼 ③ 포인터 하이라이트 |
+| 일반 | common, rare, solemn | matte; a thin silver rim light follows the tilt |
+| 홀로 포일 | holo | foil on the frame and the art window |
+| SIR | legendary (≤2 a day) | full-art prism: etching + spectrum + light, gold frame |
 
-- **가독성 마스크(절대 규칙):** 모든 포일 레이어에 `mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 82%)`. 하단 약 40% 헤드라인 영역은 다크 그라데이션 위에서 100% 선명.
-- **추모(solemn) 카드:** 전쟁·사망 기사는 등급과 무관하게 포일을 끄고 COMMON으로 표시한다.
+Front, top to bottom: tier and serial · country flag and name · the key figure (art) · category · headline (≤3 lines) · hook · outlets and friends who kept it.
+Back (reading mode): meta + `앞면` · why it matters · body · outlet views · evolution · facts · sticky `킵` `공유` `버리기`.
 
-## 5. 3D 틸트
+**Tilt.** Mouse: pointer position. Phone: the gyroscope (asked for on the first deck tap on iOS). A finger on the glass never moves the foil. Back face: tilt and foil locked to zero.
 
-- 앞면에서 포인터 위치에 따라 `perspective(1200px) rotateX(±12deg) rotateY(±15deg)`.
-- 깊이: 아트 `translateZ(0)`, 포일 `translateZ(4px)`, 배지·헤드라인 블록 `translateZ(24px)`.
-- 성능: `pointermove`에서 React state를 쓰지 않는다. framer-motion `MotionValue`(+ `useSpring`)로 각 레이어의 transform만 갱신한다.
-- 뒷면(정독 모드)에서는 기울기 0, 포일 opacity 0으로 잠근다.
-- `prefers-reduced-motion`이면 틸트와 포일 흐름을 끈다.
+## 6. Gestures
 
-## 6. 스와이프 (방향 고정 — 바꾸지 말 것)
-
-| 동작 | 입력 | 피드백 | 결과 |
+| | Input | Feedback | Result |
 |---|---|---|---|
-| **KEEP (보관)** | ← 왼쪽 드래그 / `ArrowLeft` / `A` | -30px부터 민트 글로우 + 우측 상단 `KEEP · 보관` 스탬프 | 보관함 도크로 `scale(0.2)` 빨려 들어감, 카운터 +1 튕김 |
-| **PASS (버리기)** | → 오른쪽 드래그 / `ArrowRight` / `D` | +30px부터 실시간 흑백 + 좌측 상단 붉은 `PASS` 스탬프 | 우측 아래로 중력 가속을 받으며 날아감 |
+| Keep | drag left, `←`, `A` | mint edge from −30px, stamp `킵` | card flies into the vault counter |
+| Pass | drag right, `→`, `D` | greys out from +30px, stamp `패스` | card falls away right |
+| Flip | tap the card (either face), `Space` | — | 300ms turn, ease-in-out |
 
-- 확정 임계값: 거리 110px 또는 24px 이상 움직인 뒤 0.11px/ms 이상의 플릭.
-- 키보드는 모션 없이 즉시 교체(보관함 카운터만 튕김).
-- 화면 좌우 가장자리(데스크톱)와 하단 액션 바에 `← KEEP` / `PASS →` 힌트를 상시 표시.
+Scrolling the back never flips or swipes: a tap is under 10px and 300ms.
 
-## 7. 뒷면: 정독 모드
+## 7. Screens
 
-- 탭/클릭/`Space`로 Y축 180° 회전 (300ms, ease-in-out).
-- 데스크톱에서 카드 폭 360 → 440px.
-- 구성: ① 메타 헤더(분류, 매체, 판 날짜, `↻ 앞면`) ② Why it matters 박스 ③ 스크롤 본문(`overflow-y: auto`, `touch-action: pan-y`, 포인터 전파 차단) ④ 출처 + 하단 고정 `← 킵하기` / `버리기 →`.
-- 원문 URL은 데이터에 없으므로 지면 출처(예: `FT p.1`)를 표시한다.
+- **오늘** — masthead (weekday, date, papers, cards) · the next deck large · the rest of the shelf · friends' picks strip.
+- **Deck session** (full screen, tabs hidden) — opening fan → one card at a time → deck summary with the next deck.
+- **지도** — globe of where today's cards happened; list by country.
+- **보관함** — kept cards by category, and everything read.
+- **친구** — four friends, five cards they acted on as a horizontal slider, each with who kept and who read it; cards I sent.
 
-## 8. 부스터 팩
+## 8. Motion
 
-- 하루 덱을 6장씩 팩으로 나눈다. 레전더리가 여러 팩에 고르게 들어가도록 등급순 라운드로빈 배분, 팩 안에서는 낮은 등급 → 높은 등급 순.
-- 팩: 메탈릭 포일, 포인터를 따라 광택이 흐름. 상단 발광 절취선을 가로로 드래그하거나 탭하면 찢어진다.
-- 카드 등장: 스프링 `stiffness 320, damping 26`.
-- **God Pack:** 팩에 `BREAKING SIR`가 있으면 찢는 순간 크로매틱 플레어 + 250ms 마이크로 셰이크 후 카드 등장.
+| What | Curve | Time |
+|---|---|---|
+| UI enter | `--ease-out` | 200–300ms |
+| Flip, morphs on screen | `--ease-in-out` | 300ms |
+| Sheets | `--ease-drawer` | 260–440ms |
+| Released by a finger | spring (keeps the release velocity) | — |
+| Deck opening | fan 380ms, hold 260ms, gather 300ms, flip 300ms; tap skips | ~1.3s |
 
-## 9. 모션 기준
+Keyboard actions do not animate. Decorative loops only on the card in hand. Hover shifts only on fine pointers.
 
-- 들어오는 것은 ease-out, 화면 위에서 형태가 바뀌는 것은 ease-in-out, 손가락에서 떠나는 것은 스프링(놓을 때의 속도를 이어받음).
-- 일반 UI 전환 200–300ms. 팩 개봉 같은 하루 한 번의 의식만 길게.
-- 데코레이션 루프는 손에 든 카드 한 장에만. 그리드의 미니 카드는 정지.
-- hover 이동 효과는 `(hover: hover) and (pointer: fine)`에서만.
+## 9. Data
 
-## 10. 레이아웃
-
-- 모바일 우선, `100dvh`. 상단 HUD(날짜·보관 수) → 무대(카드) → 액션 바 → 하단 탭.
-- 보관함 도크는 하단 액션 바의 가장 왼쪽 슬롯. 카드가 이 좌표로 빨려 들어간다. 작은 화면(375×667)에서도 버튼과 겹치지 않는다.
-- 카드 폭은 `min(86vw, 360px, (100dvh − 250px) × 0.716)` — 짧은 화면에서는 높이에 맞춰 줄어든다.
-- 모바일 틸트: 터치는 스와이프에 쓰므로 손가락으로는 기울지 않는다. 자이로는 iOS 권한 요청이 필요해 아직 넣지 않았다.
+`public/decks/<date>.json` (built by `News-Bot/deck/deck_builder.py` on the mini PC):
+cards carry `category`, `country {code,name}`, `location`, `rarity`, `figure`, `facts[src]`, `perspectives`;
+`packs[]` carry the category label, count and generated `art`.

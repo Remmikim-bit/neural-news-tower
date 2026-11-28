@@ -4,6 +4,8 @@ export type TypeKey =
   | 'ai' | 'semis' | 'tariff' | 'nk' | 'rates' | 'commodity'
   | 'security' | 'politics' | 'markets' | 'space' | 'law'
 
+export type Category = 'economy' | 'politics' | 'world' | 'security' | 'tech' | 'society'
+
 export type Stance = 'critical' | 'neutral' | 'supportive' | 'alarm'
 
 export interface Perspective {
@@ -32,6 +34,8 @@ export interface NewsCard {
   types: TypeKey[]
   solemn?: boolean        // tragedy/war: matte style, no sparkle
   korea?: string          // why it matters to Korea
+  category?: Category
+  country?: { code: string; name: string }   // ISO 3166-1 alpha-2
   location: { name: string; lat: number; lng: number }
   bullets: string[]
   facts: Fact[]
@@ -43,8 +47,17 @@ export interface NewsCard {
   figureLabel: string
 }
 
+export interface DeckPack {
+  category: Category
+  label: string
+  count: number
+  art?: string            // abstract pack artwork generated for the day
+}
+
 export interface DailyDeck {
   date: string
   editionNote: string
+  generatedAt?: string
+  packs?: DeckPack[]
   cards: NewsCard[]
 }

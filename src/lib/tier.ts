@@ -1,50 +1,66 @@
-import type { NewsCard } from '../types'
+import type { Category, DailyDeck, NewsCard, TypeKey } from '../types'
 
 export type Tier = 'COMMON' | 'HOLO' | 'SIR'
 
-export const TIER_LABEL: Record<Tier, string> = {
-  COMMON: 'COMMON',
-  HOLO: 'HOLO FOIL',
-  SIR: 'BREAKING SIR',
-}
+export const TIER_LABEL: Record<Tier, string> = { COMMON: '일반', HOLO: '홀로 포일', SIR: 'SIR' }
 
-const HOT_WORDS = ['속보', '급락', '급등', '관세', '전쟁', '침공', '금리', '폭락', '탄핵', '사망', 'breaking']
+const HOT_WORDS = ['속보', '급락', '급등', '관세', '전쟁', '침공', '금리', '폭락', '탄핵', 'breaking']
 
 /** Importance score when the data carries no rarity: outlets, Korea relevance, hot words, evolution. */
-export function scoreOf(card: Partial<NewsCard> & { title: string }): number {
-  const outlets = new Set((card.perspectives ?? []).map(p => p.outlet)).size
-  const hot = HOT_WORDS.some(w => (card.title + ' ' + (card.hook ?? '')).toLowerCase().includes(w)) ? 2 : 0
-  return outlets * 2 + (card.korea ? 2 : 0) + hot + (card.evolution ? card.evolution.stage : 0)
+export function scoreOf(card: NewsCard): number {
+  const outlets = new Set(card.perspectives.map(p => p.outlet)).size
+  const hot = HOT_WORDS.some(w => `${card.title} ${card.hook}`.toLowerCase().includes(w)) ? 2 : 0
+  return outlets * 2 + (card.korea ? 2 : 0) + hot + (card.evolution?.stage ?? 0)
 }
 
-/** Map the deck's rarity to the three foil tiers; solemn stories never shine. */
+/** Three foil tiers from the deck's rarity; solemn stories never shine. */
 export function tierOf(card: NewsCard): Tier {
   if (card.solemn) return 'COMMON'
-  switch (card.rarity) {
-    case 'legendary': return 'SIR'
-    case 'holo': return 'HOLO'
-    case 'rare':
-    case 'common': return 'COMMON'
-  }
+  if (card.rarity === 'legendary') return 'SIR'
+  if (card.rarity === 'holo') return 'HOLO'
+  if (card.rarity) return 'COMMON'
   const s = scoreOf(card)
   return s >= 8 ? 'SIR' : s >= 5 ? 'HOLO' : 'COMMON'
 }
-
 const ORDER: Record<Tier, number> = { COMMON: 0, HOLO: 1, SIR: 2 }
 
-export interface Pack { id: string; no: number; cards: NewsCard[]; godPack: boolean }
+export const CATEGORY_LABEL: Record<Category, string> = {
+  economy: '경제', politics: '정치', world: '국제', security: '안보·군사', tech: '기술', society: '사회·문화',
+}
+const CATEGORY_ORDER: Category[] = ['economy', 'politics', 'world', 'security', 'tech', 'society']
 
-/**
- * Split a day's deck into packs of `size`. Cards are dealt round-robin from the most important down,
- * so the top stories spread across packs; inside a pack they are ordered low → high for the reveal.
- */
-export function makePacks(date: string, cards: NewsCard[], size = 6): Pack[] {
-  const n = Math.max(1, Math.ceil(cards.length / size))
-  const ranked = [...cards].sort((a, b) => ORDER[tierOf(b)] - ORDER[tierOf(a)] || scoreOf(b) - scoreOf(a))
-  const buckets: NewsCard[][] = Array.from({ length: n }, () => [])
-  ranked.forEach((c, i) => buckets[i % n].push(c))
-  return buckets.map((b, i) => {
-    const sorted = b.sort((x, y) => ORDER[tierOf(x)] - ORDER[tierOf(y)])
-    return { id: `${date}#${i + 1}`, no: i + 1, cards: sorted, godPack: sorted.some(c => tierOf(c) === 'SIR') }
+/** Old decks have no category: infer one from the card's types. */
+const FROM_TYPE: Partial<Record<TypeKey, Category>> = {
+  markets: 'economy', rates: 'economy', commodity: 'economy', tariff: 'economy',
+  politics: 'politics', law: 'politics', security: 'security', nk: 'security',
+  ai: 'tech', semis: 'tech', space: 'tech',
+}
+export const categoryOf = (c: NewsCard): Category => c.category ?? FROM_TYPE[c.types[0]] ?? 'world'
+
+/** Outlet names as printed on the card. */
+const SHORT: Record<string, string> = { 'Financial Times': 'FT', 'FT ME': 'FT', 'FT Asia': 'FT', 'The New York Times': 'NYT', 'New York Times': 'NYT', 'Wall Street Journal': 'WSJ', 'The Wall Street Journal': 'WSJ', 'Washington Post': 'WaPo', 'The Washington Post': 'WaPo' }
+export const outletShort = (o: string) => SHORT[o] ?? o
+export const outletsOf = (c: NewsCard) => [...new Set(c.perspectives.map(p => outletShort(p.outlet)))]
+
+export interface Pack {
+  id: string
+  category: Category
+  label: string
+  art?: string
+  cards: NewsCard[]      // ordered low tier → high tier, for the reveal
+  godPack: boolean       // a SIR is inside
+}
+
+/** One pack per category, in a fixed order. */
+export function packsOf(deck: DailyDeck): Pack[] {
+  const by = new Map<Category, NewsCard[]>()
+  for (const c of deck.cards) {
+    const k = categoryOf(c)
+    by.set(k, [...(by.get(k) ?? []), c])
+  }
+  return CATEGORY_ORDER.filter(k => by.has(k)).map(k => {
+    const cards = by.get(k)!.sort((a, b) => ORDER[tierOf(a)] - ORDER[tierOf(b)] || scoreOf(a) - scoreOf(b))
+    const meta = deck.packs?.find(p => p.category === k)
+    return { id: `${deck.date}:${k}`, category: k, label: meta?.label ?? CATEGORY_LABEL[k], art: meta?.art, cards, godPack: cards.some(c => tierOf(c) === 'SIR') }
   })
 }
