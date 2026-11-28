@@ -1,59 +1,89 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion, type Variants } from 'framer-motion'
 import { Layers, Sparkles } from 'lucide-react'
-import { outletShort, packsOf, tierOf, type Pack } from '../lib/tier'
+import { breakdown, outletShort, packOf, tierOf, type Pack } from '../lib/tier'
 import { streakCount, useStore } from '../store'
-import { enableGyro } from '../lib/device'
+import { enableGyro, flagUrl } from '../lib/device'
 
 const WEEKDAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일']
 const SPRING = { type: 'spring' as const, stiffness: 340, damping: 26 }
 const ORDER = { SIR: 2, HOLO: 1, COMMON: 0 } as const
 
-/** The shelf: today's date, the next deck large, the rest as stacks. */
+/** Today: one pack for the day, what is inside it by sector and country, and earlier days' packs. */
 export function Today({ onOpen }: { onOpen: (p: Pack) => void }) {
   const { deck, seen, starred, streakDays } = useStore()
-  const packs = useMemo(() => (deck ? packsOf(deck) : []), [deck])
-  if (!deck) return null
+  const pack = useMemo(() => (deck ? packOf(deck) : null), [deck])
+  const inside = useMemo(() => (pack ? breakdown(pack.cards) : null), [pack])
+  const [editions, setEditions] = useState<string[]>([])
 
-  const progress = (p: Pack) => p.cards.filter(c => seen[c.id]).length
-  const next = packs.find(p => progress(p) < p.cards.length) ?? null
-  const rest = packs.filter(p => p !== next)
+  useEffect(() => {
+    fetch('/decks/index.json').then(r => (r.ok ? r.json() : { dates: [] })).then((i: { dates?: string[] }) => setEditions(i.dates ?? [])).catch(() => {})
+  }, [])
+
+  if (!deck || !pack || !inside) return null
+  const read = pack.cards.filter(c => seen[c.id]).length
+  const kept = pack.cards.filter(c => starred[c.id]).length
   const d = new Date(`${deck.date}T00:00:00+09:00`)
-  const read = deck.cards.filter(c => seen[c.id]).length
-  const kept = deck.cards.filter(c => starred[c.id]).length
   const papers = [...new Set((deck as { sources?: { outlet: string }[] }).sources?.map(s => outletShort(s.outlet)) ?? [])]
-  const open = (p: Pack) => { void enableGyro(); onOpen(p) } // iOS asks for the gyroscope only inside a tap
+  const earlier = editions.filter(x => x < deck.date).slice(0, 6)
+  const open = () => { void enableGyro(); onOpen(pack) } // iOS asks for the gyroscope only inside a tap
 
   return (
     <motion.div className="today" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.06 } } }}>
       <motion.header className="today__mast" variants={rise}>
         <p className="today__weekday">{WEEKDAY[d.getDay()]}</p>
         <h1 className="today__date"><span className="mono">{d.getMonth() + 1}</span>월 <span className="mono">{d.getDate()}</span>일</h1>
-        <p className="today__lede">{papers.length ? `${papers.join(', ')} 지면에서` : '오늘 지면에서'} 고른 <b className="mono">{deck.cards.length}</b>장, <b className="mono">{packs.length}</b>개 덱</p>
+        <p className="today__lede">{papers.length ? `${papers.join(', ')} 지면에서` : '오늘 지면에서'} 고른 <b className="mono">{pack.cards.length}</b>장</p>
         <dl className="today__stats">
-          <div><dt>읽음</dt><dd className="mono">{read}/{deck.cards.length}</dd></div>
+          <div><dt>읽음</dt><dd className="mono">{read}/{pack.cards.length}</dd></div>
           <div><dt>보관</dt><dd className="mono">{kept}</dd></div>
           <div><dt>연속</dt><dd className="mono">{streakCount(streakDays)}일</dd></div>
         </dl>
       </motion.header>
 
-      {next && (
-        <motion.section className="today__next" aria-label="다음에 열 덱" variants={rise}>
-          <DeckBox pack={next} read={progress(next)} date={deck.date} big onOpen={() => open(next)} />
-          <motion.button type="button" className="cta" onClick={() => open(next)} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.95 }} transition={SPRING}>
-            <span className="cta__sheen" aria-hidden="true" />
-            <Sparkles size={18} strokeWidth={2.2} aria-hidden="true" />
-            {progress(next) ? `이어서 개봉하기, ${next.cards.length - progress(next)}장 남음` : '덱 개봉하기'}
-          </motion.button>
-        </motion.section>
-      )}
-      {!next && <motion.p className="today__done" variants={rise}>오늘 덱을 모두 넘겼어요. 내일 아침 새 덱이 옵니다.</motion.p>}
+      <motion.section className="today__next" aria-label="오늘의 팩" variants={rise}>
+        <DeckBox pack={pack} read={read} big onOpen={open} />
+        <motion.button type="button" className="cta" onClick={open} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.95 }} transition={SPRING}>
+          <span className="cta__sheen" aria-hidden="true" />
+          <Sparkles size={18} strokeWidth={2.2} aria-hidden="true" />
+          {read >= pack.cards.length ? '오늘 팩 다시 넘기기' : read ? `이어서 개봉하기, ${pack.cards.length - read}장 남음` : '팩 개봉하기'}
+        </motion.button>
+      </motion.section>
 
-      {rest.length > 0 && (
-        <motion.section aria-label="오늘의 덱" variants={rise}>
-          <h2 className="shelf__head"><Layers size={16} aria-hidden="true" /> {next ? '나머지 덱' : '다시 보기'}</h2>
+      <motion.section className="inside" aria-label="팩 안의 카드" variants={rise}>
+        <h2 className="shelf__head"><Layers size={16} aria-hidden="true" /> 팩 안에 든 카드</h2>
+        <div className="inside__group">
+          <h3>섹터</h3>
+          <ul className="tally">
+            {inside.sectors.map(s => <li key={s.key}><span>{s.label}</span><b className="mono">{s.n}</b></li>)}
+          </ul>
+        </div>
+        <div className="inside__group">
+          <h3>국가</h3>
+          <ul className="tally">
+            {inside.countries.map(c => (
+              <li key={c.code}><img src={flagUrl(c.code)} alt="" width={16} height={12} loading="lazy" /><span>{c.name}</span><b className="mono">{c.n}</b></li>
+            ))}
+          </ul>
+        </div>
+        <p className="inside__rare">
+          {pack.sir ? <><b>SIR {pack.sir}장</b>, </> : null}{pack.holo ? <><b>홀로 {pack.holo}장</b> 포함. </> : null}
+          희귀 카드가 많을수록 팩이 더 빛나요.
+        </p>
+      </motion.section>
+
+      {earlier.length > 0 && (
+        <motion.section aria-label="지난 팩" variants={rise}>
+          <h2 className="shelf__head">지난 팩</h2>
           <div className="shelf">
-            {rest.map(p => <DeckBox key={p.id} pack={p} read={progress(p)} date={deck.date} onOpen={() => open(p)} />)}
+            {earlier.map(date => {
+              const [, mm, dd] = date.split('-')
+              return (
+                <a key={date} className="past" href={`/?d=${date}`}>
+                  <span className="past__face"><b className="mono">{Number(mm)}.{Number(dd)}</b><span>팩 열기</span></span>
+                </a>
+              )
+            })}
           </div>
         </motion.section>
       )}
@@ -70,35 +100,36 @@ const layer: Variants = {
   hover: (k: number) => ({ rotate: (k % 2 ? 1 : -1) * (1 + k * 0.6), x: (k % 2 ? 1 : -1) * k * 2, y: -6 - k, transition: SPRING }),
 }
 
-/** A physical stack: as thick as it has cards, wearing the day's artwork, date, count and the lead headline. */
-function DeckBox({ pack, read, date, big, onOpen }: { pack: Pack; read: number; date: string; big?: boolean; onOpen: () => void }) {
+/** The day's pack: as thick as it has cards, shining as much as it has rare cards. */
+export function DeckBox({ pack, read, big, onOpen }: { pack: Pack; read: number; big?: boolean; onOpen: () => void }) {
   const n = pack.cards.length
   const done = read >= n
-  const [, m, d] = date.split('-')
-  const layers = Math.min(n - 1, 5)
+  const [, m, d] = pack.date.split('-')
+  const layers = Math.min(Math.ceil(n / 4), 6)
   const lead = [...pack.cards].sort((a, b) => ORDER[tierOf(b)] - ORDER[tierOf(a)])[0]
   return (
-    <motion.button type="button" className="deckbox" data-big={big || undefined} data-god={pack.godPack || undefined} data-done={done || undefined}
+    <motion.button type="button" className="deckbox" data-big={big || undefined} data-shine={pack.shine} data-done={done || undefined}
       onClick={onOpen} initial="rest" whileHover="hover" whileTap={{ scale: 0.98 }} animate="rest"
-      aria-label={`${pack.label} 덱 ${n}장. ${lead.title}${n > 1 ? ` 외 ${n - 1}건` : ''}`}>
+      aria-label={`${pack.label} ${n}장. ${lead.title} 외 ${n - 1}건`}>
       <span className="deckbox__stack" aria-hidden="true">
         {Array.from({ length: layers }, (_, k) => (
           <motion.i key={k} custom={layers - k} variants={layer} style={{ ['--k' as string]: layers - k }} />
         ))}
       </span>
       <motion.span className="deckbox__face" variants={{ rest: { y: 0 }, hover: { y: -4, transition: SPRING } }}>
-        {pack.art ? <img className="deckbox__art" src={pack.art} alt="" loading={big ? 'eager' : 'lazy'} /> : <span className="deckbox__art deckbox__art--blank" />}
+        <span className="deckbox__art" aria-hidden="true" />
+        <span className="deckbox__shine" aria-hidden="true" />
         <span className="deckbox__veil" />
         <span className="deckbox__top">
           <span className="deckbox__cat">{pack.label}</span>
-          {pack.godPack && <span className="deckbox__sir">SIR 포함</span>}
+          {pack.godPack && <span className="deckbox__sir">SIR {pack.sir}장</span>}
         </span>
         <span className="deckbox__bottom">
           <span className="deckbox__row">
             <span className="deckbox__count"><b className="mono">{n}</b>장</span>
             <span className="deckbox__date mono">{m}.{d}</span>
           </span>
-          <span className="deckbox__teaser">{lead.title}{n > 1 && <em> 외 {n - 1}건</em>}</span>
+          <span className="deckbox__teaser">{lead.title}<em> 외 {n - 1}건</em></span>
         </span>
         <span className="deckbox__progress" aria-hidden="true"><i style={{ transform: `scaleX(${read / n})` }} /></span>
       </motion.span>

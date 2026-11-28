@@ -239,7 +239,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="edition date (default: today, KST)")
     ap.add_argument("--days", type=int, default=1, help="also include papers dated this many days earlier")
-    ap.add_argument("--no-art", action="store_true")
+    ap.add_argument("--art", action="store_true", help="also generate abstract pack art (off: packs are drawn as gradients)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true", help="rebuild even if the inputs did not change")
     a = ap.parse_args()
@@ -280,7 +280,7 @@ def main():
             rel = f"packs/{edition.isoformat()}/{cat}.jpg"
             if (SITE / rel).exists():          # one image per category per day: later runs reuse it
                 pack["art"] = "/" + rel
-            elif not a.no_art and not a.dry_run and motif and pack_image(cli, cat, motif, SITE / rel):
+            elif a.art and not a.dry_run and motif and pack_image(cli, cat, motif, SITE / rel):
                 pack["art"] = "/" + rel
             packs.append(pack)
 
@@ -303,7 +303,9 @@ def main():
     cur = json.loads(latest.read_text()) if latest.exists() else {}
     if cur.get("date", "") <= edition.isoformat():
         latest.write_text(json.dumps({"date": edition.isoformat()}), encoding="utf-8")
-    print(f"wrote decks/{edition.isoformat()}.json", flush=True)
+    dates = sorted({p.stem for p in (SITE / "decks").glob("20??-??-??.json")}, reverse=True)
+    (SITE / "decks" / "index.json").write_text(json.dumps({"dates": dates}), encoding="utf-8")
+    print(f"wrote decks/{edition.isoformat()}.json ({len(dates)} editions in index)", flush=True)
     return 0
 
 

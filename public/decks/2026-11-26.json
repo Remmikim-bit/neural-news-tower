@@ -18,38 +18,32 @@
   {
    "category": "economy",
    "label": "경제",
-   "count": 6,
-   "art": "/packs/2026-11-26/economy.jpg"
+   "count": 6
   },
   {
    "category": "politics",
    "label": "정치",
-   "count": 1,
-   "art": "/packs/2026-11-26/politics.jpg"
+   "count": 1
   },
   {
    "category": "world",
    "label": "국제",
-   "count": 3,
-   "art": "/packs/2026-11-26/world.jpg"
+   "count": 3
   },
   {
    "category": "security",
    "label": "안보·군사",
-   "count": 4,
-   "art": "/packs/2026-11-26/security.jpg"
+   "count": 4
   },
   {
    "category": "tech",
    "label": "기술",
-   "count": 4,
-   "art": "/packs/2026-11-26/tech.jpg"
+   "count": 4
   },
   {
    "category": "society",
    "label": "사회·문화",
-   "count": 2,
-   "art": "/packs/2026-11-26/society.jpg"
+   "count": 2
   }
  ],
  "cards": [

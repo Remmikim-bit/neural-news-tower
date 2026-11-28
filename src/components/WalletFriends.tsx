@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Send } from 'lucide-react'
-import { packsOf } from '../lib/tier'
+import { CATEGORY_LABEL, categoryOf } from '../lib/tier'
+import type { Category, NewsCard } from '../types'
 import { FRIENDS, friendStates, useStore } from '../store'
 import { MiniCard } from './MiniCard'
 import { useShare } from './ShareSheet'
@@ -10,7 +11,12 @@ import { useShare } from './ShareSheet'
 export function Wallet() {
   const { deck, seen, starred, setOpenCard, resetProgress } = useStore()
   const [tab, setTab] = useState<'kept' | 'read'>('kept')
-  const packs = useMemo(() => (deck ? packsOf(deck) : []), [deck])
+  // the vault is sorted by sector
+  const groups = useMemo(() => {
+    const by = new Map<Category, NewsCard[]>()
+    for (const c of deck?.cards ?? []) by.set(categoryOf(c), [...(by.get(categoryOf(c)) ?? []), c])
+    return [...by].map(([k, cards]) => ({ id: k, label: CATEGORY_LABEL[k], cards }))
+  }, [deck])
   if (!deck) return null
   const pick = tab === 'kept' ? starred : seen
   const total = deck.cards.filter(c => pick[c.id]).length
@@ -31,7 +37,7 @@ export function Wallet() {
           <p>{tab === 'kept' ? '아직 킵한 카드가 없어요. 덱에서 카드를 왼쪽으로 밀면 여기 쌓입니다.' : '아직 읽은 카드가 없어요.'}</p>
         </div>
       )}
-      {packs.map(p => {
+      {groups.map(p => {
         const cards = p.cards.filter(c => pick[c.id])
         if (!cards.length) return null
         return (

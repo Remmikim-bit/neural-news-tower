@@ -11,11 +11,17 @@ let listening = false
 let base: { beta: number; gamma: number } | null = null
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
+let sx = 0.5, sy = 0.5
+// the raw sensor jitters at 60Hz; a low-pass filter and a dead zone keep the card calm
 function onOrient(e: DeviceOrientationEvent) {
   if (e.beta == null || e.gamma == null) return
   base ??= { beta: e.beta, gamma: e.gamma }   // the way the phone is held when it starts is "flat"
-  gyroX.set(clamp(0.5 + (e.gamma - base.gamma) / 50))
-  gyroY.set(clamp(0.5 + (e.beta - base.beta) / 50))
+  const tx = clamp(0.5 + (e.gamma - base.gamma) / 70)
+  const ty = clamp(0.5 + (e.beta - base.beta) / 70)
+  sx += (tx - sx) * 0.12
+  sy += (ty - sy) * 0.12
+  if (Math.abs(sx - gyroX.get()) > 0.004) gyroX.set(sx)
+  if (Math.abs(sy - gyroY.get()) > 0.004) gyroY.set(sy)
 }
 
 export const isTouchDevice = () => typeof window !== 'undefined' && window.matchMedia('(hover: none) and (pointer: coarse)').matches

@@ -27,7 +27,6 @@ const ORDER: Record<Tier, number> = { COMMON: 0, HOLO: 1, SIR: 2 }
 export const CATEGORY_LABEL: Record<Category, string> = {
   economy: '경제', politics: '정치', world: '국제', security: '안보·군사', tech: '기술', society: '사회·문화',
 }
-const CATEGORY_ORDER: Category[] = ['economy', 'politics', 'world', 'security', 'tech', 'society']
 
 /** Old decks have no category: infer one from the card's types. */
 const FROM_TYPE: Partial<Record<TypeKey, Category>> = {
@@ -43,26 +42,46 @@ export const outletShort = (o: string) => SHORT[o] ?? o
 export const outletsOf = (c: NewsCard) => [...new Set(c.perspectives.map(p => outletShort(p.outlet)))]
 
 export interface Pack {
-  id: string
-  category: Category
+  id: string             // the edition date
+  date: string
   label: string
-  art?: string
   cards: NewsCard[]      // ordered low tier → high tier, for the reveal
   godPack: boolean       // a SIR is inside
+  holo: number           // how many 홀로 cards
+  sir: number            // how many SIR cards
+  shine: 0 | 1 | 2 | 3   // how much the pack itself shines, from its rare cards
 }
 
-/** One pack per category, in a fixed order. */
-export function packsOf(deck: DailyDeck): Pack[] {
-  const by = new Map<Category, NewsCard[]>()
-  for (const c of deck.cards) {
+/** One pack a day. Cards inside are told apart by sector and country, not split into packs. */
+export function packOf(deck: DailyDeck): Pack {
+  const cards = [...deck.cards].sort((a, b) => ORDER[tierOf(a)] - ORDER[tierOf(b)] || scoreOf(a) - scoreOf(b))
+  const holo = cards.filter(c => tierOf(c) === 'HOLO').length
+  const sir = cards.filter(c => tierOf(c) === 'SIR').length
+  const rare = holo + sir * 3
+  const shine = sir > 0 && rare >= 6 ? 3 : rare >= 4 ? 2 : rare >= 1 ? 1 : 0
+  const [, m, d] = deck.date.split('-')
+  return { id: deck.date, date: deck.date, label: `${Number(m)}월 ${Number(d)}일 팩`, cards, godPack: sir > 0, holo, sir, shine: shine as Pack['shine'] }
+}
+/** Kept for callers that list packs: a day is one pack. */
+export const packsOf = (deck: DailyDeck): Pack[] => [packOf(deck)]
+
+/** How a pack breaks down: sector counts and country counts, largest first. */
+export function breakdown(cards: NewsCard[]) {
+  const sec = new Map<Category, number>()
+  const cty = new Map<string, { code: string; name: string; n: number }>()
+  for (const c of cards) {
     const k = categoryOf(c)
-    by.set(k, [...(by.get(k) ?? []), c])
+    sec.set(k, (sec.get(k) ?? 0) + 1)
+    if (c.country) {
+      const cur = cty.get(c.country.code) ?? { ...c.country, n: 0 }
+      cur.n++
+      cty.set(c.country.code, cur)
+    }
   }
-  return CATEGORY_ORDER.filter(k => by.has(k)).map(k => {
-    const cards = by.get(k)!.sort((a, b) => ORDER[tierOf(a)] - ORDER[tierOf(b)] || scoreOf(a) - scoreOf(b))
-    const meta = deck.packs?.find(p => p.category === k)
-    return { id: `${deck.date}:${k}`, category: k, label: meta?.label ?? CATEGORY_LABEL[k], art: meta?.art, cards, godPack: cards.some(c => tierOf(c) === 'SIR') }
-  })
+  return {
+    sectors: [...sec].map(([k, n]) => ({ key: k, label: CATEGORY_LABEL[k], n })).sort((a, b) => b.n - a.n),
+    countries: [...cty.values()].sort((a, b) => b.n - a.n),
+  }
 }
 
 /** Shorten big plain numbers for small cards: "700,000+" → "70만+", "1,200,000,000" → "12억". Symbols and units stay. */

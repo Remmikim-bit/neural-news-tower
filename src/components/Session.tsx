@@ -70,7 +70,7 @@ function Opening({ pack, onDone }: { pack: Pack; onDone: () => void }) {
     <motion.span className={`opening__half opening__half--${side}`} aria-hidden="true"
       animate={split ? { x: side === 'l' ? -90 : 90, rotate: side === 'l' ? -8 : 8, opacity: 0 } : { x: 0, rotate: 0, opacity: 1 }}
       transition={{ duration: 0.42, ease: EASE_OUT }}>
-      {pack.art ? <img src={pack.art} alt="" /> : <i />}
+      <i data-shine={pack.shine} />
     </motion.span>
   )
 
@@ -86,7 +86,7 @@ function Opening({ pack, onDone }: { pack: Pack; onDone: () => void }) {
         {half('l')}
         {half('r')}
       </motion.div>
-      <p className="opening__label">{pack.label} <span className="mono">{pack.cards.length}</span>장{pack.godPack ? ', SIR 포함' : ''}</p>
+      <p className="opening__label">{pack.label} <span className="mono">{pack.cards.length}</span>장{pack.godPack ? `, SIR ${pack.sir}장` : ''}</p>
     </motion.div>
   )
 }

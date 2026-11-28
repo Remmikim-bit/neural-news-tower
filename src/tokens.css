@@ -41,12 +41,19 @@
   --mask: #000;
 
   /* paper card (일반): warm off-white stock on the obsidian stage */
-  --paper: #F4F1EA;
-  --paper-2: #E9E4D8;
-  --paper-ink: #111318;
-  --paper-ink-2: #4A4E58;
-  --paper-line: rgba(17, 19, 24, 0.12);
-  --paper-gloss: rgba(255, 255, 255, 0.55);
+  /* newsprint: grey-beige, low glare on the dark stage */
+  --paper: #D6D0C1;
+  --paper-2: #C6BFAD;
+  --paper-ink: #1C1D21;
+  --paper-ink-2: #4E5056;
+  --paper-line: rgba(28, 29, 33, 0.16);
+  --paper-gloss: rgba(255, 255, 255, 0.22);
+
+  /* pack faces, by how many rare cards are inside */
+  --pack-0a: #1B1E27; --pack-0b: #0E1017;
+  --pack-1a: #262B37; --pack-1b: #11141C;
+  --pack-2a: #2E3443; --pack-2b: #141823;
+  --pack-3a: #3A3326; --pack-3b: #161420;
 
   /* chrome card (홀로, SIR): silver and white specular, fine etching */
   --chrome-1: #1A1D26;
