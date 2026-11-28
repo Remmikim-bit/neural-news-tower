@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  AnimatePresence, motion, useMotionTemplate, useMotionValue, useReducedMotion, useTransform,
+  AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform,
   type PanInfo, type Variants,
 } from 'framer-motion'
 import { BookOpen, Bookmark, ChevronLeft, Send, X } from 'lucide-react'
 import type { NewsCard } from '../types'
-import { packsOf, type Pack } from '../lib/tier'
+import { packsOf, tierOf, type Pack } from '../lib/tier'
 import { useStore } from '../store'
 import { HoloCard } from './HoloCard'
 import { MiniCard } from './MiniCard'
@@ -183,7 +183,8 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
   const keepDrag = useTransform(x, [-30, -130], [0, 1])
   const passDrag = useTransform(x, [30, 130], [0, 1])
   const gray = useTransform(x, [30, 200], [0, 1])
-  const filter = useMotionTemplate`grayscale(${gray})`
+  // no filter at rest: a filter flattens the card's 3D context and lets its back face show through on Safari
+  const filter = useTransform(gray, g => (g > 0.001 ? `grayscale(${g})` : 'none'))
   const edge = useTransform(keepDrag, v => `0 0 0 2px color-mix(in srgb, var(--signal-keep) ${Math.round(v * 100)}%, transparent), 0 0 48px 6px color-mix(in srgb, var(--keep-glow) ${Math.round(v * 100)}%, transparent)`)
 
   const end = (_: unknown, info: PanInfo) => {
@@ -205,8 +206,10 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
           <motion.span className="stamp stamp--pass" style={{ opacity: leaving === 'pass' ? 1 : passDrag }} aria-hidden="true">PASS</motion.span>
         </>
       )}
-      <HoloCard card={card} serial={serial} date={date} flipped={flipped} live={top}
-        onFlip={onFlip} onKeep={() => onDecide('keep')} onPass={() => onDecide('pass')} onShare={onShare} />
+      {top
+        ? <HoloCard card={card} serial={serial} date={date} flipped={flipped} live
+            onFlip={onFlip} onKeep={() => onDecide('keep')} onPass={() => onDecide('pass')} onShare={onShare} />
+        : <span className="stack-ghost" data-tier={tierOf(card)} aria-hidden="true" />}
     </motion.div>
   )
 }

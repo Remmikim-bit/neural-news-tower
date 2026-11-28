@@ -427,3 +427,14 @@
   .today > section[aria-label="지난 팩"] { grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .deckbox__shine { animation-duration: 14s; } }
+
+/* ================================================================ stack: no content behind the top card */
+.stack-ghost { position: absolute; inset: 0; display: block; border-radius: var(--radius-card); background: linear-gradient(170deg, var(--paper-2), var(--paper)); box-shadow: var(--shadow-card); }
+.stack-ghost::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--veil-soft); }
+.stack-ghost[data-tier="HOLO"], .stack-ghost[data-tier="SIR"] { background: linear-gradient(160deg, var(--chrome-2), var(--chrome-1)); }
+.stack-ghost[data-tier="SIR"] { box-shadow: var(--shadow-card), inset 0 0 0 1px var(--sir-edge); }
+/* the face you are not looking at is hidden outright at the flip midpoint, never left to backface-visibility alone */
+.holo__front { visibility: visible; transition: visibility 0s linear 0.15s; }
+.holo__back { visibility: hidden; transition: visibility 0s linear 0.15s; }
+.holo[data-flipped] .holo__front { visibility: hidden; }
+.holo[data-flipped] .holo__back { visibility: visible; }
