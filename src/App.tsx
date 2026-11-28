@@ -25,7 +25,7 @@ export default function App() {
 
   return (
     <ShareProvider>
-      <div className="app" data-tab={tab}>
+      <div className="app" data-tab={tab} data-session={pack ? true : undefined}>
         <main className="screen" inert={pack ? true : undefined}>
           {error && (
             <div className="state">
@@ -37,7 +37,7 @@ export default function App() {
           {deck && (
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ type: 'spring', stiffness: 380, damping: 34 }}>
-                  {tab === 'today' && <Today onOpen={setPack} />}
+                  {tab === 'today' && <Today onOpen={setPack} onTab={setTab} />}
                   {tab === 'globe' && (
                     <Suspense fallback={<div className="state state--loading" aria-busy="true"><p>지도를 펴는 중</p></div>}>
                       <GlobeView />

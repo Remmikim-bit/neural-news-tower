@@ -1,5 +1,5 @@
-import { useEffect, useRef, type PointerEvent as RPointerEvent } from 'react'
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion'
+import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react'
+import { motion, useAnimationControls, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import type { NewsCard } from '../types'
 import { CATEGORY_LABEL, TIER_LABEL, categoryOf, outletsOf, tierOf } from '../lib/tier'
@@ -19,6 +19,7 @@ interface Props {
 }
 
 const TILT = { x: 10, y: 12 }
+const TILT_TOUCH = { x: 6, y: 7 } // a phone moves in the hand; smaller angles read as the same tilt
 const SPRING = { stiffness: 260, damping: 22 }
 
 /** A tap is short and still; a scroll or a drag is not a flip. */
@@ -47,8 +48,9 @@ export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onK
   const my = useMotionValue(0.5)
   const px: MotionValue<number> = touch ? gyroX : mx
   const py: MotionValue<number> = touch ? gyroY : my
-  const rx = useSpring(useTransform(py, [0, 1], [TILT.x, -TILT.x]), SPRING)
-  const ry = useSpring(useTransform(px, [0, 1], [-TILT.y, TILT.y]), SPRING)
+  const tilt = touch ? TILT_TOUCH : TILT
+  const rx = useSpring(useTransform(py, [0, 1], [tilt.x, -tilt.x]), SPRING)
+  const ry = useSpring(useTransform(px, [0, 1], [-tilt.y, tilt.y]), SPRING)
   const pctX = useTransform(px, [0, 1], [0, 100])
   const pctY = useTransform(py, [0, 1], [0, 100])
   const light = useMotionTemplate`radial-gradient(circle at ${pctX}% ${pctY}%, var(--spec-hot) 0%, var(--spec-warm) 16%, transparent 48%)`
@@ -64,6 +66,22 @@ export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onK
     my.set(Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)))
   }
 
+  // one face at a time: squash to the edge, swap, open again. No 3D faces, so nothing can show through.
+  const [face, setFace] = useState<'front' | 'back'>(flipped ? 'back' : 'front')
+  const body = useAnimationControls()
+  useEffect(() => {
+    const want = flipped ? 'back' : 'front'
+    let alive = true
+    if (want === face) { void body.start({ scaleX: 1, transition: { duration: 0.12 } }); return }
+    void (async () => {
+      await body.start({ scaleX: 0, transition: { duration: 0.11, ease: [0.4, 0, 1, 1] } })
+      if (!alive) return
+      setFace(want)
+      await body.start({ scaleX: 1, transition: { duration: 0.17, ease: [0, 0, 0.2, 1] } })
+    })()
+    return () => { alive = false }
+  }, [flipped]) // eslint-disable-line react-hooks/exhaustive-deps
+
   const frontTap = useTap(onFlip)
   const backTap = useTap(onFlip)
   const outlets = outletsOf(card)
@@ -74,14 +92,14 @@ export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onK
   const rys = useTransform(ry, v => v * tiltScale)
 
   return (
-    <motion.div ref={ref} className="holo" data-tier={tier} data-paper={paper || undefined} data-solemn={card.solemn || undefined} data-flipped={flipped || undefined}
+    <motion.div ref={ref} className="holo" data-tier={tier} data-paper={paper || undefined} data-solemn={card.solemn || undefined} data-flipped={face === 'back' || undefined}
       onPointerMove={move} onPointerLeave={reset}
       animate={live && !flipped ? { y: reduce ? [0, -2, 0] : [0, -4, 0] } : { y: 0 }}
       transition={live && !flipped ? { duration: 3.6, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.3 }}>
       <motion.div className="holo__tilt" style={{ rotateX: flat ? 0 : rxs, rotateY: flat ? 0 : rys }}>
-        <div className="holo__body">
+        <motion.div className="holo__body" animate={body} initial={false}>
           {/* ---------------- front ---------------- */}
-          <div className="holo__face holo__front" {...frontTap} role="button" tabIndex={flipped || !live ? -1 : 0}
+          {face === 'front' && <div className="holo__face holo__front" {...frontTap} role="button" tabIndex={flipped || !live ? -1 : 0}
             aria-label={`${card.title}. 탭하여 전문 읽기`} onKeyDown={e => { if (e.key === 'Enter') onFlip() }}>
             {!paper && (
               <div className="front__foil" aria-hidden="true">
@@ -121,10 +139,10 @@ export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onK
                 <span className="front__read">탭하여 전문 읽기 <ArrowRight size={13} strokeWidth={2.4} aria-hidden="true" /></span>
               </div>
             </div>
-          </div>
+          </div>}
 
           {/* ---------------- back: reading mode ---------------- */}
-          <div className="holo__face holo__back" aria-hidden={!flipped} {...backTap}
+          {face === 'back' && <div className="holo__face holo__back" {...backTap}
             onPointerDownCapture={e => { backTap.onPointerDown(e); if (flipped) e.stopPropagation() }}>
             <header className="back__meta">
               {card.country && <img src={flagUrl(card.country.code)} alt="" width={16} height={12} loading="lazy" />}
@@ -140,8 +158,8 @@ export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onK
               <button type="button" className="pill" onClick={onShare} tabIndex={flipped ? 0 : -1}>보내기</button>
               <button type="button" className="pill pill--pass" onClick={onPass} tabIndex={flipped ? 0 : -1}>패스</button>
             </footer>
-          </div>
-        </div>
+          </div>}
+        </motion.div>
       </motion.div>
     </motion.div>
   )

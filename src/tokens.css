@@ -64,6 +64,9 @@
   --spec-band: rgba(255, 255, 255, 0.5);
   --spec-band-2: rgba(203, 213, 225, 0.22);
 
+  /* sectors: muted inks, one per category */
+  --sec-economy: #5FD3A6; --sec-politics: #E8A25C; --sec-world: #6FB6E8; --sec-security: #E06A6A; --sec-tech: #B9C2D6; --sec-society: #D9C27A;
+
   /* floating glass dock */
   --glass: rgba(18, 21, 30, 0.78);
   --glass-edge: rgba(255, 255, 255, 0.1);

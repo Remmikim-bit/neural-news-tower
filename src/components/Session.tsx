@@ -106,7 +106,7 @@ const exitFor = (e: Exit) =>
 const cardVariants: Variants = {
   dealt: (c: { depth: number; first: boolean }) => ({ opacity: 0, y: c.first ? 160 : 28, scale: c.first ? 0.86 : 0.79, rotate: c.first ? -6 : 0 }),
   stack: (c: { depth: number; first: boolean }) => ({
-    opacity: c.depth > 1 ? 0.55 : 1, y: c.depth * 14, scale: 1 - c.depth * 0.07, rotate: 0,
+    opacity: 1, y: c.depth * 14, scale: 1 - c.depth * 0.07, rotate: 0,
     transition: { ...DEAL, delay: c.first ? (2 - c.depth) * 0.05 : 0 },
   }),
   // when leaving, AnimatePresence swaps in its own custom: the latest Exit
@@ -195,7 +195,7 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
   }
 
   return (
-    <motion.div className="swipe" data-depth={depth}
+    <motion.div className="swipe" data-depth={depth} inert={top ? undefined : true}
       style={top ? { x, rotate, filter, zIndex: 10 } : { zIndex: 10 - depth }}
       drag={top && !flipped ? 'x' : false} dragSnapToOrigin dragElastic={0.85} onDragEnd={end}
       custom={{ depth, first }} variants={cardVariants} initial="dealt" animate="stack" exit="out">
@@ -206,10 +206,15 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
           <motion.span className="stamp stamp--pass" style={{ opacity: leaving === 'pass' ? 1 : passDrag }} aria-hidden="true">PASS</motion.span>
         </>
       )}
-      {top
-        ? <HoloCard card={card} serial={serial} date={date} flipped={flipped} live
-            onFlip={onFlip} onKeep={() => onDecide('keep')} onPass={() => onDecide('pass')} onShare={onShare} />
-        : <span className="stack-ghost" data-tier={tierOf(card)} aria-hidden="true" />}
+      {depth <= 1 && (
+        <HoloCard card={card} serial={serial} date={date} flipped={flipped} live={top}
+          onFlip={onFlip} onKeep={() => onDecide('keep')} onPass={() => onDecide('pass')} onShare={onShare} />
+      )}
+      {/* the card underneath stays covered until it is on top, then the cover lifts */}
+      <motion.span className="stack-cover" aria-hidden="true" initial={false}
+        animate={{ opacity: top ? 0 : 1 }} transition={{ duration: top ? 0.2 : 0, delay: top ? 0.06 : 0 }}>
+        <span className="stack-ghost" data-tier={tierOf(card)} data-depth={depth} />
+      </motion.span>
     </motion.div>
   )
 }
