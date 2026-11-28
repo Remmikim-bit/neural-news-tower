@@ -181,7 +181,6 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
 }) {
   const top = depth === 0
   const ref = useRef<HTMLDivElement>(null)
-  const [dragging, setDragging] = useState(false)
   const x = useMotionValue(0)
   const rotate = useTransform(x, [-200, 0, 200], [-18, 0, 18])   // the first prototype's feel: the card pivots with the finger
   const keepDrag = useTransform(x, [-30, -120], [0, 1])
@@ -191,7 +190,6 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
 
   // symmetric: a third of the card (at most 115px), or a real flick. Anything less springs back.
   const end = (_: unknown, info: PanInfo) => {
-    setDragging(false)
     const { offset, velocity } = info
     const w = ref.current?.offsetWidth ?? 340
     const far = Math.abs(offset.x) >= Math.min(w * 0.34, 115)
@@ -208,7 +206,7 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
     <motion.div ref={ref} className="swipe" data-depth={depth} inert={top ? undefined : true}
       style={top ? { x, rotate, zIndex: 10 } : { zIndex: 10 - depth }}
       drag={top && !flipped ? 'x' : false} dragDirectionLock dragElastic={1} dragMomentum={false}
-      onDragStart={() => setDragging(true)} onDragEnd={end}
+      onDragEnd={end}
       custom={{ depth, first }} variants={cardVariants} initial="dealt" animate="stack" exit="out">
       {top && <motion.div className="swipe__edge" style={{ opacity: keepDrag }} aria-hidden="true" />}
       {top && <motion.div className="swipe__dim" style={{ opacity: dim }} aria-hidden="true" />}
@@ -219,7 +217,7 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
         </>
       )}
       {depth <= 1 && (
-        <HoloCard card={card} serial={serial} date={date} flipped={flipped} live={top} still={dragging}
+        <HoloCard card={card} serial={serial} date={date} flipped={flipped} live={top}
           onFlip={onFlip} onKeep={() => onDecide('keep', 'pointer')} onPass={() => onDecide('pass', 'pointer')} onShare={onShare} />
       )}
       {/* the card underneath stays covered until it is on top, then the cover lifts */}

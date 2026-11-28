@@ -1,45 +1,6 @@
-import { motionValue } from 'framer-motion'
 import type { NewsCard } from '../types'
 
-/* ---------------------------------------------------------------- gyroscope
- * One shared pair of motion values (0..1) fed by the device's tilt. Cards read them on phones
- * instead of the pointer, so a finger on the glass never moves the foil.
- * iOS asks for permission, and only from inside a tap: call enableGyro() from a click handler. */
-export const gyroX = motionValue(0.5)
-export const gyroY = motionValue(0.5)
-let listening = false
-let base: { beta: number; gamma: number } | null = null
-
-const clamp = (v: number) => Math.min(1, Math.max(0, v))
-let sx = 0.5, sy = 0.5
-// the raw sensor jitters at 60Hz; a low-pass filter and a dead zone keep the card calm
-function onOrient(e: DeviceOrientationEvent) {
-  if (e.beta == null || e.gamma == null) return
-  base ??= { beta: e.beta, gamma: e.gamma }   // the way the phone is held when it starts is "flat"
-  const tx = clamp(0.5 + (e.gamma - base.gamma) / 70)
-  const ty = clamp(0.5 + (e.beta - base.beta) / 70)
-  sx += (tx - sx) * 0.12
-  sy += (ty - sy) * 0.12
-  if (Math.abs(sx - gyroX.get()) > 0.004) gyroX.set(sx)
-  if (Math.abs(sy - gyroY.get()) > 0.004) gyroY.set(sy)
-}
-
 export const isTouchDevice = () => typeof window !== 'undefined' && window.matchMedia('(hover: none) and (pointer: coarse)').matches
-
-type IOSOrientation = typeof DeviceOrientationEvent & { requestPermission?: () => Promise<'granted' | 'denied'> }
-
-export async function enableGyro(): Promise<boolean> {
-  base = null // each opening starts from the way the phone is held now
-  if (listening || typeof window === 'undefined' || !('DeviceOrientationEvent' in window)) return listening
-  const D = window.DeviceOrientationEvent as IOSOrientation
-  try {
-    if (typeof D.requestPermission === 'function' && (await D.requestPermission()) !== 'granted') return false
-  } catch { return false }
-  window.addEventListener('deviceorientation', onOrient)
-  listening = true
-  return true
-}
-export const recalibrateGyro = () => { base = null }
 
 /* ---------------------------------------------------------------- sharing */
 export function cardLink(card: NewsCard, date: string) {

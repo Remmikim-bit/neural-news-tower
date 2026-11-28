@@ -123,7 +123,7 @@
 /* the floating matte glass dock */
 .dock-glass {
   position: relative; z-index: 20; display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs);
-  border-radius: var(--radius-pill); background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-pill); background: color-mix(in srgb, var(--bg-void) 82%, var(--glass));
   border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-top), var(--shadow-lift);
   transition: opacity var(--dur-short) var(--ease-out);
 }
@@ -148,22 +148,20 @@
 
 /* ================================================================ the card in hand */
 /* one face is ever in the DOM: the flip squashes the card to its edge and swaps faces, so no back face or 3D layer can bleed through */
-.holo { position: absolute; inset: 0; perspective: 1200px; }
+.holo { position: absolute; inset: 0; }
 .holo__tilt { width: 100%; height: 100%; }
 .holo__body { position: relative; width: 100%; height: 100%; }
 .holo__face { position: absolute; inset: 0; border-radius: var(--radius-card); overflow: hidden; box-shadow: var(--shadow-card); }
 .swipe { isolation: isolate; }
 .holo__front { cursor: pointer; -webkit-user-select: none; user-select: none; }
 
-.front__foil { position: absolute; inset: 0; z-index: 1; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, var(--mask) 0%, var(--mask) 45%, transparent 75%); mask-image: linear-gradient(to bottom, var(--mask) 0%, var(--mask) 45%, transparent 75%); }
-/* both layers overhang the card (the face clips them) and move by transform only: the drift and the tilt
-   can never pull an edge inside the card, and the GPU moves them without repainting */
-.foil__sheen { position: absolute; inset: -70%; background-size: 100% 100% !important; will-change: transform; }
-.foil__light { position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; will-change: transform;
-  background-image: radial-gradient(circle at 50% 50%, var(--spec-hot) 0%, var(--spec-warm) 8%, transparent 24%); }
-.foil__sheen { mix-blend-mode: screen; opacity: 0.55; background-image: linear-gradient(115deg, transparent 30%, var(--spec-band-2) 42%, var(--spec-band) 50%, var(--spec-band-2) 58%, transparent 70%); animation: sheen-drift 6s ease-in-out infinite alternate; }
-.foil__light { mix-blend-mode: soft-light; }
-@keyframes sheen-drift { from { translate: -2.5% -1.7%; opacity: 0.45; } to { translate: 2.5% 1.7%; opacity: 0.8; } }
+.front__foil { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; border-radius: inherit; }
+/* flat foil, no blend modes, no masks: a still wash plus one sheen band that slides across by transform.
+   The band layer is the card's size, so the phone's GPU keeps it in one tile and only moves it. */
+.foil__sheen { position: absolute; inset: 0; opacity: 0.5; will-change: transform;
+  background-image: linear-gradient(115deg, transparent 30%, var(--spec-band-2) 42%, var(--spec-band) 50%, var(--spec-band-2) 58%, transparent 70%);
+  animation: sheen-sweep 5.5s ease-in-out infinite; }
+@keyframes sheen-sweep { 0% { transform: translateX(-100%); } 45%, 100% { transform: translateX(100%); } }
 
 .front__content { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-md) var(--space-md) var(--space-sm); pointer-events: none; }
 .front__meta-top { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-xs); font-weight: 600; }
@@ -464,15 +462,16 @@
 .front__edge, .mini__edge { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; overflow: hidden; padding: var(--edge-w, 1px);
   -webkit-mask: linear-gradient(var(--mask) 0 0) content-box, linear-gradient(var(--mask) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--mask) 0 0) content-box exclude, linear-gradient(var(--mask) 0 0); }
 .front__edge::before, .mini__edge::before { content: ""; position: absolute; inset: -60%; background: var(--edge-bg, var(--edge-d)); }
-.front__edge::before { animation: edge-spin var(--edge-spin, 0s) linear infinite; }
 .holo[data-tier="D"] .front__edge::before, .holo[data-tier="C"] .front__edge::before { opacity: 0.8; }
 .mini[data-tier="C"] .mini__edge::before { opacity: 0.7; }
 @keyframes edge-spin { to { rotate: 1turn; } }
 
 /* R: iridescent titanium across the face, A: champagne gold. The headline band stays clear. */
-.front__foil { -webkit-mask-image: linear-gradient(to bottom, var(--mask) 0%, transparent 38%, transparent 82%, var(--mask) 100%); mask-image: linear-gradient(to bottom, var(--mask) 0%, transparent 38%, transparent 82%, var(--mask) 100%); }
-.holo[data-tier="R"] .foil__sheen { opacity: 0.42; background-image: linear-gradient(115deg, transparent 18%, var(--ti-1) 32%, var(--ti-2) 42%, var(--ti-3) 52%, var(--ti-4) 62%, var(--ti-5) 70%, transparent 84%); }
-.holo[data-tier="A"] .foil__sheen { opacity: 0.36; background-image: linear-gradient(115deg, transparent 26%, var(--gold-2) 40%, var(--gold-1) 48%, var(--spec-band) 51%, var(--gold-1) 54%, var(--gold-2) 62%, transparent 76%); }
+/* the still wash: strong at the top and bottom, clear across the headline band */
+.holo[data-tier="R"] .front__foil { background: linear-gradient(180deg, color-mix(in srgb, var(--ti-2) 22%, transparent) 0%, transparent 38%, transparent 82%, color-mix(in srgb, var(--ti-4) 18%, transparent) 100%); }
+.holo[data-tier="A"] .front__foil { background: linear-gradient(180deg, color-mix(in srgb, var(--gold-1) 24%, transparent) 0%, transparent 38%, transparent 82%, color-mix(in srgb, var(--gold-2) 18%, transparent) 100%); }
+.holo[data-tier="R"] .foil__sheen { opacity: 0.32; background-image: linear-gradient(115deg, transparent 18%, var(--ti-1) 32%, var(--ti-2) 42%, var(--ti-3) 52%, var(--ti-4) 62%, var(--ti-5) 70%, transparent 84%); }
+.holo[data-tier="A"] .foil__sheen { opacity: 0.3; background-image: linear-gradient(115deg, transparent 26%, var(--gold-2) 40%, var(--gold-1) 48%, var(--spec-band) 51%, var(--gold-1) 54%, var(--gold-2) 62%, transparent 76%); }
 .mini[data-tier="R"] .mini__foil { opacity: 0.3; background: linear-gradient(120deg, transparent 20%, var(--ti-1) 36%, var(--ti-3) 50%, var(--ti-4) 62%, transparent 78%); }
 .mini[data-tier="A"] .mini__foil { opacity: 0.26; background: linear-gradient(120deg, transparent 26%, var(--gold-2) 42%, var(--gold-1) 50%, transparent 68%); }
 

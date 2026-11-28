@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react'
-import { motion, useAnimationControls, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion'
+import { motion, useAnimationControls } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import type { NewsCard } from '../types'
 import { CATEGORY_LABEL, TIER_LABEL, categoryOf, outletsOf, tierOf } from '../lib/tier'
-import { flagUrl, gyroX, gyroY, isTouchDevice } from '../lib/device'
+import { flagUrl } from '../lib/device'
 import { ReadingBody } from './ReadingBody'
 import { MarketBoard } from './MarketBoard'
 
@@ -12,17 +12,12 @@ interface Props {
   serial: string            // "03/06"
   date: string
   flipped: boolean
-  live?: boolean            // the top card: breathes and tracks the pointer
-  still?: boolean           // a finger is dragging the card: tilt pauses so the two never fight
+  live?: boolean            // the top card: the one that takes taps
   onFlip: () => void
   onKeep: () => void
   onPass: () => void
   onShare: () => void
 }
-
-const TILT = { x: 10, y: 12 }
-const TILT_TOUCH = { x: 6, y: 6 } // a phone moves in the hand; smaller angles read as the same tilt
-const SPRING = { stiffness: 260, damping: 22 }
 
 /** A tap is short and still; a scroll or a drag is not a flip. */
 function useTap(onTap: () => void) {
@@ -38,37 +33,12 @@ function useTap(onTap: () => void) {
   }
 }
 
-export function HoloCard({ card, serial, date, flipped, live = true, still = false, onFlip, onKeep, onPass, onShare }: Props) {
+export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onKeep, onPass, onShare }: Props) {
   const tier = tierOf(card)
   const market = card.kind === 'market'
   const foil = !market && (tier === 'R' || tier === 'A')   // R and A shine across the face; B and C only at the edge
-  const reduce = useReducedMotion()
-  const ref = useRef<HTMLDivElement>(null)
-  const touch = isTouchDevice()
-
-  // pointer on desktop, gyroscope on phones; springs keep it at 60fps without React renders
-  const mx = useMotionValue(0.5)
-  const my = useMotionValue(0.5)
-  const px: MotionValue<number> = touch ? gyroX : mx
-  const py: MotionValue<number> = touch ? gyroY : my
-  const tilt = touch ? TILT_TOUCH : TILT
-  const rx = useSpring(useTransform(py, [0, 1], [tilt.x, -tilt.x]), SPRING)
-  const ry = useSpring(useTransform(px, [0, 1], [-tilt.y, tilt.y]), SPRING)
-  // the foil moves by transform, never by repainting a gradient: a phone's GPU slides the layers for free
-  const lightX = useTransform(px, v => `${(v - 0.5) * 50}%`)
-  const lightY = useTransform(py, v => `${(v - 0.5) * 50}%`)
-  const sheenX = useTransform(px, v => `${(0.5 - v) * 58.3}%`)
-  const sheenY = useTransform(py, v => `${(0.5 - v) * 58.3}%`)
-
-  const reset = () => { if (!touch) { mx.set(0.5); my.set(0.5) } }
-  useEffect(() => { if (flipped) reset() }, [flipped]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const move = (e: RPointerEvent) => {
-    if (touch || flipped || !live || !ref.current || e.pointerType !== 'mouse') return
-    const r = ref.current.getBoundingClientRect()
-    mx.set(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)))
-    my.set(Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)))
-  }
+  // Flat and 2D only. No 3D tilt, no gyroscope, no blend modes: phone GPUs dropped tiles and stuttered on them.
+  // The foil is a still gradient plus one CSS sheen that slides across by transform.
 
   // one face at a time: squash to the edge, swap, open again. No 3D faces, so nothing can show through.
   const [face, setFace] = useState<'front' | 'back'>(flipped ? 'back' : 'front')
@@ -90,22 +60,9 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
   const backTap = useTap(onFlip)
   const outlets = outletsOf(card)
   const [, m, d] = date.split('-')
-  const flat = flipped || !live || still
-  const tiltScale = reduce ? 0.4 : 1 // reduced motion: same feel, smaller angles
-  // going flat (a finger grabs the card, or it is let go) eases in and out instead of snapping,
-  // so a swipe never shows a jump in tilt at its start or its end
-  const flatTarget = useMotionValue(flat ? 0 : 1)
-  useEffect(() => { flatTarget.set(flat ? 0 : 1) }, [flat, flatTarget])
-  const k = useSpring(flatTarget, { stiffness: 320, damping: 34 })
-  const rxs = useTransform([rx, k], ([a, b]: number[]) => a * b * tiltScale)
-  const rys = useTransform([ry, k], ([a, b]: number[]) => a * b * tiltScale)
-
   return (
-    <motion.div ref={ref} className="holo" data-tier={market ? undefined : tier} data-kind={market ? 'market' : undefined} data-flipped={face === 'back' || undefined}
-      onPointerMove={move} onPointerLeave={reset}
-      animate={live && !flipped ? { y: reduce ? [0, -2, 0] : [0, -4, 0] } : { y: 0 }}
-      transition={live && !flipped ? { duration: 3.6, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.3 }}>
-      <motion.div className="holo__tilt" style={{ rotateX: rxs, rotateY: rys }}>
+    <div className="holo" data-tier={market ? undefined : tier} data-kind={market ? 'market' : undefined} data-flipped={face === 'back' || undefined}>
+      <div className="holo__tilt">
         <motion.div className="holo__body" animate={body} initial={false}>
           {/* ---------------- front ---------------- */}
           {face === 'front' && <div className="holo__face holo__front" {...frontTap} role="button" tabIndex={flipped || !live ? -1 : 0}
@@ -113,8 +70,7 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
             <span className="front__pattern" aria-hidden="true" />
             {foil && (
               <div className="front__foil" aria-hidden="true">
-                <motion.span className="foil__sheen" style={{ x: sheenX, y: sheenY }} />
-                <motion.span className="foil__light" style={{ x: lightX, y: lightY }} />
+                <span className="foil__sheen" />
               </div>
             )}
             <span className="front__edge" aria-hidden="true" />
@@ -169,7 +125,7 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
             </footer>
           </div>}
         </motion.div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   )
 }
