@@ -181,6 +181,9 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
 }) {
   const top = depth === 0
   const ref = useRef<HTMLDivElement>(null)
+  const [dragging, setDragging] = useState(false)
+  const tier = card.kind === 'market' ? null : tierOf(card)
+  const shiny = tier === 'R' || tier === 'A'
   const x = useMotionValue(0)
   const rotate = useTransform(x, [-200, 0, 200], [-18, 0, 18])   // the first prototype's feel: the card pivots with the finger
   const keepDrag = useTransform(x, [-30, -120], [0, 1])
@@ -190,6 +193,7 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
 
   // symmetric: a third of the card (at most 115px), or a real flick. Anything less springs back.
   const end = (_: unknown, info: PanInfo) => {
+    setDragging(false)
     const { offset, velocity } = info
     const w = ref.current?.offsetWidth ?? 340
     const far = Math.abs(offset.x) >= Math.min(w * 0.34, 115)
@@ -206,7 +210,7 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
     <motion.div ref={ref} className="swipe" data-depth={depth} inert={top ? undefined : true}
       style={top ? { x, rotate, zIndex: 10 } : { zIndex: 10 - depth }}
       drag={top && !flipped ? 'x' : false} dragDirectionLock dragElastic={1} dragMomentum={false}
-      onDragEnd={end}
+      onDragStart={() => setDragging(true)} onDragEnd={end}
       custom={{ depth, first }} variants={cardVariants} initial="dealt" animate="stack" exit="out">
       {top && <motion.div className="swipe__edge" style={{ opacity: keepDrag }} aria-hidden="true" />}
       {top && <motion.div className="swipe__dim" style={{ opacity: dim }} aria-hidden="true" />}
@@ -217,15 +221,40 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
         </>
       )}
       {depth <= 1 && (
-        <HoloCard card={card} serial={serial} date={date} flipped={flipped} live={top}
+        <HoloCard card={card} serial={serial} date={date} flipped={flipped} live={top} still={dragging}
           onFlip={onFlip} onKeep={() => onDecide('keep', 'pointer')} onPass={() => onDecide('pass', 'pointer')} onShare={onShare} />
       )}
+      {top && shiny && <Reveal tier={tier} />}
       {/* the card underneath stays covered until it is on top, then the cover lifts */}
       <motion.span className="stack-cover" aria-hidden="true" initial={false}
         animate={{ opacity: top ? 0 : 1 }} transition={{ duration: top ? 0.2 : 0, delay: top ? 0.06 : 0 }}>
         <span className="stack-ghost" data-tier={tierOf(card)} data-depth={depth} />
       </motion.span>
     </motion.div>
+  )
+}
+
+/* ------------------------------------------------------------------ an R or A card arrives: flash, ring, sparks, its name
+ * Plays once when the card reaches the top. Only transforms and opacity, so it costs a phone nothing. */
+const SPARKS = Array.from({ length: 14 }, (_, n) => {
+  const a = (n / 14) * Math.PI * 2 + (n % 2 ? 0.2 : -0.1)
+  const r = n % 3 === 0 ? 150 : n % 3 === 1 ? 118 : 92
+  return { dx: Math.round(Math.cos(a) * r), dy: Math.round(Math.sin(a) * r * 1.2), d: (n % 4) * 0.03 }
+})
+function Reveal({ tier }: { tier: 'R' | 'A' }) {
+  const reduce = useReducedMotion()
+  useEffect(() => { if (tier === 'R' && !reduce) navigator.vibrate?.(18) }, [tier, reduce])
+  if (reduce) return null
+  return (
+    <span className="reveal" data-tier={tier} aria-hidden="true">
+      <span className="reveal__flash" />
+      <span className="reveal__ring" />
+      {tier === 'R' && <span className="reveal__ring reveal__ring--2" />}
+      {SPARKS.map((p, n) => (
+        <i key={n} className="reveal__spark" style={{ '--dx': `${p.dx}px`, '--dy': `${p.dy}px`, animationDelay: `${0.08 + p.d}s` } as React.CSSProperties} />
+      ))}
+      <b className="reveal__label">{tier === 'R' ? 'R · 극도로 중요' : 'A · 매우 중요'}</b>
+    </span>
   )
 }
 

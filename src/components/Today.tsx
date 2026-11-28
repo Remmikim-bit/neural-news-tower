@@ -4,7 +4,7 @@ import { ChevronRight, Flame, Globe2, RotateCcw, Sparkles, Users } from 'lucide-
 import type { NewsCard } from '../types'
 import { TIERS, TIER_LABEL, TIER_RANK, breakdown, countTiers, isMarket, outletShort, packOf, shineOf, tierOf, type Pack, type Tier } from '../lib/tier'
 import { FRIENDS, friendStates, streakCount, useStore } from '../store'
-import { flagUrl } from '../lib/device'
+import { enableGyro, flagUrl } from '../lib/device'
 import { MiniCard } from './MiniCard'
 
 const WEEKDAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일']
@@ -69,7 +69,8 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
   })
   const news = pack.cards.filter(c => !isMarket(c)).sort((a, b) => TIER_RANK[tierOf(b)] - TIER_RANK[tierOf(a)])
 
-  const go = (p: Pack, o?: OpenOpts) => { notePack(pack.date, pack.cards.map(c => c.id)); onOpen(p, o) }
+  // iOS asks for the gyroscope only inside a tap
+  const go = (p: Pack, o?: OpenOpts) => { void enableGyro(); notePack(pack.date, pack.cards.map(c => c.id)); onOpen(p, o) }
   const fromStart = () => go(pack)
   let headline: string, primary: { label: string; run: () => void }, secondary: { label: string; run: () => void } | null = null
   if (added.length) {
