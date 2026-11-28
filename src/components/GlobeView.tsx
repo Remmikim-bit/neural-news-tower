@@ -48,10 +48,14 @@ export default function GlobeView() {
   const rings = useMemo(() => cards.filter(c => c.rarity === 'legendary' && !c.solemn), [cards])
   const colour = (c: NewsCard) => `rgb(${c.rarity === 'legendary' && !c.solemn ? t.accent : c.rarity === 'holo' ? t.paper : t.kraft})`
 
+  // fly to the place, and open the card the moment the camera lands; no fly at all under reduced motion
+  const FLY_MS = 480
   const focus = (c: NewsCard) => {
     const g = ref.current
-    if (g) { g.controls().autoRotate = false; g.pointOfView({ lat: c.location.lat, lng: c.location.lng, altitude: 1.5 }, 800) }
-    window.setTimeout(() => setOpenCard(c), 600)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (g) { g.controls().autoRotate = false; g.pointOfView({ lat: c.location.lat, lng: c.location.lng, altitude: 1.5 }, reduced ? 0 : FLY_MS) }
+    if (reduced || !g) setOpenCard(c)
+    else window.setTimeout(() => setOpenCard(c), FLY_MS)
   }
 
   const sorted = [...cards].sort((a, b) => RARITY[b.rarity].order - RARITY[a.rarity].order)

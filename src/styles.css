@@ -66,7 +66,6 @@ body { min-height: 100dvh; word-break: keep-all; overflow-wrap: break-word; }
   box-shadow: var(--offset);
   transition: translate var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
 }
-.btn:hover { translate: 1px 1px; box-shadow: 3px 3px 0 var(--color-ink); }
 .btn:active { translate: 4px 4px; box-shadow: 0 0 0 var(--color-ink); }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; translate: none; }
 .btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
@@ -99,18 +98,20 @@ body { min-height: 100dvh; word-break: keep-all; overflow-wrap: break-word; }
 .source-note { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
 
 /* ---------------------------------------------------------------- the card */
-.card { width: var(--card-w); aspect-ratio: 63 / 88; perspective: 1100px; position: relative; --tilt-x: 0deg; --tilt-y: 0deg; --px: 50%; --py: 50%; }
+.card { width: var(--card-w); aspect-ratio: 63 / 88; perspective: 1100px; position: relative; }
 .card--mini { --card-w: 112px; }
+/* tilt and flip live on separate layers, so each keeps one feel whatever the input */
+.card__tilt { width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.4s var(--ease-out); }
+.card[data-lit] .card__tilt { transition: transform 0.12s linear; }
 .card__body {
   position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none;
   font: inherit; color: inherit; text-align: left; cursor: pointer;
   transform-style: preserve-3d;
-  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-  transition: transform 0.5s var(--ease-out);
+  /* a 180deg turn is an on-screen morph: ease in and out */
+  transition: transform 0.3s cubic-bezier(0.77, 0, 0.175, 1);
 }
 div.card__body { cursor: default; }
-.card[data-lit] .card__body { transition: transform 0.12s linear; }
-.card__body[data-flipped] { transform: rotateX(var(--tilt-x)) rotateY(calc(var(--tilt-y) + 180deg)); }
+.card__body[data-flipped] { transform: rotateY(180deg); }
 
 .card__face {
   position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; gap: var(--space-xs);
@@ -174,26 +175,28 @@ div.card__body { cursor: default; }
 .card[data-finish="holo"] .card__foil,
 .card[data-finish="legendary"] .card__foil { display: block; }
 .card[data-finish="legendary"] .card__foil { opacity: 0.5; }
-.card__foil::before {
-  content: ""; position: absolute; inset: -60%;
+/* the pointer writes transform straight onto .card__sheen and .card__glare */
+.card__sheen {
+  position: absolute; inset: -60%;
   background: repeating-linear-gradient(115deg, var(--foil-1) 0%, var(--foil-2) 6%, var(--foil-3) 12%, var(--foil-4) 18%, var(--foil-1) 24%);
-  transform: translate(calc((var(--px) - 50%) * 0.5), calc((var(--py) - 50%) * 0.5));
   transition: transform 0.4s var(--ease-out);
-  animation: foil-drift 7s var(--ease-in-out) infinite alternate;
 }
-.card[data-lit] .card__foil::before { animation: none; transition-duration: 0.12s; }
-.card__foil::after {
-  content: ""; position: absolute; inset: -50%;
+.card[data-lit] .card__sheen { transition-duration: 0.12s; }
+.card__glare {
+  position: absolute; inset: -50%;
   background: radial-gradient(circle at center, var(--color-paper-3) 0%, transparent 34%);
   mix-blend-mode: screen; opacity: 0;
-  transform: translate(calc(var(--px) - 50%), calc(var(--py) - 50%));
   transition: opacity 0.2s var(--ease-out);
 }
-.card[data-lit] .card__foil::after { opacity: 0.7; }
+.card[data-lit] .card__glare { opacity: 0.7; }
+
+/* the slow drift belongs to the full-size card in hand; minis in a grid hold still */
+.card--full .card__sheen { animation: foil-drift 7s var(--ease-in-out) infinite alternate; }
+.card--full[data-lit] .card__sheen { animation: none; }
 @keyframes foil-drift { from { transform: translate(-6%, -4%); } to { transform: translate(6%, 4%); } }
 
 /* a single foil sweep as a holo or legendary card lands */
-[data-arrive] .card__foil::before { animation: foil-arrive 1.1s var(--ease-out) 0.1s both, foil-drift 7s var(--ease-in-out) 1.2s infinite alternate; }
+[data-arrive] .card--full:not([data-lit]) .card__sheen { animation: foil-arrive 1.1s var(--ease-out) 0.1s both, foil-drift 7s var(--ease-in-out) 1.2s infinite alternate; }
 @keyframes foil-arrive { from { transform: translate(-30%, -20%); } to { transform: translate(-6%, -4%); } }
 
 /* ---------------------------------------------------------------- pack */
@@ -203,7 +206,6 @@ div.card__body { cursor: default; }
   font: inherit; color: var(--color-ink); text-align: left; rotate: -1.5deg;
   transition: translate var(--dur-short) var(--ease-out);
 }
-.pack:hover { translate: 0 -2px; }
 .pack:active { translate: 0 2px; }
 .pack__strip {
   display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-md);
@@ -265,7 +267,6 @@ div.card__body { cursor: default; }
 .mini-row--scroll { overflow-x: auto; padding: var(--space-2xs) var(--space-2xs) var(--space-md); scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
 .mini-row--scroll > * { scroll-snap-align: start; }
 .mini-btn { flex: none; padding: 0; border: 0; background: none; cursor: pointer; transition: translate var(--dur-micro) var(--ease-out); }
-.mini-btn:hover { translate: 0 -3px; }
 .mini-btn:active { translate: 0 0; }
 
 .typed { background: var(--color-paper-3); box-shadow: var(--shadow-card); rotate: 0.5deg; }
@@ -409,9 +410,19 @@ div.card__body { cursor: default; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card__foil::before, [data-arrive] .card__foil::before { animation: none; }
-  .card__body { transition: none; }
-  .pack, .card__body { rotate: 0deg; }
+  .card__sheen, [data-arrive] .card--full .card__sheen { animation: none; }
+  .card__tilt { transition: none; }
+  .pack, .card__tilt { rotate: 0deg; }
+  .btn, .chip, .pack, .mini-btn, .pack__strip, .pack__sheet { transition-property: opacity, background-color, color, box-shadow; }
+  .btn:hover, .btn:active, .chip:active, .pack:hover, .pack:active, .mini-btn:hover { translate: none; }
+  .pack[data-tearing] .pack__strip, .pack[data-tearing] .pack__sheet { transform: none; }
+  /* the flip becomes a crossfade between the faces */
+  .card__body, .card__body[data-flipped] { transform: none; transition: none; }
+  .card__face { transition: opacity 0.2s ease; }
+  .card__face--back { transform: none; opacity: 0; }
+  .card__body[data-flipped] .card__face--back { opacity: 1; }
+  .card__body[data-flipped] .card__face--front { opacity: 0; }
+  .deck__track span, .dex__bar span { transition: none; }
 }
 
 @media (min-width: 64rem) {
@@ -419,4 +430,15 @@ div.card__body { cursor: default; }
   .wallet-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .wallet-grid .card--mini, .wallet-grid .unseen { --card-w: 140px; width: 140px; }
   .card--mini .card__title { font-size: 14px; }
+}
+
+/* hover shifts only where a real pointer can hover; a tap must not leave a button stuck half-pressed */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { translate: 1px 1px; box-shadow: 3px 3px 0 var(--color-ink); }
+  .pack:hover { translate: 0 -2px; }
+  .mini-btn:hover { translate: 0 -3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .pack:hover, .mini-btn:hover { translate: none; }
+  .card--full .card__sheen, [data-arrive] .card--full:not([data-lit]) .card__sheen { animation: none; }
 }

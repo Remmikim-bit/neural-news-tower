@@ -29,8 +29,11 @@ export function PackScreen() {
   if (!deck) return null
   const open = () => {
     if (phase !== 'sealed') return
+    // the tear is 400ms (.pack__sheet); under reduced motion there is nothing to wait for
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) { setPhase('deck'); return }
     setPhase('tearing')
-    window.setTimeout(() => setPhase('deck'), 520)
+    window.setTimeout(() => setPhase('deck'), 400)
   }
 
   return (
@@ -88,14 +91,16 @@ function Deck({ cards, onDone }: { cards: NewsCard[]; onDone: () => void }) {
   const { markSeen, toggleStar, setOpenCard, starred } = useStore()
   const [i, setI] = useState(0)
   const [flipped, setFlipped] = useState(false)
-  const [dir, setDir] = useState<1 | -1>(1)
+  // how the last card left: its direction, and whether a key did it (keys swap without motion)
+  const [leave, setLeave] = useState<Leave>({ dir: 1, via: 'pointer' })
+  const reduce = !!useReducedMotion()
   const card = cards[i]
 
-  const next = (d: 1 | -1) => {
+  const next = (d: 1 | -1, via: Leave['via'] = 'pointer') => {
     if (!card) return
     markSeen(card.id)
     if (d === 1 && !starred[card.id]) toggleStar(card.id)
-    setDir(d)
+    setLeave({ dir: d, via })
     setFlipped(false)
     if (i + 1 >= cards.length) onDone()
     else setI(i + 1)
@@ -105,8 +110,8 @@ function Deck({ cards, onDone }: { cards: NewsCard[]; onDone: () => void }) {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof Element && e.target.closest('input, textarea, [role="dialog"]')) return
       if (document.querySelector('[role="dialog"]')) return
-      if (e.key === 'ArrowRight') next(1)
-      if (e.key === 'ArrowLeft') next(-1)
+      if (e.key === 'ArrowRight') next(1, 'key')
+      if (e.key === 'ArrowLeft') next(-1, 'key')
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -123,8 +128,9 @@ function Deck({ cards, onDone }: { cards: NewsCard[]; onDone: () => void }) {
 
       <div className="deck__stack">
         {cards[i + 1] && <div className="deck__under" style={{ rotate: `${tiltOf(cards[i + 1].id)}deg` }} />}
-        <AnimatePresence initial={false} custom={dir}>
-          <SwipeCard key={card.id} card={card} tilt={tiltOf(card.id)} dir={dir} flipped={flipped} onFlip={() => setFlipped(f => !f)} onSwipe={next} />
+        {/* custom reaches the card that is leaving, so it exits the way it was sent */}
+        <AnimatePresence initial={false} custom={{ ...leave, reduce }}>
+          <SwipeCard key={card.id} card={card} tilt={tiltOf(card.id)} leave={leave} flipped={flipped} onFlip={() => setFlipped(f => !f)} onSwipe={d => next(d)} />
         </AnimatePresence>
       </div>
 
@@ -138,10 +144,27 @@ function Deck({ cards, onDone }: { cards: NewsCard[]; onDone: () => void }) {
   )
 }
 
-function SwipeCard({ card, tilt, dir, flipped, onFlip, onSwipe }: {
-  card: NewsCard; tilt: number; dir: 1 | -1; flipped: boolean; onFlip: () => void; onSwipe: (d: 1 | -1) => void
+interface Leave { dir: 1 | -1; via: 'pointer' | 'key' }
+
+// variants read `custom`, which AnimatePresence hands to the exiting card at exit time
+const swipeVariants = {
+  hidden: (l: Leave & { reduce: boolean }) =>
+    l.via === 'key' || l.reduce ? { opacity: 0 } : { opacity: 0, y: 28 },
+  shown: (l: Leave & { reduce: boolean }) => ({
+    opacity: 1, y: 0,
+    transition: l.via === 'key' ? { duration: 0.1 } : { duration: 0.25, ease: EASE_OUT },
+  }),
+  exit: (l: Leave & { reduce: boolean }) =>
+    l.via === 'key' ? { opacity: 0, transition: { duration: 0 } }
+      : l.reduce ? { opacity: 0, transition: { duration: 0.2 } }
+      // a spring carries on with the speed the finger released it at
+      : { x: l.dir * 460, opacity: 0, transition: { type: 'spring' as const, duration: 0.5, bounce: 0.2 } },
+}
+
+function SwipeCard({ card, tilt, leave, flipped, onFlip, onSwipe }: {
+  card: NewsCard; tilt: number; leave: Leave; flipped: boolean; onFlip: () => void; onSwipe: (d: 1 | -1) => void
 }) {
-  const reduce = useReducedMotion()
+  const reduce = !!useReducedMotion()
   const x = useMotionValue(0)
   const rotate = useTransform(x, [-240, 0, 240], [tilt - 10, tilt, tilt + 10])
   const keep = useTransform(x, [24, 110], [0, 1])
@@ -150,9 +173,11 @@ function SwipeCard({ card, tilt, dir, flipped, onFlip, onSwipe }: {
 
   const end = (_: unknown, info: PanInfo) => {
     window.setTimeout(() => setDragging(false), 0)
-    // distance or a decisive flick both commit
-    if (info.offset.x > 100 || info.velocity.x > 500) onSwipe(1)
-    else if (info.offset.x < -100 || info.velocity.x < -500) onSwipe(-1)
+    const { offset, velocity } = info
+    // far enough, or a light flick (0.11 px/ms) once it has moved a little
+    const flick = Math.abs(offset.x) > 24 && Math.abs(velocity.x) > 110
+    if (offset.x > 100 || (flick && velocity.x > 0)) onSwipe(1)
+    else if (offset.x < -100 || (flick && velocity.x < 0)) onSwipe(-1)
   }
 
   return (
@@ -164,10 +189,12 @@ function SwipeCard({ card, tilt, dir, flipped, onFlip, onSwipe }: {
       dragElastic={0.9}
       onDragStart={() => setDragging(true)}
       onDragEnd={end}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 28 }}
-      animate={{ opacity: 1, y: 0, transition: { duration: 0.34, ease: EASE_OUT } }}
-      exit={reduce ? { opacity: 0 } : { x: dir * 460, opacity: 0, transition: { duration: 0.22, ease: [0.4, 0, 1, 1] } }}
-      data-arrive={card.rarity === 'legendary' || card.rarity === 'holo' ? '' : undefined}
+      custom={{ ...leave, reduce }}
+      variants={swipeVariants}
+      initial="hidden"
+      animate="shown"
+      exit="exit"
+      data-arrive={leave.via !== 'key' && (card.rarity === 'legendary' || card.rarity === 'holo') ? '' : undefined}
     >
       <motion.span className="swipe__verdict swipe__verdict--keep" style={{ opacity: keep }}>킵</motion.span>
       <motion.span className="swipe__verdict swipe__verdict--pass" style={{ opacity: pass }}>넘김</motion.span>

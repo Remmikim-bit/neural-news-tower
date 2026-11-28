@@ -24,35 +24,44 @@ export function useCardNo(card: NewsCard) {
 
 export function NewsCardView({ card, flipped = false, onFlip, interactive = true, size = 'full' }: Props) {
   const ref = useRef<HTMLDivElement>(null)
+  const tiltRef = useRef<HTMLDivElement>(null)
+  const sheenRef = useRef<HTMLSpanElement>(null)
+  const glareRef = useRef<HTMLSpanElement>(null)
+  const frame = useRef(0)
   const { no } = useCardNo(card)
   const finish = card.solemn ? 'solemn' : card.rarity
   const mini = size === 'mini'
 
-  // the foil follows the pointer; touch devices get the idle sweep instead
+  // Tilt and foil follow a fine pointer. Transforms go straight onto the three layers,
+  // once per frame, so nothing else in the card is restyled. Touch gets the idle sweep.
   const move = (e: PointerEvent) => {
-    if (!interactive || !ref.current || e.pointerType === 'touch') return
-    const r = ref.current.getBoundingClientRect()
-    const x = (e.clientX - r.left) / r.width
-    const y = (e.clientY - r.top) / r.height
-    const s = ref.current.style
-    s.setProperty('--px', `${x * 100}%`)
-    s.setProperty('--py', `${y * 100}%`)
-    s.setProperty('--tilt-x', `${(0.5 - y) * 8}deg`)
-    s.setProperty('--tilt-y', `${(x - 0.5) * 10}deg`)
-    ref.current.dataset.lit = ''
+    const el = ref.current
+    if (!interactive || !el || e.pointerType === 'touch') return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const r = el.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width - 0.5
+    const y = (e.clientY - r.top) / r.height - 0.5
+    cancelAnimationFrame(frame.current)
+    frame.current = requestAnimationFrame(() => {
+      if (!('lit' in el.dataset)) el.dataset.lit = ''
+      if (tiltRef.current) tiltRef.current.style.transform = `rotateX(${-y * 8}deg) rotateY(${x * 10}deg)`
+      if (sheenRef.current) sheenRef.current.style.transform = `translate(${x * 25}%, ${y * 25}%)`
+      if (glareRef.current) glareRef.current.style.transform = `translate(${x * 50}%, ${y * 50}%)`
+    })
   }
   const leave = () => {
     const el = ref.current
     if (!el) return
+    cancelAnimationFrame(frame.current)
     delete el.dataset.lit
-    el.style.setProperty('--tilt-x', '0deg')
-    el.style.setProperty('--tilt-y', '0deg')
+    for (const l of [tiltRef, sheenRef, glareRef]) if (l.current) l.current.style.transform = ''
   }
 
   const Tag = onFlip ? 'button' : 'div'
 
   return (
     <div ref={ref} className={`card card--${size}`} data-finish={finish} onPointerMove={move} onPointerLeave={leave}>
+      <div ref={tiltRef} className="card__tilt">
       <Tag
         className="card__body"
         data-flipped={flipped || undefined}
@@ -89,7 +98,10 @@ export function NewsCardView({ card, flipped = false, onFlip, interactive = true
               {card.types.slice(0, 2).map(t => <span key={t} className="tag">{TYPES[t].label}</span>)}
             </span>
           )}
-          <span className="card__foil" aria-hidden="true" />
+          <span className="card__foil" aria-hidden="true">
+            <span ref={sheenRef} className="card__sheen" />
+            <span ref={glareRef} className="card__glare" />
+          </span>
         </span>
 
         {/* back */}
@@ -109,6 +121,7 @@ export function NewsCardView({ card, flipped = false, onFlip, interactive = true
           </span>
         )}
       </Tag>
+      </div>
     </div>
   )
 }
