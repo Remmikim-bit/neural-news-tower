@@ -1,12 +1,48 @@
-/**
- * Neural News Tower - Type Definitions (Entry Point)
- * 
- * 모든 타입 정의를 통합하여 제공
- */
+export type Rarity = 'common' | 'rare' | 'holo' | 'legendary'
 
-export * from './types/article';
-export * from './types/event';
-export * from './types/entity';
-export * from './types/user';
-export * from './types/ui';
-export * from './types/auth';
+export type TypeKey =
+  | 'ai' | 'semis' | 'tariff' | 'nk' | 'rates' | 'commodity'
+  | 'security' | 'politics' | 'markets' | 'space' | 'law'
+
+export type Stance = 'critical' | 'neutral' | 'supportive' | 'alarm'
+
+export interface Perspective {
+  outlet: string          // e.g. "FT"
+  label: string           // e.g. "FT 뉴스 p.6" / "Nell Minow (FT 칼럼)"
+  stance: Stance
+  take: string            // one line in Korean
+}
+
+export interface Fact {
+  text: string            // Korean claim
+  quote?: string          // verbatim / near-verbatim English from the paper
+  src: string             // "FT p.1"
+}
+
+export interface Evolution {
+  stage: number           // current stage (1..3)
+  steps: string[]         // what happened at each stage, oldest first
+}
+
+export interface NewsCard {
+  id: string
+  title: string
+  hook: string            // one-liner on the card front
+  rarity: Rarity
+  types: TypeKey[]
+  solemn?: boolean        // tragedy/war: matte style, no sparkle
+  korea?: string          // why it matters to Korea
+  location: { name: string; lat: number; lng: number }
+  bullets: string[]
+  facts: Fact[]
+  perspectives: Perspective[]
+  evolution?: Evolution
+  numberClash?: string    // outlets report different numbers
+  topic: string
+}
+
+export interface DailyDeck {
+  date: string
+  editionNote: string
+  cards: NewsCard[]
+}

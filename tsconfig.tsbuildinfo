@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/store.tsx","./src/types.ts","./src/components/cardsheet.tsx","./src/components/globeview.tsx","./src/components/newscardview.tsx","./src/components/packscreen.tsx","./src/components/walletfriends.tsx","./src/data/meta.ts"],"version":"5.9.3"}
