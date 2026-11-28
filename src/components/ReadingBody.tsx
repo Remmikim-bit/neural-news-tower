@@ -1,7 +1,7 @@
 import { motion, type Variants } from 'framer-motion'
 import type { NewsCard } from '../types'
 import { STANCE } from '../data/meta'
-import { outletShort, outletsOf } from '../lib/tier'
+import { outletShort, outletsOf, sourceShort } from '../lib/tier'
 import { friendStates } from '../store'
 
 // paragraphs float up one after another as the reading view opens
@@ -15,13 +15,7 @@ export function ReadingBody({ card, date }: { card: NewsCard; date: string }) {
   return (
     <motion.div initial="h" animate="s" variants={list}>
       <motion.h2 className="read__title" variants={item}>{card.title}</motion.h2>
-      <motion.p className="read__src" variants={item}>{outletsOf(card).join(', ')} 지면, {Number(m)}월 {Number(d)}일</motion.p>
-      {card.korea && (
-        <motion.section className="why" variants={item}>
-          <h3>한국에 미치는 영향</h3>
-          <p>{card.korea}</p>
-        </motion.section>
-      )}
+      <motion.p className="read__src" variants={item}>{outletsOf(card).join(' · ')}, {Number(m)}월 {Number(d)}일</motion.p>
       <div className="read__body">{card.bullets.map((b, i) => <motion.p key={i} variants={item}>{b}</motion.p>)}</div>
 
       <motion.section className="read__section" variants={item}>
@@ -57,7 +51,7 @@ export function ReadingBody({ card, date }: { card: NewsCard; date: string }) {
             <li key={i}>
               <span>{f.text}</span>
               {f.quote && <q lang="en">{f.quote}</q>}
-              <span className="facts-list__src">{f.src}</span>
+              <span className="facts-list__src">{sourceShort(f.src)}</span>
             </li>
           ))}
         </ul>

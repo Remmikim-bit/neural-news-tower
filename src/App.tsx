@@ -2,7 +2,7 @@ import { lazy, Suspense, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useStore } from './store'
 import type { Pack } from './lib/tier'
-import { Today } from './components/Today'
+import { Today, type OpenOpts } from './components/Today'
 import { Session } from './components/Session'
 import { CardSheet } from './components/CardSheet'
 import { Friends, Wallet } from './components/WalletFriends'
@@ -21,7 +21,9 @@ const TABS: { key: Tab; label: string }[] = [
 export default function App() {
   const { deck, error } = useStore()
   const [tab, setTab] = useState<Tab>('today')
-  const [pack, setPack] = useState<Pack | null>(null)
+  const [open, setOpen] = useState<{ pack: Pack; resume?: boolean } | null>(null)
+  const pack = open?.pack ?? null
+  const setPack = (p: Pack | null, o?: OpenOpts) => setOpen(p ? { pack: p, resume: o?.resume } : null)
 
   return (
     <ShareProvider>
@@ -43,7 +45,7 @@ export default function App() {
                       <GlobeView />
                     </Suspense>
                   )}
-                  {tab === 'vault' && <Wallet />}
+                  {tab === 'vault' && <Wallet onOpen={setPack} />}
                   {tab === 'friends' && <Friends />}
               </motion.div>
             </AnimatePresence>
@@ -60,7 +62,7 @@ export default function App() {
         </nav>
 
         <AnimatePresence>
-          {pack && <Session key={pack.id} pack={pack} onClose={() => setPack(null)} onNext={setPack} />}
+          {open && <Session key={open.pack.id} pack={open.pack} resume={open.resume} onClose={() => setPack(null)} onNext={p => setPack(p)} />}
         </AnimatePresence>
         <CardSheet />
       </div>

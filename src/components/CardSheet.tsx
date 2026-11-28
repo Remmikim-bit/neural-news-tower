@@ -5,13 +5,14 @@ import { flagUrl } from '../lib/device'
 import { CATEGORY_LABEL, categoryOf } from '../lib/tier'
 import { MiniCard } from './MiniCard'
 import { ReadingBody } from './ReadingBody'
+import { MarketBoard } from './MarketBoard'
 import { useShare } from './ShareSheet'
 
 const SHEET_EASE = [0.32, 0.72, 0, 1] as const
 
 /** A card opened from the vault, friends, the map or a shared link. */
 export function CardSheet() {
-  const { openCard: card, setOpenCard, deck, markSeen, reactions, react, starred, toggleStar } = useStore()
+  const { openCard: card, setOpenCard, deck, markSeen, reactions, react, starred, toggleStar, findCard } = useStore()
   const { share } = useShare()
   const reduce = useReducedMotion()
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -40,6 +41,9 @@ export function CardSheet() {
     return () => window.removeEventListener('keydown', onKey)
   }, [setOpenCard])
 
+  const market = card?.kind === 'market'
+  const date = (card && findCard(card.id)?.date) ?? deck?.date ?? ''
+
   return (
     <AnimatePresence>
       {card && deck && (
@@ -53,7 +57,7 @@ export function CardSheet() {
             <div className="drawer__bar">
               <span className="drawer__where">
                 {card.country && <img src={flagUrl(card.country.code)} alt="" width={16} height={12} />}
-                {card.country?.name ?? card.location.name}, {CATEGORY_LABEL[categoryOf(card)]}
+                {market ? card.title : <>{card.country?.name ?? card.location.name}, {CATEGORY_LABEL[categoryOf(card)]}</>}
               </span>
               <button ref={closeRef} type="button" className="act act--small" onClick={() => setOpenCard(null)}>닫기</button>
             </div>
@@ -72,9 +76,9 @@ export function CardSheet() {
                 </div>
               </div>
 
-              <div className="drawer__read"><ReadingBody card={card} date={deck.date} /></div>
+              <div className="drawer__read">{market ? <MarketBoard card={card} date={date} variant="sheet" /> : <ReadingBody card={card} date={date} />}</div>
 
-              <section className="read__section">
+              {!market && <section className="read__section">
                 <h3>같이 보면 좋은 카드</h3>
                 <div className="rail" role="list">
                   {similarCards(card, deck.cards).map(c => (
@@ -83,7 +87,7 @@ export function CardSheet() {
                     </button>
                   ))}
                 </div>
-              </section>
+              </section>}
             </div>
           </motion.div>
         </motion.div>

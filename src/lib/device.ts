@@ -29,6 +29,7 @@ export const isTouchDevice = () => typeof window !== 'undefined' && window.match
 type IOSOrientation = typeof DeviceOrientationEvent & { requestPermission?: () => Promise<'granted' | 'denied'> }
 
 export async function enableGyro(): Promise<boolean> {
+  base = null // each opening starts from the way the phone is held now
   if (listening || typeof window === 'undefined' || !('DeviceOrientationEvent' in window)) return listening
   const D = window.DeviceOrientationEvent as IOSOrientation
   try {

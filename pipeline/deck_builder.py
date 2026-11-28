@@ -73,7 +73,7 @@ def previous_titles(edition: date) -> list[str]:
         p = SITE / "decks" / f"{(edition - timedelta(days=back)).isoformat()}.json"
         if p.exists():
             try:
-                return [c["title"] for c in json.loads(p.read_text(encoding="utf-8")).get("cards", [])]
+                return [c["title"] + (f" [{c['storyline']}]" if c.get("storyline") else "") for c in json.loads(p.read_text(encoding="utf-8")).get("cards", [])]
             except (ValueError, KeyError):
                 return []
     return []
@@ -112,14 +112,22 @@ S, I, N, B = {"type": "STRING"}, {"type": "INTEGER"}, {"type": "NUMBER"}, {"type
 def _o(props, req=None): return {"type": "OBJECT", "properties": props, "required": req if req is not None else list(props)}
 def _a(item): return {"type": "ARRAY", "items": item}
 
+RARITY_OF = {"R": "legendary", "A": "holo", "B": "rare", "C": "rare", "D": "common"}
+PAGE_RE = re.compile(r"\s*\(?\b(p\.?\s?[A-Z]?\d+|[A-Z]\d{1,2})\b\)?")
+
+
+def strip_pages(s: str) -> str:
+    """'FT p.6' -> 'FT', 'NYT B2' -> 'NYT': sources are outlets, never page numbers."""
+    return re.sub(r"\s{2,}", " ", PAGE_RE.sub("", s or "")).strip()
+
+
 CARD_SCHEMA = _o({
     "cards": _a(_o({
         "id": S, "topic": S, "title": S, "hook": S, "figure": S, "figureLabel": S,
         "category": {"type": "STRING", "enum": list(CATEGORIES)},
-        "rarity": {"type": "STRING", "enum": ["common", "rare", "holo", "legendary"]},
-        "solemn": B,
+        "attention": {"type": "STRING", "enum": ["R", "A", "B", "C", "D"]},
+        "storyline": S,
         "types": _a({"type": "STRING", "enum": TYPES}),
-        "korea": S,
         "country": _o({"code": S, "name": S}),
         "location": _o({"name": S, "lat": N, "lng": N}),
         "bullets": _a(S),
@@ -130,7 +138,7 @@ CARD_SCHEMA = _o({
         "numberClash": S,
         "evolutionStage": I,
         "evolutionSteps": _a(S),
-    }, ["id", "topic", "title", "hook", "figure", "figureLabel", "category", "rarity", "solemn", "types",
+    }, ["id", "topic", "title", "hook", "figure", "figureLabel", "category", "attention", "storyline", "types",
         "country", "location", "bullets", "facts", "perspectives"])),
     "packArt": _a(_o({"category": {"type": "STRING", "enum": list(CATEGORIES)}, "motif": S})),
 })
@@ -139,15 +147,15 @@ SYSTEM = f"""너는 한국 독자를 위한 국제 뉴스 편집장이다. 해�
 
 규칙
 1. 같은 사건을 다룬 여러 매체의 기사는 카드 1장으로 합친다. 매체별 시각은 perspectives에 매체마다 한 줄로 넣는다.
-2. 카드는 18~30장. 지면에서 비중이 큰 기사(1면, 여러 매체가 다룬 기사, 한국 영향이 큰 기사)부터 고른다. 날씨, 스포츠 결과, 부고 단신은 넣지 않는다.
+2. 카드는 18~30장. 지면에서 비중이 큰 기사(1면, 여러 매체가 다룬 기사, 시장과 국제 질서에 영향이 큰 기사)부터 고른다. 날씨, 스포츠 결과, 부고 단신은 넣지 않는다.
 3. 모든 텍스트는 한국어(title 26자 이내, hook 45자 이내, bullets 2~4개, 각 70자 이내). 고유명사와 숫자는 원문 그대로 정확히. 숫자의 기준 기간을 섞지 않는다.
 4. figure: 카드 앞면에 크게 놓을 핵심 숫자 하나(예: "−4.7%", "20%", "700,000+", "48시간"). 원문에 있는 숫자만. 숫자가 없으면 핵심 고유명사 한 단어. figureLabel은 그 숫자가 무엇인지 15자 이내.
 5. category: {", ".join(f"{k}={v}" for k, v in CATEGORIES.items())}. 가장 잘 맞는 하나.
 6. country: 사건이 일어난 나라 ISO 3166-1 alpha-2 코드와 한국어 이름. 국가 간 사건은 중심 국가. location: 사건 장소 이름(한국어)과 위도·경도.
-7. rarity: legendary는 하루 최대 2장(여러 매체 1면 톱이거나 시장·한국에 가장 큰 영향), holo 최대 5장, rare는 의미 있는 주요 기사, 나머지 common.
-8. solemn: 기사의 중심이 사람의 죽음·대량 인명 피해·재난 희생 그 자체일 때만 true(예: 사망자 집계, 참사). 공격·타격·제재처럼 경제·안보 영향이 중심이면 부상자가 언급돼도 false.
-9. korea: 한국 경제·안보와 실제 연결이 있을 때만 한두 문장. 없으면 빈 문자열.
-10. facts: 숫자와 고유명사의 근거. src는 '매체 p.쪽' 형식(예: "FT p.1", "NYT B2"). quote는 원문 영어 짧은 인용(있을 때만).
+7. attention(관심요구도): R 극도로 중요(하루 최대 2장, 여러 매체 1면 톱이거나 세계 시장·안보를 흔드는 사건), A 매우 중요(최대 5장), B 중요, C 관심요망, D 평범(가벼운 화제). 특정 국가에 미치는 영향은 판단 근거로 쓰지 않는다.
+8. storyline: 같은 사건이 이어지는 흐름을 묶는 영문 소문자-하이픈 키(예: "russia-ukraine-war", "us-tariffs-2026"). 어제 카드 목록에 같은 흐름이 있으면 그 키를 그대로 쓴다. 단발성 기사는 빈 문자열.
+9. 특정 국가(한국 포함)에 미치는 영향이나 시사점은 쓰지 않는다. 사실과 매체별 시각만 쓴다.
+10. facts: 숫자와 고유명사의 근거. src는 매체 약칭만(예: "FT", "NYT"). 면 번호는 쓰지 않는다. quote는 원문 영어 짧은 인용(있을 때만). perspectives.label에도 면 번호를 쓰지 않는다.
 11. stance: critical(비판), alarm(경고·우려), neutral(중립 전달), supportive(옹호).
 12. numberClash: 매체 간 같은 수치가 다르게 보도된 경우만 설명. 없으면 빈 문자열.
 13. evolutionStage/Steps: 어제 카드 목록에 이어지는 이야기면 단계(2 또는 3)와 단계별 한 줄 요약(과거→오늘). 아니면 0과 빈 배열.
@@ -209,25 +217,34 @@ def slug(s: str) -> str:
 
 def normalise(raw: dict, edition: date) -> list[dict]:
     seen, cards = set(), []
-    legend = 0
+    legend = gold = 0
     for c in raw.get("cards", []):
         cid = slug(c.get("id") or c.get("title", ""))
         while cid in seen:
             cid += "-2"
         seen.add(cid)
-        if c.get("rarity") == "legendary":
+        att = c.get("attention") if c.get("attention") in ("R", "A", "B", "C", "D") else "C"
+        if att == "R":
             legend += 1
             if legend > 2:
-                c["rarity"] = "holo"
+                att = "A"
+        if att == "A":
+            gold += 1
+            if gold > 5:
+                att = "B"
+        c["attention"] = att
         card = {
             "id": cid, "topic": c["topic"], "title": c["title"], "hook": c["hook"],
             "figure": c["figure"], "figureLabel": c["figureLabel"], "category": c["category"],
-            "rarity": c["rarity"], "types": [t for t in c.get("types", []) if t in TYPES] or ["politics"],
+            "attention": att, "rarity": RARITY_OF[att], "types": [t for t in c.get("types", []) if t in TYPES] or ["politics"],
             "country": {"code": c["country"]["code"].upper()[:2], "name": c["country"]["name"]},
             "location": c["location"], "bullets": c["bullets"], "facts": c["facts"], "perspectives": c["perspectives"],
         }
-        if c.get("solemn"): card["solemn"] = True
-        if c.get("korea"): card["korea"] = c["korea"]
+        if c.get("storyline"): card["storyline"] = c["storyline"]
+        for fct in card["facts"]:
+            fct["src"] = strip_pages(fct.get("src", ""))
+        for p in card["perspectives"]:
+            p["label"] = strip_pages(p.get("label", ""))
         if c.get("numberClash"): card["numberClash"] = c["numberClash"]
         if c.get("evolutionStage", 0) >= 2 and c.get("evolutionSteps"):
             card["evolution"] = {"stage": min(3, c["evolutionStage"]), "steps": c["evolutionSteps"]}

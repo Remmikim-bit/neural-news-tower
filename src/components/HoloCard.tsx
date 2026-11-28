@@ -5,6 +5,7 @@ import type { NewsCard } from '../types'
 import { CATEGORY_LABEL, TIER_LABEL, categoryOf, outletsOf, tierOf } from '../lib/tier'
 import { flagUrl, gyroX, gyroY, isTouchDevice } from '../lib/device'
 import { ReadingBody } from './ReadingBody'
+import { MarketBoard } from './MarketBoard'
 
 interface Props {
   card: NewsCard
@@ -12,6 +13,7 @@ interface Props {
   date: string
   flipped: boolean
   live?: boolean            // the top card: breathes and tracks the pointer
+  still?: boolean           // a finger is dragging the card: tilt pauses so the two never fight
   onFlip: () => void
   onKeep: () => void
   onPass: () => void
@@ -19,7 +21,7 @@ interface Props {
 }
 
 const TILT = { x: 10, y: 12 }
-const TILT_TOUCH = { x: 6, y: 7 } // a phone moves in the hand; smaller angles read as the same tilt
+const TILT_TOUCH = { x: 6, y: 6 } // a phone moves in the hand; smaller angles read as the same tilt
 const SPRING = { stiffness: 260, damping: 22 }
 
 /** A tap is short and still; a scroll or a drag is not a flip. */
@@ -36,9 +38,10 @@ function useTap(onTap: () => void) {
   }
 }
 
-export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onKeep, onPass, onShare }: Props) {
+export function HoloCard({ card, serial, date, flipped, live = true, still = false, onFlip, onKeep, onPass, onShare }: Props) {
   const tier = tierOf(card)
-  const paper = tier === 'COMMON'
+  const market = card.kind === 'market'
+  const foil = !market && (tier === 'R' || tier === 'A')   // R and A shine across the face; B and C only at the edge
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const touch = isTouchDevice()
@@ -86,13 +89,13 @@ export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onK
   const backTap = useTap(onFlip)
   const outlets = outletsOf(card)
   const [, m, d] = date.split('-')
-  const flat = flipped || !live
+  const flat = flipped || !live || still
   const tiltScale = reduce ? 0.4 : 1 // reduced motion: same feel, smaller angles
   const rxs = useTransform(rx, v => v * tiltScale)
   const rys = useTransform(ry, v => v * tiltScale)
 
   return (
-    <motion.div ref={ref} className="holo" data-tier={tier} data-paper={paper || undefined} data-solemn={card.solemn || undefined} data-flipped={face === 'back' || undefined}
+    <motion.div ref={ref} className="holo" data-tier={market ? undefined : tier} data-kind={market ? 'market' : undefined} data-flipped={face === 'back' || undefined}
       onPointerMove={move} onPointerLeave={reset}
       animate={live && !flipped ? { y: reduce ? [0, -2, 0] : [0, -4, 0] } : { y: 0 }}
       transition={live && !flipped ? { duration: 3.6, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.3 }}>
@@ -101,18 +104,18 @@ export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onK
           {/* ---------------- front ---------------- */}
           {face === 'front' && <div className="holo__face holo__front" {...frontTap} role="button" tabIndex={flipped || !live ? -1 : 0}
             aria-label={`${card.title}. 탭하여 전문 읽기`} onKeyDown={e => { if (e.key === 'Enter') onFlip() }}>
-            {!paper && (
+            <span className="front__pattern" aria-hidden="true" />
+            {foil && (
               <div className="front__foil" aria-hidden="true">
-                <span className="foil__etch" />
                 <motion.span className="foil__sheen" style={{ backgroundPosition: sheenPos }} />
                 <motion.span className="foil__light" style={{ backgroundImage: light }} />
               </div>
             )}
-            {paper && <motion.span className="front__gloss" aria-hidden="true" style={{ backgroundImage: light }} />}
+            <span className="front__edge" aria-hidden="true" />
 
-            <div className="front__content">
+            {market ? <div className="front__content front__content--market"><MarketBoard card={card} date={date} /></div> : <div className="front__content">
               <div className="front__meta-top">
-                <span className="tier">{card.solemn ? '추모' : TIER_LABEL[tier]}</span>
+                <span className="tier"><b>{tier}</b>{TIER_LABEL[tier]}</span>
                 {card.country && (
                   <span className="front__country">
                     <img src={flagUrl(card.country.code)} alt="" width={16} height={12} loading="lazy" />
@@ -134,11 +137,11 @@ export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onK
               </div>
 
               <div className="front__foot">
-                <span>{outlets.join(', ')}</span>
+                <span>{outlets.join(' · ')}</span>
                 <span className="mono">{Number(m)}.{Number(d)}</span>
                 <span className="front__read">탭하여 전문 읽기 <ArrowRight size={13} strokeWidth={2.4} aria-hidden="true" /></span>
               </div>
-            </div>
+            </div>}
           </div>}
 
           {/* ---------------- back: reading mode ---------------- */}
@@ -146,11 +149,11 @@ export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onK
             onPointerDownCapture={e => { backTap.onPointerDown(e); if (flipped) e.stopPropagation() }}>
             <header className="back__meta">
               {card.country && <img src={flagUrl(card.country.code)} alt="" width={16} height={12} loading="lazy" />}
-              <span className="back__where">{card.country?.name ?? card.location.name}, {CATEGORY_LABEL[categoryOf(card)]}</span>
+              <span className="back__where">{market ? card.title : <>{card.country?.name ?? card.location.name}, {CATEGORY_LABEL[categoryOf(card)]}</>}</span>
               <button type="button" className="back__flip" onClick={onFlip} tabIndex={flipped ? 0 : -1}>앞면</button>
             </header>
             <div className="back__scroll" tabIndex={flipped ? 0 : -1}>
-              {flipped && <ReadingBody card={card} date={date} />}
+              {flipped && (market ? <MarketBoard card={card} date={date} variant="sheet" /> : <ReadingBody card={card} date={date} />)}
               <p className="back__hint">아무 곳이나 탭하면 앞면으로</p>
             </div>
             <footer className="back__actions" data-no-flip>

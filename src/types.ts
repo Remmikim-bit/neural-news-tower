@@ -1,5 +1,9 @@
 export type Rarity = 'common' | 'rare' | 'holo' | 'legendary'
 
+/** 관심요구도: R 극도로 중요, A 매우 중요, B 중요, C 관심요망, D 평범 */
+export type Attention = 'R' | 'A' | 'B' | 'C' | 'D'
+export type MarketKey = 'us' | 'kr' | 'asia' | 'fx'
+
 export type TypeKey =
   | 'ai' | 'semis' | 'tariff' | 'nk' | 'rates' | 'commodity'
   | 'security' | 'politics' | 'markets' | 'space' | 'law'
@@ -33,7 +37,10 @@ export interface NewsCard {
   rarity: Rarity
   types: TypeKey[]
   solemn?: boolean        // tragedy/war: matte style, no sparkle
-  korea?: string          // why it matters to Korea
+  attention?: Attention   // set by the deck builder; derived from rarity for older decks
+  storyline?: string      // stable slug shared by cards about the same unfolding story
+  kind?: 'news' | 'market'
+  market?: MarketKey      // market cards: which board
   category?: Category
   country?: { code: string; name: string }   // ISO 3166-1 alpha-2
   location: { name: string; lat: number; lng: number }

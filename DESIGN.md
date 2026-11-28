@@ -6,94 +6,110 @@ no purple-to-blue gradient, every animation has a reduced-motion path.
 
 ## 1. What it is
 
-해외 종이신문 하루치를 **분야별 카드 덱**으로 받는다. 덱을 열고, 한 장씩 넘기며 킵하거나 버리고,
-뒤집어서 정독하고, 친구에게 보낸다.
+해외 종이신문 하루치를 **하루 한 팩**으로 받는다. 팩을 열고, 한 장씩 넘기며 킵하거나 패스하고,
+뒤집어서 정독하고, 친구에게 보낸다. 읽은 카드는 보관함에서 사건 흐름별 **이슈 타임라인 팩**으로 다시 묶인다.
 
-**Signature:** the deck shelf. Each category is a physical stack whose thickness is its card count,
-wearing that day's generated artwork, with the date and the count set large. Opening one fans the cards out.
+**Signature:** the day's pack, a black metal prism whose light follows the pointer (desktop) or the scroll (phones),
+brighter the more R and A cards it holds, with the card count set large.
 
 ## 2. Principles
 
-1. **Darkness creates focus.** One lit object per screen: the shelf's next deck, or the card in hand.
-2. **Foil signals news value.** Three tiers, and the brightest foil only on the day's two biggest stories.
+1. **Darkness creates focus.** One lit object per screen: the day's pack, or the card in hand.
+2. **관심요구도 signals news value.** Five tiers on one black card stock; only R and A shine across the face.
 3. **Front for the hit, back for reading.** The front tilts and shines; the back is flat, matte and quiet.
-4. **The headline is never under foil.** Foil layers are masked off the lower 45% of the card.
+4. **The headline is never under foil.** Foil is masked off the headline band (38%–82% of the card height).
 5. **One gesture language.** Tap flips, both ways. Left keeps, right passes. Nothing else is a gesture.
+6. **One face at a time.** The flip squashes the card to its edge and swaps faces; there are never two 3D faces to bleed through.
 
 ## 3. Colour
 
 | Token | Value | Use |
 |---|---|---|
 | `--bg-void` | `#06070A` | canvas |
-| `--bg-spotlight` | radial `#151926 → #06070A` | the light behind the lit object |
-| `--card-front` | `#0E1017` | card front (foil reads best here) |
-| `--card-back` | `#12151E` | card back, sheets |
-| `--ink-headline` | `oklch(98.2% 0.005 255)` (≈ `#F8FAFC`) | headlines |
+| `--black-1` / `--black-2` | `#0B0D12` / `#10131A` | every card, mini card and the pack |
+| `--ink-headline` | `oklch(98.2% 0.005 255)` | headlines |
 | `--ink-body` | `#CBD5E1` | reading text |
-| `--ink-meta` | `oklch(56% 0.035 258)` (≈ `#64748B`) | outlet, date, serial |
-| `--signal-keep` | `#00F5A0` | keep, the vault, focus |
-| `--signal-drop` | `#FF3B5C` | pass |
-| `--sir-gold` | `#F5D06B` | SIR tier only |
+| `--ink-meta` | `oklch(56% 0.035 258)` | outlet, date, serial |
+| `--signal-keep` / `--signal-drop` | `#00F5A0` / `#FF3B5C` | keep / pass |
+| `--up` / `--down` | `#FF5A66` / `#4D8DFF` | market boards: up red, down blue (Korean convention) |
+| `--ti-1…5` | cyan, mint, cream, rose, silver | R iridescent titanium |
+| `--gold-1…3` | `#F5D061`, `#B8860B`, `#FFF1C2` | A |
+| `--emerald-1/2` | `#34D399`, `#10B981` | B edge |
+| `--bronze-1/2` | `#CD7F32`, `#8B5A2B` | C edge |
+| `--edge-d` | `#2D3343` | D edge |
 
-Foil inks: rose, gold, mint, cyan — never violet next to blue. All values live in `src/tokens.css`.
+All values live in `src/tokens.css`.
 
 ## 4. Type
 
-- **Pretendard Variable** for everything people read. Headline 800, −0.03em, 1.28; body 400, 16px, 1.75.
-- **JetBrains Mono** only for numbers that are the material: card serials and figures in the HUD. Untracked, never uppercase labels.
+- **Pretendard Variable** for everything people read. Headline 800, −0.03em; body 400, 16px, 1.75.
+- **JetBrains Mono** for numbers that are the material: serials, figures, market prices (tabular).
 - Labels and meta: Pretendard 13px, sentence case, `--ink-meta`.
 
-## 5. Card
+## 5. Card: 관심요구도 (attention)
 
-| Tier | From data | Front |
-|---|---|---|
-| 일반 | common, rare | **paper**: warm off-white `#F4F1EA`, ink `#111318`, a soft gloss that follows the light |
-| 홀로 포일 | holo | **dark chrome**: silver rim, fine etching, a white specular band drifting diagonally |
-| SIR | legendary (≤2 a day) | dark chrome with a gold edge, stronger specular, gold figure |
-| 추모 | solemn: only when people's deaths are the story (not strikes or sanctions) | paper in greyscale |
+| Tier | Meaning | Pattern | Holo |
+|---|---|---|---|
+| R | 극도로 중요 (≤2 a day) | brushed titanium | iridescent titanium across the face, rotating prism edge 2px |
+| A | 매우 중요 (≤5) | diagonal guilloche | champagne gold across the face, gold edge 2px |
+| B | 중요 | micro grid | none on the face, emerald edge 1.5px |
+| C | 관심요망 | dot matrix | none on the face, faint bronze edge 1px |
+| D | 평범 | matte carbon | none, 1px matte grey edge |
 
-Front, top to bottom: one meta line (tier · flag + country · serial) → category, headline (≤4 lines), sub-headline → a bordered impact box (figure + what it is) → source · date · 탭하여 전문 읽기.
-No rainbow inks: chrome cards use silver and white specular light only. Foil never covers the headline (masked off the lower half).
-Back (reading mode): meta + 앞면 · why it matters · body (paragraphs float in, 45ms apart) · outlet views · evolution · facts · sticky 킵 / 보내기 / 패스.
+The builder sets `attention`; older decks map rarity onto it (legendary R, holo A, the rest by score).
+Front, top to bottom: tier badge + label · flag + country · serial → category, headline, sub-headline → impact box → outlets (`NYT · FT`) · date · 탭하여 전문 읽기.
+Back: meta + 앞면 · body · outlet views · evolution · facts (outlet only, no page numbers) · 킵 / 보내기 / 패스. No country-impact section.
 
-**Tilt.** ±10° / ±12°, perspective 1200px, spring 260/22, driven by motion values (no React renders). Mouse on desktop; gyroscope on phones (a finger on the glass is for swiping, so it never drives the light). The top card breathes (y 0 → −4 → 0, 3.6s). Back face: flat.
+**Market boards.** Every pack opens with four: 미국 증시 (나스닥, S&P 500, 다우), 한국 증시 (코스피, 코스닥),
+아시아 증시 (닛케이 225, 항셍, 상하이 종합), 달러와 환율 (달러인덱스, USD/CNY, USD/EUR, USD/KRW).
+Each row: price, change vs the previous close and vs five sessions back, value and %. While the pack is the newest edition
+the numbers refresh every 3s (`/api/quotes`, a Vercel function over Yahoo Finance) and flash up/down; once a newer edition exists
+they freeze at that date's close (`종가 마감`). A kept board behaves the same in the vault. No number is ever invented: on a failed
+fetch the last real values stay with `연결 지연`.
+
+**Tilt.** Desktop ±10° / ±12° from the mouse; phones ±6° from the gyroscope, calibrated to the starting angle and low-pass filtered (0.12).
+Tilt pauses while a finger drags the card. Single flat layer: no `preserve-3d`, no `translateZ`.
 
 ## 6. Gestures and controls
 
 | | Input | Feedback | Result |
 |---|---|---|---|
-| Keep | drag left, the dock's 킵, `←`, `A` | mint edge from −30px, KEEP stamp | flies to x −440, rotate −16°, scale 0.8; the count rolls up with a mint ring |
-| Pass | drag right, the dock's 패스, `→`, `D` | greys out from +30px, PASS stamp | flies to x 440, rotate 16°, greyscale |
-| Flip | tap either face, `Space` | — | 300ms turn, ease-in-out |
-| Read / send | the dock's 📖 / ✈ buttons (lucide BookOpen / Send) | — | detail sheet / share sheet |
+| Keep | drag left, the dock's 킵, `←`, `A` | mint edge from −30px, KEEP stamp | flies to x −460, rotate −18°, 300ms |
+| Pass | drag right, the dock's 패스, `→`, `D` | dims from +30px (overlay, no filter), PASS stamp | flies to x 460, rotate 18°, 300ms |
+| Flip | tap either face, `Space` | — | squash 110ms, swap, open 170ms |
 
-Buttons fly the card exactly like a drag. The card below springs from scale 0.93, y 14 to 1, 0. Keyboard swaps without motion.
-**Floating glass dock:** one capsule (pill radius, 8px padding, `--glass` with 20px blur, 1px edge, inset top highlight): 킵 + count · 📖 · ✈ · 패스 ✕. Press: scale 0.92 spring.
+Swipe commits, both sides alike: |dx| ≥ min(34% of card width, 115px), or |dx| ≥ 55px with |vx| ≥ 780px/s, and only when the move is
+clearly sideways (|dx| > 1.25|dy|). Anything less springs back. The card follows the finger 1:1 and pivots ±18° over 200px.
+The card below is drawn in full under an opaque cover that lifts when it reaches the top.
 
 ## 7. Screens
 
-- **오늘** — masthead (weekday, date, papers, cards) · the next deck large · the rest of the shelf · friends' picks strip.
-- **Deck session** (full screen, tabs hidden) — opening fan → one card at a time → deck summary with the next deck.
-- **지도** — globe of where today's cards happened; list by country.
-- **보관함** — kept cards by category, and everything read.
-- **친구** — four friends, five cards they acted on as a horizontal slider, each with who kept and who read it; cards I sent.
+- **오늘, phone** — top bar (wordmark, streak) · compact hero: pack left, date + status + CTA right · full-width rails by 관심요구도
+  (`R · A 핵심 집중`, `B · C 주요 흐름`, `D 일반 브리핑`) that flow on their own and stop under a finger · bento (sectors, 관심요구도, countries, streak, friends) · past packs.
+- **오늘, desktop (≥1024px)** — tab bar at the top centre · the pack stage sticky on the left (380px) · rails and a 3-column dashboard on the right.
+- **Refill.** Unread = the day's cards − seen. When cards arrive after the pack was opened, the headline becomes `오늘의 팩에 카드 N장이 추가되었습니다`,
+  the pack wears `+N 추가됨`, and the CTA opens only those N; `처음부터 다시 넘기기` is the secondary action. The deck is re-fetched every 5 min and on focus.
+- **Deck session** (full screen, home hidden underneath) — opening → one card at a time → summary.
+- **보관함** — 이슈 타임라인 팩 (read or kept cards grouped by storyline, or by sector + shared key words, oldest first) · kept / read by sector, market boards on their own shelf.
+- **친구** — compact circle (14px gaps) · cards friends reacted to, ranked by kept×2 + read with `#1…` badges · who reacted behind a `지은 외 N명` toggle · cards I sent.
 
 ## 8. Motion
 
 | What | Curve | Time |
 |---|---|---|
 | UI enter | `--ease-out` | 200–300ms |
-| Flip, morphs on screen | `--ease-in-out` | 300ms |
-| Sheets | `--ease-drawer` | 260–440ms |
-| Released by a finger | spring (keeps the release velocity) | — |
-| Deck opening | cover zooms in 380ms, splits 420ms (SIR: silver + gold shockwave rings), then the stack deals in: y 160, scale 0.86, rotate −6° → rest, spring 340/26, 50ms apart; tap skips | ~1s |
-| Sheets | spring 380/34, dim with 8px blur | — |
+| Sheets | spring 380/34 | — |
+| Deck opening | cover zooms 380ms, splits 420ms (R inside: shockwave rings), stack deals in, spring 340/26 | ~1s |
+| Rails | 26px/s linear, paused on hover / touch / focus, resume 2.5s after | loop |
+| Pack prism | conic light angle and specular follow pointer or scroll | per frame |
+| Card edges | R/A/B/C prism edge rotates 6–11s | loop |
+| Market numbers | up/down wash fades out | 900ms |
 | Tabs | sliding pill (`layoutId`), screens fade-rise | spring |
 
-Keyboard actions do not animate. Decorative loops only on the card in hand and the CTA sheen. Hover shifts only on fine pointers. Reduced motion never switches motion off: tilt angles drop to 40%, loops slow down.
+Keyboard actions do not animate. Hover shifts only on fine pointers. Reduced motion never switches motion off: tilt drops to 40%, loops slow down.
 
 ## 9. Data
 
-`public/decks/<date>.json` (built by `News-Bot/deck/deck_builder.py` on the mini PC):
-cards carry `category`, `country {code,name}`, `location`, `rarity`, `figure`, `facts[src]`, `perspectives`;
-`packs[]` carry the category label, count and generated `art`.
+`public/decks/<date>.json` (built by `News-Bot/deck/deck_builder.py` on the mini PC): cards carry `category`, `attention` (R–D),
+`storyline`, `country {code,name}`, `location`, `figure`, `facts[src]` (outlet only), `perspectives`. Same-day rebuilds keep card ids,
+so a refill only adds. Market boards are not in the JSON; the app adds them to every pack (`src/lib/market.ts`).

@@ -67,6 +67,17 @@
   /* sectors: muted inks, one per category */
   --sec-economy: #5FD3A6; --sec-politics: #E8A25C; --sec-world: #6FB6E8; --sec-security: #E06A6A; --sec-tech: #B9C2D6; --sec-society: #D9C27A;
 
+  /* 관심요구도: every card is the same black stock; tiers differ in pattern and edge */
+  --black-1: #0B0D12; --black-2: #10131A;
+  --ti-1: #9FF3FF; --ti-2: #B8FFD9; --ti-3: #FFE9A3; --ti-4: #FFB8D9; --ti-5: #E6ECF5;
+  --ti-metal: rgba(210, 220, 235, 0.05); --ti-glow: rgba(159, 243, 255, 0.22);
+  --gold-1: #F5D061; --gold-2: #B8860B; --gold-3: #FFF1C2; --gold-line: rgba(245, 208, 97, 0.07); --gold-glow: rgba(245, 208, 97, 0.2);
+  --emerald-1: #34D399; --emerald-2: #10B981; --grid-b: rgba(52, 211, 153, 0.05);
+  --bronze-1: #CD7F32; --bronze-2: #8B5A2B; --dot-c: rgba(205, 127, 50, 0.13);
+  --edge-d: #2D3343; --carbon-a: rgba(255, 255, 255, 0.022);
+  /* markets: up red, down blue, as Korean boards show them */
+  --up: #FF5A66; --down: #4D8DFF; --up-wash: rgba(255, 90, 102, 0.24); --down-wash: rgba(77, 141, 255, 0.24);
+
   /* floating glass dock */
   --glass: rgba(18, 21, 30, 0.78);
   --glass-edge: rgba(255, 255, 255, 0.1);

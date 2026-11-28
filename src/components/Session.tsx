@@ -5,7 +5,7 @@ import {
 } from 'framer-motion'
 import { BookOpen, Bookmark, ChevronLeft, Send, X } from 'lucide-react'
 import type { NewsCard } from '../types'
-import { packsOf, tierOf, type Pack } from '../lib/tier'
+import { tierOf, type Pack } from '../lib/tier'
 import { useStore } from '../store'
 import { HoloCard } from './HoloCard'
 import { MiniCard } from './MiniCard'
@@ -16,11 +16,11 @@ const DEAL = { type: 'spring' as const, stiffness: 340, damping: 26 }
 const PRESS = { type: 'spring' as const, stiffness: 500, damping: 24 }
 
 /** Full-screen deck session: open, deal, decide card by card, then the deck's summary. */
-export function Session({ pack, onClose, onNext }: { pack: Pack; onClose: () => void; onNext: (p: Pack) => void }) {
-  const { deck, seen } = useStore()
-  const startAt = Math.max(0, pack.cards.findIndex(c => !seen[c.id]))
-  const [phase, setPhase] = useState<'opening' | 'play' | 'done'>(startAt > 0 ? 'play' : 'opening')
-  const [i, setI] = useState(startAt)
+export function Session({ pack, resume, onClose, onNext }: { pack: Pack; resume?: boolean; onClose: () => void; onNext: (p: Pack) => void }) {
+  const { deck } = useStore()
+  // the queue is the pack as given: the whole day, the cards left, or only the ones just added
+  const [phase, setPhase] = useState<'opening' | 'play' | 'done'>(resume ? 'play' : 'opening')
+  const [i, setI] = useState(0)
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && document.querySelectorAll('[role="dialog"]').length === 1) onClose() }
@@ -30,7 +30,7 @@ export function Session({ pack, onClose, onNext }: { pack: Pack; onClose: () => 
   }, [onClose])
 
   if (!deck) return null
-  const nextPack = packsOf(deck).find(p => p.id !== pack.id && p.cards.some(c => !seen[c.id]))
+  const nextPack: Pack | undefined = undefined
 
   return (
     <motion.div className="session" role="dialog" aria-modal="true" aria-label={`${pack.label} 덱`}
@@ -48,7 +48,7 @@ export function Session({ pack, onClose, onNext }: { pack: Pack; onClose: () => 
 
       <AnimatePresence mode="wait">
         {phase === 'opening' && <Opening key="o" pack={pack} onDone={() => setPhase('play')} />}
-        {phase === 'play' && <Play key="p" pack={pack} date={deck.date} i={i} setI={setI} onDone={() => setPhase('done')} />}
+        {phase === 'play' && <Play key="p" pack={pack} date={pack.date} i={i} setI={setI} onDone={() => setPhase('done')} />}
         {phase === 'done' && <DeckDone key="d" pack={pack} next={nextPack} onNext={onNext} onClose={onClose} />}
       </AnimatePresence>
     </motion.div>
@@ -62,7 +62,7 @@ function Opening({ pack, onDone }: { pack: Pack; onDone: () => void }) {
   const finish = () => { if (!done.current) { done.current = true; onDone() } }
   useEffect(() => {
     const a = window.setTimeout(() => setSplit(true), 380)
-    const b = window.setTimeout(finish, 380 + 420 + (pack.godPack ? 160 : 0))
+    const b = window.setTimeout(finish, 380 + 420 + (pack.counts.R ? 160 : 0))
     return () => { clearTimeout(a); clearTimeout(b) }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -77,7 +77,7 @@ function Opening({ pack, onDone }: { pack: Pack; onDone: () => void }) {
   return (
     <motion.div className="opening" onClick={finish} role="presentation" exit={{ opacity: 0, transition: { duration: 0.15 } }}>
       <motion.div className="opening__deck" initial={{ scale: 0.82, opacity: 0 }} animate={{ scale: split ? 1.12 : 1.04, opacity: 1 }} transition={DEAL}>
-        {pack.godPack && split && (
+        {pack.counts.R > 0 && split && (
           <>
             <motion.span className="shockwave" aria-hidden="true" initial={{ scale: 0.3, opacity: 0.95 }} animate={{ scale: 2.6, opacity: 0 }} transition={{ duration: 0.8, ease: EASE_OUT }} />
             <motion.span className="shockwave shockwave--2" aria-hidden="true" initial={{ scale: 0.3, opacity: 0.8 }} animate={{ scale: 2.1, opacity: 0 }} transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.1 }} />
@@ -86,7 +86,7 @@ function Opening({ pack, onDone }: { pack: Pack; onDone: () => void }) {
         {half('l')}
         {half('r')}
       </motion.div>
-      <p className="opening__label">{pack.label} <span className="mono">{pack.cards.length}</span>장{pack.godPack ? `, SIR ${pack.sir}장` : ''}</p>
+      <p className="opening__label">{pack.label} <span className="mono">{pack.cards.length}</span>장{pack.counts.R ? `, R ${pack.counts.R}장` : ''}</p>
     </motion.div>
   )
 }
@@ -100,8 +100,8 @@ interface Exit { kind: Kind; via: Via }
 const exitFor = (e: Exit) =>
   e.via === 'key' ? { opacity: 0, transition: { duration: 0 } }
     : e.kind === 'keep'
-      ? { x: -440, y: 40, rotate: -16, scale: 0.8, opacity: 0, transition: { type: 'spring' as const, stiffness: 220, damping: 26, opacity: { duration: 0.35 } } }
-      : { x: 440, y: 50, rotate: 16, opacity: 0, filter: 'grayscale(1)', transition: { type: 'spring' as const, stiffness: 220, damping: 26, opacity: { duration: 0.35 } } }
+      ? { x: -460, y: 30, rotate: -18, opacity: 0, transition: { duration: 0.3, ease: [0.2, 0, 0.6, 1] as const, opacity: { duration: 0.3, delay: 0.06 } } }
+      : { x: 460, y: 30, rotate: 18, opacity: 0, transition: { duration: 0.3, ease: [0.2, 0, 0.6, 1] as const, opacity: { duration: 0.3, delay: 0.06 } } }
 
 const cardVariants: Variants = {
   dealt: (c: { depth: number; first: boolean }) => ({ opacity: 0, y: c.first ? 160 : 28, scale: c.first ? 0.86 : 0.79, rotate: c.first ? -6 : 0 }),
@@ -159,7 +159,7 @@ function Play({ pack, date, i, setI, onDone }: { pack: Pack; date: string; i: nu
         <AnimatePresence mode="popLayout" custom={exit}>
           {visible.map((c, depth) => (
             <StackCard key={c.id} card={c} depth={depth} first={first.current}
-              serial={`${String(i + depth + 1).padStart(2, '0')}/${String(pack.cards.length).padStart(2, '0')}`} date={date}
+              serial={`${String(i + depth + 1).padStart(2, '0')}/${String(pack.cards.length).padStart(2, '0')}`} date={pack.dates?.[c.id] ?? date}
               flipped={depth === 0 && flipped} leaving={depth === 0 ? leaving : null}
               onFlip={() => setFlipped(f => !f)} onDecide={k => decide(k, 'pointer')} onShare={() => share(c)} />
           )).reverse()}
@@ -178,28 +178,36 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
   onFlip: () => void; onDecide: (k: Kind) => void; onShare: () => void
 }) {
   const top = depth === 0
+  const ref = useRef<HTMLDivElement>(null)
+  const [dragging, setDragging] = useState(false)
   const x = useMotionValue(0)
-  const rotate = useTransform(x, [-260, 0, 260], [-14, 0, 14])
-  const keepDrag = useTransform(x, [-30, -130], [0, 1])
-  const passDrag = useTransform(x, [30, 130], [0, 1])
-  const gray = useTransform(x, [30, 200], [0, 1])
-  // no filter at rest: a filter flattens the card's 3D context and lets its back face show through on Safari
-  const filter = useTransform(gray, g => (g > 0.001 ? `grayscale(${g})` : 'none'))
+  const rotate = useTransform(x, [-200, 0, 200], [-18, 0, 18])   // the first prototype's feel: the card pivots with the finger
+  const keepDrag = useTransform(x, [-30, -120], [0, 1])
+  const passDrag = useTransform(x, [30, 120], [0, 1])
+  const dim = useTransform(x, [30, 200], [0, 0.45])               // a pass dims the card with an overlay, never a filter
   const edge = useTransform(keepDrag, v => `0 0 0 2px color-mix(in srgb, var(--signal-keep) ${Math.round(v * 100)}%, transparent), 0 0 48px 6px color-mix(in srgb, var(--keep-glow) ${Math.round(v * 100)}%, transparent)`)
 
+  // symmetric: a third of the card (at most 115px), or a real flick. Anything less springs back.
   const end = (_: unknown, info: PanInfo) => {
+    setDragging(false)
     const { offset, velocity } = info
-    const flick = Math.abs(offset.x) > 24 && Math.abs(velocity.x) > 110
-    if (offset.x < -110 || (flick && velocity.x < 0)) onDecide('keep')
-    else if (offset.x > 110 || (flick && velocity.x > 0)) onDecide('pass')
+    const w = ref.current?.offsetWidth ?? 340
+    const far = Math.abs(offset.x) >= Math.min(w * 0.34, 115)
+    const flick = Math.abs(offset.x) >= 55 && Math.abs(velocity.x) >= 780
+    const sideways = Math.abs(offset.x) > Math.abs(offset.y) * 1.25
+    if (!sideways || !(far || flick)) return
+    onDecide(offset.x < 0 ? 'keep' : 'pass')
   }
 
   return (
-    <motion.div className="swipe" data-depth={depth} inert={top ? undefined : true}
-      style={top ? { x, rotate, filter, zIndex: 10 } : { zIndex: 10 - depth }}
-      drag={top && !flipped ? 'x' : false} dragSnapToOrigin dragElastic={0.85} onDragEnd={end}
+    <motion.div ref={ref} className="swipe" data-depth={depth} inert={top ? undefined : true}
+      style={top ? { x, rotate, zIndex: 10 } : { zIndex: 10 - depth }}
+      drag={top && !flipped ? 'x' : false} dragDirectionLock dragSnapToOrigin dragElastic={1} dragMomentum={false}
+      dragTransition={{ bounceStiffness: 420, bounceDamping: 28 }}
+      onDragStart={() => setDragging(true)} onDragEnd={end}
       custom={{ depth, first }} variants={cardVariants} initial="dealt" animate="stack" exit="out">
       {top && <motion.div className="swipe__edge" style={{ boxShadow: edge }} aria-hidden="true" />}
+      {top && <motion.div className="swipe__dim" style={{ opacity: dim }} aria-hidden="true" />}
       {top && (
         <>
           <motion.span className="stamp stamp--keep" style={{ opacity: leaving === 'keep' ? 1 : keepDrag }} aria-hidden="true">KEEP</motion.span>
@@ -207,7 +215,7 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
         </>
       )}
       {depth <= 1 && (
-        <HoloCard card={card} serial={serial} date={date} flipped={flipped} live={top}
+        <HoloCard card={card} serial={serial} date={date} flipped={flipped} live={top} still={dragging}
           onFlip={onFlip} onKeep={() => onDecide('keep')} onPass={() => onDecide('pass')} onShare={onShare} />
       )}
       {/* the card underneath stays covered until it is on top, then the cover lifts */}
