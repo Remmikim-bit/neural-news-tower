@@ -10,7 +10,7 @@ type Tab = 'pack' | 'globe' | 'wallet' | 'friends'
 const TABS: { key: Tab; label: string }[] = [
   { key: 'pack', label: '오늘의 팩' },
   { key: 'globe', label: '지도' },
-  { key: 'wallet', label: '지갑' },
+  { key: 'wallet', label: '보관함' },
   { key: 'friends', label: '친구' },
 ]
 
@@ -26,9 +26,9 @@ export default function App() {
         <span className="masthead__name">NEWSDECK</span>
         {deck && (
           <dl className="masthead__meta">
-            <div><dt>판</dt><dd className="num">{Number(m)}월 {Number(d)}일</dd></div>
-            <div><dt>모음</dt><dd className="num">{got}/{deck.cards.length}</dd></div>
-            <div><dt>연속</dt><dd className="num">{streakCount(streakDays)}일</dd></div>
+            <div><dt>Ed.</dt><dd className="num">{m}.{d}</dd></div>
+            <div><dt>Seen</dt><dd className="num">{got}/{deck.cards.length}</dd></div>
+            <div><dt>Streak</dt><dd className="num">{streakCount(streakDays)}</dd></div>
           </dl>
         )}
       </header>

@@ -17,7 +17,7 @@ function tokens() {
     const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data
     return `${r},${g},${b}`
   }
-  return { accent: rgb('--color-accent'), paper: rgb('--color-paper-3'), kraft: rgb('--color-paper') }
+  return { accent: rgb('--sir-gold'), paper: rgb('--ink-body'), kraft: rgb('--ink-meta') }
 }
 
 export default function GlobeView() {
