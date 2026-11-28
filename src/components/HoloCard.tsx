@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react'
-import { motion, useAnimationControls, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion'
+import { motion, useAnimationControls, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import type { NewsCard } from '../types'
 import { CATEGORY_LABEL, TIER_LABEL, categoryOf, outletsOf, tierOf } from '../lib/tier'
@@ -54,10 +54,11 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
   const tilt = touch ? TILT_TOUCH : TILT
   const rx = useSpring(useTransform(py, [0, 1], [tilt.x, -tilt.x]), SPRING)
   const ry = useSpring(useTransform(px, [0, 1], [-tilt.y, tilt.y]), SPRING)
-  const pctX = useTransform(px, [0, 1], [0, 100])
-  const pctY = useTransform(py, [0, 1], [0, 100])
-  const light = useMotionTemplate`radial-gradient(circle at ${pctX}% ${pctY}%, var(--spec-hot) 0%, var(--spec-warm) 16%, transparent 48%)`
-  const sheenPos = useMotionTemplate`${pctX}% ${pctY}%`
+  // the foil moves by transform, never by repainting a gradient: a phone's GPU slides the layers for free
+  const lightX = useTransform(px, v => `${(v - 0.5) * 50}%`)
+  const lightY = useTransform(py, v => `${(v - 0.5) * 50}%`)
+  const sheenX = useTransform(px, v => `${(0.5 - v) * 58.3}%`)
+  const sheenY = useTransform(py, v => `${(0.5 - v) * 58.3}%`)
 
   const reset = () => { if (!touch) { mx.set(0.5); my.set(0.5) } }
   useEffect(() => { if (flipped) reset() }, [flipped]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -91,15 +92,20 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
   const [, m, d] = date.split('-')
   const flat = flipped || !live || still
   const tiltScale = reduce ? 0.4 : 1 // reduced motion: same feel, smaller angles
-  const rxs = useTransform(rx, v => v * tiltScale)
-  const rys = useTransform(ry, v => v * tiltScale)
+  // going flat (a finger grabs the card, or it is let go) eases in and out instead of snapping,
+  // so a swipe never shows a jump in tilt at its start or its end
+  const flatTarget = useMotionValue(flat ? 0 : 1)
+  useEffect(() => { flatTarget.set(flat ? 0 : 1) }, [flat, flatTarget])
+  const k = useSpring(flatTarget, { stiffness: 320, damping: 34 })
+  const rxs = useTransform([rx, k], ([a, b]: number[]) => a * b * tiltScale)
+  const rys = useTransform([ry, k], ([a, b]: number[]) => a * b * tiltScale)
 
   return (
     <motion.div ref={ref} className="holo" data-tier={market ? undefined : tier} data-kind={market ? 'market' : undefined} data-flipped={face === 'back' || undefined}
       onPointerMove={move} onPointerLeave={reset}
       animate={live && !flipped ? { y: reduce ? [0, -2, 0] : [0, -4, 0] } : { y: 0 }}
       transition={live && !flipped ? { duration: 3.6, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.3 }}>
-      <motion.div className="holo__tilt" style={{ rotateX: flat ? 0 : rxs, rotateY: flat ? 0 : rys }}>
+      <motion.div className="holo__tilt" style={{ rotateX: rxs, rotateY: rys }}>
         <motion.div className="holo__body" animate={body} initial={false}>
           {/* ---------------- front ---------------- */}
           {face === 'front' && <div className="holo__face holo__front" {...frontTap} role="button" tabIndex={flipped || !live ? -1 : 0}
@@ -107,8 +113,8 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
             <span className="front__pattern" aria-hidden="true" />
             {foil && (
               <div className="front__foil" aria-hidden="true">
-                <motion.span className="foil__sheen" style={{ backgroundPosition: sheenPos }} />
-                <motion.span className="foil__light" style={{ backgroundImage: light }} />
+                <motion.span className="foil__sheen" style={{ x: sheenX, y: sheenY }} />
+                <motion.span className="foil__light" style={{ x: lightX, y: lightY }} />
               </div>
             )}
             <span className="front__edge" aria-hidden="true" />

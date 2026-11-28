@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform,
+  AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform,
   type PanInfo, type Variants,
 } from 'framer-motion'
 import { BookOpen, Bookmark, ChevronLeft, Send, X } from 'lucide-react'
@@ -92,7 +92,7 @@ function Opening({ pack, onDone }: { pack: Pack; onDone: () => void }) {
 }
 
 /* ------------------------------------------------------------------ play */
-type Via = 'pointer' | 'key'
+type Via = 'swipe' | 'pointer' | 'key'
 type Kind = 'keep' | 'pass'
 interface Exit { kind: Kind; via: Via }
 
@@ -135,8 +135,10 @@ function Play({ pack, date, i, setI, onDone }: { pack: Pack; date: string; i: nu
       setI(i + 1)
       if (i + 1 >= pack.cards.length) window.setTimeout(onDone, via === 'key' ? 60 : 520)
     }
-    if (via === 'key') advance()
-    else { setLeaving(kind); window.setTimeout(advance, 110) } // the stamp lands, then the card flies
+    // a swipe already shows its stamp and is already moving: it flies on from where the finger let go,
+    // with no pause (a pause let the card drift back before it left, so it looked like it moved twice)
+    if (via !== 'pointer') advance()
+    else { setLeaving(kind); window.setTimeout(advance, 110) } // a button press: the stamp lands, then the card flies
   }
 
   useEffect(() => {
@@ -161,7 +163,7 @@ function Play({ pack, date, i, setI, onDone }: { pack: Pack; date: string; i: nu
             <StackCard key={c.id} card={c} depth={depth} first={first.current}
               serial={`${String(i + depth + 1).padStart(2, '0')}/${String(pack.cards.length).padStart(2, '0')}`} date={pack.dates?.[c.id] ?? date}
               flipped={depth === 0 && flipped} leaving={depth === 0 ? leaving : null}
-              onFlip={() => setFlipped(f => !f)} onDecide={k => decide(k, 'pointer')} onShare={() => share(c)} />
+              onFlip={() => setFlipped(f => !f)} onDecide={(k, v) => decide(k, v)} onShare={() => share(c)} />
           )).reverse()}
         </AnimatePresence>
       </div>
@@ -175,7 +177,7 @@ function Play({ pack, date, i, setI, onDone }: { pack: Pack; date: string; i: nu
 
 function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip, onDecide, onShare }: {
   card: NewsCard; depth: number; first: boolean; serial: string; date: string; flipped: boolean; leaving: Kind | null
-  onFlip: () => void; onDecide: (k: Kind) => void; onShare: () => void
+  onFlip: () => void; onDecide: (k: Kind, via: Via) => void; onShare: () => void
 }) {
   const top = depth === 0
   const ref = useRef<HTMLDivElement>(null)
@@ -185,7 +187,7 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
   const keepDrag = useTransform(x, [-30, -120], [0, 1])
   const passDrag = useTransform(x, [30, 120], [0, 1])
   const dim = useTransform(x, [30, 200], [0, 0.45])               // a pass dims the card with an overlay, never a filter
-  const edge = useTransform(keepDrag, v => `0 0 0 2px color-mix(in srgb, var(--signal-keep) ${Math.round(v * 100)}%, transparent), 0 0 48px 6px color-mix(in srgb, var(--keep-glow) ${Math.round(v * 100)}%, transparent)`)
+  // the glow is painted once and only its opacity follows the finger: no box-shadow repaint on every move
 
   // symmetric: a third of the card (at most 115px), or a real flick. Anything less springs back.
   const end = (_: unknown, info: PanInfo) => {
@@ -195,18 +197,20 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
     const far = Math.abs(offset.x) >= Math.min(w * 0.34, 115)
     const flick = Math.abs(offset.x) >= 55 && Math.abs(velocity.x) >= 780
     const sideways = Math.abs(offset.x) > Math.abs(offset.y) * 1.25
-    if (!sideways || !(far || flick)) return
-    onDecide(offset.x < 0 ? 'keep' : 'pass')
+    if (!sideways || !(far || flick)) {
+      animate(x, 0, { type: 'spring', stiffness: 420, damping: 30, velocity: velocity.x })
+      return
+    }
+    onDecide(offset.x < 0 ? 'keep' : 'pass', 'swipe')
   }
 
   return (
     <motion.div ref={ref} className="swipe" data-depth={depth} inert={top ? undefined : true}
       style={top ? { x, rotate, zIndex: 10 } : { zIndex: 10 - depth }}
-      drag={top && !flipped ? 'x' : false} dragDirectionLock dragSnapToOrigin dragElastic={1} dragMomentum={false}
-      dragTransition={{ bounceStiffness: 420, bounceDamping: 28 }}
+      drag={top && !flipped ? 'x' : false} dragDirectionLock dragElastic={1} dragMomentum={false}
       onDragStart={() => setDragging(true)} onDragEnd={end}
       custom={{ depth, first }} variants={cardVariants} initial="dealt" animate="stack" exit="out">
-      {top && <motion.div className="swipe__edge" style={{ boxShadow: edge }} aria-hidden="true" />}
+      {top && <motion.div className="swipe__edge" style={{ opacity: keepDrag }} aria-hidden="true" />}
       {top && <motion.div className="swipe__dim" style={{ opacity: dim }} aria-hidden="true" />}
       {top && (
         <>
@@ -216,7 +220,7 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
       )}
       {depth <= 1 && (
         <HoloCard card={card} serial={serial} date={date} flipped={flipped} live={top} still={dragging}
-          onFlip={onFlip} onKeep={() => onDecide('keep')} onPass={() => onDecide('pass')} onShare={onShare} />
+          onFlip={onFlip} onKeep={() => onDecide('keep', 'pointer')} onPass={() => onDecide('pass', 'pointer')} onShare={onShare} />
       )}
       {/* the card underneath stays covered until it is on top, then the cover lifts */}
       <motion.span className="stack-cover" aria-hidden="true" initial={false}
