@@ -1,6 +1,6 @@
 {
   "date": "2026-11-26",
-  "editionNote": "FT 중동판 · NYT 11/26 지면 요약(v1 추출)으로 만든 프로토타입 덱",
+  "editionNote": "FT 중동판과 NYT 11월 26일 지면 요약(v1 추출)으로 만든 프로토타입 덱",
   "cards": [
     {
       "id": "ai-selloff",
@@ -8,9 +8,17 @@
       "title": "AI 랠리에 금이 갔다",
       "hook": "나스닥100 장중 -4.7%… SK하이닉스 -6.2%, 코스피 -2.1%",
       "rarity": "legendary",
-      "types": ["ai", "markets", "semis"],
+      "types": [
+        "ai",
+        "markets",
+        "semis"
+      ],
       "korea": "SK하이닉스·삼성전자 동반 급락, 코스피 -2.1%. AI 설비투자 회의론이 메모리 업황 기대에 직격.",
-      "location": { "name": "뉴욕", "lat": 40.71, "lng": -74.0 },
+      "location": {
+        "name": "뉴욕",
+        "lat": 40.71,
+        "lng": -74
+      },
       "bullets": [
         "막대한 AI 설비투자가 단기에 수익을 낼 수 있느냐는 의심이 커지며 기술주가 크게 흔들렸다.",
         "나스닥100은 장중 4.7%까지 빠졌다가 낙폭을 줄였고, 월간으로는 2008년 이후 최악 흐름.",
@@ -18,20 +26,53 @@
         "미 10년물 금리는 오히려 내려 4.8%대."
       ],
       "facts": [
-        { "text": "나스닥100 장중 최대 -4.7%", "quote": "Nasdaq 100 plunged as much as 4.7% intraday", "src": "FT p.1" },
-        { "text": "SK하이닉스 -6.2%, 삼성전자 -2.8%, 코스피 -2.1%", "src": "FT p.1" },
-        { "text": "엔비디아 -6.5%, 마이크론 약 -10%", "src": "FT p.1" },
-        { "text": "S&P500 -0.3% 마감(장중 -3.2%), 10월 고점 대비 -8.1%", "src": "NYT B2" }
+        {
+          "text": "나스닥100 장중 최대 -4.7%",
+          "quote": "Nasdaq 100 plunged as much as 4.7% intraday",
+          "src": "FT p.1"
+        },
+        {
+          "text": "SK하이닉스 -6.2%, 삼성전자 -2.8%, 코스피 -2.1%",
+          "src": "FT p.1"
+        },
+        {
+          "text": "엔비디아 -6.5%, 마이크론 약 -10%",
+          "src": "FT p.1"
+        },
+        {
+          "text": "S&P500 -0.3% 마감(장중 -3.2%), 10월 고점 대비 -8.1%",
+          "src": "NYT B2"
+        }
       ],
       "perspectives": [
-        { "outlet": "FT", "label": "FT 1면", "stance": "alarm", "take": "AI 투자 수익성에 대한 '믿음'이 약해진 게 핵심. 관세가 불을 붙였다." },
-        { "outlet": "FT", "label": "FT View(사설)", "stance": "neutral", "take": "펀드매니저의 딜레마 — AI를 빼면 뒤처지고, 담으면 버블 위험." },
-        { "outlet": "NYT", "label": "NYT 비즈니스 B2", "stance": "neutral", "take": "AI·관세·인플레이션 세 가지 걱정이 겹친 하루. 장중 낙폭은 대부분 회복." }
+        {
+          "outlet": "FT",
+          "label": "FT 1면",
+          "stance": "alarm",
+          "take": "AI 투자 수익성에 대한 '믿음'이 약해진 게 핵심. 관세가 불을 붙였다."
+        },
+        {
+          "outlet": "FT",
+          "label": "FT View(사설)",
+          "stance": "neutral",
+          "take": "펀드매니저의 딜레마 — AI를 빼면 뒤처지고, 담으면 버블 위험."
+        },
+        {
+          "outlet": "NYT",
+          "label": "NYT 비즈니스 B2",
+          "stance": "neutral",
+          "take": "AI·관세·인플레이션 세 가지 걱정이 겹친 하루. 장중 낙폭은 대부분 회복."
+        }
       ],
       "evolution": {
         "stage": 2,
-        "steps": ["엔비디아 경영 혼란과 앤트로픽 상장 후 하락으로 AI 종목 변동성 확대", "기술주 전반·아시아 반도체로 매도 확산, 'AI 버블' 논쟁 본격화"]
-      }
+        "steps": [
+          "엔비디아 경영 혼란과 앤트로픽 상장 후 하락으로 AI 종목 변동성 확대",
+          "기술주 전반·아시아 반도체로 매도 확산, 'AI 버블' 논쟁 본격화"
+        ]
+      },
+      "figure": "−4.7%",
+      "figureLabel": "나스닥100 장중 낙폭"
     },
     {
       "id": "tariffs",
@@ -39,9 +80,16 @@
       "title": "트럼프, 한국 포함 14개국에 추가 관세안",
       "hook": "중국·베트남 최대 20%, EU 15%… 한국·일본도 명단에",
       "rarity": "legendary",
-      "types": ["tariff", "politics"],
+      "types": [
+        "tariff",
+        "politics"
+      ],
       "korea": "한국이 대상국 명단에 포함. 확정 전 공청회·의견수렴 절차가 남아 있어 협상 여지 있음.",
-      "location": { "name": "워싱턴 D.C.", "lat": 38.9, "lng": -77.04 },
+      "location": {
+        "name": "워싱턴 D.C.",
+        "lat": 38.9,
+        "lng": -77.04
+      },
       "bullets": [
         "미 행정부가 10여 개 교역국의 특정 품목에 최대 20% 관세를 제안했다.",
         "중국·베트남이 최고 수준, EU는 작년 합의한 10%에서 15%로.",
@@ -49,15 +97,36 @@
         "의회 지도부와 재계에서 반대가 커지고 있다."
       ],
       "facts": [
-        { "text": "최대 20% 관세 제안, 대상 14개국에 한국 포함", "src": "FT p.2" },
-        { "text": "EU 15%(작년 합의 10%에서 인상)", "src": "FT p.2" },
-        { "text": "중국 20%, 합의 위반 시 40%까지 경고", "src": "NYT p.1" }
+        {
+          "text": "최대 20% 관세 제안, 대상 14개국에 한국 포함",
+          "src": "FT p.2"
+        },
+        {
+          "text": "EU 15%(작년 합의 10%에서 인상)",
+          "src": "FT p.2"
+        },
+        {
+          "text": "중국 20%, 합의 위반 시 40%까지 경고",
+          "src": "NYT p.1"
+        }
       ],
       "perspectives": [
-        { "outlet": "FT", "label": "FT 2면", "stance": "neutral", "take": "국가별 세율표 중심의 건조한 보도. 멕시코·노르웨이 제외를 짚음." },
-        { "outlet": "NYT", "label": "NYT 1면", "stance": "critical", "take": "보조금·과잉생산 대응이라는 명분과 함께 의회·재계 반발을 비중 있게 다룸." }
+        {
+          "outlet": "FT",
+          "label": "FT 2면",
+          "stance": "neutral",
+          "take": "국가별 세율표 중심의 건조한 보도. 멕시코·노르웨이 제외를 짚음."
+        },
+        {
+          "outlet": "NYT",
+          "label": "NYT 1면",
+          "stance": "critical",
+          "take": "보조금·과잉생산 대응이라는 명분과 함께 의회·재계 반발을 비중 있게 다룸."
+        }
       ],
-      "numberClash": "중국 세율: FT는 '기존 10%에 더해 최대 20%', NYT는 '기본 20%, 위반 시 40%'로 서술"
+      "numberClash": "중국 세율: FT는 '기존 10%에 더해 최대 20%', NYT는 '기본 20%, 위반 시 40%'로 서술",
+      "figure": "20%",
+      "figureLabel": "제안된 최대 관세율"
     },
     {
       "id": "nvidia-huang",
@@ -65,29 +134,72 @@
       "title": "젠슨 황 복귀, 커지는 의문",
       "hook": "트럼프 개입으로 CEO 복귀 → 의회·SEC 조사, 집단소송",
       "rarity": "holo",
-      "types": ["semis", "ai", "security"],
+      "types": [
+        "semis",
+        "ai",
+        "security"
+      ],
       "korea": "대중 수출통제·우회 수출 단속 강화는 한국 반도체의 중국 사업에도 같은 잣대로 적용될 수 있음.",
-      "location": { "name": "산타클라라", "lat": 37.35, "lng": -121.95 },
+      "location": {
+        "name": "산타클라라",
+        "lat": 37.35,
+        "lng": -121.95
+      },
       "bullets": [
         "중국 스파이 의혹 인물과의 관계로 물러났던 젠슨 황이 트럼프 대통령의 개입으로 복귀했다.",
         "하원 비공개 청문회, 상원 공개 청문회, SEC 회계 조사, 집단소송 두 건이 동시에 진행 중.",
         "싱가포르 업체 메가스피드를 통한 칩 우회 의혹 — 미 상무부는 이 회사를 거래제한 명단에 올렸다."
       ],
       "facts": [
-        { "text": "SEC가 엔비디아 회계 조사 착수(2025년 매출 절반이 싱가포르 경유)", "src": "FT p.6" },
-        { "text": "복귀 첫날 주가 30% 넘게 급등 후 -3.9%", "src": "NYT B2" },
-        { "text": "밀수 칩이 중국 AI 연산력의 약 33% 추정", "src": "NYT B1" }
+        {
+          "text": "SEC가 엔비디아 회계 조사 착수(2025년 매출 절반이 싱가포르 경유)",
+          "src": "FT p.6"
+        },
+        {
+          "text": "복귀 첫날 주가 30% 넘게 급등 후 -3.9%",
+          "src": "NYT B2"
+        },
+        {
+          "text": "밀수 칩이 중국 AI 연산력의 약 33% 추정",
+          "src": "NYT B1"
+        }
       ],
       "perspectives": [
-        { "outlet": "FT", "label": "Nell Minow (FT 칼럼)", "stance": "critical", "take": "조사도 끝나기 전 복귀는 미국 자본주의에 '끔찍한 신호'. 지배구조가 창업자 숭배로 무너졌다." },
-        { "outlet": "FT", "label": "Lizzi Lee (FT 칼럼)", "stance": "neutral", "take": "이번 사태로 드러난 건 오히려 중국의 약점 — 화웨이 연산력은 엔비디아의 4%도 안 된다." },
-        { "outlet": "NYT", "label": "NYT 뉴스분석 p.16", "stance": "alarm", "take": "국가안보가 기업 지배구조 규범을 덮어쓰는 '새로운 경제 개입'의 전선." },
-        { "outlet": "NYT", "label": "NYT 비즈니스 B1", "stance": "neutral", "take": "중국 입장에선 '양날의 검' — 수출 승인과 우회 차단이 동시에 진행." }
+        {
+          "outlet": "FT",
+          "label": "Nell Minow (FT 칼럼)",
+          "stance": "critical",
+          "take": "조사도 끝나기 전 복귀는 미국 자본주의에 '끔찍한 신호'. 지배구조가 창업자 숭배로 무너졌다."
+        },
+        {
+          "outlet": "FT",
+          "label": "Lizzi Lee (FT 칼럼)",
+          "stance": "neutral",
+          "take": "이번 사태로 드러난 건 오히려 중국의 약점 — 화웨이 연산력은 엔비디아의 4%도 안 된다."
+        },
+        {
+          "outlet": "NYT",
+          "label": "NYT 뉴스분석 p.16",
+          "stance": "alarm",
+          "take": "국가안보가 기업 지배구조 규범을 덮어쓰는 '새로운 경제 개입'의 전선."
+        },
+        {
+          "outlet": "NYT",
+          "label": "NYT 비즈니스 B1",
+          "stance": "neutral",
+          "take": "중국 입장에선 '양날의 검' — 수출 승인과 우회 차단이 동시에 진행."
+        }
       ],
       "evolution": {
         "stage": 3,
-        "steps": ["스파이 의혹 인물과의 관계로 젠슨 황 사임", "트럼프 개입으로 CEO 복귀, 주가 하루 30%↑", "의회·SEC 조사와 집단소송, 주가 다시 하락"]
-      }
+        "steps": [
+          "스파이 의혹 인물과의 관계로 젠슨 황 사임",
+          "트럼프 개입으로 CEO 복귀, 주가 하루 30%↑",
+          "의회·SEC 조사와 집단소송, 주가 다시 하락"
+        ]
+      },
+      "figure": "−3.9%",
+      "figureLabel": "30% 급등 이틀 뒤 하루 낙폭"
     },
     {
       "id": "fed-pce",
@@ -95,22 +207,45 @@
       "title": "물가 3.8%… 연준, 금리 인상 몰린다",
       "hook": "10월 PCE 3.8%, 3분기 성장률 4.3% → 12월 0.25%p 인상 유력",
       "rarity": "holo",
-      "types": ["rates", "markets"],
+      "types": [
+        "rates",
+        "markets"
+      ],
       "korea": "미 금리 인상 재개는 원·달러 환율 상단을 높이고 한국은행의 운신 폭을 좁힘.",
-      "location": { "name": "워싱턴 D.C. (연준)", "lat": 38.89, "lng": -77.05 },
+      "location": {
+        "name": "워싱턴 D.C. (연준)",
+        "lat": 38.89,
+        "lng": -77.05
+      },
       "bullets": [
         "10월 PCE 물가가 전년 대비 3.8%로 9월(3.6%)보다 올랐다. 근원 PCE 3.3%는 2023년 이후 최고.",
         "3분기 GDP는 연율 4.3%로 3년 만에 가장 빨랐다.",
         "12월 8~9일 회의에서 0.25%p 인상, 이후 1월 추가 인상 가능성까지 거론."
       ],
       "facts": [
-        { "text": "PCE 전년비 3.8%(9월 3.6%)", "src": "NYT B3" },
-        { "text": "근원 PCE 3.3%, 2023년 이후 최고", "src": "NYT B3" },
-        { "text": "3분기 GDP 연율 4.3%", "src": "NYT B3" }
+        {
+          "text": "PCE 전년비 3.8%(9월 3.6%)",
+          "src": "NYT B3"
+        },
+        {
+          "text": "근원 PCE 3.3%, 2023년 이후 최고",
+          "src": "NYT B3"
+        },
+        {
+          "text": "3분기 GDP 연율 4.3%",
+          "src": "NYT B3"
+        }
       ],
       "perspectives": [
-        { "outlet": "NYT", "label": "NYT B3", "stance": "alarm", "take": "에너지·이란 전쟁·AI 투자·관세가 함께 물가를 밀어 올린다 — 연준의 손이 묶였다." }
-      ]
+        {
+          "outlet": "NYT",
+          "label": "NYT B3",
+          "stance": "alarm",
+          "take": "에너지·이란 전쟁·AI 투자·관세가 함께 물가를 밀어 올린다 — 연준의 손이 묶였다."
+        }
+      ],
+      "figure": "3.8%",
+      "figureLabel": "10월 PCE 물가 상승률"
     },
     {
       "id": "anthropic-ipo",
@@ -118,21 +253,46 @@
       "title": "앤트로픽, 공모가 아래로",
       "hook": "공모가 $83 하회 — 고점 대비 -26%, 비상장 AI 몸값에도 불똥",
       "rarity": "rare",
-      "types": ["ai", "markets"],
-      "location": { "name": "샌프란시스코", "lat": 37.77, "lng": -122.42 },
+      "types": [
+        "ai",
+        "markets"
+      ],
+      "location": {
+        "name": "샌프란시스코",
+        "lat": 37.77,
+        "lng": -122.42
+      },
       "bullets": [
         "지난주 상장한 앤트로픽 주가가 공모가($83) 아래로 내려갔다.",
         "시가총액은 1조 달러 안팎. 상장 열기가 식으면 비상장 AI 스타트업 투자도 위축될 수 있다."
       ],
       "facts": [
-        { "text": "종가 $82.79, 상장 직후 고점 대비 -26%", "src": "NYT B1" },
-        { "text": "$73.85까지 하락, 시총 1조 달러 아래", "src": "FT p.1" }
+        {
+          "text": "종가 $82.79, 상장 직후 고점 대비 -26%",
+          "src": "NYT B1"
+        },
+        {
+          "text": "$73.85까지 하락, 시총 1조 달러 아래",
+          "src": "FT p.1"
+        }
       ],
       "perspectives": [
-        { "outlet": "NYT", "label": "NYT B1", "stance": "alarm", "take": "앤트로픽의 흔들림이 실리콘밸리 벤처 자금줄을 조일 수 있다." },
-        { "outlet": "FT", "label": "FT 1면", "stance": "neutral", "take": "기술주 급락의 한 장면으로 짧게 언급." }
+        {
+          "outlet": "NYT",
+          "label": "NYT B1",
+          "stance": "alarm",
+          "take": "앤트로픽의 흔들림이 실리콘밸리 벤처 자금줄을 조일 수 있다."
+        },
+        {
+          "outlet": "FT",
+          "label": "FT 1면",
+          "stance": "neutral",
+          "take": "기술주 급락의 한 장면으로 짧게 언급."
+        }
       ],
-      "numberClash": "주가: FT는 장중 $73.85, NYT는 종가 $82.79 — 기준 시점이 다름"
+      "numberClash": "주가: FT는 장중 $73.85, NYT는 종가 $82.79 — 기준 시점이 다름",
+      "figure": "−26%",
+      "figureLabel": "상장 직후 고점 대비"
     },
     {
       "id": "gold",
@@ -140,21 +300,44 @@
       "title": "금, 안전자산의 빛을 잃다",
       "hook": "고점 대비 1/3 넘게 하락 — 위기에도 주식과 같이 빠졌다",
       "rarity": "rare",
-      "types": ["commodity", "markets"],
-      "location": { "name": "런던", "lat": 51.51, "lng": -0.13 },
+      "types": [
+        "commodity",
+        "markets"
+      ],
+      "location": {
+        "name": "런던",
+        "lat": 51.51,
+        "lng": -0.13
+      },
       "bullets": [
         "세계적 혼란 속에서도 금값이 고점 대비 3분의 1 넘게 떨어졌다. 10월 초 이후로만 보면 15% 하락.",
         "미국 실질금리 상승과 달러 강세로 이자 없는 금의 매력이 줄었다.",
         "기술주 손실을 메우려 금을 파는 '현금 마련용 매도'도 겹쳤다."
       ],
       "facts": [
-        { "text": "고점 대비 1/3 넘게 하락", "src": "FT p.8" },
-        { "text": "10월 초 이후 15% 하락 (위 수치와 기준 기간이 다름)", "src": "FT p.8" },
-        { "text": "금 현물 $3,564.60(-$26.50)", "src": "NYT B2" }
+        {
+          "text": "고점 대비 1/3 넘게 하락",
+          "src": "FT p.8"
+        },
+        {
+          "text": "10월 초 이후 15% 하락 (위 수치와 기준 기간이 다름)",
+          "src": "FT p.8"
+        },
+        {
+          "text": "금 현물 $3,564.60(-$26.50)",
+          "src": "NYT B2"
+        }
       ],
       "perspectives": [
-        { "outlet": "FT", "label": "FT 8면", "stance": "neutral", "take": "금은 주식과 '반대로'가 아니라 '같이' 움직였다 — 헤지 수단으로서의 신뢰 흔들." }
-      ]
+        {
+          "outlet": "FT",
+          "label": "FT 8면",
+          "stance": "neutral",
+          "take": "금은 주식과 '반대로'가 아니라 '같이' 움직였다 — 헤지 수단으로서의 신뢰 흔들."
+        }
+      ],
+      "figure": "⅓",
+      "figureLabel": "고점 대비 넘게 빠진 몫"
     },
     {
       "id": "nk-swiss",
@@ -162,22 +345,47 @@
       "title": "북한, 스위스 외교관 48시간 내 추방",
       "hook": "우크라이나 아동 '세뇌 캠프' 제재에 맞불",
       "rarity": "rare",
-      "types": ["nk", "security"],
+      "types": [
+        "nk",
+        "security"
+      ],
       "korea": "북·러 밀착이 유럽 중립국과의 관계까지 끊어내는 단계. 평양 내 서방 창구가 더 줄어듦.",
-      "location": { "name": "평양", "lat": 39.03, "lng": 125.75 },
+      "location": {
+        "name": "평양",
+        "lat": 39.03,
+        "lng": 125.75
+      },
       "bullets": [
         "스위스가 송도원 국제소년단야영소를 제재하자 북한이 스위스 공관장을 추방했다.",
         "서방 정보당국은 이 캠프가 러시아로 끌려간 우크라이나 아동을 세뇌하는 데 쓰였다고 본다.",
         "스위스는 공관 인력을 베이징으로 옮기되 외교관계는 유지."
       ],
       "facts": [
-        { "text": "48시간 내 출국 명령", "src": "FT p.4 · NYT A8" },
-        { "text": "대상: 스위스 공관장 실뱅 아스티에", "src": "FT p.4" }
+        {
+          "text": "48시간 내 출국 명령",
+          "src": "FT p.4 · NYT A8"
+        },
+        {
+          "text": "대상: 스위스 공관장 실뱅 아스티에",
+          "src": "FT p.4"
+        }
       ],
       "perspectives": [
-        { "outlet": "FT", "label": "FT 4면", "stance": "neutral", "take": "단신 처리. 제재 대상 캠프의 성격을 중심으로." },
-        { "outlet": "NYT", "label": "NYT A8", "stance": "critical", "take": "'전쟁과 엮인 분쟁'으로 규정 — 북·러 협력의 연장선." }
-      ]
+        {
+          "outlet": "FT",
+          "label": "FT 4면",
+          "stance": "neutral",
+          "take": "단신 처리. 제재 대상 캠프의 성격을 중심으로."
+        },
+        {
+          "outlet": "NYT",
+          "label": "NYT A8",
+          "stance": "critical",
+          "take": "'전쟁과 엮인 분쟁'으로 규정 — 북·러 협력의 연장선."
+        }
+      ],
+      "figure": "48시간",
+      "figureLabel": "출국 시한"
     },
     {
       "id": "russia-losses",
@@ -186,8 +394,14 @@
       "hook": "모병보다 손실이 더 많다 — 추가 동원 없이는 한계",
       "rarity": "holo",
       "solemn": true,
-      "types": ["security"],
-      "location": { "name": "우크라이나 전선", "lat": 48.38, "lng": 37.8 },
+      "types": [
+        "security"
+      ],
+      "location": {
+        "name": "우크라이나 전선",
+        "lat": 48.38,
+        "lng": 37.8
+      },
       "bullets": [
         "러시아 독립매체 메두자·메디아존나가 해킹된 통계청 자료를 분석해 러시아군 사망자를 70만 명 이상으로 추정했다.",
         "공식 등록 사망은 9월까지 49만 명 이상이며 집계가 크게 늦다.",
@@ -195,12 +409,25 @@
         "우크라이나 측 전사자는 약 15만 명(CSIS, 6월까지), 실종 포함 20만 명 이상 추정."
       ],
       "facts": [
-        { "text": "러시아군 사망 70만 명 이상 추정", "src": "NYT A8" },
-        { "text": "2026년 모집 약 40.9만 명", "src": "NYT A8" }
+        {
+          "text": "러시아군 사망 70만 명 이상 추정",
+          "src": "NYT A8"
+        },
+        {
+          "text": "2026년 모집 약 40.9만 명",
+          "src": "NYT A8"
+        }
       ],
       "perspectives": [
-        { "outlet": "NYT", "label": "NYT A8", "stance": "neutral", "take": "데이터 출처(해킹 자료)와 추정 방법을 자세히 밝히며 신중하게 보도." }
-      ]
+        {
+          "outlet": "NYT",
+          "label": "NYT A8",
+          "stance": "neutral",
+          "take": "데이터 출처(해킹 자료)와 추정 방법을 자세히 밝히며 신중하게 보도."
+        }
+      ],
+      "figure": "700,000+",
+      "figureLabel": "러시아군 사망 추정"
     },
     {
       "id": "houthi-riyadh",
@@ -209,20 +436,40 @@
       "hook": "11명 부상 — 9,000억 달러 PIF 본부 건물",
       "rarity": "rare",
       "solemn": true,
-      "types": ["security", "commodity"],
-      "location": { "name": "리야드", "lat": 24.71, "lng": 46.67 },
+      "types": [
+        "security",
+        "commodity"
+      ],
+      "location": {
+        "name": "리야드",
+        "lat": 24.71,
+        "lng": 46.67
+      },
       "bullets": [
         "예멘 후티 반군의 미사일이 리야드 금융지구의 사우디 국부펀드(PIF) 건물에 맞아 11명이 다쳤다.",
         "최근 공격으로 아람코 건물도 피해를 입었다.",
         "WHO 집계로 최근 몇 달 교전에서 2,200명 넘게 숨지고 약 35만 명이 피란."
       ],
       "facts": [
-        { "text": "부상 11명", "src": "NYT A10" },
-        { "text": "PIF 운용자산 약 9,000억 달러", "src": "NYT A10" }
+        {
+          "text": "부상 11명",
+          "src": "NYT A10"
+        },
+        {
+          "text": "PIF 운용자산 약 9,000억 달러",
+          "src": "NYT A10"
+        }
       ],
       "perspectives": [
-        { "outlet": "NYT", "label": "NYT A10·A11", "stance": "alarm", "take": "후티가 예멘 내부 분열을 이용해 전쟁에서 '이기고 있다'는 분석을 함께 실음." }
-      ]
+        {
+          "outlet": "NYT",
+          "label": "NYT A10·A11",
+          "stance": "alarm",
+          "take": "후티가 예멘 내부 분열을 이용해 전쟁에서 '이기고 있다'는 분석을 함께 실음."
+        }
+      ],
+      "figure": "11명",
+      "figureLabel": "부상자"
     },
     {
       "id": "midterms",
@@ -230,22 +477,52 @@
       "title": "민주당 중간선거 압승, 기업 감시가 돌아온다",
       "hook": "하원 +45석·주지사 6곳 탈환 — 엔비디아·사모펀드 겨냥",
       "rarity": "holo",
-      "types": ["politics", "law"],
-      "location": { "name": "미 의회", "lat": 38.89, "lng": -77.01 },
+      "types": [
+        "politics",
+        "law"
+      ],
+      "location": {
+        "name": "미 의회",
+        "lat": 38.89,
+        "lng": -77.01
+      },
       "bullets": [
         "민주당이 상원 9석, 하원 49석을 뒤집었고 텍사스·조지아·아이오와 주지사를 가져왔다.",
         "차기 하원 금융위원장 맥신 워터스가 규제기관 24곳에 단속 완화 관련 자료를 요구.",
         "엔비디아·인텔·US스틸·사모펀드·은행 등이 감시 대상으로 거론."
       ],
       "facts": [
-        { "text": "하원 순증 +45석(3석 미확정)", "src": "NYT p.18" },
-        { "text": "전국 득표 8%p 민주당 쪽으로 이동", "src": "NYT p.18" }
+        {
+          "text": "하원 순증 +45석(3석 미확정)",
+          "src": "NYT p.18"
+        },
+        {
+          "text": "전국 득표 8%p 민주당 쪽으로 이동",
+          "src": "NYT p.18"
+        }
       ],
       "perspectives": [
-        { "outlet": "NYT", "label": "NYT p.16", "stance": "neutral", "take": "워싱턴이 '다시 파랗게' — 규제 완화 기조가 의회 조사로 되돌려질 것." },
-        { "outlet": "NYT", "label": "NYT 뉴스분석 p.18", "stance": "critical", "take": "공화당 내부에서 '트럼프 책임론' 논쟁이 시작됐다." },
-        { "outlet": "FT", "label": "Stephen Foley (FT 칼럼)", "stance": "neutral", "take": "미국 회계감사 규제의 정치적 흐름이 바뀌고 있다." }
-      ]
+        {
+          "outlet": "NYT",
+          "label": "NYT p.16",
+          "stance": "neutral",
+          "take": "워싱턴이 '다시 파랗게' — 규제 완화 기조가 의회 조사로 되돌려질 것."
+        },
+        {
+          "outlet": "NYT",
+          "label": "NYT 뉴스분석 p.18",
+          "stance": "critical",
+          "take": "공화당 내부에서 '트럼프 책임론' 논쟁이 시작됐다."
+        },
+        {
+          "outlet": "FT",
+          "label": "Stephen Foley (FT 칼럼)",
+          "stance": "neutral",
+          "take": "미국 회계감사 규제의 정치적 흐름이 바뀌고 있다."
+        }
+      ],
+      "figure": "+45",
+      "figureLabel": "민주당 하원 순증 의석"
     },
     {
       "id": "spy-breach",
@@ -253,22 +530,46 @@
       "title": "美 정보기관 해킹, 한국도 표적이던 악성코드",
       "hook": "CIA·NGA 공개정보 분석망 침투 — 'Artex'",
       "rarity": "rare",
-      "types": ["security"],
+      "types": [
+        "security"
+      ],
       "korea": "같은 악성코드가 일본·한국 정부기관과 기술 협력업체를 노려온 것으로 보도됨.",
-      "location": { "name": "랭글리", "lat": 38.95, "lng": -77.15 },
+      "location": {
+        "name": "랭글리",
+        "lat": 38.95,
+        "lng": -77.15
+      },
       "bullets": [
         "CIA·국가지리정보국·국가정보장실이 쓰는 공개정보 분석망이 뚫렸다(7월 탐지).",
         "중국 국가 배후 조직과 연관된 'Artex' 악성코드가 쓰였다.",
         "기밀 작전 데이터는 무사하지만 비기밀 분석 자료는 접근됨."
       ],
       "facts": [
-        { "text": "침투 탐지 시점 2026년 7월", "src": "NYT p.16" },
-        { "text": "일본·한국·미국 정부기관 겨냥 이력", "src": "NYT p.16" }
+        {
+          "text": "침투 탐지 시점 2026년 7월",
+          "src": "NYT p.16"
+        },
+        {
+          "text": "일본·한국·미국 정부기관 겨냥 이력",
+          "src": "NYT p.16"
+        }
       ],
       "perspectives": [
-        { "outlet": "NYT", "label": "NYT p.16", "stance": "alarm", "take": "FBI·농무부에 이은 연쇄 침해 — 연방정부 사이버 방어의 구멍." },
-        { "outlet": "FT", "label": "FT 2·3면", "stance": "alarm", "take": "미 금융범죄단속국 해킹, 이란 사이버 부대의 유럽 공격 등 같은 날 사이버 기사 다수." }
-      ]
+        {
+          "outlet": "NYT",
+          "label": "NYT p.16",
+          "stance": "alarm",
+          "take": "FBI·농무부에 이은 연쇄 침해 — 연방정부 사이버 방어의 구멍."
+        },
+        {
+          "outlet": "FT",
+          "label": "FT 2·3면",
+          "stance": "alarm",
+          "take": "미 금융범죄단속국 해킹, 이란 사이버 부대의 유럽 공격 등 같은 날 사이버 기사 다수."
+        }
+      ],
+      "figure": "Artex",
+      "figureLabel": "침투에 쓰인 악성코드"
     },
     {
       "id": "perfume-cartel",
@@ -276,20 +577,44 @@
       "title": "'맥주와 카레' 담합, 향료 4사 벌금 5.57억 유로",
       "hook": "런던 저녁 모임과 왓츠앱으로 유니레버 납품가를 맞췄다",
       "rarity": "common",
-      "types": ["law"],
-      "location": { "name": "브뤼셀", "lat": 50.85, "lng": 4.35 },
+      "types": [
+        "law"
+      ],
+      "location": {
+        "name": "브뤼셀",
+        "lat": 50.85,
+        "lng": 4.35
+      },
       "bullets": [
         "피르메니히·지보단·IFF·심라이즈가 EU와 영국에서 합계 5억 5,700만 유로 벌금을 맞았다.",
         "2019년 3월~2023년 3월, 유니레버에 납품하는 향료 가격을 함께 올렸다."
       ],
       "facts": [
-        { "text": "EU 4억 7,190만 유로 + 영국 CMA 8,540만 파운드", "src": "FT p.1" },
-        { "text": "지보단 2억 5,240만 유로로 최대", "src": "FT p.1" }
+        {
+          "text": "EU 4억 7,190만 유로 + 영국 CMA 8,540만 파운드",
+          "src": "FT p.1"
+        },
+        {
+          "text": "지보단 2억 5,240만 유로로 최대",
+          "src": "FT p.1"
+        }
       ],
       "perspectives": [
-        { "outlet": "FT", "label": "FT 1면", "stance": "neutral", "take": "'beer and curry' 모임 같은 생생한 담합 방식에 초점." },
-        { "outlet": "NYT", "label": "NYT B2", "stance": "neutral", "take": "단신으로 사실 위주 처리." }
-      ]
+        {
+          "outlet": "FT",
+          "label": "FT 1면",
+          "stance": "neutral",
+          "take": "'beer and curry' 모임 같은 생생한 담합 방식에 초점."
+        },
+        {
+          "outlet": "NYT",
+          "label": "NYT B2",
+          "stance": "neutral",
+          "take": "단신으로 사실 위주 처리."
+        }
+      ],
+      "figure": "€557m",
+      "figureLabel": "EU·영국 벌금 합계"
     },
     {
       "id": "pakistan-space",
@@ -297,18 +622,35 @@
       "title": "파키스탄, 中 우주정거장 첫 외국인 우주인",
       "hook": "선저우-24 탑승 — 중국 '우주 동맹' 넓힌다",
       "rarity": "rare",
-      "types": ["space", "security"],
-      "location": { "name": "주취안 발사센터", "lat": 40.96, "lng": 100.29 },
+      "types": [
+        "space",
+        "security"
+      ],
+      "location": {
+        "name": "주취안 발사센터",
+        "lat": 40.96,
+        "lng": 100.29
+      },
       "bullets": [
         "파키스탄 전투기 조종사 무함마드 지샨 알리가 선저우-24호로 톈궁에 올랐다.",
         "중국이 톈궁에 외국인 우주인을 받은 첫 사례."
       ],
       "facts": [
-        { "text": "톈궁 첫 외국인 우주인", "src": "FT p.1·4" }
+        {
+          "text": "톈궁 첫 외국인 우주인",
+          "src": "FT p.1·4"
+        }
       ],
       "perspectives": [
-        { "outlet": "FT", "label": "FT 1면 사진기사", "stance": "neutral", "take": "'Gravity field' — 중국의 궤도 위 영향력 확대로 읽음." }
-      ]
+        {
+          "outlet": "FT",
+          "label": "FT 1면 사진기사",
+          "stance": "neutral",
+          "take": "'Gravity field' — 중국의 궤도 위 영향력 확대로 읽음."
+        }
+      ],
+      "figure": "1호",
+      "figureLabel": "톈궁의 첫 외국인 우주인"
     },
     {
       "id": "huawei-verdict",
@@ -316,19 +658,36 @@
       "title": "화웨이, 美 법원서 영업비밀 절도 유죄",
       "hook": "12개 혐의 중 10개 유죄 — 멍완저우 체포 8년 만",
       "rarity": "rare",
-      "types": ["semis", "law"],
-      "location": { "name": "뉴욕 브루클린", "lat": 40.69, "lng": -73.99 },
+      "types": [
+        "semis",
+        "law"
+      ],
+      "location": {
+        "name": "뉴욕 브루클린",
+        "lat": 40.69,
+        "lng": -73.99
+      },
       "bullets": [
         "뉴욕 연방 배심원단이 화웨이의 영업비밀 절도 공모·은행 사기 등 10개 혐의를 유죄로 판단했다.",
         "경쟁사 기술을 빼오면 월별 보너스를 준 내부 조직이 증거로 제시됐다.",
         "조직범죄(RICO)와 사법방해 공모는 무죄."
       ],
       "facts": [
-        { "text": "12개 중 10개 혐의 유죄", "src": "FT p.6" }
+        {
+          "text": "12개 중 10개 혐의 유죄",
+          "src": "FT p.6"
+        }
       ],
       "perspectives": [
-        { "outlet": "FT", "label": "FT 6면", "stance": "neutral", "take": "8년 소송의 결말을 사실 위주로 정리." }
-      ]
+        {
+          "outlet": "FT",
+          "label": "FT 6면",
+          "stance": "neutral",
+          "take": "8년 소송의 결말을 사실 위주로 정리."
+        }
+      ],
+      "figure": "10/12",
+      "figureLabel": "유죄로 판단된 혐의"
     },
     {
       "id": "shanghai-purge",
@@ -336,18 +695,34 @@
       "title": "시진핑 숙청, 상하이 당서기까지",
       "hook": "차기 총리 후보 천지닝 조사 — 정치국원 네 번째 낙마",
       "rarity": "rare",
-      "types": ["politics"],
-      "location": { "name": "상하이", "lat": 31.23, "lng": 121.47 },
+      "types": [
+        "politics"
+      ],
+      "location": {
+        "name": "상하이",
+        "lat": 31.23,
+        "lng": 121.47
+      },
       "bullets": [
         "상하이 당서기이자 정치국원 천지닝이 '중대한 기율·법 위반'으로 조사를 받는다.",
         "총리나 최고지도부 후보로 꼽혔던 인물. 2022년 당대회 이후 정치국원 낙마는 네 번째."
       ],
       "facts": [
-        { "text": "2022년 이후 정치국원 4번째 낙마", "src": "NYT A9" }
+        {
+          "text": "2022년 이후 정치국원 4번째 낙마",
+          "src": "NYT A9"
+        }
       ],
       "perspectives": [
-        { "outlet": "NYT", "label": "NYT A9", "stance": "critical", "take": "당대회를 앞둔 시진핑의 통제 강화와 '정치적 정화'." }
-      ]
+        {
+          "outlet": "NYT",
+          "label": "NYT A9",
+          "stance": "critical",
+          "take": "당대회를 앞둔 시진핑의 통제 강화와 '정치적 정화'."
+        }
+      ],
+      "figure": "4번째",
+      "figureLabel": "2022년 이후 낙마한 정치국원"
     },
     {
       "id": "jgb-watanabe",
@@ -355,20 +730,39 @@
       "title": "'와타나베 부인', 예금에서 국채로",
       "hook": "개인 국채 매수 월 1조 엔 돌파 — 지방은행엔 경고등",
       "rarity": "common",
-      "types": ["rates"],
+      "types": [
+        "rates"
+      ],
       "korea": "엔화 자금 흐름 변화는 원·엔 환율과 엔캐리 청산 리스크에 직접 연결.",
-      "location": { "name": "도쿄", "lat": 35.68, "lng": 139.69 },
+      "location": {
+        "name": "도쿄",
+        "lat": 35.68,
+        "lng": 139.69
+      },
       "bullets": [
         "일본 가계가 금리 2% 안팎의 국채로 예금을 옮기고 있다.",
         "개인 매수가 정부 부채 소화를 돕지만, 예금 이탈은 지방은행을 압박할 수 있다."
       ],
       "facts": [
-        { "text": "개인 국채 매수 8월 월 1조 엔 돌파", "src": "FT p.16" },
-        { "text": "2~5년물 금리 2% 안팎 vs 예금 0.5%", "src": "FT p.16" }
+        {
+          "text": "개인 국채 매수 8월 월 1조 엔 돌파",
+          "src": "FT p.16"
+        },
+        {
+          "text": "2~5년물 금리 2% 안팎 vs 예금 0.5%",
+          "src": "FT p.16"
+        }
       ],
       "perspectives": [
-        { "outlet": "FT", "label": "Leo Lewis (FT 칼럼)", "stance": "neutral", "take": "다카이치 총리의 부양책과 가계 자금 사이의 '금융 충돌'이 다가온다." }
-      ]
+        {
+          "outlet": "FT",
+          "label": "Leo Lewis (FT 칼럼)",
+          "stance": "neutral",
+          "take": "다카이치 총리의 부양책과 가계 자금 사이의 '금융 충돌'이 다가온다."
+        }
+      ],
+      "figure": "¥1조",
+      "figureLabel": "8월 개인 국채 월 매수"
     },
     {
       "id": "eu-industry",
@@ -376,19 +770,38 @@
       "title": "EU 제조업 절반이 재무 스트레스",
       "hook": "일자리 370만 개 위험 — 에너지·중국 경쟁 이중고",
       "rarity": "common",
-      "types": ["markets"],
-      "location": { "name": "프랑크푸르트", "lat": 50.11, "lng": 8.68 },
+      "types": [
+        "markets"
+      ],
+      "location": {
+        "name": "프랑크푸르트",
+        "lat": 50.11,
+        "lng": 8.68
+      },
       "bullets": [
         "맥킨지 조사에서 매출 1억 유로 이상 유럽 제조업체 50%가 '스트레스' 이상 상태.",
         "EU는 별도로 500억 유로 규모 기술 펀드(Stef)를 추진 중."
       ],
       "facts": [
-        { "text": "50%(2025년 45%, 2024년 42%)", "src": "FT p.9" },
-        { "text": "EU 기술 펀드 최대 500억 유로", "src": "FT p.3" }
+        {
+          "text": "50%(2025년 45%, 2024년 42%)",
+          "src": "FT p.9"
+        },
+        {
+          "text": "EU 기술 펀드 최대 500억 유로",
+          "src": "FT p.3"
+        }
       ],
       "perspectives": [
-        { "outlet": "FT", "label": "FT 9면", "stance": "alarm", "take": "산업계 신뢰지수 '전례 없는 급락'." }
-      ]
+        {
+          "outlet": "FT",
+          "label": "FT 9면",
+          "stance": "alarm",
+          "take": "산업계 신뢰지수 '전례 없는 급락'."
+        }
+      ],
+      "figure": "50%",
+      "figureLabel": "재무 스트레스 제조업체"
     },
     {
       "id": "argentina",
@@ -396,18 +809,34 @@
       "title": "아르헨티나, 기술적 경기침체 진입",
       "hook": "3분기 -1.8% — 밀레이 '충격요법'의 대가",
       "rarity": "common",
-      "types": ["rates"],
-      "location": { "name": "부에노스아이레스", "lat": -34.6, "lng": -58.38 },
+      "types": [
+        "rates"
+      ],
+      "location": {
+        "name": "부에노스아이레스",
+        "lat": -34.6,
+        "lng": -58.38
+      },
       "bullets": [
         "경제활동지수가 2분기 -0.6%에 이어 3분기 -1.8%로 두 분기 연속 하락.",
         "인플레이션은 잡았지만 긴축과 고평가된 공식 환율이 내수를 무너뜨렸다."
       ],
       "facts": [
-        { "text": "3분기 전기비 -1.8%", "src": "FT p.4" }
+        {
+          "text": "3분기 전기비 -1.8%",
+          "src": "FT p.4"
+        }
       ],
       "perspectives": [
-        { "outlet": "FT", "label": "FT 4면", "stance": "critical", "take": "광업·에너지 수출 호조에도 내수 붕괴 — 밀레이에게 타격." }
-      ]
+        {
+          "outlet": "FT",
+          "label": "FT 4면",
+          "stance": "critical",
+          "take": "광업·에너지 수출 호조에도 내수 붕괴 — 밀레이에게 타격."
+        }
+      ],
+      "figure": "−1.8%",
+      "figureLabel": "3분기 경제활동 전기비"
     }
   ]
 }

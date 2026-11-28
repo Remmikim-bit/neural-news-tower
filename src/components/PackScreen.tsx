@@ -1,12 +1,22 @@
 import { useEffect, useMemo, useState } from 'react'
-import { AnimatePresence, motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform, type PanInfo } from 'framer-motion'
 import type { NewsCard } from '../types'
 import { RARITY } from '../data/meta'
 import { useStore } from '../store'
 import { NewsCardView } from './NewsCardView'
 
+// one curve for everything that enters: fast out of the gate, long settle
+const EASE_OUT = [0.16, 1, 0.3, 1] as const
+
 const packOrder = (cards: NewsCard[]) =>
   [...cards].sort((a, b) => RARITY[a.rarity].order - RARITY[b.rarity].order)
+
+// a deterministic paste tilt per card, between -1.5deg and 1.5deg
+const tiltOf = (id: string) => {
+  let h = 0
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) | 0
+  return ((Math.abs(h) % 7) - 3) * 0.5
+}
 
 export function PackScreen() {
   const { deck, packsOpened, markPackOpened } = useStore()
@@ -18,25 +28,26 @@ export function PackScreen() {
 
   if (!deck) return null
   const open = () => {
+    if (phase !== 'sealed') return
     setPhase('tearing')
-    setTimeout(() => setPhase('deck'), 900)
+    window.setTimeout(() => setPhase('deck'), 520)
   }
 
   return (
     <div className="pack-screen">
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         {(phase === 'sealed' || phase === 'tearing') && (
-          <motion.div key="pack" className="pack-wrap" exit={{ opacity: 0, scale: 0.9 }}>
-            <Pack tearing={phase === 'tearing'} count={deck.cards.length} date={deck.date} onOpen={open} />
+          <motion.div key="pack" exit={{ opacity: 0, y: 24, transition: { duration: 0.2, ease: EASE_OUT } }}>
+            <Pack tearing={phase === 'tearing'} onOpen={open} />
           </motion.div>
         )}
         {phase === 'deck' && (
-          <motion.div key="deck" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="deck-wrap">
+          <motion.div key="deck" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.2 } }}>
             <Deck cards={packOrder(deck.cards)} onDone={() => { markPackOpened(deck.date); setPhase('done') }} />
           </motion.div>
         )}
         {phase === 'done' && (
-          <motion.div key="done" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+          <motion.div key="done" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.32, ease: EASE_OUT } }}>
             <PackSummary onReplay={() => setPhase('deck')} />
           </motion.div>
         )}
@@ -45,31 +56,30 @@ export function PackScreen() {
   )
 }
 
-function Pack({ tearing, count, date, onOpen }: { tearing: boolean; count: number; date: string; onOpen: () => void }) {
+function Pack({ tearing, onOpen }: { tearing: boolean; onOpen: () => void }) {
+  const { deck } = useStore()
+  if (!deck) return null
+  const legend = deck.cards.filter(c => c.rarity === 'legendary').length
+  const [y, m, d] = deck.date.split('-')
   return (
     <div className="pack-stage">
-      <motion.button
-        className={`pack ${tearing ? 'tearing' : ''}`}
-        onClick={onOpen}
-        drag={tearing ? false : 'y'}
-        dragConstraints={{ top: 0, bottom: 0 }}
-        dragElastic={0.4}
-        onDragEnd={(_, i) => { if (i.offset.y > 60) onOpen() }}
-        animate={tearing ? { scale: [1, 1.08, 0.6], rotate: [0, -3, 3, 0], opacity: [1, 1, 0] } : { y: [0, -8, 0] }}
-        transition={tearing ? { duration: 0.9 } : { duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <div className="pack-foil" />
-        <div className="pack-top">
-          <span className="tear-line" />
-        </div>
-        <div className="pack-body">
-          <div className="pack-logo">NEWS<br />DECK</div>
-          <div className="pack-ed">DAILY BOOSTER</div>
-          <div className="pack-date">{date.replace(/-/g, '.')}</div>
-          <div className="pack-count">{count}장 · 레전더리 확정</div>
-        </div>
-      </motion.button>
-      <p className="pack-hint">{tearing ? '개봉 중…' : '탭하거나 아래로 당겨서 개봉'}</p>
+      <button className="pack" data-tearing={tearing || undefined} onClick={onOpen} aria-label="오늘의 팩 뜯기">
+        <span className="pack__strip">
+          <span className="pack__perf" />
+          <span className="pack__strip-label">여기를 뜯으세요</span>
+        </span>
+        <span className="pack__sheet">
+          <span className="pack__date num">{d}<span className="pack__month">{Number(m)}월</span></span>
+          <span className="pack__name">NEWSDECK</span>
+          <span className="pack__line">{y}년 {Number(m)}월 {Number(d)}일 판</span>
+          <span className="pack__contents">
+            <span><b className="num">{deck.cards.length}</b>장</span>
+            <span><b className="num">{legend}</b>장 레전더리</span>
+          </span>
+        </span>
+        <span className="pack__fluoro">FT와 NYT 지면에서</span>
+      </button>
+      <p className="pack-hint">팩을 누르면 뜯어집니다</p>
     </div>
   )
 }
@@ -78,81 +88,71 @@ function Deck({ cards, onDone }: { cards: NewsCard[]; onDone: () => void }) {
   const { markSeen, toggleStar, setOpenCard, starred } = useStore()
   const [i, setI] = useState(0)
   const [flipped, setFlipped] = useState(false)
-  const [burst, setBurst] = useState<string | null>(null)
+  const [dir, setDir] = useState<1 | -1>(1)
   const card = cards[i]
 
-  useEffect(() => {
-    if (!card) return
-    if (card.rarity === 'legendary' || card.rarity === 'holo') {
-      setBurst(card.solemn ? null : card.rarity)
-      const t = setTimeout(() => setBurst(null), 1300)
-      return () => clearTimeout(t)
-    }
-  }, [card])
-
-  const next = (dir: 1 | -1) => {
+  const next = (d: 1 | -1) => {
     if (!card) return
     markSeen(card.id)
-    if (dir === 1 && !starred[card.id]) toggleStar(card.id)
+    if (d === 1 && !starred[card.id]) toggleStar(card.id)
+    setDir(d)
     setFlipped(false)
     if (i + 1 >= cards.length) onDone()
     else setI(i + 1)
   }
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof Element && e.target.closest('input, textarea, [role="dialog"]')) return
+      if (document.querySelector('[role="dialog"]')) return
+      if (e.key === 'ArrowRight') next(1)
+      if (e.key === 'ArrowLeft') next(-1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+
   if (!card) return null
   return (
     <div className="deck">
-      <div className="deck-progress">
-        {cards.map((c, k) => (
-          <span key={c.id} className={`pip r-${c.rarity} ${k < i ? 'done' : ''} ${k === i ? 'cur' : ''}`} />
-        ))}
+      <div className="deck__count">
+        <span className="deck__n num">{String(i + 1).padStart(2, '0')}</span>
+        <span className="deck__of num">/ {cards.length}</span>
+        <span className="deck__track" aria-hidden="true"><span style={{ transform: `scaleX(${(i + 1) / cards.length})` }} /></span>
       </div>
 
-      <div className="deck-stack">
-        {cards.slice(i + 1, i + 3).reverse().map((c, k, arr) => (
-          <div key={c.id} className="stack-ghost" style={{ transform: `translateY(${(arr.length - k) * 10}px) scale(${1 - (arr.length - k) * 0.04})` }}>
-            <div className="ghost-back" />
-          </div>
-        ))}
-        <AnimatePresence>
-          <SwipeCard key={card.id} card={card} flipped={flipped} onFlip={() => setFlipped(f => !f)} onSwipe={next} />
-        </AnimatePresence>
-        <AnimatePresence>
-          {burst && (
-            <motion.div
-              className={`burst burst-${burst}`}
-              initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.4 }}
-              transition={{ duration: 0.5 }}
-            >
-              {burst === 'legendary' ? 'LEGENDARY!' : 'HOLO!'}
-            </motion.div>
-          )}
+      <div className="deck__stack">
+        {cards[i + 1] && <div className="deck__under" style={{ rotate: `${tiltOf(cards[i + 1].id)}deg` }} />}
+        <AnimatePresence initial={false} custom={dir}>
+          <SwipeCard key={card.id} card={card} tilt={tiltOf(card.id)} dir={dir} flipped={flipped} onFlip={() => setFlipped(f => !f)} onSwipe={next} />
         </AnimatePresence>
       </div>
 
-      <div className="deck-actions">
-        <button className="btn ghost" onClick={() => next(-1)}>← 패스</button>
-        <button className="btn" onClick={() => setOpenCard(card)}>자세히</button>
-        <button className="btn star" onClick={() => next(1)}>⭐ 킵 →</button>
+      <div className="deck__actions">
+        <button className="btn btn--secondary" onClick={() => next(-1)}>넘기기</button>
+        <button className="btn btn--secondary" onClick={() => setOpenCard(card)}>자세히</button>
+        <button className="btn btn--primary" onClick={() => next(1)}>지갑에 킵</button>
       </div>
-      <p className="deck-hint">{i + 1} / {cards.length} · 카드를 탭하면 뒤집혀요 · 좌우로 넘기기</p>
+      <p className="deck__hint">카드를 누르면 뒷면의 근거가 보입니다. 좌우로 밀거나 화살표 키로 넘겨요.</p>
     </div>
   )
 }
 
-function SwipeCard({ card, flipped, onFlip, onSwipe }: { card: NewsCard; flipped: boolean; onFlip: () => void; onSwipe: (d: 1 | -1) => void }) {
+function SwipeCard({ card, tilt, dir, flipped, onFlip, onSwipe }: {
+  card: NewsCard; tilt: number; dir: 1 | -1; flipped: boolean; onFlip: () => void; onSwipe: (d: 1 | -1) => void
+}) {
+  const reduce = useReducedMotion()
   const x = useMotionValue(0)
-  const rotate = useTransform(x, [-200, 200], [-18, 18])
-  const keepOpacity = useTransform(x, [20, 120], [0, 1])
-  const passOpacity = useTransform(x, [-120, -20], [1, 0])
+  const rotate = useTransform(x, [-240, 0, 240], [tilt - 10, tilt, tilt + 10])
+  const keep = useTransform(x, [24, 110], [0, 1])
+  const pass = useTransform(x, [-110, -24], [1, 0])
   const [dragging, setDragging] = useState(false)
 
   const end = (_: unknown, info: PanInfo) => {
-    setTimeout(() => setDragging(false), 0)
-    if (info.offset.x > 110 || info.velocity.x > 600) onSwipe(1)
-    else if (info.offset.x < -110 || info.velocity.x < -600) onSwipe(-1)
+    window.setTimeout(() => setDragging(false), 0)
+    // distance or a decisive flick both commit
+    if (info.offset.x > 100 || info.velocity.x > 500) onSwipe(1)
+    else if (info.offset.x < -100 || info.velocity.x < -500) onSwipe(-1)
   }
 
   return (
@@ -161,14 +161,16 @@ function SwipeCard({ card, flipped, onFlip, onSwipe }: { card: NewsCard; flipped
       style={{ x, rotate }}
       drag="x"
       dragSnapToOrigin
+      dragElastic={0.9}
       onDragStart={() => setDragging(true)}
       onDragEnd={end}
-      initial={{ y: 40, opacity: 0, scale: 0.92 }}
-      animate={{ y: 0, opacity: 1, scale: 1 }}
-      exit={{ x: x.get() >= 0 ? 420 : -420, opacity: 0, transition: { duration: 0.28 } }}
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 28 }}
+      animate={{ opacity: 1, y: 0, transition: { duration: 0.34, ease: EASE_OUT } }}
+      exit={reduce ? { opacity: 0 } : { x: dir * 460, opacity: 0, transition: { duration: 0.22, ease: [0.4, 0, 1, 1] } }}
+      data-arrive={card.rarity === 'legendary' || card.rarity === 'holo' ? '' : undefined}
     >
-      <motion.div className="swipe-tag keep" style={{ opacity: keepOpacity }}>KEEP ⭐</motion.div>
-      <motion.div className="swipe-tag pass" style={{ opacity: passOpacity }}>PASS</motion.div>
+      <motion.span className="swipe__verdict swipe__verdict--keep" style={{ opacity: keep }}>킵</motion.span>
+      <motion.span className="swipe__verdict swipe__verdict--pass" style={{ opacity: pass }}>넘김</motion.span>
       <NewsCardView card={card} flipped={flipped} onFlip={() => { if (!dragging) onFlip() }} />
     </motion.div>
   )
@@ -183,20 +185,31 @@ function PackSummary({ onReplay }: { onReplay: () => void }) {
   if (!deck) return null
   const evolved = deck.cards.filter(c => c.evolution)
   const got = deck.cards.filter(c => seen[c.id]).length
+  const legend = deck.cards.filter(c => c.rarity === 'legendary').length
+
   return (
     <div className="summary">
-      <h2>오늘의 팩 개봉 완료</h2>
-      <p className="muted">{deck.editionNote}</p>
-      <div className="stat-row">
-        <div className="stat"><b>{got}</b><span>/ {deck.cards.length} 수집</span></div>
-        <div className="stat"><b>{deck.cards.filter(c => c.rarity === 'legendary').length}</b><span>레전더리</span></div>
-        <div className="stat"><b>{evolved.length}</b><span>진화한 이슈</span></div>
+      <h1 className="summary__title">오늘 팩, 다 넘겼습니다</h1>
+
+      <div className="flyers">
+        <div className="flyer flyer--fluoro" style={{ rotate: '-1.5deg' }}>
+          <span className="flyer__num num">{got}</span>
+          <span className="flyer__label">{deck.cards.length}장 가운데 모은 카드</span>
+        </div>
+        <div className="flyer" style={{ rotate: '1deg' }}>
+          <span className="flyer__num num">{legend}</span>
+          <span className="flyer__label">레전더리</span>
+        </div>
+        <div className="flyer">
+          <span className="flyer__num num">{evolved.length}</span>
+          <span className="flyer__label">어제보다 커진 이슈</span>
+        </div>
       </div>
 
-      <h3>오늘 꼭 볼 3장</h3>
+      <h2 className="section-head">꼭 볼 세 장</h2>
       <div className="mini-row">
         {top3.map(c => (
-          <button key={c.id} className="mini-btn" onClick={() => setOpenCard(c)}>
+          <button key={c.id} className="mini-btn" onClick={() => setOpenCard(c)} aria-label={c.title}>
             <NewsCardView card={c} size="mini" interactive={false} />
           </button>
         ))}
@@ -204,18 +217,22 @@ function PackSummary({ onReplay }: { onReplay: () => void }) {
 
       {evolved.length > 0 && (
         <>
-          <h3>어제와 달라진 것</h3>
-          <ul className="evo-list">
+          <h2 className="section-head">어제와 달라진 것</h2>
+          <div className="typed">
             {evolved.map(c => (
-              <li key={c.id} onClick={() => setOpenCard(c)}>
-                <span className="evo-stage">{c.evolution!.stage}단계</span>
-                <span>{c.evolution!.steps[c.evolution!.steps.length - 1]}</span>
-              </li>
+              <button key={c.id} className="typed__row" onClick={() => setOpenCard(c)}>
+                <span className="typed__key">{c.evolution!.stage}단계</span>
+                <span className="typed__val">
+                  <b>{c.title}</b>
+                  <span>{c.evolution!.steps[c.evolution!.steps.length - 1]}</span>
+                </span>
+              </button>
             ))}
-          </ul>
+          </div>
         </>
       )}
-      <button className="btn ghost wide" onClick={onReplay}>팩 다시 넘겨보기</button>
+      <button className="btn btn--secondary btn--wide" onClick={onReplay}>팩 다시 넘겨보기</button>
+      <p className="source-note">{deck.editionNote}</p>
     </div>
   )
 }

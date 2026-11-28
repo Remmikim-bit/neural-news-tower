@@ -1,20 +1,31 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Globe, { type GlobeMethods } from 'react-globe.gl'
 import type { NewsCard } from '../types'
+import { RARITY } from '../data/meta'
 import { useStore } from '../store'
 
-const COLOR: Record<NewsCard['rarity'], string> = {
-  legendary: '#ffd54a',
-  holo: '#c084fc',
-  rare: '#38bdf8',
-  common: '#94a3b8',
+// WebGL cannot read CSS variables, so the tokens are resolved once at mount
+// (and three.js cannot parse oklch), so each token is painted to a pixel and read back as rgb
+function tokens() {
+  const s = getComputedStyle(document.documentElement)
+  const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  const rgb = (n: string) => {
+    if (!ctx) return 'rgb(128,128,128)'
+    ctx.clearRect(0, 0, 1, 1)
+    ctx.fillStyle = s.getPropertyValue(n).trim()
+    ctx.fillRect(0, 0, 1, 1)
+    const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data
+    return `${r},${g},${b}`
+  }
+  return { accent: rgb('--color-accent'), paper: rgb('--color-paper-3'), kraft: rgb('--color-paper') }
 }
 
 export default function GlobeView() {
   const { deck, setOpenCard, seen } = useStore()
   const ref = useRef<GlobeMethods | undefined>(undefined)
   const box = useRef<HTMLDivElement>(null)
-  const [size, setSize] = useState({ w: 360, h: 520 })
+  const [size, setSize] = useState({ w: 360, h: 420 })
+  const [t] = useState(tokens)
 
   useEffect(() => {
     const el = box.current
@@ -24,60 +35,73 @@ export default function GlobeView() {
     return () => ro.disconnect()
   }, [])
 
-  useEffect(() => {
+  const ready = () => {
     const g = ref.current
     if (!g) return
-    g.pointOfView({ lat: 30, lng: 127, altitude: 2.3 }, 0)
+    g.pointOfView({ lat: 32, lng: 127, altitude: 2.2 }, 0)
     const c = g.controls()
-    c.autoRotate = true
-    c.autoRotateSpeed = 0.35
-  }, [])
-
-  const cards = deck?.cards ?? []
-  const rings = useMemo(() => cards.filter(c => (c.rarity === 'legendary' || c.rarity === 'holo') && !c.solemn), [cards])
-
-  const focus = (c: NewsCard) => {
-    ref.current?.pointOfView({ lat: c.location.lat, lng: c.location.lng, altitude: 1.6 }, 900)
-    setTimeout(() => setOpenCard(c), 700)
+    c.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    c.autoRotateSpeed = 0.3
   }
 
+  const cards = deck?.cards ?? []
+  const rings = useMemo(() => cards.filter(c => c.rarity === 'legendary' && !c.solemn), [cards])
+  const colour = (c: NewsCard) => `rgb(${c.rarity === 'legendary' && !c.solemn ? t.accent : c.rarity === 'holo' ? t.paper : t.kraft})`
+
+  const focus = (c: NewsCard) => {
+    const g = ref.current
+    if (g) { g.controls().autoRotate = false; g.pointOfView({ lat: c.location.lat, lng: c.location.lng, altitude: 1.5 }, 800) }
+    window.setTimeout(() => setOpenCard(c), 600)
+  }
+
+  const sorted = [...cards].sort((a, b) => RARITY[b.rarity].order - RARITY[a.rarity].order)
+
   return (
-    <div className="globe-screen">
-      <div className="globe-box" ref={box}>
+    <div className="globe">
+      <div className="globe__stage" ref={box}>
         <Globe
           ref={ref}
+          onGlobeReady={ready}
           width={size.w}
           height={size.h}
-          backgroundImageUrl="/globe/night-sky.png"
+          backgroundColor="rgba(0,0,0,0)"
           globeImageUrl="/globe/earth-night.jpg"
           bumpImageUrl="/globe/earth-topology.png"
-          atmosphereColor="#7c3aed"
-          atmosphereAltitude={0.18}
+          showAtmosphere
+          atmosphereColor={`rgb(${t.kraft})`}
+          atmosphereAltitude={0.12}
           pointsData={cards}
           pointLat={(d: object) => (d as NewsCard).location.lat}
           pointLng={(d: object) => (d as NewsCard).location.lng}
-          pointColor={(d: object) => { const c = d as NewsCard; return c.solemn ? '#d6c7a1' : COLOR[c.rarity] }}
-          pointAltitude={(d: object) => ({ legendary: 0.32, holo: 0.22, rare: 0.14, common: 0.08 })[(d as NewsCard).rarity]}
-          pointRadius={(d: object) => (seen[(d as NewsCard).id] ? 0.45 : 0.7)}
-          pointLabel={(d: object) => { const c = d as NewsCard; return `<div class="globe-tip"><b>${c.title}</b><br/>📍 ${c.location.name}</div>` }}
+          pointColor={(d: object) => colour(d as NewsCard)}
+          pointAltitude={(d: object) => ({ legendary: 0.3, holo: 0.2, rare: 0.12, common: 0.07 })[(d as NewsCard).rarity]}
+          pointRadius={(d: object) => (seen[(d as NewsCard).id] ? 0.35 : 0.55)}
+          pointLabel={(d: object) => { const c = d as NewsCard; return `<div class="globe__tip"><b>${c.location.name}</b><span>${c.title}</span></div>` }}
           onPointClick={(d: object) => focus(d as NewsCard)}
           ringsData={rings}
           ringLat={(d: object) => (d as NewsCard).location.lat}
           ringLng={(d: object) => (d as NewsCard).location.lng}
-          ringColor={(d: object) => (t: number) => (d as NewsCard).rarity === 'legendary' ? `rgba(255,213,74,${1 - t})` : `rgba(192,132,252,${1 - t})`}
-          ringMaxRadius={(d: object) => ((d as NewsCard).rarity === 'legendary' ? 6 : 3.5)}
-          ringPropagationSpeed={2}
-          ringRepeatPeriod={1400}
+          ringColor={() => (p: number) => `rgba(${t.accent},${(1 - p).toFixed(2)})`}
+          ringMaxRadius={5}
+          ringPropagationSpeed={1.6}
+          ringRepeatPeriod={1600}
         />
+        <p className="globe__caption">오늘 카드가 일어난 곳. 노란 기둥이 레전더리입니다.</p>
       </div>
-      <div className="globe-list">
-        {cards.map(c => (
-          <button key={c.id} className={`globe-item ${seen[c.id] ? 'seen' : ''}`} onClick={() => focus(c)}>
-            <span className="dot" style={{ background: c.solemn ? '#d6c7a1' : COLOR[c.rarity] }} />
-            <span className="gi-loc">{c.location.name}</span>
-            <span className="gi-title">{c.title}</span>
-          </button>
-        ))}
+
+      <div className="page">
+        <h2 className="section-head">장소로 찾기</h2>
+        <table className="places">
+          <tbody>
+            {sorted.map(c => (
+              <tr key={c.id} data-seen={seen[c.id] ? '' : undefined}>
+                <th scope="row">{c.location.name}</th>
+                <td><button className="link" onClick={() => focus(c)}>{c.title}</button></td>
+                <td className="places__r">{RARITY[c.rarity].label}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   )

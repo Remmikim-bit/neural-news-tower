@@ -39,6 +39,8 @@ export interface NewsCard {
   evolution?: Evolution
   numberClash?: string    // outlets report different numbers
   topic: string
+  figure: string          // the key number, set at poster size
+  figureLabel: string
 }
 
 export interface DailyDeck {

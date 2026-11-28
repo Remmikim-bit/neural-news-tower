@@ -1,18 +1,36 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { OUTLET_COLOR, RARITY, STANCE, TYPES } from '../data/meta'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { RARITY, STANCE, TYPES } from '../data/meta'
 import { friendsWhoSaw, REACTIONS, similarCards, useStore } from '../store'
 import { NewsCardView } from './NewsCardView'
 
-const STANCE_POS = { supportive: 12, neutral: 50, alarm: 72, critical: 88 } as const
+// the drawer curve: quick to arrive, soft to land (as in iOS sheets)
+const SHEET_EASE = [0.32, 0.72, 0, 1] as const
 
 export function CardSheet() {
   const { openCard: card, setOpenCard, deck, markSeen, reactions, react, starred, toggleStar } = useStore()
   const [flipped, setFlipped] = useState(false)
+  const reduce = useReducedMotion()
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const returnTo = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
-    if (card) { markSeen(card.id); setFlipped(false) }
+    if (!card) return
+    markSeen(card.id)
+    setFlipped(false)
+    scrollRef.current?.scrollTo({ top: 0 })
   }, [card, markSeen])
+
+  useEffect(() => {
+    if (card) {
+      returnTo.current ??= document.activeElement as HTMLElement
+      closeRef.current?.focus({ preventScroll: true })
+    } else if (returnTo.current) {
+      returnTo.current.focus?.({ preventScroll: true })
+      returnTo.current = null
+    }
+  }, [card])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpenCard(null) }
@@ -23,104 +41,131 @@ export function CardSheet() {
   return (
     <AnimatePresence>
       {card && (
-        <motion.div className="sheet-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpenCard(null)}>
+        <motion.div
+          className="scrim"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, transition: { duration: 0.3 } }}
+          exit={{ opacity: 0, transition: { duration: 0.2 } }}
+          onClick={() => setOpenCard(null)}
+        >
           <motion.div
-            className="sheet"
-            initial={{ y: '100%' }}
-            animate={{ y: 0 }}
-            exit={{ y: '100%' }}
-            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+            className="drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label={card.title}
+            initial={reduce ? { opacity: 0 } : { y: '100%' }}
+            animate={reduce ? { opacity: 1 } : { y: 0, transition: { duration: 0.44, ease: SHEET_EASE } }}
+            exit={reduce ? { opacity: 0 } : { y: '100%', transition: { duration: 0.26, ease: [0.4, 0, 1, 1] } }}
             onClick={e => e.stopPropagation()}
           >
-            <div className="sheet-top">
-              <div className="sheet-grip" />
-              <button className="sheet-close" onClick={() => setOpenCard(null)} aria-label="닫기">✕</button>
+            <div className="drawer__bar">
+              <span className="drawer__crumb">{card.topic}</span>
+              <button ref={closeRef} className="btn btn--secondary btn--small" onClick={() => setOpenCard(null)}>닫기</button>
             </div>
-            <div className="sheet-scroll">
-              <div className="sheet-card">
-                <NewsCardView card={card} flipped={flipped} onFlip={() => setFlipped(f => !f)} />
+
+            <div className="drawer__scroll" ref={scrollRef}>
+              <div className="drawer__lead">
+                <div className="drawer__card">
+                  <NewsCardView card={card} flipped={flipped} onFlip={() => setFlipped(f => !f)} />
+                </div>
+
+                <div className="drawer__intro">
+                  <h2 className="drawer__title">{card.title}</h2>
+                  <dl className="meta">
+                    <div><dt>등급</dt><dd>{card.solemn ? '추모' : RARITY[card.rarity].label}</dd></div>
+                    <div><dt>어디서</dt><dd>{card.location.name}</dd></div>
+                    <div><dt>분류</dt><dd>{card.types.map(t => TYPES[t].label).join(', ')}</dd></div>
+                  </dl>
+
+                  <div className="reactions" role="group" aria-label="반응">
+                    {REACTIONS.map(r => (
+                      <button key={r} className="chip" aria-pressed={reactions[card.id] === r} onClick={() => react(card.id, r)}>{r}</button>
+                    ))}
+                    <button className="chip" aria-pressed={!!starred[card.id]} onClick={() => toggleStar(card.id)}>
+                      {starred[card.id] ? '지갑에 킵함' : '지갑에 킵'}
+                    </button>
+                  </div>
+                </div>
               </div>
 
-              <div className="sheet-meta">
-                <span className={`rarity-pill r-${card.rarity}`}>{RARITY[card.rarity].stars} {RARITY[card.rarity].label}</span>
-                {card.types.map(t => <span key={t} className="tag" style={{ borderColor: TYPES[t].color }}>{TYPES[t].icon} {TYPES[t].label}</span>)}
-                <span className="tag">📍 {card.location.name}</span>
-              </div>
-              <h2 className="sheet-title">{card.title}</h2>
+              {card.korea && (
+                <section className="korea">
+                  <h3>한국에 미치는 영향</h3>
+                  <p>{card.korea}</p>
+                </section>
+              )}
 
-              <div className="sheet-react">
-                {REACTIONS.map(r => (
-                  <button key={r} className={`react ${reactions[card.id] === r ? 'on' : ''}`} onClick={() => react(card.id, r)}>{r}</button>
-                ))}
-                <button className={`react star ${starred[card.id] ? 'on' : ''}`} onClick={() => toggleStar(card.id)}>⭐ 킵</button>
-              </div>
-
-              {card.korea && <div className="korea-box"><b>한국에 미치는 영향</b><p>{card.korea}</p></div>}
-
-              <section>
-                <h3>핵심</h3>
+              <section className="block">
+                <h2 className="section-head">무슨 일인가</h2>
                 <ul className="bullets">{card.bullets.map((b, i) => <li key={i}>{b}</li>)}</ul>
               </section>
 
-              <section>
-                <h3>언론사별 시각</h3>
-                <div className="spectrum">
-                  <div className="spectrum-bar">
-                    <span>옹호</span><span>중립</span><span>경고</span><span>비판</span>
-                  </div>
+              <section className="block">
+                <h2 className="section-head">언론사마다 다르게 읽었다</h2>
+                <div className="ruler" aria-hidden="true">
+                  <div className="ruler__line" />
+                  {Object.values(STANCE).map(s => (
+                    <span key={s.label} className="ruler__tick" style={{ left: `${s.pos}%` }}>{s.label}</span>
+                  ))}
                   {card.perspectives.map((p, i) => (
-                    <div key={i} className="spectrum-dot" style={{ left: `${STANCE_POS[p.stance] + (i % 3) * 3 - 3}%`, background: OUTLET_COLOR[p.outlet] ?? '#ddd' }} title={p.label}>
-                      {p.outlet}
-                    </div>
+                    <span key={i} className="ruler__mark" style={{ left: `${STANCE[p.stance].pos}%`, translate: `-50% ${-(i % 3) * 22}px` }}>{p.outlet}</span>
                   ))}
                 </div>
-                <div className="persp-list">
-                  {card.perspectives.map((p, i) => (
-                    <div key={i} className="persp">
-                      <div className="persp-head">
-                        <span className="persp-outlet" style={{ color: OUTLET_COLOR[p.outlet] }}>{p.label}</span>
-                        <span className="stance" style={{ background: STANCE[p.stance].color }}>{STANCE[p.stance].label}</span>
-                      </div>
-                      <p>{p.take}</p>
-                    </div>
-                  ))}
-                </div>
-                {card.numberClash && <div className="clash-box">≠ 매체 간 수치 차이 — {card.numberClash}</div>}
+                <table className="views">
+                  <thead><tr><th scope="col">지면</th><th scope="col">논조</th><th scope="col">읽은 방식</th></tr></thead>
+                  <tbody>
+                    {card.perspectives.map((p, i) => (
+                      <tr key={i}>
+                        <th scope="row">{p.label}</th>
+                        <td><span className="stance" data-stance={p.stance}>{STANCE[p.stance].label}</span></td>
+                        <td>{p.take}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {card.numberClash && (
+                  <p className="clash"><b>숫자가 엇갈립니다.</b> {card.numberClash}</p>
+                )}
               </section>
 
               {card.evolution && (
-                <section>
-                  <h3>스토리 진화</h3>
-                  <ol className="evo">
+                <section className="block">
+                  <h2 className="section-head">이야기는 이렇게 자랐다</h2>
+                  <ol className="steps">
                     {card.evolution.steps.map((s, i) => (
-                      <li key={i} className={i + 1 === card.evolution!.stage ? 'now' : ''}>
-                        <span className="evo-n">{i + 1}</span><span>{s}</span>
+                      <li key={i} aria-current={i + 1 === card.evolution!.stage ? 'step' : undefined}>
+                        <span className="steps__n num">{i + 1}</span>
+                        <span>{s}</span>
                       </li>
                     ))}
                   </ol>
                 </section>
               )}
 
-              <section>
-                <h3>근거</h3>
-                <ul className="fact-list">
+              <section className="block">
+                <h2 className="section-head">근거</h2>
+                <ul className="facts">
                   {card.facts.map((f, i) => (
-                    <li key={i}><b>{f.text}</b>{f.quote && <em> “{f.quote}”</em>}<span className="src">{f.src}</span></li>
+                    <li key={i}>
+                      <span className="facts__text">{f.text}</span>
+                      {f.quote && <q className="facts__quote" lang="en">{f.quote}</q>}
+                      <span className="facts__src">{f.src}</span>
+                    </li>
                   ))}
                 </ul>
               </section>
 
-              <section>
-                <h3>친구들</h3>
+              <section className="block">
+                <h2 className="section-head">본 친구</h2>
                 <FriendsOnCard id={card.id} />
               </section>
 
               {deck && (
-                <section>
-                  <h3>비슷한 카드</h3>
-                  <div className="mini-row scroll">
+                <section className="block">
+                  <h2 className="section-head">같이 보면 좋은 카드</h2>
+                  <div className="mini-row mini-row--scroll">
                     {similarCards(card, deck.cards).map(c => (
-                      <button key={c.id} className="mini-btn" onClick={() => setOpenCard(c)}>
+                      <button key={c.id} className="mini-btn" onClick={() => setOpenCard(c)} aria-label={c.title}>
                         <NewsCardView card={c} size="mini" interactive={false} />
                       </button>
                     ))}
@@ -137,12 +182,16 @@ export function CardSheet() {
 
 function FriendsOnCard({ id }: { id: string }) {
   const fs = friendsWhoSaw(id)
-  if (!fs.length) return <p className="muted">아직 이 카드를 본 친구가 없어요. 첫 발견자!</p>
+  if (!fs.length) return <p className="quiet">아직 본 친구가 없습니다. 먼저 보고 알려 주세요.</p>
   return (
-    <div className="friend-chips">
+    <ul className="people">
       {fs.map(f => (
-        <span key={f.id} className="friend-chip">{f.avatar} {f.name}{f.reactions[id] ? ` ${f.reactions[id]}` : ''}</span>
+        <li key={f.id}>
+          <span className="avatar" aria-hidden="true">{f.name.slice(0, 1)}</span>
+          <span>{f.name}</span>
+          {f.reactions[id] && <span className="people__said">{f.reactions[id]}</span>}
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }

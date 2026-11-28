@@ -7,35 +7,43 @@ import { Friends, Wallet } from './components/WalletFriends'
 const GlobeView = lazy(() => import('./components/GlobeView'))
 
 type Tab = 'pack' | 'globe' | 'wallet' | 'friends'
-const TABS: { key: Tab; icon: string; label: string }[] = [
-  { key: 'pack', icon: '🎴', label: '오늘의 팩' },
-  { key: 'globe', icon: '🌏', label: '지구본' },
-  { key: 'wallet', icon: '👛', label: '지갑' },
-  { key: 'friends', icon: '👥', label: '친구' },
+const TABS: { key: Tab; label: string }[] = [
+  { key: 'pack', label: '오늘의 팩' },
+  { key: 'globe', label: '지도' },
+  { key: 'wallet', label: '지갑' },
+  { key: 'friends', label: '친구' },
 ]
 
 export default function App() {
   const { deck, error, seen, streakDays } = useStore()
   const [tab, setTab] = useState<Tab>('pack')
   const got = deck ? deck.cards.filter(c => seen[c.id]).length : 0
+  const [, m, d] = deck?.date.split('-') ?? []
 
   return (
-    <div className="app">
-      <header className="top">
-        <div className="logo">NEWS<span>DECK</span></div>
-        <div className="top-stats">
-          {deck && <span className="chip">{deck.date.slice(5).replace('-', '/')}</span>}
-          <span className="chip">🔥 {streakCount(streakDays)}</span>
-          {deck && <span className="chip">👛 {got}/{deck.cards.length}</span>}
-        </div>
+    <div className="app" data-tab={tab}>
+      <header className="masthead">
+        <span className="masthead__name">NEWSDECK</span>
+        {deck && (
+          <dl className="masthead__meta">
+            <div><dt>판</dt><dd className="num">{Number(m)}월 {Number(d)}일</dd></div>
+            <div><dt>모음</dt><dd className="num">{got}/{deck.cards.length}</dd></div>
+            <div><dt>연속</dt><dd className="num">{streakCount(streakDays)}일</dd></div>
+          </dl>
+        )}
       </header>
 
       <main className="screen">
-        {error && <div className="error">덱을 불러오지 못했어요: {error}</div>}
-        {!deck && !error && <div className="loading">덱 불러오는 중…</div>}
+        {error && (
+          <div className="state">
+            <h1>오늘 덱을 못 불러왔습니다</h1>
+            <p>네트워크를 확인하고 새로고침해 주세요. ({error})</p>
+          </div>
+        )}
+        {!deck && !error && <div className="state state--loading" aria-busy="true"><div className="skeleton-card" /></div>}
         {deck && tab === 'pack' && <PackScreen />}
         {deck && tab === 'globe' && (
-          <Suspense fallback={<div className="loading">지구본 준비 중…</div>}>
+          <Suspense fallback={<div className="state state--loading" aria-busy="true"><p>지도를 펴는 중</p></div>}>
             <GlobeView />
           </Suspense>
         )}
@@ -43,11 +51,10 @@ export default function App() {
         {deck && tab === 'friends' && <Friends />}
       </main>
 
-      <nav className="tabs">
+      <nav className="dock" aria-label="화면">
         {TABS.map(t => (
-          <button key={t.key} className={tab === t.key ? 'on' : ''} onClick={() => setTab(t.key)}>
-            <span className="ti">{t.icon}</span>
-            <span className="tl">{t.label}</span>
+          <button key={t.key} aria-current={tab === t.key ? 'page' : undefined} onClick={() => setTab(t.key)}>
+            {t.label}
           </button>
         ))}
       </nav>

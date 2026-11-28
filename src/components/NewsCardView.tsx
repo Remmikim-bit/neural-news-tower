@@ -1,6 +1,7 @@
-import { useRef, type CSSProperties, type PointerEvent } from 'react'
+import { useRef, type PointerEvent } from 'react'
 import type { NewsCard } from '../types'
-import { OUTLET_COLOR, RARITY, TYPES } from '../data/meta'
+import { RARITY, TYPES } from '../data/meta'
+import { useStore } from '../store'
 
 interface Props {
   card: NewsCard
@@ -14,108 +15,100 @@ export function outletsOf(card: NewsCard) {
   return [...new Set(card.perspectives.map(p => p.outlet))]
 }
 
+export function useCardNo(card: NewsCard) {
+  const { deck } = useStore()
+  const i = deck ? deck.cards.findIndex(c => c.id === card.id) : -1
+  const total = deck?.cards.length ?? 0
+  return { no: String(i + 1).padStart(2, '0'), total: String(total).padStart(2, '0') }
+}
+
 export function NewsCardView({ card, flipped = false, onFlip, interactive = true, size = 'full' }: Props) {
   const ref = useRef<HTMLDivElement>(null)
-  const t0 = TYPES[card.types[0]]
-  const style = { '--type': t0.color } as CSSProperties
-  const fx = card.solemn ? 'solemn' : card.rarity
+  const { no } = useCardNo(card)
+  const finish = card.solemn ? 'solemn' : card.rarity
+  const mini = size === 'mini'
 
+  // the foil follows the pointer; touch devices get the idle sweep instead
   const move = (e: PointerEvent) => {
     if (!interactive || !ref.current || e.pointerType === 'touch') return
     const r = ref.current.getBoundingClientRect()
     const x = (e.clientX - r.left) / r.width
     const y = (e.clientY - r.top) / r.height
-    const el = ref.current
-    el.style.setProperty('--mx', `${x * 100}%`)
-    el.style.setProperty('--my', `${y * 100}%`)
-    el.style.setProperty('--rx', `${(0.5 - y) * 14}deg`)
-    el.style.setProperty('--ry', `${(x - 0.5) * 18}deg`)
-    el.style.setProperty('--hyp', `${Math.min(1, Math.hypot(x - 0.5, y - 0.5) * 2)}`)
-    el.classList.add('active')
+    const s = ref.current.style
+    s.setProperty('--px', `${x * 100}%`)
+    s.setProperty('--py', `${y * 100}%`)
+    s.setProperty('--tilt-x', `${(0.5 - y) * 8}deg`)
+    s.setProperty('--tilt-y', `${(x - 0.5) * 10}deg`)
+    ref.current.dataset.lit = ''
   }
   const leave = () => {
     const el = ref.current
     if (!el) return
-    el.classList.remove('active')
-    el.style.setProperty('--rx', '0deg')
-    el.style.setProperty('--ry', '0deg')
+    delete el.dataset.lit
+    el.style.setProperty('--tilt-x', '0deg')
+    el.style.setProperty('--tilt-y', '0deg')
   }
 
+  const Tag = onFlip ? 'button' : 'div'
+
   return (
-    <div
-      ref={ref}
-      className={`card ${size} fx-${fx}`}
-      style={style}
-      onPointerMove={move}
-      onPointerLeave={leave}
-      onClick={onFlip}
-    >
-      <div className={`card-inner ${flipped ? 'flipped' : ''}`}>
-        {/* ---------- FRONT ---------- */}
-        <div className="face front">
-          <div className="frame">
-            <div className="row top">
-              <div className="types">
-                {card.types.map(t => (
-                  <span key={t} className="type-chip" style={{ background: TYPES[t].color }} title={TYPES[t].label}>
-                    {TYPES[t].icon}
-                  </span>
-                ))}
-              </div>
-              <span className="stars">{RARITY[card.rarity].stars}</span>
-            </div>
+    <div ref={ref} className={`card card--${size}`} data-finish={finish} onPointerMove={move} onPointerLeave={leave}>
+      <Tag
+        className="card__body"
+        data-flipped={flipped || undefined}
+        onClick={onFlip}
+        {...(onFlip ? { type: 'button', 'aria-label': flipped ? `${card.title}, 앞면 보기` : `${card.title}, 근거 보기` } : {})}
+      >
+        {/* front */}
+        <span className="card__face card__face--front">
+          <span className="card__head">
+            <span className="card__rarity">{card.solemn ? '추모' : RARITY[card.rarity].label}</span>
+            <span className="card__no num"><span className="card__of">No.</span> {no}</span>
+          </span>
 
-            <div className="art">
-              <div className="art-glow" />
-              <div className="art-icon">{t0.icon}</div>
-              <div className="art-loc">📍 {card.location.name}</div>
-              {card.evolution && (
-                <div className="evo-badge">진화 {card.evolution.stage}단계</div>
-              )}
-            </div>
+          <span className="card__figure">
+            <span className="card__figure-num num">{card.figure}</span>
+            {!mini && <span className="card__figure-label">{card.figureLabel}</span>}
+          </span>
 
-            <div className="title">{card.title}</div>
-            {size === 'full' && <div className="hook">{card.hook}</div>}
+          <span className="card__title">{card.title}</span>
+          {!mini && <span className="card__hook">{card.hook}</span>}
 
-            <div className="row bottom">
-              <div className="outlets">
-                {outletsOf(card).map(o => (
-                  <span key={o} className="outlet" style={{ color: OUTLET_COLOR[o] ?? '#ddd' }}>{o}</span>
-                ))}
-              </div>
-              <div className="badges">
-                {card.korea && <span className="kr">한국</span>}
-                {card.numberClash && <span className="clash" title="매체 간 수치 차이">≠</span>}
-                {size === 'full' && <span className="rarity-label">{card.solemn ? '추모 · ' : ''}{RARITY[card.rarity].label}</span>}
-              </div>
-            </div>
-          </div>
-          <div className="holo" />
-          <div className="sparkle" />
-          <div className="glare" />
-        </div>
+          <span className="card__foot">
+            <span className="card__place">{card.location.name}</span>
+            <span className="card__outlets">
+              {outletsOf(card).map(o => <span key={o} className="card__outlet">{o}</span>)}
+            </span>
+          </span>
 
-        {/* ---------- BACK ---------- */}
-        {size === 'full' && (
-          <div className="face back">
-            <div className="frame">
-              <div className="back-head">근거 카드</div>
-              <ul className="facts">
-                {card.facts.slice(0, 4).map((f, i) => (
-                  <li key={i}>
-                    <b>{f.text}</b>
-                    {f.quote && <em>“{f.quote}”</em>}
-                    <span className="src">{f.src}</span>
-                  </li>
-                ))}
-              </ul>
-              {card.numberClash && <div className="clash-note">≠ {card.numberClash}</div>}
-              {card.korea && <div className="korea-note"><b>한국</b> {card.korea}</div>}
-              <div className="back-foot">탭해서 앞면 · 아래 ‘자세히’에서 언론사 시각</div>
-            </div>
-          </div>
+          {!mini && (
+            <span className="card__tags">
+              {card.korea && <span className="tag tag--solid">한국 영향</span>}
+              {card.evolution && <span className="tag">진화 {card.evolution.stage}단계</span>}
+              {card.numberClash && <span className="tag">수치 엇갈림</span>}
+              {card.types.slice(0, 2).map(t => <span key={t} className="tag">{TYPES[t].label}</span>)}
+            </span>
+          )}
+          <span className="card__foil" aria-hidden="true" />
+        </span>
+
+        {/* back */}
+        {!mini && (
+          <span className="card__face card__face--back">
+            <span className="card__back-title">근거</span>
+            <span className="card__facts">
+              {card.facts.slice(0, 4).map((f, i) => (
+                <span key={i} className="card__fact">
+                  <span className="card__fact-text">{f.text}</span>
+                  <span className="card__fact-src">{f.src}</span>
+                </span>
+              ))}
+            </span>
+            {card.numberClash && <span className="card__clash">{card.numberClash}</span>}
+            <span className="card__back-hint">다시 누르면 앞면</span>
+          </span>
         )}
-      </div>
+      </Tag>
     </div>
   )
 }

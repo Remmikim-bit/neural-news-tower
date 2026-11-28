@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { DailyDeck, NewsCard } from './types'
 
-export type Reaction = '🔥' | '😮' | '🤔' | '👍'
-export const REACTIONS: Reaction[] = ['🔥', '😮', '🤔', '👍']
+export type Reaction = '중요해' | '놀랐어' | '글쎄' | '공감'
+export const REACTIONS: Reaction[] = ['중요해', '놀랐어', '글쎄', '공감']
 
 interface Persisted {
   seen: Record<string, number>        // cardId -> timestamp
@@ -12,7 +12,7 @@ interface Persisted {
   streakDays: string[]
 }
 
-const KEY = 'newsdeck:v1'
+const KEY = 'newsdeck:v2'
 const empty: Persisted = { seen: {}, starred: {}, reactions: {}, packsOpened: {}, streakDays: [] }
 
 function load(): Persisted {
@@ -25,12 +25,12 @@ function load(): Persisted {
 }
 
 // --- sample friends until real accounts exist -----------------------------
-export interface Friend { id: string; name: string; avatar: string; seen: string[]; reactions: Record<string, Reaction> }
+export interface Friend { id: string; name: string; seen: string[]; reactions: Record<string, Reaction> }
 export const FRIENDS: Friend[] = [
-  { id: 'f1', name: '지은', avatar: '🦊', seen: ['ai-selloff', 'tariffs', 'nvidia-huang', 'fed-pce', 'gold'], reactions: { 'nvidia-huang': '🔥', tariffs: '😮' } },
-  { id: 'f2', name: '민수', avatar: '🐻', seen: ['tariffs', 'nk-swiss', 'midterms', 'ai-selloff', 'spy-breach'], reactions: { 'nk-swiss': '🤔', 'ai-selloff': '😮' } },
-  { id: 'f3', name: '태호', avatar: '🐧', seen: ['ai-selloff', 'anthropic-ipo', 'nvidia-huang', 'tariffs'], reactions: { 'anthropic-ipo': '🔥' } },
-  { id: 'f4', name: '서연', avatar: '🐰', seen: ['perfume-cartel', 'pakistan-space', 'tariffs', 'russia-losses'], reactions: { 'pakistan-space': '😮' } },
+  { id: 'f1', name: '지은', seen: ['ai-selloff', 'tariffs', 'nvidia-huang', 'fed-pce', 'gold'], reactions: { 'nvidia-huang': '중요해', tariffs: '놀랐어' } },
+  { id: 'f2', name: '민수', seen: ['tariffs', 'nk-swiss', 'midterms', 'ai-selloff', 'spy-breach'], reactions: { 'nk-swiss': '글쎄', 'ai-selloff': '놀랐어' } },
+  { id: 'f3', name: '태호', seen: ['ai-selloff', 'anthropic-ipo', 'nvidia-huang', 'tariffs'], reactions: { 'anthropic-ipo': '중요해' } },
+  { id: 'f4', name: '서연', seen: ['perfume-cartel', 'pakistan-space', 'tariffs', 'russia-losses'], reactions: { 'pakistan-space': '놀랐어' } },
 ]
 
 interface Store extends Persisted {
