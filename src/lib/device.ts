@@ -33,8 +33,10 @@ export async function enableGyro(): Promise<boolean> {
   if (listening || typeof window === 'undefined' || !('DeviceOrientationEvent' in window)) return listening
   const D = window.DeviceOrientationEvent as IOSOrientation
   try {
-    if (typeof D.requestPermission === 'function' && (await D.requestPermission()) !== 'granted') return false
-  } catch { return false }
+    // iOS answers granted/denied. Newer Chrome also has requestPermission and may answer 'prompt' or throw
+    // while still delivering events, so only an explicit denial stops us.
+    if (typeof D.requestPermission === 'function' && (await D.requestPermission().catch(() => 'prompt')) === 'denied') return false
+  } catch { /* listen anyway: no events simply means no tilt */ }
   window.addEventListener('deviceorientation', onOrient)
   listening = true
   return true
