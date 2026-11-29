@@ -222,13 +222,13 @@
 .holo[data-live] .front__figure { display: inline-block; transform: translate(calc(var(--ratio-x) * -5px), calc(var(--ratio-y) * -5px)); text-shadow: calc(var(--ratio-x) * 3px) calc(var(--ratio-y) * 3px) 0 rgba(0, 0, 0, 0.45); transition: transform 0.2s linear; }
 
 /* the picture slot: a night map centred on the story (later: the news photo), fading into the card */
-.front__art { position: absolute; left: 0; right: 0; top: 0; height: 62%; z-index: 0; pointer-events: none; overflow: hidden;
+.front__art { position: absolute; left: 0; right: 0; top: 0; height: 62%; z-index: 1; pointer-events: none; overflow: hidden;
   background: url(/globe/earth-night-2k.jpg) 50% 50% / 257% auto no-repeat; }
 .front__art::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--tc, var(--ink-meta)) 22%, transparent) 0%, transparent 35%, color-mix(in srgb, var(--black-1) 70%, transparent) 72%, var(--black-1) 100%); }
+  background: linear-gradient(180deg, color-mix(in srgb, var(--black-1) 30%, transparent) 0%, transparent 22%, transparent 55%, color-mix(in srgb, var(--black-1) 75%, transparent) 85%, var(--black-1) 100%); }
 .front__art[data-art="photo"] { background: none; }
 .front__art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.front__art[data-art="map"] { opacity: 0.75; }
+.front__art[data-art="map"] { filter: brightness(1.9) contrast(1.15) saturate(1.35); } /* the night map is dark: lift it so cities and coasts read through the foil */
 .front__pin { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; z-index: 1;
   background: var(--tc, var(--signal-keep)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc, var(--signal-keep)) 30%, transparent), 0 0 14px var(--tc, var(--signal-keep)); }
 .front__pin::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid var(--tc, var(--signal-keep)); animation: pin-ping 2.2s ease-out infinite; }
@@ -489,7 +489,7 @@
 .past__face span { color: var(--ink-meta); font-size: var(--text-sm); }
 
 /* ================================================================ stack: no content behind the top card */
-.stack-ghost { position: absolute; inset: 0; display: block; border-radius: var(--radius-card); background: #0b0e18 url(/card-back.svg) center / 100% 100% no-repeat; box-shadow: var(--shadow-card); }
+.stack-ghost { position: absolute; inset: 0; display: block; border-radius: var(--radius-card); background: #0b0e18 url(/card-back.jpg) center / 100% 100% no-repeat; box-shadow: var(--shadow-card); }
 .stack-ghost::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: transparent; }
 /* the next card is drawn in full under an opaque cover, so moving the top card shows only a blank card, and promotion is a fade, not a swap */
 .stack-cover { position: absolute; inset: 0; z-index: 25; pointer-events: none; }
@@ -576,7 +576,7 @@ i[data-sec] { background: var(--sc); }
   --pat: repeating-linear-gradient(45deg, var(--carbon-a) 0 2px, transparent 2px 4px), repeating-linear-gradient(-45deg, var(--carbon-a) 0 2px, transparent 2px 4px); }
 
 .holo__front, .mini { background: linear-gradient(165deg, var(--black-2), var(--black-1)); color: var(--ink-headline); }
-.front__pattern, .mini__pattern { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--pat); }
+.front__pattern, .mini__pattern { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--pat); }
 .front__edge, .mini__edge { position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit; overflow: hidden; padding: var(--edge-w, 1px);
   -webkit-mask: linear-gradient(var(--mask) 0 0) content-box, linear-gradient(var(--mask) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--mask) 0 0) content-box exclude, linear-gradient(var(--mask) 0 0); }
 .front__edge::before, .mini__edge::before { content: ""; position: absolute; inset: -60%; background: var(--edge-bg, var(--edge-d)); }
