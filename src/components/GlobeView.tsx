@@ -90,7 +90,7 @@ export default function GlobeView() {
           ringPropagationSpeed={1.6}
           ringRepeatPeriod={1600}
         />
-        <p className="globe__caption">오늘 카드가 일어난 곳. 노란 기둥이 레전더리입니다.</p>
+        <p className="globe__caption">오늘 뉴스가 일어난 곳이에요. 노란 기둥은 가장 중요한 R 카드예요.</p>
       </div>
 
       <div className="page">

@@ -96,7 +96,7 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
         <motion.div className="holo__body" animate={body} initial={false}>
           {/* ---------------- front ---------------- */}
           {face === 'front' && <div className="holo__face holo__front" {...frontTap} role="button" tabIndex={flipped || !live ? -1 : 0}
-            aria-label={`${card.title}. 탭하여 전문 읽기`} onKeyDown={e => { if (e.key === 'Enter') onFlip() }}>
+            aria-label={`${card.title}. 눌러서 기사 전체 읽기`} onKeyDown={e => { if (e.key === 'Enter') onFlip() }}>
             <span className="front__pattern" aria-hidden="true" />
             {!market && <CardArt card={card} />}
             {foil && (
@@ -134,7 +134,7 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
               <div className="front__foot">
                 <span>{outlets.join(' · ')}</span>
                 <span className="mono">{Number(m)}.{Number(d)}</span>
-                <span className="front__read">탭하여 전문 읽기 <ArrowRight size={13} strokeWidth={2.4} aria-hidden="true" /></span>
+                <span className="front__read">눌러서 전체 읽기 <ArrowRight size={13} strokeWidth={2.4} aria-hidden="true" /></span>
               </div>
             </div>}
           </div>}
@@ -145,11 +145,11 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
             <header className="back__meta">
               {card.country && <img src={flagUrl(card.country.code)} alt="" width={16} height={12} loading="lazy" />}
               <span className="back__where">{market ? card.title : <>{card.country?.name ?? card.location.name}, {CATEGORY_LABEL[categoryOf(card)]}</>}</span>
-              <button type="button" className="back__flip" onClick={onFlip} tabIndex={flipped ? 0 : -1}>앞면</button>
+              <button type="button" className="back__flip" onClick={onFlip} tabIndex={flipped ? 0 : -1}>앞면 보기</button>
             </header>
             <div className="back__scroll" tabIndex={flipped ? 0 : -1}>
               {flipped && (market ? <MarketBoard card={card} date={date} variant="sheet" /> : <ReadingBody card={card} date={date} />)}
-              <p className="back__hint">아무 곳이나 탭하면 앞면으로</p>
+              <p className="back__hint">아무 곳이나 누르면 앞면으로 돌아가요</p>
             </div>
             <footer className="back__actions" data-no-flip>
               <button type="button" className="pill pill--keep" onClick={onKeep} tabIndex={flipped ? 0 : -1}>킵</button>

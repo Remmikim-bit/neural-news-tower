@@ -77,7 +77,7 @@ function ShareSheet({ card, onClose, toast }: { card: NewsCard | null; onClose: 
                     <span className="share__name">{f.name}</span>
                     <button ref={i === 0 ? first : undefined} type="button" className="act act--small" disabled={done}
                       onClick={() => { sendTo(card.id, f.id); toast(`${f.name}에게 보냈어요`) }}>
-                      {done ? '보냄' : '보내기'}
+                      {done ? '보냈어요' : '보내기'}
                     </button>
                   </li>
                 )
@@ -88,9 +88,9 @@ function ShareSheet({ card, onClose, toast }: { card: NewsCard | null; onClose: 
                 const r = await shareCard(card, deck.date)
                 if (r === 'copied') toast('링크를 복사했어요')
                 if (r !== 'cancelled') onClose()
-              }}>다른 앱으로 공유하거나 링크 복사</button>
+              }}>링크 복사하거나 다른 앱으로 보내기</button>
             </div>
-            <p className="share__note">친구 목록은 아직 샘플입니다. 링크는 받은 사람이 바로 이 카드를 엽니다.</p>
+            <p className="share__note">지금은 샘플 친구만 있어요. 링크를 받은 사람은 이 카드를 바로 열 수 있어요.</p>
           </motion.div>
         </motion.div>
       )}

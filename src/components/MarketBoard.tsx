@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import type { NewsCard } from '../types'
-import { boardOf, change, fmt, LIVE_MS, signed, useBoard, type Quote, type Ticker } from '../lib/market'
+import { boardOf, change, fmt, signed, useBoard, type Quote, type Ticker } from '../lib/market'
 import { flagUrl } from '../lib/device'
 import { useStore } from '../store'
 
@@ -14,12 +14,17 @@ function Num({ v, digits, className }: { v?: number; digits: number; className?:
   return <span key={seq.current} className={`num mono ${className ?? ''}`} data-flash={dir ?? undefined}>{fmt(v, digits)}</span>
 }
 
-function Delta({ label, q, base, digits }: { label: string; q?: Quote; base?: number | null; digits: number }) {
+/** The move said in words first ("어제보다 내렸어요"), the number after it. */
+const SAY = {
+  day: { up: '어제보다 올랐어요', down: '어제보다 내렸어요', flat: '어제와 같아요' },
+  week: { up: '주간으로는 올랐어요', down: '주간으로는 내렸어요', flat: '주간으로는 그대로예요' },
+}
+function Delta({ span, q, base, digits }: { span: keyof typeof SAY; q?: Quote; base?: number | null; digits: number }) {
   const c = change(q?.price, base)
   return (
     <span className="mk__delta" data-dir={c?.dir}>
-      <span className="mk__delta-label">{label}</span>
-      {c ? <span className="mono">{signed(c.d, digits)} ({signed(c.pct, 2)}%)</span> : <span className="mono">-</span>}
+      <span className="mk__delta-label">{c ? SAY[span][c.dir] : span === 'day' ? '어제 값을 기다리고 있어요' : '주간 값을 기다리고 있어요'}</span>
+      {c && <span className="mono">{signed(c.d, digits)} ({signed(c.pct, 2)}%)</span>}
     </span>
   )
 }
@@ -34,8 +39,8 @@ function Row({ t, q, compact }: { t: Ticker; q?: Quote; compact?: boolean }) {
         ? <span className="mk__pct mono">{day ? `${signed(day.pct, 2)}%` : '-'}</span>
         : (
           <span className="mk__deltas">
-            <Delta label="전일" q={q} base={q?.prev} digits={t.digits} />
-            <Delta label="주간" q={q} base={q?.week} digits={t.digits} />
+            <Delta span="day" q={q} base={q?.prev} digits={t.digits} />
+            <Delta span="week" q={q} base={q?.week} digits={t.digits} />
           </span>
         )}
     </li>
@@ -51,8 +56,8 @@ export function MarketBoard({ card, date, variant = 'card' }: { card: NewsCard; 
   const [, m, d] = date.split('-')
   const session = board?.items.find(i => i.session)?.session
   const status = live
-    ? (board?.failed ? '연결 지연, 마지막 값' : `실시간, ${LIVE_MS / 1000}초마다`)
-    : `종가 마감${session ? `, ${Number(session.slice(5, 7))}.${Number(session.slice(8))}` : ''}`
+    ? (board?.failed ? '연결이 늦어요' : '실시간')
+    : `${session ? `${Number(session.slice(5, 7))}월 ${Number(session.slice(8))}일 ` : ''}마감`
 
   return (
     <div className="mk" data-variant={variant} data-live={live || undefined}>
@@ -64,7 +69,7 @@ export function MarketBoard({ card, date, variant = 'card' }: { card: NewsCard; 
       <ul className="mk__rows">
         {def.tickers.map(t => <Row key={t.sym} t={t} q={board?.items.find(i => i.sym === t.sym)} compact={variant === 'mini'} />)}
       </ul>
-      {variant !== 'mini' && <p className="mk__foot">{Number(m)}월 {Number(d)}일 팩, 전일과 주간 대비</p>}
+      {variant !== 'mini' && <p className="mk__foot">{Number(m)}월 {Number(d)}일 팩에 담긴 지수예요</p>}
     </div>
   )
 }

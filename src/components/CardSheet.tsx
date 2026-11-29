@@ -66,7 +66,7 @@ export function CardSheet() {
               <div className="drawer__lead">
                 <MiniCard card={card} size="md" />
                 <div className="drawer__actions">
-                  <button type="button" className="act" aria-pressed={!!starred[card.id]} onClick={() => toggleStar(card.id)}>{starred[card.id] ? '보관함에 있음' : '킵'}</button>
+                  <button type="button" className="act" aria-pressed={!!starred[card.id]} onClick={() => toggleStar(card.id)}>{starred[card.id] ? '킵했어요' : '킵'}</button>
                   <button type="button" className="act" onClick={() => share(card)}>친구에게 보내기</button>
                   <div className="reactions" role="group" aria-label="반응">
                     {REACTIONS.map(r => (

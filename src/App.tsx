@@ -31,8 +31,8 @@ export default function App() {
         <main className="screen" inert={pack ? true : undefined}>
           {error && (
             <div className="state">
-              <h1>오늘 덱을 못 불러왔어요</h1>
-              <p>네트워크를 확인하고 새로고침해 주세요. ({error})</p>
+              <h1>오늘 팩을 불러오지 못했어요</h1>
+              <p>인터넷 연결을 확인하고 새로고침해 주세요. ({error})</p>
             </div>
           )}
           {!deck && !error && <div className="state state--loading" aria-busy="true"><div className="skeleton-deck" /></div>}
@@ -41,7 +41,7 @@ export default function App() {
               <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ type: 'spring', stiffness: 380, damping: 34 }}>
                   {tab === 'today' && <Today onOpen={setPack} onTab={setTab} />}
                   {tab === 'globe' && (
-                    <Suspense fallback={<div className="state state--loading" aria-busy="true"><p>지도를 펴는 중</p></div>}>
+                    <Suspense fallback={<div className="state state--loading" aria-busy="true"><p>지도를 펼치고 있어요</p></div>}>
                       <GlobeView />
                     </Suspense>
                   )}

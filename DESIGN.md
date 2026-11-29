@@ -86,16 +86,25 @@ The card below is drawn in full under an opaque cover that lifts when it reaches
 
 - **오늘 = the day's briefing** (`src/home.css`). Information leads the order; the look is the cards'.
   Hero (date, 오늘의 브리핑, chips: stories + papers, 핵심 count, countries → map; sector bar; read count) · the pack (DeckBox prism, status, CTA,
-  restart) · six market tiles (나스닥, S&P 500, 코스피, 코스닥, 닛케이 225, USD/KRW; up red, down blue; hidden without quotes) ·
-  핵심 뉴스: the lead (night map at the place, tier-coloured figure, headline, summary, all points open, outlets' takes behind a toggle)
-  and the other R/A stories as cards (map strip with the figure, headline, summary; tap opens points, 보도 차이, takes) ·
-  분야별 뉴스: section chips in sector colours, rows with a square map, sector stripe, headline, summary, figure; tap opens in place.
+  restart; no market tiles on home, the index boards stay the first cards of the pack) ·
+  핵심 뉴스: every R/A story in one sideways row (native scroll-snap, 86% wide slides on phones, two per row on desktop; dots tinted by
+  tier, count, prev/next). Each slide: night map at the place, tier-coloured figure, headline, summary, up to three points, outlets,
+  and 언론사별 시각 behind a toggle ·
+  분야별 카드팩: one static pack per section (sector colour, card count, R/A counts, top headline, read progress); tapping deals that
+  section's cards in the deck session like the day's pack (only the unread ones when part-read).
   Cards wear black stock, the tier pattern, a 3px tier line on top and a tier glow for R/A. Opening a story marks it read.
-  Desktop: the pack sits sticky in a 340px right column; key cards and rows go two to a row. `NewsCard.thumbnail` replaces the map when present.
+  Desktop: the pack sits sticky in a 340px right column; section packs go three to a row. `NewsCard.thumbnail` replaces the map when present.
 - **Refill.** Unread = the day's cards − seen. When cards arrive after the pack was opened, the home's card row reads `새 카드 N장 넘겨보기` and opens only those N. The deck is re-fetched every 5 min and on focus.
 - **Deck session** (full screen, home hidden underneath) — opening → one card at a time → summary.
 - **보관함** — 이슈 타임라인 팩 (read or kept cards grouped by storyline, or by sector + shared key words, oldest first) · kept / read by sector, market boards on their own shelf.
 - **친구** — compact circle (14px gaps) · cards friends reacted to, ranked by kept×2 + read with `#1…` badges · who reacted behind a `지은 외 N명` toggle · cards I sent.
+
+- **언론사별 시각** (reading view and the home's toggle): each outlet's take, with the facts that outlet reported listed under it;
+  a fact from an outlet with no take gets its own entry. There is no separate 근거 section.
+- **Index cards** (market boards): prices at 17–20px; under each, the move in words first (어제보다 올랐어요 / 내렸어요, 주간으로는
+  올랐어요 / 내렸어요) and the change after it.
+- **UI copy** follows Toss's UX writing guide: 해요체 everywhere, active voice, positive phrasing, no 시/께 honorifics, no stacked nouns.
+  News text from the papers is never rewritten.
 
 ## 8. Motion
 

@@ -45,16 +45,16 @@ export function Session({ pack, resume, onClose, onNext }: { pack: Pack; resume?
   const nextPack: Pack | undefined = undefined
 
   return (
-    <motion.div className="session" role="dialog" aria-modal="true" aria-label={`${pack.label} 덱`}
+    <motion.div className="session" role="dialog" aria-modal="true" aria-label={pack.label}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}>
       <header className="session__bar">
-        <motion.button type="button" className="icon-btn" onClick={onClose} aria-label="선반으로" whileTap={{ scale: 0.92 }} transition={PRESS}>
+        <motion.button type="button" className="icon-btn" onClick={onClose} aria-label="홈으로 가기" whileTap={{ scale: 0.92 }} transition={PRESS}>
           <ChevronLeft size={20} />
         </motion.button>
         <span className="session__title">{pack.label}</span>
         <span className="session__right">
           <span className="session__count mono">{Math.min(i + 1, pack.cards.length)}/{pack.cards.length}</span>
-          <motion.button type="button" className="icon-btn session__undo" onClick={undo} disabled={!hist.length} aria-label="되돌리기"
+          <motion.button type="button" className="icon-btn session__undo" onClick={undo} disabled={!hist.length} aria-label="방금 넘긴 카드 되돌리기"
             whileTap={{ scale: 0.92 }} transition={PRESS}>
             <Undo2 size={18} />
           </motion.button>
@@ -370,11 +370,11 @@ function Dock({ kept, disabled, onKeep, onPass, onRead, onShare }: {
   const press = { whileHover: { scale: 1.04 }, whileTap: { scale: 0.92 }, transition: PRESS }
 
   return (
-    <div className="dock-glass" role="group" aria-label="카드 결정">
+    <div className="dock-glass" role="group" aria-label="카드 고르기">
       <motion.button type="button" className="dock-glass__keep" onClick={onKeep} disabled={disabled} {...press}>
         <Bookmark size={18} strokeWidth={2.2} aria-hidden="true" />
         <span>킵</span>
-        <span className="count" aria-label={`보관 ${kept}장`}>
+        <span className="count" aria-label={`킵한 카드 ${kept}장`}>
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.b key={kept} className="mono" initial={{ y: reduce ? 0 : 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: reduce ? 0 : -14, opacity: 0 }} transition={PRESS}>{kept}</motion.b>
           </AnimatePresence>
@@ -383,7 +383,7 @@ function Dock({ kept, disabled, onKeep, onPass, onRead, onShare }: {
           </AnimatePresence>
         </span>
       </motion.button>
-      <motion.button type="button" className="dock-glass__round" onClick={onRead} disabled={disabled} aria-label="전문 읽기" {...press}>
+      <motion.button type="button" className="dock-glass__round" onClick={onRead} disabled={disabled} aria-label="기사 전체 읽기" {...press}>
         <BookOpen size={18} strokeWidth={2.2} />
       </motion.button>
       <motion.button type="button" className="dock-glass__round" onClick={onShare} disabled={disabled} aria-label="친구에게 보내기" {...press}>
@@ -403,8 +403,8 @@ function DeckDone({ pack, next, onNext, onClose }: { pack: Pack; next?: Pack; on
   const kept = pack.cards.filter(c => starred[c.id])
   return (
     <motion.div className="done" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={DEAL}>
-      <p className="done__kicker">{pack.label} 덱을 다 넘겼어요</p>
-      <h2 className="done__title"><span className="mono">{kept.length}</span>장 보관, <span className="mono">{pack.cards.length - kept.length}</span>장 패스</h2>
+      <p className="done__kicker">{pack.label}, 다 봤어요</p>
+      <h2 className="done__title"><span className="mono">{kept.length}</span>장 킵하고 <span className="mono">{pack.cards.length - kept.length}</span>장 패스했어요</h2>
       {kept.length > 0 && (
         <motion.div className="rail" role="list" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.05 } } }}>
           {kept.map(c => (
@@ -416,8 +416,8 @@ function DeckDone({ pack, next, onNext, onClose }: { pack: Pack; next?: Pack; on
         </motion.div>
       )}
       <div className="done__actions">
-        {next && <motion.button type="button" className="cta" onClick={() => onNext(next)} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.96 }} transition={PRESS}>다음 덱 열기: {next.label} {next.cards.length}장</motion.button>}
-        <motion.button type="button" className="pill pill--wide" onClick={onClose} whileTap={{ scale: 0.96 }} transition={PRESS}>선반으로</motion.button>
+        {next && <motion.button type="button" className="cta" onClick={() => onNext(next)} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.96 }} transition={PRESS}>다음 팩 열기: {next.label} {next.cards.length}장</motion.button>}
+        <motion.button type="button" className="pill pill--wide" onClick={onClose} whileTap={{ scale: 0.96 }} transition={PRESS}>홈으로 가기</motion.button>
       </div>
     </motion.div>
   )

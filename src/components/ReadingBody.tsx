@@ -1,7 +1,7 @@
 import { motion, type Variants } from 'framer-motion'
 import type { NewsCard } from '../types'
 import { STANCE } from '../data/meta'
-import { outletShort, outletsOf, sourceShort } from '../lib/tier'
+import { outletViews, outletsOf } from '../lib/tier'
 import { friendStates } from '../store'
 
 // paragraphs float up one after another as the reading view opens
@@ -19,47 +19,39 @@ export function ReadingBody({ card, date }: { card: NewsCard; date: string }) {
       <div className="read__body">{card.bullets.map((b, i) => <motion.p key={i} variants={item}>{b}</motion.p>)}</div>
 
       <motion.section className="read__section" variants={item}>
-        <h3>언론사마다 다르게 읽었다</h3>
+        <h3>언론사별 시각</h3>
         <ul className="views-list">
-          {card.perspectives.map((p, i) => (
-            <li key={i}>
+          {outletViews(card).map(v => (
+            <li key={v.outlet}>
               <span className="views-list__who">
-                <b>{outletShort(p.outlet)}</b>
-                <span className="views-list__label">{p.label}</span>
-                <span className="stance" data-stance={p.stance}>{STANCE[p.stance].label}</span>
+                <b>{v.outlet}</b>
+                {v.view && <span className="views-list__label">{v.view.label}</span>}
+                {v.view && <span className="stance" data-stance={v.view.stance}>{STANCE[v.view.stance].label}</span>}
               </span>
-              <span>{p.take}</span>
+              {v.view && <span>{v.view.take}</span>}
+              {v.facts.length > 0 && (
+                <ul className="views-list__facts" aria-label={`${v.outlet}에서 전한 사실`}>
+                  {v.facts.map((f, i) => <li key={i}><span>{f.text}</span>{f.quote && <q lang="en">{f.quote}</q>}</li>)}
+                </ul>
+              )}
             </li>
           ))}
         </ul>
-        {card.numberClash && <p className="clash-note">숫자가 엇갈립니다. {card.numberClash}</p>}
+        {card.numberClash && <p className="clash-note">언론사마다 숫자가 달라요. {card.numberClash}</p>}
       </motion.section>
 
       {card.evolution && (
         <motion.section className="read__section" variants={item}>
-          <h3>이야기가 자라는 중</h3>
+          <h3>이야기가 이어지고 있어요</h3>
           <ol className="evo-list">
             {card.evolution.steps.map((s, i) => <li key={i} aria-current={i + 1 === card.evolution!.stage ? 'step' : undefined}>{s}</li>)}
           </ol>
         </motion.section>
       )}
 
-      <motion.section className="read__section" variants={item}>
-        <h3>근거</h3>
-        <ul className="facts-list">
-          {card.facts.map((f, i) => (
-            <li key={i}>
-              <span>{f.text}</span>
-              {f.quote && <q lang="en">{f.quote}</q>}
-              <span className="facts-list__src">{sourceShort(f.src)}</span>
-            </li>
-          ))}
-        </ul>
-      </motion.section>
-
       {friends.length > 0 && (
         <motion.section className="read__section" variants={item}>
-          <h3>친구들</h3>
+          <h3>이 카드를 본 친구</h3>
           <ul className="people">
             {friends.map(f => (
               <li key={f.friend.id} data-state={f.state}>

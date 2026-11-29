@@ -1,4 +1,4 @@
-import type { Attention, Category, DailyDeck, NewsCard, TypeKey } from '../types'
+import type { Attention, Category, DailyDeck, Fact, NewsCard, Perspective, TypeKey } from '../types'
 import { marketCards } from './market'
 
 /** 관심요구도 is the card's tier: R highest, D lowest. */
@@ -46,6 +46,24 @@ export const outletShort = (o: string) => SHORT[o] ?? o
 export const outletsOf = (c: NewsCard) => [...new Set(c.perspectives.map(p => outletShort(p.outlet)))]
 /** A source line without page numbers: "FT p.6" → "FT". */
 export const sourceShort = (s: string) => outletShort(s.replace(/\s*\(?\b(p\.?\s?[A-Z]?\d+|[A-Z]\d{1,2})\b\)?/g, '').trim())
+
+/** 언론사별 시각: each outlet's take with the facts it reported tucked under it. A fact from an outlet with no take
+ *  still gets its own entry, so nothing from the old 근거 list is lost. */
+export interface OutletView { outlet: string; view?: Perspective; facts: Fact[] }
+export function outletViews(card: NewsCard): OutletView[] {
+  const by = new Map<string, OutletView>()
+  for (const p of card.perspectives) {
+    const k = outletShort(p.outlet)
+    if (!by.has(k)) by.set(k, { outlet: k, view: p, facts: [] })
+  }
+  for (const f of card.facts) {
+    const k = sourceShort(f.src)
+    const v = by.get(k) ?? { outlet: k, facts: [] }
+    v.facts.push(f)
+    by.set(k, v)
+  }
+  return [...by.values()]
+}
 
 export interface Pack {
   id: string             // the edition date, or a timeline id

@@ -45,7 +45,7 @@ export function Wallet({ onOpen }: { onOpen: (p: Pack) => void }) {
       <section className="timelines" aria-label="이슈 타임라인 팩">
         <h2 className="sec-title"><Layers size={16} aria-hidden="true" /> 이슈 타임라인 팩</h2>
         {timelines.length === 0
-          ? <p className="quiet">같은 흐름의 카드를 두 장 이상 읽으면, 사건이 일어난 순서대로 묶인 팩이 여기 생겨요.</p>
+          ? <p className="quiet">같은 흐름의 카드를 두 장 이상 읽으면, 일어난 순서대로 묶은 팩이 여기에 생겨요.</p>
           : (
             <div className="tl-rail">
               {timelines.map(t => (
@@ -70,7 +70,7 @@ export function Wallet({ onOpen }: { onOpen: (p: Pack) => void }) {
 
       {mine.length === 0 && (
         <div className="empty">
-          <p>{tab === 'kept' ? '아직 킵한 카드가 없어요. 덱에서 카드를 왼쪽으로 밀면 여기 쌓입니다.' : '아직 읽은 카드가 없어요.'}</p>
+          <p>{tab === 'kept' ? '팩에서 카드를 아래로 내리면 여기에 킵할 수 있어요.' : '카드를 읽으면 여기에 모여요.'}</p>
         </div>
       )}
       {groups.map(g => (
@@ -85,7 +85,7 @@ export function Wallet({ onOpen }: { onOpen: (p: Pack) => void }) {
           </div>
         </section>
       ))}
-      <button type="button" className="link link--quiet" onClick={() => { if (confirm('읽고 킵한 기록을 모두 지울까요? 되돌릴 수 없습니다.')) resetProgress() }}>기록 지우기</button>
+      <button type="button" className="link link--quiet" onClick={() => { if (confirm('읽은 기록과 킵한 카드를 모두 지울까요? 지우면 되돌릴 수 없어요.')) resetProgress() }}>기록 지우기</button>
     </div>
   )
 }
@@ -138,7 +138,7 @@ export function Friends() {
     <div className="page">
       <header className="page__head">
         <h1 className="page__title">친구</h1>
-        <p className="page__sub">아직 샘플 친구예요. 로그인을 붙이면 실제 친구로 바뀝니다.</p>
+        <p className="page__sub">지금은 샘플 친구예요. 로그인을 할 수 있게 되면 진짜 친구를 볼 수 있어요.</p>
       </header>
 
       <ul className="circle">
@@ -167,7 +167,7 @@ export function Friends() {
 
       <h2 className="rail__head">내가 보낸 카드</h2>
       {mySent.length === 0
-        ? <p className="quiet">카드 뒷면이나 덱 화면의 보내기로 친구에게 카드를 보낼 수 있어요.</p>
+        ? <p className="quiet">카드 뒷면이나 카드를 넘기는 화면에서 보내기를 누르면 친구에게 보낼 수 있어요.</p>
         : (
           <ul className="sent">
             {mySent.map(c => (

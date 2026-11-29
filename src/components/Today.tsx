@@ -1,37 +1,35 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, type Variants } from 'framer-motion'
-import { ArrowDownRight, ArrowUpRight, ChevronDown, ChevronRight, Globe2, Newspaper, RotateCcw, Sparkles, Zap } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, Globe2, Newspaper, RotateCcw, Sparkles, Zap } from 'lucide-react'
 import type { Category, NewsCard } from '../types'
-import { CATEGORY_LABEL, TIER_LABEL, TIER_RANK, breakdown, categoryOf, countTiers, isMarket, outletShort, outletsOf, packOf, scoreOf, shineOf, tierOf, type Pack } from '../lib/tier'
-import { BOARDS, change, fmt, signed, useBoard } from '../lib/market'
+import { CATEGORY_LABEL, TIER_LABEL, TIER_RANK, breakdown, categoryOf, countTiers, isMarket, outletShort, outletViews, outletsOf, packOf, scoreOf, shineOf, tierOf, type Pack } from '../lib/tier'
 import { useStore } from '../store'
 import { flagUrl } from '../lib/device'
 import '../home.css'
 
 const WEEKDAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일']
 const SECTIONS: Category[] = ['economy', 'politics', 'world', 'security', 'tech', 'society']
-/** The six numbers worth a glance; the rest live on the market cards. */
-const GLANCE = ['^IXIC', '^GSPC', '^KS11', '^KQ11', '^N225', 'KRW=X']
 const SPRING = { type: 'spring' as const, stiffness: 340, damping: 26 }
 
 type Tab = 'today' | 'globe' | 'vault' | 'friends'
 export interface OpenOpts { resume?: boolean }
 
-function subPack(pack: Pack, cards: NewsCard[], label: string): Pack {
+function subPack(pack: Pack, cards: NewsCard[], label: string, key = String(cards.length)): Pack {
   const counts = countTiers(cards)
-  return { ...pack, id: `${pack.id}:${cards.length}`, label, cards, counts, shine: shineOf(counts) }
+  return { ...pack, id: `${pack.id}:${key}`, label, cards, counts, shine: shineOf(counts) }
 }
+/** Cards deal low tier → high tier, so the best card of a pack comes last. */
+const reveal = (a: NewsCard, b: NewsCard) => TIER_RANK[tierOf(a)] - TIER_RANK[tierOf(b)] || scoreOf(a) - scoreOf(b)
 const rank = (a: NewsCard, b: NewsCard) => TIER_RANK[tierOf(b)] - TIER_RANK[tierOf(a)] || scoreOf(b) - scoreOf(a)
 const isKey = (c: NewsCard) => { const t = tierOf(c); return t === 'R' || t === 'A' }
 
 /** Home is the day's briefing. Information comes first in the order of the page (what matters most, its point,
  *  its number, where it happened), dressed in the same black stock and 관심요구도 marks as the cards. */
 export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => void; onTab: (t: Tab) => void }) {
-  const { deck, seen, markSeen, setOpenCard, packIds, notePack, latestDate } = useStore()
+  const { deck, seen, markSeen, setOpenCard, packIds, notePack } = useStore()
   const pack = useMemo(() => (deck ? packOf(deck) : null), [deck])
   const news = useMemo(() => (pack ? pack.cards.filter(c => !isMarket(c)).sort(rank) : []), [pack])
   const inside = useMemo(() => (pack ? breakdown(pack.cards) : null), [pack])
-  const [section, setSection] = useState<Category | 'all'>('all')
   const [open, setOpen] = useState<Record<string, boolean>>({})
   const [editions, setEditions] = useState<string[]>([])
 
@@ -42,10 +40,8 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
   if (!deck || !pack || !inside) return null
   const d = new Date(`${deck.date}T00:00:00+09:00`)
   const papers = [...new Set((deck as { sources?: { outlet: string }[] }).sources?.map(s => outletShort(s.outlet)) ?? [])]
-  const [lead, ...restKey] = news.filter(isKey)
-  const others = news.filter(c => !isKey(c))
-  const present = SECTIONS.filter(s => others.some(c => categoryOf(c) === s))
-  const shown = section === 'all' ? others : others.filter(c => categoryOf(c) === section)
+  const keys = news.filter(isKey)
+  const present = SECTIONS.filter(s => news.some(c => categoryOf(c) === s))
   const readN = news.filter(c => seen[c.id]).length
   const earlier = editions.filter(x => x < deck.date).slice(0, 6)
 
@@ -58,17 +54,17 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
   const go = (p: Pack, o?: OpenOpts) => { notePack(pack.date, pack.cards.map(c => c.id)); onOpen(p, o) }
   let deckTitle: string, primary: { label: string; run: () => void }
   if (added.length) {
-    deckTitle = `새 카드 ${added.length}장 도착`
-    primary = { label: `${added.length}장 열기`, run: () => go(subPack(pack, added, `추가된 카드 ${added.length}장`), { resume: true }) }
+    deckTitle = `새 카드가 ${added.length}장 왔어요`
+    primary = { label: '새 카드 보기', run: () => go(subPack(pack, added, `새 카드 ${added.length}장`), { resume: true }) }
   } else if (read === 0) {
-    deckTitle = '오늘의 팩이 도착했어요'
-    primary = { label: '팩 개봉하기', run: () => go(pack) }
+    deckTitle = '오늘 팩이 왔어요'
+    primary = { label: '팩 열기', run: () => go(pack) }
   } else if (unseen.length) {
     deckTitle = `${unseen.length}장 남았어요`
-    primary = { label: '이어서 넘기기', run: () => go(subPack(pack, unseen, pack.label), { resume: true }) }
+    primary = { label: '이어서 보기', run: () => go(subPack(pack, unseen, pack.label), { resume: true }) }
   } else {
     deckTitle = '오늘 팩을 다 넘겼어요'
-    primary = { label: '다시 넘기기', run: () => go(pack) }
+    primary = { label: '처음부터 보기', run: () => go(pack) }
   }
 
   const isOpen = (c: NewsCard) => open[c.id] ?? false
@@ -92,7 +88,7 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
         <div className="bx-secbar" aria-label="분야 비중">
           {inside.sectors.map(s => <i key={s.key} data-sec={s.key} style={{ flexGrow: s.n }} title={`${s.label} ${s.n}`} />)}
         </div>
-        <p className="bx-read">읽은 기사 <b className="mono">{readN}</b> / {news.length}</p>
+        <p className="bx-read">{news.length}건 중 <b className="mono">{readN}</b>건 읽었어요</p>
       </motion.header>
 
       {/* ---------------------------------------------------------------- the pack: the one lit object */}
@@ -105,46 +101,39 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
           <div className="bx-pack__actions">
             <motion.button type="button" className="cta bx-pack__cta" onClick={() => go(pack)} whileTap={{ scale: 0.95 }} transition={SPRING}>
               <span className="cta__sheen" aria-hidden="true" />
-              <RotateCcw size={16} strokeWidth={2.2} aria-hidden="true" />처음부터 새로 열기
+              <RotateCcw size={16} strokeWidth={2.2} aria-hidden="true" />처음부터 보기
             </motion.button>
             <motion.button type="button" className="bx-pack__new" disabled={!added.length} whileTap={{ scale: 0.95 }} transition={SPRING}
-              onClick={() => go(subPack(pack, added, `추가된 카드 ${added.length}장`), { resume: true })}>
-              <Sparkles size={16} strokeWidth={2.2} aria-hidden="true" />새로 추가된 카드만 열기{added.length ? <b className="mono">{added.length}</b> : null}
+              onClick={() => go(subPack(pack, added, `새 카드 ${added.length}장`), { resume: true })}>
+              <Sparkles size={16} strokeWidth={2.2} aria-hidden="true" />새 카드만 보기{added.length ? <b className="mono">{added.length}</b> : null}
             </motion.button>
           </div>
         </div>
       </motion.section>
 
-      <Markets date={deck.date} live={!latestDate || latestDate === deck.date} cards={pack.cards} onPick={setOpenCard} />
-
-      {/* ---------------------------------------------------------------- what matters most */}
-      {lead && (
+      {/* ---------------------------------------------------------------- what matters most, side by side */}
+      {keys.length > 0 && (
         <motion.section className="bx-sec" aria-labelledby="bx-key" variants={rise}>
-          <SecHead id="bx-key" title="핵심 뉴스" n={news.filter(isKey).length} note="관심요구도 R · A" />
-          <LeadStory card={lead} read={!!seen[lead.id]} open={isOpen(lead)} onToggle={() => toggle(lead)} onCard={() => setOpenCard(lead)} />
-          {restKey.length > 0 && (
-            <div className="bx-keys">
-              {restKey.map(c => <KeyStory key={c.id} card={c} read={!!seen[c.id]} open={isOpen(c)} onToggle={() => toggle(c)} onCard={() => setOpenCard(c)} />)}
-            </div>
-          )}
+          <SecHead id="bx-key" title="핵심 뉴스" n={keys.length} note="옆으로 넘겨 보세요" />
+          <KeyCarousel cards={keys} seen={seen} isOpen={isOpen} onToggle={toggle} onCard={setOpenCard} />
         </motion.section>
       )}
 
-      {/* ---------------------------------------------------------------- everything else, by section */}
-      {others.length > 0 && (
-        <motion.section className="bx-sec" aria-labelledby="bx-all" variants={rise}>
-          <SecHead id="bx-all" title="분야별 뉴스" n={others.length} />
-          <div className="bx-chips" role="group" aria-label="분야">
-            <button type="button" aria-pressed={section === 'all'} onClick={() => setSection('all')}>전체<span className="mono">{others.length}</span></button>
-            {present.map(s => (
-              <button key={s} type="button" data-sec={s} aria-pressed={section === s} onClick={() => setSection(s)}>
-                <i aria-hidden="true" />{CATEGORY_LABEL[s]}<span className="mono">{others.filter(c => categoryOf(c) === s).length}</span>
-              </button>
-            ))}
+      {/* ---------------------------------------------------------------- one pack per section, dealt like the day's pack */}
+      {present.length > 0 && (
+        <motion.section className="bx-sec" aria-labelledby="bx-packs" variants={rise}>
+          <SecHead id="bx-packs" title="분야별 카드팩" n={present.length} note="팩을 열면 카드를 넘겨 볼 수 있어요" />
+          <div className="bx-spacks">
+            {present.map(sec => {
+              const cards = news.filter(c => categoryOf(c) === sec).sort(reveal)
+              const left = cards.filter(c => !seen[c.id])
+              const label = `${CATEGORY_LABEL[sec]} 팩`
+              const open = () => left.length && left.length < cards.length
+                ? go(subPack(pack, left, label, `sec-${sec}-left`), { resume: true })
+                : go(subPack(pack, cards, label, `sec-${sec}`))
+              return <SecPack key={sec} sec={sec} cards={cards} read={cards.length - left.length} onOpen={open} />
+            })}
           </div>
-          <ul className="bx-rows">
-            {shown.map(c => <li key={c.id}><RowStory card={c} read={!!seen[c.id]} open={isOpen(c)} onToggle={() => toggle(c)} onCard={() => setOpenCard(c)} /></li>)}
-          </ul>
         </motion.section>
       )}
 
@@ -152,7 +141,7 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
         {earlier.length > 0 && (
           <p className="bx-foot__past">지난 브리핑 {earlier.map(x => { const [, m, dd] = x.split('-'); return <a key={x} href={`/?d=${x}`}>{Number(m)}.{Number(dd)}</a> })}</p>
         )}
-        <p>출처 {papers.length ? papers.join(' · ') : deck.editionNote}. 요약은 각 신문 지면을 바탕으로 정리했습니다.</p>
+        <p>출처 {papers.length ? papers.join(' · ') : deck.editionNote}. 요약은 각 신문 지면을 바탕으로 정리했어요.</p>
       </footer>
     </motion.div>
   )
@@ -185,20 +174,21 @@ function Meta({ card, read }: { card: NewsCard; read: boolean }) {
   )
 }
 
-/** The points, how the papers differ, and each paper's take: what a reader needs, opened in place. */
-function Detail({ card, onCard, points = true }: { card: NewsCard; onCard: () => void; points?: boolean }) {
+/** 언론사별 시각: each paper's take with the facts it reported, opened in place. */
+function Detail({ card, onCard }: { card: NewsCard; onCard: () => void }) {
   return (
     <motion.div className="bx-detail" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}>
-      {points && card.bullets.length > 0 && <ul className="bx-points">{card.bullets.map((b, k) => <li key={k}>{b}</li>)}</ul>}
-      {card.numberClash && <p className="bx-clash"><b>보도 차이</b>{card.numberClash}</p>}
-      {card.perspectives.length > 0 && (
-        <ul className="bx-views">
-          {card.perspectives.slice(0, 3).map((p, k) => (
-            <li key={k} data-stance={p.stance}><span className="bx-views__who">{outletShort(p.outlet)}<em>{p.label}</em></span><span>{p.take}</span></li>
-          ))}
-        </ul>
-      )}
-      <button type="button" className="bx-more" onClick={onCard}>카드로 보기 · 사실 확인<ChevronRight size={15} aria-hidden="true" /></button>
+      {card.numberClash && <p className="bx-clash"><b>언론사마다 숫자가 달라요</b>{card.numberClash}</p>}
+      <ul className="bx-views">
+        {outletViews(card).map(v => (
+          <li key={v.outlet} data-stance={v.view?.stance}>
+            <span className="bx-views__who">{v.outlet}{v.view && <em>{v.view.label}</em>}</span>
+            {v.view && <span>{v.view.take}</span>}
+            {v.facts.length > 0 && <ul className="bx-views__facts">{v.facts.map((f, k) => <li key={k}>{f.text}</li>)}</ul>}
+          </li>
+        ))}
+      </ul>
+      <button type="button" className="bx-more" onClick={onCard}>카드로 보기<ChevronRight size={15} aria-hidden="true" /></button>
     </motion.div>
   )
 }
@@ -211,67 +201,108 @@ function Toggle({ open, onToggle, label }: { open: boolean; onToggle: () => void
   )
 }
 
-function LeadStory({ card, read, open, onToggle, onCard }: StoryProps) {
+/** 핵심 뉴스 as one row you swipe sideways. Native scroll-snap does the moving, so it stays smooth on phones. */
+function KeyCarousel({ cards, seen, isOpen, onToggle, onCard }: { cards: NewsCard[]; seen: Record<string, unknown>; isOpen: (c: NewsCard) => boolean; onToggle: (c: NewsCard) => void; onCard: (c: NewsCard) => void }) {
+  const track = useRef<HTMLDivElement>(null)
+  const [at, setAt] = useState(0)
+  useEffect(() => {
+    const el = track.current
+    if (!el) return
+    let raf = 0
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const first = el.firstElementChild as HTMLElement | null
+        if (!first) return
+        const step = first.offsetWidth + (parseFloat(getComputedStyle(el).columnGap) || 0)
+        setAt(Math.min(cards.length - 1, Math.max(0, Math.round(el.scrollLeft / step))))
+      })
+    }
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => { cancelAnimationFrame(raf); el.removeEventListener('scroll', onScroll) }
+  }, [cards.length])
+  const goTo = (k: number) => {
+    const el = track.current
+    const first = el?.firstElementChild as HTMLElement | null
+    if (!el || !first) return
+    const step = first.offsetWidth + (parseFloat(getComputedStyle(el).columnGap) || 0)
+    el.scrollTo({ left: k * step, behavior: 'smooth' })
+  }
   return (
-    <article className="bx-lead" data-tier={tierOf(card)}>
+    <div className="bx-carousel">
+      <div className="bx-track" ref={track} role="list" aria-label="핵심 뉴스">
+        {cards.map((c, k) => (
+          <div key={c.id} role="listitem" className="bx-slide">
+            <KeySlide card={c} read={!!seen[c.id]} open={isOpen(c)} onToggle={() => onToggle(c)} onCard={() => onCard(c)} live={k === at} />
+          </div>
+        ))}
+      </div>
+      {cards.length > 1 && (
+        <div className="bx-carousel__nav">
+          <button type="button" className="bx-carousel__arrow" onClick={() => goTo(at - 1)} disabled={at === 0} aria-label="이전 뉴스 보기"><ChevronLeft size={18} /></button>
+          <span className="bx-dots" aria-hidden="true">{cards.map((c, k) => <i key={c.id} data-on={k === at || undefined} data-tier={tierOf(c)} />)}</span>
+          <span className="bx-carousel__count mono" aria-live="polite">{at + 1}/{cards.length}</span>
+          <button type="button" className="bx-carousel__arrow" onClick={() => goTo(at + 1)} disabled={at === cards.length - 1} aria-label="다음 뉴스 보기"><ChevronRight size={18} /></button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function KeySlide({ card, read, open, onToggle, onCard, live }: StoryProps & { live: boolean }) {
+  return (
+    <article className="bx-lead" data-tier={tierOf(card)} data-open={open || undefined}>
       <span className="bx-edge" aria-hidden="true" />
       <button type="button" className="bx-lead__art" onClick={onCard} aria-label={`${card.title} 카드로 보기`}>
-        <StoryArt card={card} aspect={16 / 9} span={110} live />
-        <span className="bx-lead__fig">
-          <b>{card.figure}</b>
-          <small>{card.figureLabel}</small>
-        </span>
+        <StoryArt card={card} aspect={16 / 9} span={110} live={live} />
+        {card.figure && (
+          <span className="bx-lead__fig">
+            <b>{card.figure}</b>
+            <small>{card.figureLabel}</small>
+          </span>
+        )}
         <span className="bx-lead__place">{card.location.name}</span>
       </button>
       <div className="bx-lead__body">
         <Meta card={card} read={read} />
         <h3 className="bx-lead__title">{card.title}</h3>
         <p className="bx-lead__hook">{card.hook}</p>
-        {card.bullets.length > 0 && <ul className="bx-points">{card.bullets.map((b, k) => <li key={k}>{b}</li>)}</ul>}
+        {card.bullets.length > 0 && <ul className="bx-points">{card.bullets.slice(0, 3).map((b, k) => <li key={k}>{b}</li>)}</ul>}
         <p className="bx-outlets">{outletsOf(card).join(' · ')}</p>
-        <AnimatePresence initial={false}>{open && <Detail key="d" card={card} onCard={onCard} points={false} />}</AnimatePresence>
-        <Toggle open={open} onToggle={onToggle} label="신문별 시각 보기" />
+        <AnimatePresence initial={false}>{open && <Detail key="d" card={card} onCard={onCard} />}</AnimatePresence>
+        <Toggle open={open} onToggle={onToggle} label="언론사별 시각 보기" />
       </div>
     </article>
   )
 }
 
-function KeyStory({ card, read, open, onToggle, onCard }: StoryProps) {
+/** A section's pack: the same black stock as the day's pack, lit in the section's colour. Static, so several of them cost nothing to scroll. */
+function SecPack({ sec, cards, read, onOpen }: { sec: Category; cards: NewsCard[]; read: number; onOpen: () => void }) {
+  const n = cards.length
+  const counts = countTiers(cards)
+  const top = [...cards].sort(rank)[0]
+  const done = read >= n
   return (
-    <article className="bx-key" data-tier={tierOf(card)} data-open={open || undefined}>
-      <span className="bx-edge" aria-hidden="true" />
-      <button type="button" className="bx-key__head" onClick={onToggle} aria-expanded={open}>
-        <StoryArt card={card} aspect={16 / 7} span={90} />
-        <span className="bx-key__fig mono">{card.figure}</span>
-        <span className="bx-key__body">
-          <Meta card={card} read={read} />
-          <span className="bx-key__title">{card.title}</span>
-          <span className="bx-key__hook">{card.hook}</span>
-          <span className="bx-key__label">{card.figureLabel}</span>
+    <motion.button type="button" className="bx-spack" data-sec={sec} data-shine={shineOf(counts)} data-done={done || undefined} onClick={onOpen}
+      whileTap={{ scale: 0.97 }} transition={SPRING} aria-label={`${CATEGORY_LABEL[sec]} 팩 ${n}장 열기. ${top.title}`}>
+      <span className="bx-spack__stack" aria-hidden="true"><i /><i /></span>
+      <span className="bx-spack__face">
+        <span className="bx-spack__glow" aria-hidden="true" />
+        <span className="bx-spack__top">
+          <span className="bx-spack__name"><i aria-hidden="true" />{CATEGORY_LABEL[sec]}</span>
+          {(counts.R > 0 || counts.A > 0) && (
+            <span className="bx-spack__tiers">
+              {counts.R > 0 && <span className="bx-tier" data-tier="R"><b>R</b>{counts.R}</span>}
+              {counts.A > 0 && <span className="bx-tier" data-tier="A"><b>A</b>{counts.A}</span>}
+            </span>
+          )}
         </span>
-        <ChevronDown className="bx-chev" size={18} aria-hidden="true" />
-      </button>
-      <AnimatePresence initial={false}>{open && <div className="bx-key__more"><Detail key="d" card={card} onCard={onCard} /></div>}</AnimatePresence>
-    </article>
-  )
-}
-
-function RowStory({ card, read, open, onToggle, onCard }: StoryProps) {
-  const sec = categoryOf(card)
-  return (
-    <article className="bx-row" data-tier={tierOf(card)} data-sec={sec} data-open={open || undefined} data-read={read || undefined}>
-      <button type="button" className="bx-row__head" onClick={onToggle} aria-expanded={open}>
-        <StoryArt card={card} aspect={1} span={70} />
-        <span className="bx-row__body">
-          <Meta card={card} read={read} />
-          <span className="bx-row__title">{card.title}</span>
-          <span className="bx-row__hook">{card.hook}</span>
-          {card.figure && <span className="bx-row__fig"><b className="mono">{card.figure}</b>{card.figureLabel}</span>}
-        </span>
-        <ChevronDown className="bx-chev" size={18} aria-hidden="true" />
-      </button>
-      <AnimatePresence initial={false}>{open && <div className="bx-row__more"><Detail key="d" card={card} onCard={onCard} /></div>}</AnimatePresence>
-    </article>
+        <span className="bx-spack__count"><b className="mono">{n}</b>장</span>
+        <span className="bx-spack__teaser">{top.title}</span>
+        <span className="bx-spack__state">{done ? '다 봤어요' : read ? `${n - read}장 남았어요` : '팩 열기'}<ChevronRight size={14} aria-hidden="true" /></span>
+        <span className="bx-spack__progress" aria-hidden="true"><i style={{ transform: `scaleX(${read / n})` }} /></span>
+      </span>
+    </motion.button>
   )
 }
 
@@ -291,39 +322,6 @@ function StoryArt({ card, aspect, span, live }: { card: NewsCard; aspect: number
       style={{ backgroundSize: `${(mw * 100).toFixed(0)}% auto`, backgroundPosition: `${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%` }}>
       <i className="bx-pin" data-live={live || undefined} style={{ left: `${pinX.toFixed(1)}%`, top: `${pinY.toFixed(1)}%` }} />
     </span>
-  )
-}
-
-/* ------------------------------------------------------------------ markets at a glance */
-function Markets({ date, live, cards, onPick }: { date: string; live: boolean; cards: NewsCard[]; onPick: (c: NewsCard) => void }) {
-  return (
-    <motion.section className="bx-mk" aria-label={live ? '시장 지표, 실시간' : `시장 지표, ${date} 종가`} variants={rise}>
-      {BOARDS.map(b => <MarketCells key={b.key} board={b} date={date} live={live} card={cards.find(c => c.market === b.key)} onPick={onPick} />)}
-    </motion.section>
-  )
-}
-
-function MarketCells({ board: b, date, live, card, onPick }: { board: (typeof BOARDS)[number]; date: string; live: boolean; card?: NewsCard; onPick: (c: NewsCard) => void }) {
-  const data = useBoard(b.key, date, live)
-  return (
-    <>
-      {b.tickers.filter(t => GLANCE.includes(t.sym)).map(t => {
-        const q = data?.items.find(i => i.sym === t.sym)
-        if (q?.price == null) return null
-        const c = change(q.price, q.prev)
-        return (
-          <button key={t.sym} type="button" className="bx-mk__cell" data-dir={c?.dir} onClick={() => card && onPick(card)}>
-            <span className="bx-mk__name">{t.name}</span>
-            <span className="bx-mk__price mono">{fmt(q.price, t.digits)}</span>
-            <span className="bx-mk__pct mono">
-              {c?.dir === 'up' && <ArrowUpRight size={13} aria-hidden="true" />}
-              {c?.dir === 'down' && <ArrowDownRight size={13} aria-hidden="true" />}
-              {c ? `${signed(c.pct, 2)}%` : '-'}
-            </span>
-          </button>
-        )
-      })}
-    </>
   )
 }
 
@@ -379,7 +377,7 @@ export function DeckBox({ pack, read, added = 0, onOpen }: { pack: Pack; read: n
         <span className="deckbox__top">
           <span className="deckbox__cat">{pack.label}</span>
           {added > 0
-            ? <motion.span className="refill" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 520, damping: 18 }}>+{added} 추가됨</motion.span>
+            ? <motion.span className="refill" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 520, damping: 18 }}>+{added}장 새로 왔어요</motion.span>
             : pack.counts.R > 0 && <span className="deckbox__sir">R {pack.counts.R}장</span>}
         </span>
         <span className="deckbox__bottom">
