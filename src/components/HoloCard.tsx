@@ -20,7 +20,6 @@ interface Props {
   onShare: () => void
 }
 
-const TILT = { x: 10, y: 12 }
 
 /** A tap is short and still; a scroll or a drag is not a flip. */
 function useTap(onTap: () => void) {
@@ -39,7 +38,8 @@ function useTap(onTap: () => void) {
 export function HoloCard({ card, serial, date, flipped, live = true, still = false, onFlip, onKeep, onPass, onShare }: Props) {
   const tier = tierOf(card)
   const market = card.kind === 'market'
-  const foil = !market && (tier === 'R' || tier === 'A')   // R and A shine across the face; B and C only at the edge
+  const foil = !market                                     // every news card is foil; the tier sets its palette and strength
+  const shiny = !market && (tier === 'R' || tier === 'A')
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
 
@@ -54,11 +54,9 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
     const el = ref.current
     if (!el) return
     const { x, y } = at.current
-    el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`)
-    el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`)
-    el.style.setProperty('--rx', `${((0.5 - y) * 2 * TILT.x).toFixed(2)}deg`)
-    el.style.setProperty('--ry', `${((x - 0.5) * 2 * TILT.y).toFixed(2)}deg`)
-    el.style.setProperty('--hyp', Math.min(1, Math.hypot(x - 0.5, y - 0.5) * 2).toFixed(3))
+    // the pen's ratios: -1..1 from the card's centre (rotateY follows x, rotateX follows y)
+    el.style.setProperty('--ratio-x', ((x - 0.5) * 2).toFixed(3))
+    el.style.setProperty('--ratio-y', ((y - 0.5) * 2).toFixed(3))
   }
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
   const reset = () => { ref.current?.removeAttribute('data-hover') }
@@ -94,7 +92,7 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
     <div ref={ref} className="holo" data-tier={market ? undefined : tier} data-kind={market ? 'market' : undefined} data-flipped={face === 'back' || undefined}
       data-live={live && !flipped && !reduce ? true : undefined} data-flat={flat || undefined} onPointerMove={move} onPointerLeave={reset}>
       <div className="holo__tilt">
-        {foil && <span className="holo__glow" aria-hidden="true" />}
+        {shiny && <span className="holo__glow" aria-hidden="true" />}
         <motion.div className="holo__body" animate={body} initial={false}>
           {/* ---------------- front ---------------- */}
           {face === 'front' && <div className="holo__face holo__front" {...frontTap} role="button" tabIndex={flipped || !live ? -1 : 0}
@@ -103,8 +101,9 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
             {!market && <CardArt card={card} />}
             {foil && (
               <div className="front__foil" aria-hidden="true">
-                <span className="foil__shine" />
-                <span className="foil__glitter" />
+                <span className="foil__circles" />
+                <span className="foil__bg" />
+                <span className="foil__lines" />
               </div>
             )}
             <span className="front__edge" aria-hidden="true" />

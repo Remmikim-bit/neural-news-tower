@@ -65,6 +65,8 @@ interface Store extends Persisted {
   markSeen: (id: string) => void
   keep: (id: string) => void
   pass: (id: string) => void
+  /** undo a keep or a pass: put the card's vault and pass marks back as they were */
+  restore: (id: string, was: { kept: boolean; passed: boolean }) => void
   toggleStar: (id: string) => void
   react: (id: string, r: Reaction) => void
   sendTo: (id: string, friendId: string) => void
@@ -142,6 +144,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return { ...s, starred: { ...s.starred, [id]: true }, passed }
   }), [])
   const pass = useCallback((id: string) => setP(s => ({ ...s, passed: { ...s.passed, [id]: true } })), [])
+  const restore = useCallback((id: string, was: { kept: boolean; passed: boolean }) => setP(s => {
+    const starred = { ...s.starred }, passed = { ...s.passed }
+    if (was.kept) starred[id] = true; else delete starred[id]
+    if (was.passed) passed[id] = true; else delete passed[id]
+    return { ...s, starred, passed }
+  }), [])
   const toggleStar = useCallback((id: string) => setP(s => {
     const starred = { ...s.starred }
     if (starred[id]) delete starred[id]; else starred[id] = true
@@ -163,9 +171,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }), [])
 
   const value = useMemo<Store>(() => ({
-    ...p, deck, error, openCard, setOpenCard, markSeen, keep, pass, toggleStar, react, sendTo, resetProgress,
+    ...p, deck, error, openCard, setOpenCard, markSeen, keep, pass, restore, toggleStar, react, sendTo, resetProgress,
     latestDate, archive, findCard, notePack,
-  }), [p, deck, error, openCard, markSeen, keep, pass, toggleStar, react, sendTo, resetProgress, latestDate, archive, findCard, notePack])
+  }), [p, deck, error, openCard, markSeen, keep, pass, restore, toggleStar, react, sendTo, resetProgress, latestDate, archive, findCard, notePack])
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

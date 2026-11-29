@@ -1,5 +1,5 @@
 *, *::before, *::after { box-sizing: border-box; }
-html, body { overflow-x: clip; }
+html, body { overflow-x: clip; overscroll-behavior: none; } /* no pull-to-refresh: a downward swipe on a card is a keep, never a page reload */
 html { background: var(--bg-void); scrollbar-color: var(--line-strong) var(--bg-void); }
 body {
   margin: 0; min-height: 100dvh; background: var(--bg-void); color: var(--ink-body);

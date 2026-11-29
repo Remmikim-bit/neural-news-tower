@@ -56,18 +56,16 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
   const known = packIds[pack.date]
   const added = known && read > 0 ? unseen.filter(c => !known.includes(c.id)) : []
   const go = (p: Pack, o?: OpenOpts) => { notePack(pack.date, pack.cards.map(c => c.id)); onOpen(p, o) }
-  let deckTitle: string, primary: { label: string; run: () => void }, secondary: { label: string; run: () => void } | null = null
+  let deckTitle: string, primary: { label: string; run: () => void }
   if (added.length) {
     deckTitle = `새 카드 ${added.length}장 도착`
     primary = { label: `${added.length}장 열기`, run: () => go(subPack(pack, added, `추가된 카드 ${added.length}장`), { resume: true }) }
-    secondary = { label: '처음부터', run: () => go(pack) }
   } else if (read === 0) {
     deckTitle = '오늘의 팩이 도착했어요'
     primary = { label: '팩 개봉하기', run: () => go(pack) }
   } else if (unseen.length) {
     deckTitle = `${unseen.length}장 남았어요`
     primary = { label: '이어서 넘기기', run: () => go(subPack(pack, unseen, pack.label), { resume: true }) }
-    secondary = { label: '처음부터', run: () => go(pack) }
   } else {
     deckTitle = '오늘 팩을 다 넘겼어요'
     primary = { label: '다시 넘기기', run: () => go(pack) }
@@ -103,12 +101,16 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
         <div className="bx-pack__text">
           <p className="bx-eyebrow">카드 <b className="mono">{n}</b>장 · R <b className="mono">{pack.counts.R}</b> · A <b className="mono">{pack.counts.A}</b></p>
           <h2 className="bx-pack__title" aria-live="polite">{deckTitle}</h2>
+          {/* two ways in, always: the whole pack from the first card, or only what arrived since */}
           <div className="bx-pack__actions">
-            <motion.button type="button" className="cta bx-pack__cta" onClick={primary.run} whileTap={{ scale: 0.95 }} transition={SPRING}>
+            <motion.button type="button" className="cta bx-pack__cta" onClick={() => go(pack)} whileTap={{ scale: 0.95 }} transition={SPRING}>
               <span className="cta__sheen" aria-hidden="true" />
-              <Sparkles size={16} strokeWidth={2.2} aria-hidden="true" />{primary.label}
+              <RotateCcw size={16} strokeWidth={2.2} aria-hidden="true" />처음부터 새로 열기
             </motion.button>
-            {secondary && <button type="button" className="bx-pack__again" onClick={secondary.run} aria-label="처음부터 다시 넘기기"><RotateCcw size={16} aria-hidden="true" /></button>}
+            <motion.button type="button" className="bx-pack__new" disabled={!added.length} whileTap={{ scale: 0.95 }} transition={SPRING}
+              onClick={() => go(subPack(pack, added, `추가된 카드 ${added.length}장`), { resume: true })}>
+              <Sparkles size={16} strokeWidth={2.2} aria-hidden="true" />새로 추가된 카드만 열기{added.length ? <b className="mono">{added.length}</b> : null}
+            </motion.button>
           </div>
         </div>
       </motion.section>
