@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useStore } from './store'
+import { SOCIAL, useStore } from './store'
 import type { Pack } from './lib/tier'
 import { Today, type OpenOpts } from './components/Today'
 import { Session } from './components/Session'
@@ -15,7 +15,7 @@ const TABS: { key: Tab; label: string }[] = [
   { key: 'today', label: '오늘' },
   { key: 'globe', label: '지도' },
   { key: 'vault', label: '보관함' },
-  { key: 'friends', label: '친구' },
+  ...(SOCIAL ? [{ key: 'friends' as const, label: '친구' }] : []),
 ]
 
 export default function App() {
@@ -46,7 +46,7 @@ export default function App() {
                     </Suspense>
                   )}
                   {tab === 'vault' && <Wallet onOpen={setPack} />}
-                  {tab === 'friends' && <Friends />}
+                  {SOCIAL && tab === 'friends' && <Friends />}
               </motion.div>
             </AnimatePresence>
           )}

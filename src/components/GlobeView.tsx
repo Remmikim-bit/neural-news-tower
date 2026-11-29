@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Globe, { type GlobeMethods } from 'react-globe.gl'
 import type { NewsCard } from '../types'
-import { RARITY } from '../data/meta'
+import { TIER_LABEL, TIER_RANK, tierOf } from '../lib/tier'
 import { useStore } from '../store'
 
 // WebGL cannot read CSS variables, so the tokens are resolved once at mount
@@ -45,8 +45,8 @@ export default function GlobeView() {
   }
 
   const cards = deck?.cards ?? []
-  const rings = useMemo(() => cards.filter(c => c.rarity === 'legendary' && !c.solemn), [cards])
-  const colour = (c: NewsCard) => `rgb(${c.rarity === 'legendary' && !c.solemn ? t.accent : c.rarity === 'holo' ? t.paper : t.kraft})`
+  const rings = useMemo(() => cards.filter(c => tierOf(c) === 'R' && !c.solemn), [cards])
+  const colour = (c: NewsCard) => { const k = tierOf(c); return `rgb(${k === 'R' && !c.solemn ? t.accent : k === 'A' ? t.paper : t.kraft})` }
 
   // fly to the place, and open the card the moment the camera lands; no fly at all under reduced motion
   const FLY_MS = 480
@@ -58,7 +58,7 @@ export default function GlobeView() {
     else window.setTimeout(() => setOpenCard(c), FLY_MS)
   }
 
-  const sorted = [...cards].sort((a, b) => RARITY[b.rarity].order - RARITY[a.rarity].order)
+  const sorted = [...cards].sort((a, b) => TIER_RANK[tierOf(b)] - TIER_RANK[tierOf(a)])
 
   return (
     <div className="globe">
@@ -78,7 +78,7 @@ export default function GlobeView() {
           pointLat={(d: object) => (d as NewsCard).location.lat}
           pointLng={(d: object) => (d as NewsCard).location.lng}
           pointColor={(d: object) => colour(d as NewsCard)}
-          pointAltitude={(d: object) => ({ legendary: 0.3, holo: 0.2, rare: 0.12, common: 0.07 })[(d as NewsCard).rarity]}
+          pointAltitude={(d: object) => ({ R: 0.3, A: 0.2, B: 0.12, C: 0.09, D: 0.07 })[tierOf(d as NewsCard)]}
           pointRadius={(d: object) => (seen[(d as NewsCard).id] ? 0.35 : 0.55)}
           pointLabel={(d: object) => { const c = d as NewsCard; return `<div class="globe__tip"><b>${c.location.name}</b><span>${c.title}</span></div>` }}
           onPointClick={(d: object) => focus(d as NewsCard)}
@@ -101,7 +101,7 @@ export default function GlobeView() {
               <tr key={c.id} data-seen={seen[c.id] ? '' : undefined}>
                 <th scope="row">{c.location.name}</th>
                 <td><button className="link" onClick={() => focus(c)}>{c.title}</button></td>
-                <td className="places__r">{RARITY[c.rarity].label}</td>
+                <td className="places__r"><span className="bx-tier" data-tier={tierOf(c)}><b>{tierOf(c)}</b>{TIER_LABEL[tierOf(c)]}</span></td>
               </tr>
             ))}
           </tbody>

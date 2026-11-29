@@ -24,6 +24,8 @@ function timelinePack(t: Timeline): Pack {
 export function Wallet({ onOpen }: { onOpen: (p: Pack) => void }) {
   const { archive, seen, starred, setOpenCard, resetProgress } = useStore()
   const [tab, setTab] = useState<'kept' | 'read'>('kept')
+  const [asking, setAsking] = useState(false)
+  const { toast } = useShare()
   const pick = tab === 'kept' ? starred : seen
   const mine = useMemo(() => archive.filter(x => pick[x.card.id]), [archive, pick])
   const timelines = useMemo(() => timelinesOf(archive.filter(x => seen[x.card.id] || starred[x.card.id])), [archive, seen, starred])
@@ -85,7 +87,18 @@ export function Wallet({ onOpen }: { onOpen: (p: Pack) => void }) {
           </div>
         </section>
       ))}
-      <button type="button" className="link link--quiet" onClick={() => { if (confirm('읽은 기록과 킵한 카드를 모두 지울까요? 지우면 되돌릴 수 없어요.')) resetProgress() }}>기록 지우기</button>
+      {/* an in-page confirm instead of the browser's: 닫기 on the left, the action on the right */}
+      {asking
+        ? (
+          <div className="confirm" role="group" aria-label="기록 지우기">
+            <p>읽은 기록과 킵한 카드를 모두 지울까요? 지우면 되돌릴 수 없어요.</p>
+            <div className="confirm__actions">
+              <button type="button" className="act" onClick={() => setAsking(false)}>닫기</button>
+              <button type="button" className="act act--danger" onClick={() => { resetProgress(); setAsking(false); toast('기록을 모두 지웠어요') }}>지우기</button>
+            </div>
+          </div>
+        )
+        : <button type="button" className="link link--quiet" onClick={() => setAsking(true)}>기록 지우기</button>}
     </div>
   )
 }

@@ -48,7 +48,7 @@ export function Session({ pack, resume, onClose, onNext }: { pack: Pack; resume?
     <motion.div className="session" role="dialog" aria-modal="true" aria-label={pack.label}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}>
       <header className="session__bar">
-        <motion.button type="button" className="icon-btn" onClick={onClose} aria-label="홈으로 가기" whileTap={{ scale: 0.92 }} transition={PRESS}>
+        <motion.button type="button" className="icon-btn" onClick={onClose} aria-label="닫기" whileTap={{ scale: 0.92 }} transition={PRESS}>
           <ChevronLeft size={20} />
         </motion.button>
         <span className="session__title">{pack.label}</span>
@@ -213,6 +213,12 @@ function Play({ pack, date, i, setI, onDone, onStep, onUndo }: {
               {note.kind === 'keep' ? <Bookmark size={15} strokeWidth={2.4} aria-hidden="true" /> : <X size={15} strokeWidth={2.6} aria-hidden="true" />}
               <span>{note.kind === 'keep' ? '보관함에 킵했어요' : '패스했어요'}</span>
               {onUndo && <button type="button" onClick={() => { setNote(null); onUndo() }}>되돌리기</button>}
+            </motion.div>
+          )}
+          {/* the gestures, said once on the first card */}
+          {!note && i === 0 && !flipped && !act && (
+            <motion.div key="hint" className="note" data-kind="hint" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.6 } }} exit={{ opacity: 0 }}>
+              <span>내리면 킵, 옆으로 밀면 패스, 올리면 공유해요</span>
             </motion.div>
           )}
         </AnimatePresence>
@@ -386,7 +392,7 @@ function Dock({ kept, disabled, onKeep, onPass, onRead, onShare }: {
       <motion.button type="button" className="dock-glass__round" onClick={onRead} disabled={disabled} aria-label="기사 전체 읽기" {...press}>
         <BookOpen size={18} strokeWidth={2.2} />
       </motion.button>
-      <motion.button type="button" className="dock-glass__round" onClick={onShare} disabled={disabled} aria-label="친구에게 보내기" {...press}>
+      <motion.button type="button" className="dock-glass__round" onClick={onShare} disabled={disabled} aria-label="공유하기" {...press}>
         <Send size={17} strokeWidth={2.2} />
       </motion.button>
       <motion.button type="button" className="dock-glass__pass" onClick={onPass} disabled={disabled} {...press}>
@@ -417,7 +423,7 @@ function DeckDone({ pack, next, onNext, onClose }: { pack: Pack; next?: Pack; on
       )}
       <div className="done__actions">
         {next && <motion.button type="button" className="cta" onClick={() => onNext(next)} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.96 }} transition={PRESS}>다음 팩 열기: {next.label} {next.cards.length}장</motion.button>}
-        <motion.button type="button" className="pill pill--wide" onClick={onClose} whileTap={{ scale: 0.96 }} transition={PRESS}>홈으로 가기</motion.button>
+        <motion.button type="button" className="pill pill--wide" onClick={onClose} whileTap={{ scale: 0.96 }} transition={PRESS}>닫기</motion.button>
       </div>
     </motion.div>
   )

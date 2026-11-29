@@ -2,7 +2,7 @@ import { motion, type Variants } from 'framer-motion'
 import type { NewsCard } from '../types'
 import { STANCE } from '../data/meta'
 import { outletViews, outletsOf } from '../lib/tier'
-import { friendStates } from '../store'
+import { SOCIAL, friendStates } from '../store'
 
 // paragraphs float up one after another as the reading view opens
 const list: Variants = { h: {}, s: { transition: { staggerChildren: 0.045, delayChildren: 0.08 } } }
@@ -11,7 +11,7 @@ const item: Variants = { h: { opacity: 0, y: 12 }, s: { opacity: 1, y: 0, transi
 /** The article as read on the back of a card and in the detail sheet. */
 export function ReadingBody({ card, date }: { card: NewsCard; date: string }) {
   const [, m, d] = date.split('-')
-  const friends = friendStates(card)
+  const friends = SOCIAL ? friendStates(card) : []
   return (
     <motion.div initial="h" animate="s" variants={list}>
       <motion.h2 className="read__title" variants={item}>{card.title}</motion.h2>

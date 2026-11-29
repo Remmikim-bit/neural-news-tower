@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { REACTIONS, similarCards, useStore } from '../store'
+import { REACTIONS, SOCIAL, similarCards, useStore } from '../store'
 import { flagUrl } from '../lib/device'
 import { CATEGORY_LABEL, categoryOf } from '../lib/tier'
 import { MiniCard } from './MiniCard'
@@ -67,12 +67,12 @@ export function CardSheet() {
                 <MiniCard card={card} size="md" />
                 <div className="drawer__actions">
                   <button type="button" className="act" aria-pressed={!!starred[card.id]} onClick={() => toggleStar(card.id)}>{starred[card.id] ? '킵했어요' : '킵'}</button>
-                  <button type="button" className="act" onClick={() => share(card)}>친구에게 보내기</button>
-                  <div className="reactions" role="group" aria-label="반응">
+                  <button type="button" className="act" onClick={() => share(card)}>{SOCIAL ? '친구에게 보내기' : '공유하기'}</button>
+                  {SOCIAL && <div className="reactions" role="group" aria-label="반응">
                     {REACTIONS.map(r => (
                       <button key={r} type="button" className="chip" aria-pressed={reactions[card.id] === r} onClick={() => react(card.id, r)}>{r}</button>
                     ))}
-                  </div>
+                  </div>}
                 </div>
               </div>
 

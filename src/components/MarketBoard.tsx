@@ -23,7 +23,8 @@ function Delta({ span, q, base, digits }: { span: keyof typeof SAY; q?: Quote; b
   const c = change(q?.price, base)
   return (
     <span className="mk__delta" data-dir={c?.dir}>
-      <span className="mk__delta-label">{c ? SAY[span][c.dir] : span === 'day' ? '어제 값을 기다리고 있어요' : '주간 값을 기다리고 있어요'}</span>
+      <span className="mk__delta-label">{c ? SAY[span][c.dir] : span === 'day' ? '어제 대비' : '주간 대비'}</span>
+      {!c && <span className="mono">-</span>}
       {c && <span className="mono">{signed(c.d, digits)} ({signed(c.pct, 2)}%)</span>}
     </span>
   )
@@ -66,9 +67,14 @@ export function MarketBoard({ card, date, variant = 'card' }: { card: NewsCard; 
         <span className="mk__title">{def.title}</span>
         <span className="mk__status" data-live={live && !board?.failed ? true : undefined}>{status}</span>
       </header>
-      <ul className="mk__rows">
-        {def.tickers.map(t => <Row key={t.sym} t={t} q={board?.items.find(i => i.sym === t.sym)} compact={variant === 'mini'} />)}
-      </ul>
+      {/* no numbers at all: say why once, instead of a dash in every row */}
+      {board && !board.items.some(i => i.price != null)
+        ? <p className="mk__empty">{board.failed ? '지수를 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.' : '이날은 장이 열리지 않았어요.'}</p>
+        : (
+          <ul className="mk__rows">
+            {def.tickers.map(t => <Row key={t.sym} t={t} q={board?.items.find(i => i.sym === t.sym)} compact={variant === 'mini'} />)}
+          </ul>
+        )}
       {variant !== 'mini' && <p className="mk__foot">{Number(m)}월 {Number(d)}일 팩에 담긴 지수예요</p>}
     </div>
   )

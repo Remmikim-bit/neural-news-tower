@@ -153,7 +153,7 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
             </div>
             <footer className="back__actions" data-no-flip>
               <button type="button" className="pill pill--keep" onClick={onKeep} tabIndex={flipped ? 0 : -1}>킵</button>
-              <button type="button" className="pill" onClick={onShare} tabIndex={flipped ? 0 : -1}>보내기</button>
+              <button type="button" className="pill" onClick={onShare} tabIndex={flipped ? 0 : -1}>공유</button>
               <button type="button" className="pill pill--pass" onClick={onPass} tabIndex={flipped ? 0 : -1}>패스</button>
             </footer>
           </div>}

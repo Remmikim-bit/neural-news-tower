@@ -27,6 +27,9 @@ function load(): Persisted {
   }
 }
 
+/** Friends are sample data until accounts exist; everything social stays hidden until then. */
+export const SOCIAL = false
+
 // --- friends: a sample circle until accounts exist ------------------------------------------
 // Each friend's activity is derived from the card ids, so it works with any day's deck.
 export interface Friend { id: string; name: string }

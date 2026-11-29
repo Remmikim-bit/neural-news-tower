@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import type { NewsCard } from '../types'
-import { FRIENDS, useStore } from '../store'
+import { FRIENDS, SOCIAL, useStore } from '../store'
 import { shareCard } from '../lib/device'
 import { MiniCard } from './MiniCard'
 
@@ -58,17 +58,17 @@ function ShareSheet({ card, onClose, toast }: { card: NewsCard | null; onClose: 
       {card && deck && (
         <motion.div className="scrim scrim--top" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           transition={{ duration: 0.26, ease: SHEET_EASE }} onClick={onClose}>
-          <motion.div className="share" role="dialog" aria-modal="true" aria-label="친구에게 보내기"
+          <motion.div className="share" role="dialog" aria-modal="true" aria-label={SOCIAL ? '친구에게 보내기' : '카드 공유하기'}
             initial={reduce ? { opacity: 0 } : { y: '100%' }} animate={reduce ? { opacity: 1 } : { y: 0 }} exit={reduce ? { opacity: 0 } : { y: '100%' }}
             transition={{ type: 'spring', stiffness: 380, damping: 34 }} onClick={e => e.stopPropagation()}>
             <div className="share__head">
               <MiniCard card={card} />
               <div>
-                <h2 className="share__title">친구에게 보내기</h2>
+                <h2 className="share__title">{SOCIAL ? '친구에게 보내기' : '카드 공유하기'}</h2>
                 <p className="share__sub">{card.title}</p>
               </div>
             </div>
-            <ul className="share__friends">
+            {SOCIAL && <ul className="share__friends">
               {FRIENDS.map((f, i) => {
                 const done = sent[card.id]?.includes(f.id)
                 return (
@@ -82,15 +82,16 @@ function ShareSheet({ card, onClose, toast }: { card: NewsCard | null; onClose: 
                   </li>
                 )
               })}
-            </ul>
+            </ul>}
             <div className="share__out">
-              <button type="button" className="act act--wide" onClick={async () => {
+              <button ref={SOCIAL ? undefined : first} type="button" className="act act--wide" onClick={async () => {
                 const r = await shareCard(card, deck.date)
                 if (r === 'copied') toast('링크를 복사했어요')
                 if (r !== 'cancelled') onClose()
               }}>링크 복사하거나 다른 앱으로 보내기</button>
+              <button type="button" className="act act--wide act--quiet" onClick={onClose}>닫기</button>
             </div>
-            <p className="share__note">지금은 샘플 친구만 있어요. 링크를 받은 사람은 이 카드를 바로 열 수 있어요.</p>
+            <p className="share__note">링크를 받은 사람은 이 카드를 바로 열 수 있어요.</p>
           </motion.div>
         </motion.div>
       )}

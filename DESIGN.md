@@ -100,7 +100,8 @@ The card below is drawn in full under an opaque cover that lifts when it reaches
 - **Refill.** Unread = the day's cards − seen. When cards arrive after the pack was opened, the home's card row reads `새 카드 N장 넘겨보기` and opens only those N. The deck is re-fetched every 5 min and on focus.
 - **Deck session** (full screen, home hidden underneath) — opening → one card at a time → summary.
 - **보관함** — 이슈 타임라인 팩 (read or kept cards grouped by storyline, or by sector + shared key words, oldest first) · kept / read by sector, market boards on their own shelf.
-- **친구** — compact circle (14px gaps) · cards friends reacted to, ranked by kept×2 + read with `#1…` badges · who reacted behind a `지은 외 N명` toggle · cards I sent.
+- **친구** — hidden (with share-to-friend lists, reactions and "friends who saw this") while `SOCIAL = false` in `src/store.tsx`; friends are sample data until accounts exist. Sharing is a link only.
+  When it returns: compact circle (14px gaps) · cards friends reacted to, ranked by kept×2 + read with `#1…` badges · who reacted behind a `지은 외 N명` toggle · cards I sent.
 
 - **언론사별 시각** (reading view and the home's toggle): each outlet's take, with the facts that outlet reported listed under it;
   a fact from an outlet with no take gets its own entry. There is no separate 근거 section.
