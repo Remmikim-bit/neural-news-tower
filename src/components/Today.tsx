@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, type Variants } from 'framer-motion'
-import { ChevronDown, ChevronLeft, ChevronRight, Globe2, Newspaper, RotateCcw, Sparkles, Zap } from 'lucide-react'
+import { CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Play, RotateCcw, Sparkles } from 'lucide-react'
 import type { Category, NewsCard } from '../types'
-import { CATEGORY_LABEL, TIER_LABEL, TIER_RANK, breakdown, categoryOf, countTiers, isMarket, outletShort, outletViews, outletsOf, packOf, scoreOf, shineOf, tierOf, type Pack } from '../lib/tier'
+import { CATEGORY_LABEL, TIER_LABEL, TIER_RANK, categoryOf, countTiers, isMarket, outletShort, outletViews, outletsOf, packOf, scoreOf, shineOf, tierOf, type Pack } from '../lib/tier'
 import { useStore } from '../store'
 import { flagUrl } from '../lib/device'
 import '../home.css'
@@ -25,11 +25,10 @@ const isKey = (c: NewsCard) => { const t = tierOf(c); return t === 'R' || t === 
 
 /** Home is the day's briefing. Information comes first in the order of the page (what matters most, its point,
  *  its number, where it happened), dressed in the same black stock and 관심요구도 marks as the cards. */
-export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => void; onTab: (t: Tab) => void }) {
+export function Today({ onOpen }: { onOpen: (p: Pack, o?: OpenOpts) => void; onTab?: (t: Tab) => void }) {
   const { deck, seen, markSeen, setOpenCard, packIds, notePack } = useStore()
   const pack = useMemo(() => (deck ? packOf(deck) : null), [deck])
   const news = useMemo(() => (pack ? pack.cards.filter(c => !isMarket(c)).sort(rank) : []), [pack])
-  const inside = useMemo(() => (pack ? breakdown(pack.cards) : null), [pack])
   const [open, setOpen] = useState<Record<string, boolean>>({})
   const [editions, setEditions] = useState<string[]>([])
 
@@ -37,12 +36,11 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
     fetch('/decks/index.json').then(r => (r.ok ? r.json() : { dates: [] })).then((i: { dates?: string[] }) => setEditions(i.dates ?? [])).catch(() => {})
   }, [])
 
-  if (!deck || !pack || !inside) return null
+  if (!deck || !pack) return null
   const d = new Date(`${deck.date}T00:00:00+09:00`)
   const papers = [...new Set((deck as { sources?: { outlet: string }[] }).sources?.map(s => outletShort(s.outlet)) ?? [])]
   const keys = news.filter(isKey)
   const present = SECTIONS.filter(s => news.some(c => categoryOf(c) === s))
-  const readN = news.filter(c => seen[c.id]).length
   const earlier = editions.filter(x => x < deck.date).slice(0, 6)
 
   // the card pack: how much is left, and where opening it starts
@@ -52,20 +50,23 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
   const known = packIds[pack.date]
   const added = known && read > 0 ? unseen.filter(c => !known.includes(c.id)) : []
   const go = (p: Pack, o?: OpenOpts) => { notePack(pack.date, pack.cards.map(c => c.id)); onOpen(p, o) }
-  let deckTitle: string, primary: { label: string; run: () => void }
+  // one button that always says what happens next; starting over is a quiet link once there is something to start over
+  const done = unseen.length === 0
+  let deckTitle: string, primary: { label: string; icon: React.ReactNode; run: () => void }
   if (added.length) {
     deckTitle = `새 카드가 ${added.length}장 왔어요`
-    primary = { label: '새 카드 보기', run: () => go(subPack(pack, added, `새 카드 ${added.length}장`), { resume: true }) }
+    primary = { label: `새 카드 ${added.length}장 보기`, icon: <Sparkles size={16} strokeWidth={2.2} aria-hidden="true" />, run: () => go(subPack(pack, added, `새 카드 ${added.length}장`), { resume: true }) }
   } else if (read === 0) {
     deckTitle = '오늘 팩이 왔어요'
-    primary = { label: '팩 열기', run: () => go(pack) }
-  } else if (unseen.length) {
+    primary = { label: `카드 ${n}장 넘겨 보기`, icon: <Play size={16} strokeWidth={2.2} aria-hidden="true" />, run: () => go(pack) }
+  } else if (!done) {
     deckTitle = `${unseen.length}장 남았어요`
-    primary = { label: '이어서 보기', run: () => go(subPack(pack, unseen, pack.label), { resume: true }) }
+    primary = { label: '이어서 보기', icon: <Play size={16} strokeWidth={2.2} aria-hidden="true" />, run: () => go(subPack(pack, unseen, pack.label), { resume: true }) }
   } else {
-    deckTitle = '오늘 팩을 다 넘겼어요'
-    primary = { label: '처음부터 보기', run: () => go(pack) }
+    deckTitle = '오늘 팩을 다 봤어요'
+    primary = { label: '처음부터 다시 보기', icon: <RotateCcw size={16} strokeWidth={2.2} aria-hidden="true" />, run: () => go(pack) }
   }
+  const again = read > 0 && !done
 
   const isOpen = (c: NewsCard) => open[c.id] ?? false
   const toggle = (c: NewsCard) => {
@@ -76,37 +77,28 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
 
   return (
     <motion.div className="bx" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.05 } } }}>
-      {/* ---------------------------------------------------------------- the day, in numbers */}
+      {/* ---------------------------------------------------------------- what today is, in one sentence */}
       <motion.header className="bx-hero" variants={rise}>
         <p className="bx-hero__date">{d.getMonth() + 1}월 {d.getDate()}일 {WEEKDAY[d.getDay()]}</p>
         <h1 className="bx-hero__title">오늘의 브리핑</h1>
-        <ul className="bx-stats">
-          <li><Newspaper size={15} aria-hidden="true" /><b className="mono">{news.length}</b>건 <span>{papers.join(' · ') || deck.editionNote}</span></li>
-          <li data-tier="R"><Zap size={15} aria-hidden="true" />핵심 <b className="mono">{news.filter(isKey).length}</b></li>
-          <li><button type="button" onClick={() => onTab('globe')}><Globe2 size={15} aria-hidden="true" /><b className="mono">{inside.countries.length}</b>개국<ChevronRight size={13} aria-hidden="true" /></button></li>
-        </ul>
-        <div className="bx-secbar" aria-label="분야 비중">
-          {inside.sectors.map(s => <i key={s.key} data-sec={s.key} style={{ flexGrow: s.n }} title={`${s.label} ${s.n}`} />)}
-        </div>
-        <p className="bx-read">{news.length}건 중 <b className="mono">{readN}</b>건 읽었어요</p>
+        <p className="bx-hero__lede">
+          {papers.length ? `${papers.join(' · ')} 지면에서` : '오늘 해외 신문에서'} 뉴스 <b className="mono">{news.length}</b>건을 골랐어요.
+          {keys.length > 0 && <> 그중 <b className="mono" data-tier="R">{keys.length}</b>건은 꼭 볼 만해요.</>}
+        </p>
       </motion.header>
 
-      {/* ---------------------------------------------------------------- the pack: the one lit object */}
-      <motion.section className="bx-pack" aria-label="오늘의 팩" variants={rise}>
+      {/* ---------------------------------------------------------------- the one thing to do: open the pack */}
+      <motion.section className="bx-pack" aria-label="오늘 팩" data-done={done || undefined} variants={rise}>
         <div className="bx-pack__box"><DeckBox pack={pack} read={read} added={added.length} onOpen={primary.run} /></div>
         <div className="bx-pack__text">
-          <p className="bx-eyebrow">카드 <b className="mono">{n}</b>장 · R <b className="mono">{pack.counts.R}</b> · A <b className="mono">{pack.counts.A}</b></p>
-          <h2 className="bx-pack__title" aria-live="polite">{deckTitle}</h2>
-          {/* two ways in, always: the whole pack from the first card, or only what arrived since */}
+          <p className="bx-eyebrow">지수 <b className="mono">{n - news.length}</b>장 + 뉴스 <b className="mono">{news.length}</b>장{read > 0 && <> · <b className="mono">{read}</b>장 봤어요</>}</p>
+          <h2 className="bx-pack__title" aria-live="polite">{done && <CheckCircle2 size={20} aria-hidden="true" />}{deckTitle}</h2>
           <div className="bx-pack__actions">
-            <motion.button type="button" className="cta bx-pack__cta" onClick={() => go(pack)} whileTap={{ scale: 0.95 }} transition={SPRING}>
+            <motion.button type="button" className="cta bx-pack__cta" onClick={primary.run} whileTap={{ scale: 0.95 }} transition={SPRING}>
               <span className="cta__sheen" aria-hidden="true" />
-              <RotateCcw size={16} strokeWidth={2.2} aria-hidden="true" />처음부터 보기
+              {primary.icon}{primary.label}
             </motion.button>
-            <motion.button type="button" className="bx-pack__new" disabled={!added.length} whileTap={{ scale: 0.95 }} transition={SPRING}
-              onClick={() => go(subPack(pack, added, `새 카드 ${added.length}장`), { resume: true })}>
-              <Sparkles size={16} strokeWidth={2.2} aria-hidden="true" />새 카드만 보기{added.length ? <b className="mono">{added.length}</b> : null}
-            </motion.button>
+            {again && <button type="button" className="bx-pack__again-link" onClick={() => go(pack)}><RotateCcw size={14} aria-hidden="true" />처음부터 다시 보기</button>}
           </div>
         </div>
       </motion.section>
@@ -114,7 +106,7 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
       {/* ---------------------------------------------------------------- what matters most, side by side */}
       {keys.length > 0 && (
         <motion.section className="bx-sec" aria-labelledby="bx-key" variants={rise}>
-          <SecHead id="bx-key" title="핵심 뉴스" n={keys.length} note="옆으로 넘겨 보세요" />
+          <SecHead id="bx-key" title="핵심 뉴스" n={keys.length} note="R 극도로 중요 · A 매우 중요" />
           <KeyCarousel cards={keys} seen={seen} isOpen={isOpen} onToggle={toggle} onCard={setOpenCard} />
         </motion.section>
       )}
