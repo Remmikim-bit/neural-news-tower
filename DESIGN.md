@@ -90,7 +90,7 @@ The card below is drawn in full under an opaque cover that lifts when it reaches
   주요 뉴스 (next four: text + picture) · a desk per section (headline lists, section-coloured rule) · 단신 (D tier, numbered).
   Side column: 친구들이 많이 본 뉴스 · 오늘의 지면 (sectors, 관심요구도, countries → map) · 연속 기록 · 지난 호. Every story opens the card sheet.
   Headlines use Noto Serif KR 700/900; everything else stays Pretendard. Flat: no blend modes, masks, blur or loops on this screen.
-- **Pictures.** `NewsCard.image` when the deck carries a photo; until then a map gradient lit at the story's location in its section ink, with a pin.
+- **Pictures.** `NewsCard.thumbnail` when the deck carries a photo; until then a map gradient lit at the story's location in its section ink, with a pin.
 - **오늘, desktop (≥1024px)** — the page and a 340px side column split by a rule; the pack box moves into the side column; desks sit two to a row.
 - **Refill.** Unread = the day's cards − seen. When cards arrive after the pack was opened, the headline becomes `오늘의 팩에 카드 N장이 추가되었습니다`,
   the pack wears `+N 추가됨`, and the CTA opens only those N; `처음부터 다시 넘기기` is the secondary action. The deck is re-fetched every 5 min and on focus.

@@ -95,14 +95,17 @@ function Opening({ pack, onDone }: { pack: Pack; onDone: () => void }) {
 /* ------------------------------------------------------------------ play */
 type Via = 'swipe' | 'pointer' | 'key'
 type Kind = 'keep' | 'pass'
-interface Exit { kind: Kind; via: Via }
+type Dir = 'left' | 'right' | 'down'
+interface Exit { kind: Kind; via: Via; dir: Dir }
 
-// the card that leaves flies the way it was sent; a key press swaps without motion
+// swipe sideways = pass (either way), down = keep, up = share (the card springs back and the share sheet opens).
+// The card that leaves flies the way it was sent; a key press swaps without motion.
+const FLY = { duration: 0.3, ease: [0.2, 0, 0.6, 1] as const, opacity: { duration: 0.3, delay: 0.06 } }
 const exitFor = (e: Exit) =>
   e.via === 'key' ? { opacity: 0, transition: { duration: 0 } }
-    : e.kind === 'keep'
-      ? { x: -460, y: 30, rotate: -18, opacity: 0, transition: { duration: 0.3, ease: [0.2, 0, 0.6, 1] as const, opacity: { duration: 0.3, delay: 0.06 } } }
-      : { x: 460, y: 30, rotate: 18, opacity: 0, transition: { duration: 0.3, ease: [0.2, 0, 0.6, 1] as const, opacity: { duration: 0.3, delay: 0.06 } } }
+    : e.dir === 'down' ? { y: 700, rotate: 6, scale: 0.9, opacity: 0, transition: FLY }
+      : e.dir === 'left' ? { x: -460, y: 30, rotate: -18, opacity: 0, transition: FLY }
+        : { x: 460, y: 30, rotate: 18, opacity: 0, transition: FLY }
 
 const cardVariants: Variants = {
   dealt: (c: { depth: number; first: boolean }) => ({ opacity: 0, y: c.first ? 160 : 28, scale: c.first ? 0.86 : 0.79, rotate: c.first ? -6 : 0 }),
@@ -117,7 +120,7 @@ function Play({ pack, date, i, setI, onDone }: { pack: Pack; date: string; i: nu
   const { markSeen, keep, pass, starred, setOpenCard } = useStore()
   const { share } = useShare()
   const [flipped, setFlipped] = useState(false)
-  const [exit, setExit] = useState<Exit>({ kind: 'pass', via: 'pointer' })
+  const [exit, setExit] = useState<Exit>({ kind: 'pass', via: 'pointer', dir: 'right' })
   const [leaving, setLeaving] = useState<Kind | null>(null)
   const first = useRef(true)
   const card = pack.cards[i]
@@ -127,10 +130,10 @@ function Play({ pack, date, i, setI, onDone }: { pack: Pack; date: string; i: nu
   useEffect(() => { const t = window.setTimeout(() => { first.current = false }, 600); return () => clearTimeout(t) }, [])
   useEffect(() => watchFrames(), []) // a phone that cannot keep up steps its effects down
 
-  const decide = (kind: Kind, via: Via) => {
+  const decide = (kind: Kind, via: Via, dir: Dir = kind === 'keep' ? 'down' : 'right') => {
     if (!card || leaving) return
     if (kind === 'keep') keep(card.id); else pass(card.id)
-    setExit({ kind, via })
+    setExit({ kind, via, dir })
     setFlipped(false)
     const advance = () => {
       setLeaving(null)
@@ -147,8 +150,9 @@ function Play({ pack, date, i, setI, onDone }: { pack: Pack; date: string; i: nu
     const onKey = (e: KeyboardEvent) => {
       if (document.querySelectorAll('[role="dialog"]').length > 1) return
       const k = e.key.toLowerCase()
-      if (k === 'arrowleft' || k === 'a') { e.preventDefault(); decide('keep', 'key') }
-      else if (k === 'arrowright' || k === 'd') { e.preventDefault(); decide('pass', 'key') }
+      if (k === 'arrowleft' || k === 'arrowright' || k === 'a' || k === 'd') { e.preventDefault(); decide('pass', 'key') }
+      else if (k === 'arrowdown' || k === 's') { e.preventDefault(); decide('keep', 'key') }
+      else if (k === 'arrowup' || k === 'w') { e.preventDefault(); if (card) share(card) }
       else if (e.key === ' ') { e.preventDefault(); setFlipped(f => !f) }
     }
     window.addEventListener('keydown', onKey)
@@ -165,7 +169,7 @@ function Play({ pack, date, i, setI, onDone }: { pack: Pack; date: string; i: nu
             <StackCard key={c.id} card={c} depth={depth} first={first.current}
               serial={`${String(i + depth + 1).padStart(2, '0')}/${String(pack.cards.length).padStart(2, '0')}`} date={pack.dates?.[c.id] ?? date}
               flipped={depth === 0 && flipped} leaving={depth === 0 ? leaving : null}
-              onFlip={() => setFlipped(f => !f)} onDecide={(k, v) => decide(k, v)} onShare={() => share(c)} />
+              onFlip={() => setFlipped(f => !f)} onDecide={(k, v, d) => decide(k, v, d)} onShare={() => share(c)} />
           )).reverse()}
         </AnimatePresence>
       </div>
@@ -179,7 +183,7 @@ function Play({ pack, date, i, setI, onDone }: { pack: Pack; date: string; i: nu
 
 function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip, onDecide, onShare }: {
   card: NewsCard; depth: number; first: boolean; serial: string; date: string; flipped: boolean; leaving: Kind | null
-  onFlip: () => void; onDecide: (k: Kind, via: Via) => void; onShare: () => void
+  onFlip: () => void; onDecide: (k: Kind, via: Via, dir?: Dir) => void; onShare: () => void
 }) {
   const top = depth === 0
   const ref = useRef<HTMLDivElement>(null)
@@ -187,31 +191,37 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
   const tier = card.kind === 'market' ? null : tierOf(card)
   const shiny = tier === 'R' || tier === 'A'
   const x = useMotionValue(0)
-  const rotate = useTransform(x, [-200, 0, 200], [-18, 0, 18])   // the first prototype's feel: the card pivots with the finger
-  const keepDrag = useTransform(x, [-30, -120], [0, 1])
-  const passDrag = useTransform(x, [30, 120], [0, 1])
-  const dim = useTransform(x, [30, 200], [0, 0.45])               // a pass dims the card with an overlay, never a filter
-  // the glow is painted once and only its opacity follows the finger: no box-shadow repaint on every move
+  const y = useMotionValue(0)
+  const rotate = useTransform(x, [-200, 0, 200], [-18, 0, 18])   // the card pivots with the finger
+  const passDrag = useTransform(x, v => Math.min(1, Math.max(0, (Math.abs(v) - 30) / 90)))
+  const keepDrag = useTransform(y, [30, 120], [0, 1])
+  const shareDrag = useTransform(y, [-30, -120], [0, 1])
+  const dim = useTransform(x, v => Math.min(0.45, Math.max(0, (Math.abs(v) - 30) / 380)))   // a pass dims the card
+  const back = () => {
+    animate(x, 0, { type: 'spring', stiffness: 420, damping: 30 })
+    animate(y, 0, { type: 'spring', stiffness: 420, damping: 30 })
+  }
 
-  // symmetric: a third of the card (at most 115px), or a real flick. Anything less springs back.
+  // a third of the card (at most 115px) or a real flick decides; the axis that moved more wins. Less springs back.
   const end = (_: unknown, info: PanInfo) => {
     setDragging(false)
     const { offset, velocity } = info
     const w = ref.current?.offsetWidth ?? 340
-    const far = Math.abs(offset.x) >= Math.min(w * 0.34, 115)
-    const flick = Math.abs(offset.x) >= 55 && Math.abs(velocity.x) >= 780
-    const sideways = Math.abs(offset.x) > Math.abs(offset.y) * 1.25
-    if (!sideways || !(far || flick)) {
-      animate(x, 0, { type: 'spring', stiffness: 420, damping: 30, velocity: velocity.x })
-      return
-    }
-    onDecide(offset.x < 0 ? 'keep' : 'pass', 'swipe')
+    const reach = Math.min(w * 0.34, 115)
+    const sideways = Math.abs(offset.x) > Math.abs(offset.y)
+    const d = sideways ? offset.x : offset.y
+    const v = sideways ? velocity.x : velocity.y
+    const go = Math.abs(d) >= reach || (Math.abs(d) >= 55 && Math.abs(v) >= 780)
+    if (!go) return back()
+    if (sideways) return onDecide('pass', 'swipe', d < 0 ? 'left' : 'right')
+    if (d > 0) return onDecide('keep', 'swipe', 'down')
+    back(); onShare()                                                // up: share, and the card stays
   }
 
   return (
     <motion.div ref={ref} className="swipe" data-depth={depth} inert={top ? undefined : true}
-      style={top ? { x, rotate, zIndex: 10 } : { zIndex: 10 - depth }}
-      drag={top && !flipped ? 'x' : false} dragDirectionLock dragElastic={1} dragMomentum={false}
+      style={top ? { x, y, rotate, zIndex: 10 } : { zIndex: 10 - depth }}
+      drag={top && !flipped} dragDirectionLock dragElastic={1} dragMomentum={false}
       onDragStart={() => setDragging(true)} onDragEnd={end}
       custom={{ depth, first }} variants={cardVariants} initial="dealt" animate="stack" exit="out">
       {top && <motion.div className="swipe__edge" style={{ opacity: keepDrag }} aria-hidden="true" />}
@@ -220,6 +230,7 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
         <>
           <motion.span className="stamp stamp--keep" style={{ opacity: leaving === 'keep' ? 1 : keepDrag }} aria-hidden="true">KEEP</motion.span>
           <motion.span className="stamp stamp--pass" style={{ opacity: leaving === 'pass' ? 1 : passDrag }} aria-hidden="true">PASS</motion.span>
+          <motion.span className="stamp stamp--share" style={{ opacity: shareDrag }} aria-hidden="true">SHARE</motion.span>
         </>
       )}
       {depth <= 1 && (
@@ -230,7 +241,7 @@ function StackCard({ card, depth, first, serial, date, flipped, leaving, onFlip,
       {/* the card underneath stays covered until it is on top, then the cover lifts */}
       <motion.span className="stack-cover" aria-hidden="true" initial={false}
         animate={{ opacity: top ? 0 : 1 }} transition={{ duration: top ? 0.2 : 0, delay: top ? 0.06 : 0 }}>
-        <span className="stack-ghost" data-tier={tierOf(card)} data-depth={depth} />
+        <span className="stack-ghost" data-depth={depth} />
       </motion.span>
     </motion.div>
   )

@@ -44,6 +44,7 @@ export interface NewsCard {
   category?: Category
   country?: { code: string; name: string }   // ISO 3166-1 alpha-2
   location: { name: string; lat: number; lng: number }
+  thumbnail?: string      // news photo for the card's picture slot; without one the slot shows a map of location
   bullets: string[]
   facts: Fact[]
   perspectives: Perspective[]
@@ -52,7 +53,6 @@ export interface NewsCard {
   topic: string
   figure: string          // the key number, set at poster size
   figureLabel: string
-  image?: string          // news photo for the home page; until decks carry one, a map gradient stands in
 }
 
 export interface DeckPack {

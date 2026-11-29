@@ -5,7 +5,7 @@ import type { Category, NewsCard } from '../types'
 import { CATEGORY_LABEL, TIERS, TIER_LABEL, TIER_RANK, breakdown, categoryOf, countTiers, isMarket, outletShort, outletsOf, packOf, scoreOf, shineOf, tierOf, type Pack } from '../lib/tier'
 import { BOARDS, change, fmt, signed, useBoard, type BoardDef } from '../lib/market'
 import { FRIENDS, friendStates, streakCount, useStore } from '../store'
-import { enableGyro, flagUrl } from '../lib/device'
+import { flagUrl } from '../lib/device'
 import '../home.css'
 
 const WEEKDAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일']
@@ -63,8 +63,7 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
   const live = !latestDate || latestDate === deck.date
   const issueNo = Math.max(1, editions.filter(x => x <= deck.date).length)
 
-  // iOS asks for the gyroscope only inside a tap
-  const go = (p: Pack, o?: OpenOpts) => { void enableGyro(); notePack(pack.date, pack.cards.map(c => c.id)); onOpen(p, o) }
+  const go = (p: Pack, o?: OpenOpts) => { notePack(pack.date, pack.cards.map(c => c.id)); onOpen(p, o) }
   const fromStart = () => go(pack)
   let headline: string, primary: { label: string; run: () => void }, secondary: { label: string; run: () => void } | null = null
   if (added.length) {
@@ -324,12 +323,12 @@ function Byline({ card, seen }: { card: NewsCard; seen: boolean }) {
 }
 
 /** The story's picture. Until the deck carries photographs, a map gradient lit where the story happened, in its section's ink.
- *  When a card has `image`, the photo takes the same frame and the map stays underneath as its placeholder. */
+ *  When a card has `thumbnail`, the photo takes the same frame and the map stays underneath as its placeholder. */
 export function NewsThumb({ card, size }: { card: NewsCard; size: 'lead' | 'sm' }) {
   const { lat, lng, name } = card.location
   const x = Math.min(96, Math.max(4, ((lng + 180) / 360) * 100))
   const y = Math.min(92, Math.max(8, ((90 - lat) / 180) * 100))
-  const img = card.image
+  const img = card.thumbnail
   return (
     <span className="np-thumb" data-size={size} data-sec={categoryOf(card)} style={{ ['--tx' as string]: `${x}%`, ['--ty' as string]: `${y}%` }}>
       <span className="np-thumb__map" aria-hidden="true" />

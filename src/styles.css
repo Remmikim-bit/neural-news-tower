@@ -110,14 +110,16 @@
 .play { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-xl); padding: var(--space-md) var(--space-md) calc(var(--space-lg) + env(safe-area-inset-bottom)); }
 .play__stage { position: relative; width: var(--card-w); aspect-ratio: 63 / 88; }
 .swipe { position: absolute; inset: 0; touch-action: pan-y; transform-origin: 50% 100%; }
-.swipe[data-depth="0"] { cursor: grab; }
+.swipe[data-depth="0"] { cursor: grab; touch-action: none; } /* the top card takes every direction: sideways pass, down keep, up share */
+.play[data-reading] .swipe[data-depth="0"] { touch-action: auto; }
 .swipe[data-depth="0"]:active { cursor: grabbing; }
 .swipe:not([data-depth="0"]) { pointer-events: none; }
 .swipe__edge { position: absolute; inset: 0; border-radius: var(--radius-card); pointer-events: none; z-index: 20; opacity: 0; box-shadow: 0 0 0 2px var(--signal-keep), 0 0 48px 6px var(--keep-glow); will-change: opacity; }
 .swipe__dim { position: absolute; inset: 0; border-radius: var(--radius-card); pointer-events: none; z-index: 19; background: var(--bg-void); }
 .stamp { position: absolute; top: var(--space-xl); z-index: 30; padding: var(--space-2xs) var(--space-md); border-radius: 8px; border: 2px solid; font-size: var(--text-lg); font-weight: 900; pointer-events: none; }
-.stamp--keep { right: var(--space-md); rotate: 10deg; color: var(--signal-keep); background: var(--keep-wash); }
-.stamp--pass { left: var(--space-md); rotate: -10deg; color: var(--signal-drop); background: var(--drop-wash); }
+.stamp--keep { left: 50%; translate: -50% 0; rotate: -6deg; color: var(--signal-keep); background: var(--keep-wash); }
+.stamp--pass { left: 50%; translate: -50% 0; rotate: -8deg; color: var(--signal-drop); background: var(--drop-wash); }
+.stamp--share { top: auto; bottom: var(--space-xl); left: 50%; translate: -50% 0; rotate: 4deg; color: var(--ti-1); background: color-mix(in srgb, var(--ti-1) 14%, transparent); }
 .play[data-reading] .dock-glass { opacity: 0.25; pointer-events: none; }
 
 /* the floating matte glass dock */
@@ -160,12 +162,13 @@
 @property --rx { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
 @property --ry { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
 @property --hyp { syntax: '<number>'; inherits: true; initial-value: 0; }
-/* a phone that sends no gyroscope readings still shows the foil alive: the light drifts slowly on its own */
-.holo[data-live]:not([data-gyro]):not([data-flat]) { animation: bob 3.6s ease-in-out infinite, sway 7s ease-in-out infinite; }
-:root[data-fx="full"] .holo[data-live]:not([data-gyro]):not([data-flat]) { animation: bob 3.6s ease-in-out infinite; }
+/* the top card tilts on its own, slowly, like a card turned in the hand; a mouse over it takes over */
+.holo[data-live]:not([data-hover]):not([data-flat]) { animation: bob 3.6s ease-in-out infinite, sway 9s ease-in-out infinite; }
 @keyframes sway {
-  0%, 100% { --mx: 30%; --my: 25%; --rx: 3deg; --ry: -4deg; --hyp: 0.45; }
-  50% { --mx: 70%; --my: 75%; --rx: -3deg; --ry: 4deg; --hyp: 0.45; }
+  0%, 100% { --mx: 22%; --my: 30%; --rx: 4deg; --ry: -6deg; --hyp: 0.55; }
+  25% { --mx: 50%; --my: 15%; --rx: 6deg; --ry: 0deg; --hyp: 0.4; }
+  50% { --mx: 80%; --my: 70%; --rx: -4deg; --ry: 6deg; --hyp: 0.6; }
+  75% { --mx: 45%; --my: 85%; --rx: -6deg; --ry: -1deg; --hyp: 0.4; }
 }
 .front__foil { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; } /* no z-index: its layers must blend with the card's pattern, not inside a group of their own */
 /* The holo, after simeydotme's Pokémon-card pen: HoloCard writes --mx --my (light position), --rx --ry (tilt) and
@@ -175,14 +178,27 @@
 .holo[data-tier="A"] { --c1: var(--gold-3); --c2: var(--gold-1); }
 .holo__tilt { transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 0.12s linear; }
 .holo[data-flat] .holo__tilt { --rx: 0deg; --ry: 0deg; transition: transform 0.35s cubic-bezier(.2,.8,.2,1); }
-.foil__shine, .foil__glitter { position: absolute; inset: 0; pointer-events: none; background-repeat: no-repeat;
+.foil__shine, .foil__glitter { position: absolute; inset: 0; z-index: 3; pointer-events: none; background-repeat: no-repeat;
   transition: opacity 0.3s ease; }
+/* the picture slot: a night map centred on the story (later: the news photo), fading into the card */
+.front__art { position: absolute; left: 0; right: 0; top: 0; height: 62%; z-index: 0; pointer-events: none; overflow: hidden;
+  background: url(/globe/earth-night-2k.jpg) 50% 50% / 257% auto no-repeat; }
+.front__art::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tc, var(--ink-meta)) 22%, transparent) 0%, transparent 35%, color-mix(in srgb, var(--black-1) 70%, transparent) 72%, var(--black-1) 100%); }
+.front__art[data-art="photo"] { background: none; }
+.front__art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.front__art[data-art="map"] { opacity: 0.75; }
+.front__pin { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; z-index: 1;
+  background: var(--tc, var(--signal-keep)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc, var(--signal-keep)) 30%, transparent), 0 0 14px var(--tc, var(--signal-keep)); }
+.front__pin::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid var(--tc, var(--signal-keep)); animation: pin-ping 2.2s ease-out infinite; }
+@keyframes pin-ping { from { transform: scale(0.5); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+.holo:not([data-live]) .front__pin::after { animation: none; opacity: 0; }
 /* the travelling light: two coloured bands either side of a clear centre */
-.foil__shine { mix-blend-mode: screen; opacity: calc(0.28 + var(--hyp) * 0.4);
+.foil__shine { mix-blend-mode: screen; opacity: calc(0.22 + var(--hyp) * 0.35);
   background-image: linear-gradient(110deg, transparent 25%, var(--c1) 44%, var(--spec-hot) 50%, var(--c2) 56%, transparent 75%);
   background-size: 250% 250%; background-position: var(--mx) var(--my); }
 /* the foil itself: rainbow stripes and glitter that light up the card's printed pattern under color-dodge */
-.foil__glitter { mix-blend-mode: color-dodge; opacity: calc(0.45 + var(--hyp) * 0.45);
+.foil__glitter { mix-blend-mode: color-dodge; opacity: calc(0.4 + var(--hyp) * 0.4);
   background-image:
     radial-gradient(circle, var(--spec-hot) 0 1px, transparent 1.5px),
     radial-gradient(circle, var(--c1) 0 1px, transparent 1.5px),
@@ -450,8 +466,8 @@
 .past__face span { color: var(--ink-meta); font-size: var(--text-sm); }
 
 /* ================================================================ stack: no content behind the top card */
-.stack-ghost { position: absolute; inset: 0; display: block; border-radius: var(--radius-card); background: linear-gradient(170deg, var(--paper-2), var(--paper)); box-shadow: var(--shadow-card); }
-.stack-ghost::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--veil-soft); }
+.stack-ghost { position: absolute; inset: 0; display: block; border-radius: var(--radius-card); background: #0b0e18 url(/card-back.svg) center / 100% 100% no-repeat; box-shadow: var(--shadow-card); }
+.stack-ghost::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: transparent; }
 /* the next card is drawn in full under an opaque cover, so moving the top card shows only a blank card, and promotion is a fade, not a swap */
 .stack-cover { position: absolute; inset: 0; z-index: 25; pointer-events: none; }
 .stack-ghost[data-depth="2"]::after { background: var(--veil); }
@@ -536,9 +552,9 @@ i[data-sec] { background: var(--sc); }
 [data-tier="D"] { --tc: var(--ink-meta); --edge-w: 1px; --edge-bg: var(--edge-d);
   --pat: repeating-linear-gradient(45deg, var(--carbon-a) 0 2px, transparent 2px 4px), repeating-linear-gradient(-45deg, var(--carbon-a) 0 2px, transparent 2px 4px); }
 
-.holo__front, .mini, .stack-ghost { background: linear-gradient(165deg, var(--black-2), var(--black-1)); color: var(--ink-headline); }
-.front__pattern, .mini__pattern { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--pat); }
-.front__edge, .mini__edge { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; overflow: hidden; padding: var(--edge-w, 1px);
+.holo__front, .mini { background: linear-gradient(165deg, var(--black-2), var(--black-1)); color: var(--ink-headline); }
+.front__pattern, .mini__pattern { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--pat); }
+.front__edge, .mini__edge { position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit; overflow: hidden; padding: var(--edge-w, 1px);
   -webkit-mask: linear-gradient(var(--mask) 0 0) content-box, linear-gradient(var(--mask) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--mask) 0 0) content-box exclude, linear-gradient(var(--mask) 0 0); }
 .front__edge::before, .mini__edge::before { content: ""; position: absolute; inset: -60%; background: var(--edge-bg, var(--edge-d)); }
 .holo[data-tier="D"] .front__edge::before, .holo[data-tier="C"] .front__edge::before { opacity: 0.8; }
@@ -570,8 +586,6 @@ i[data-sec] { background: var(--sc); }
 .mini__tier { display: inline-flex; align-items: center; gap: var(--space-3xs); }
 .mini__tier b { min-width: 15px; height: 15px; border-radius: 4px; font-size: 9px; }
 
-.stack-ghost { box-shadow: var(--shadow-card), inset 0 0 0 var(--edge-w, 1px) var(--tc, var(--edge-d)); }
-.stack-ghost::after { background: var(--veil-soft); }
 
 /* ================================================================ market boards */
 .holo[data-kind="market"] .holo__front { background: linear-gradient(165deg, var(--black-2), var(--black-1)); }
