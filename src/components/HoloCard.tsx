@@ -3,7 +3,7 @@ import { motion, useAnimationControls, useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import type { NewsCard } from '../types'
 import { CATEGORY_LABEL, TIER_LABEL, categoryOf, outletsOf, tierOf } from '../lib/tier'
-import { flagUrl, gyroX, gyroY, isTouchDevice } from '../lib/device'
+import { flagUrl } from '../lib/device'
 import { ReadingBody } from './ReadingBody'
 import { MarketBoard } from './MarketBoard'
 
@@ -21,7 +21,6 @@ interface Props {
 }
 
 const TILT = { x: 10, y: 12 }
-const TILT_TOUCH = { x: 7, y: 7 } // a phone moves in the hand; smaller angles read as the same tilt
 
 /** A tap is short and still; a scroll or a drag is not a flip. */
 function useTap(onTap: () => void) {
@@ -43,12 +42,10 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
   const foil = !market && (tier === 'R' || tier === 'A')   // R and A shine across the face; B and C only at the edge
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-  const touch = isTouchDevice()
 
-  /* The holo works like simeydotme's Pokémon-card pen: the pointer (desktop) or the gyroscope (phone) writes four
-   * CSS variables on this one element, and CSS does the rest — the tilt, and two card-sized foil layers whose
-   * gradients slide by background-position under a color-dodge blend. No JS animation runs per frame: one
-   * rAF-throttled style write per sensor event, and a short CSS transition smooths it. */
+  /* The holo works like simeydotme's Pokémon-card pen: a few CSS variables on this one element drive the tilt and
+   * two card-sized foil layers whose gradients slide under a blend. The top card tilts on its own in a slow CSS
+   * loop (no gyroscope); with a mouse over it, the pointer takes over until it leaves. No JS runs per frame. */
   const flat = flipped || !live || still || reduce
   const raf = useRef(0)
   const at = useRef({ x: 0.5, y: 0.5 })
@@ -57,32 +54,20 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
     const el = ref.current
     if (!el) return
     const { x, y } = at.current
-    const t = touch ? TILT_TOUCH : TILT
     el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`)
     el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`)
-    el.style.setProperty('--rx', `${((0.5 - y) * 2 * t.x).toFixed(2)}deg`)
-    el.style.setProperty('--ry', `${((x - 0.5) * 2 * t.y).toFixed(2)}deg`)
+    el.style.setProperty('--rx', `${((0.5 - y) * 2 * TILT.x).toFixed(2)}deg`)
+    el.style.setProperty('--ry', `${((x - 0.5) * 2 * TILT.y).toFixed(2)}deg`)
     el.style.setProperty('--hyp', Math.min(1, Math.hypot(x - 0.5, y - 0.5) * 2).toFixed(3))
   }
-  const aim = (x: number, y: number) => {
-    at.current = { x, y }
-    if (!raf.current) raf.current = requestAnimationFrame(paint)
-  }
-  // phones: follow the gyroscope while this is the top card and nothing holds it flat
-  useEffect(() => {
-    if (!touch || flat) return
-    aim(gyroX.get(), gyroY.get())
-    const onGyro = () => { ref.current?.setAttribute('data-gyro', ''); aim(gyroX.get(), gyroY.get()) }
-    const a = gyroX.on('change', onGyro)
-    const b = gyroY.on('change', onGyro)
-    return () => { a(); b() }
-  }, [touch, flat]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
-  const reset = () => { if (!touch) aim(0.5, 0.5) }
+  const reset = () => { ref.current?.removeAttribute('data-hover') }
   const move = (e: RPointerEvent) => {
-    if (touch || flat || !ref.current || e.pointerType !== 'mouse') return
+    if (flat || !ref.current || e.pointerType !== 'mouse') return
     const r = ref.current.getBoundingClientRect()
-    aim(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)))
+    ref.current.setAttribute('data-hover', '')
+    at.current = { x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) }
+    if (!raf.current) raf.current = requestAnimationFrame(paint)
   }
 
   // one face at a time: squash to the edge, swap, open again. No 3D faces, so nothing can show through.
@@ -115,6 +100,7 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
           {face === 'front' && <div className="holo__face holo__front" {...frontTap} role="button" tabIndex={flipped || !live ? -1 : 0}
             aria-label={`${card.title}. 탭하여 전문 읽기`} onKeyDown={e => { if (e.key === 'Enter') onFlip() }}>
             <span className="front__pattern" aria-hidden="true" />
+            {!market && <CardArt card={card} />}
             {foil && (
               <div className="front__foil" aria-hidden="true">
                 <span className="foil__shine" />
@@ -175,5 +161,31 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
         </motion.div>
       </div>
     </div>
+  )
+}
+
+/* ---------------------------------------------------------------- the picture slot
+ * Today a night map centred on where the story happens, fading into the card. When a card carries a
+ * thumbnail (card.thumbnail), the same slot shows the photo instead: same frame, same fade. */
+const ART_H = 0.62 * (88 / 63)       // the slot is the top 62% of the card, in card widths
+const MAP_W = 360 / 140              // the map shows about 140 degrees of longitude
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
+function CardArt({ card }: { card: NewsCard }) {
+  if (card.thumbnail) {
+    return <span className="front__art" data-art="photo" aria-hidden="true"><img src={card.thumbnail} alt="" loading="lazy" decoding="async" /></span>
+  }
+  const { lat, lng } = card.location
+  const fx = (lng + 180) / 360, fy = (90 - lat) / 180
+  const mapH = MAP_W / 2                                   // equirectangular: 2:1
+  const px = clamp01((fx * MAP_W - 0.5) / (MAP_W - 1))
+  const py = clamp01((fy * mapH - ART_H / 2) / (mapH - ART_H))
+  // where the place lands inside the slot, once the map is clamped to its edges
+  const pinX = (fx * MAP_W - px * (MAP_W - 1)) * 100
+  const pinY = ((fy * mapH - py * (mapH - ART_H)) / ART_H) * 100
+  return (
+    <span className="front__art" data-art="map" aria-hidden="true"
+      style={{ backgroundPosition: `${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%` }}>
+      <i className="front__pin" style={{ left: `${pinX.toFixed(1)}%`, top: `${pinY.toFixed(1)}%` }} />
+    </span>
   )
 }

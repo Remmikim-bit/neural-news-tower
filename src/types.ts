@@ -44,6 +44,7 @@ export interface NewsCard {
   category?: Category
   country?: { code: string; name: string }   // ISO 3166-1 alpha-2
   location: { name: string; lat: number; lng: number }
+  thumbnail?: string      // news photo for the card's picture slot; without one the slot shows a map of location
   bullets: string[]
   facts: Fact[]
   perspectives: Perspective[]
