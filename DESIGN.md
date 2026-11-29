@@ -84,16 +84,13 @@ The card below is drawn in full under an opaque cover that lifts when it reaches
 
 ## 7. Screens
 
-- **오늘 = a front page** (`src/home.css`). Masthead (date, 제 N호, streak · serif `NewsDeck` · papers and story count, double rule) ·
-  sticky section tabs (종합 + the day's sections with counts; a section shows only its stories) · one-line market ticker (hidden with no quotes) ·
-  the day's pack as a box (pack, status headline, progress, CTA) · lead story (top 관심요구도: picture, serif headline, dek, three points, outlets + figure) ·
-  주요 뉴스 (next four: text + picture) · a desk per section (headline lists, section-coloured rule) · 단신 (D tier, numbered).
-  Side column: 친구들이 많이 본 뉴스 · 오늘의 지면 (sectors, 관심요구도, countries → map) · 연속 기록 · 지난 호. Every story opens the card sheet.
-  Headlines use Noto Serif KR 700/900; everything else stays Pretendard. Flat: no blend modes, masks, blur or loops on this screen.
-- **Pictures.** `NewsCard.thumbnail` when the deck carries a photo; until then a map gradient lit at the story's location in its section ink, with a pin.
-- **오늘, desktop (≥1024px)** — the page and a 340px side column split by a rule; the pack box moves into the side column; desks sit two to a row.
-- **Refill.** Unread = the day's cards − seen. When cards arrive after the pack was opened, the headline becomes `오늘의 팩에 카드 N장이 추가되었습니다`,
-  the pack wears `+N 추가됨`, and the CTA opens only those N; `처음부터 다시 넘기기` is the secondary action. The deck is re-fetched every 5 min and on focus.
+- **오늘 = the day's briefing** (`src/home.css`). Information first, nothing decorative. Title (date + 해외 신문 브리핑) with papers, story count,
+  key count and read count · one row to swipe the cards (label follows refill / resume / start, progress bar) · six market numbers
+  (나스닥, S&P 500, 코스피, 코스닥, 닛케이 225, USD/KRW; hidden when there are no quotes) · 핵심 뉴스 (R and A) · 그 밖의 뉴스 with section filter chips.
+  Every story shows tier, section, country, outlets, headline, summary and its key number; tapping opens it in place to the points,
+  any 보도 차이 between outlets, each outlet's take, and a link to the card sheet. R stories start open. Opening a story marks it read.
+  Plain Pretendard, one 720px column on every screen. `NewsCard.thumbnail` shows inside an open story when the deck carries one.
+- **Refill.** Unread = the day's cards − seen. When cards arrive after the pack was opened, the home's card row reads `새 카드 N장 넘겨보기` and opens only those N. The deck is re-fetched every 5 min and on focus.
 - **Deck session** (full screen, home hidden underneath) — opening → one card at a time → summary.
 - **보관함** — 이슈 타임라인 팩 (read or kept cards grouped by storyline, or by sector + shared key words, oldest first) · kept / read by sector, market boards on their own shelf.
 - **친구** — compact circle (14px gaps) · cards friends reacted to, ranked by kept×2 + read with `#1…` badges · who reacted behind a `지은 외 N명` toggle · cards I sent.
