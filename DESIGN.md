@@ -89,7 +89,7 @@ The card below is drawn in full under an opaque cover that lifts when it reaches
   Hero (date, 오늘의 브리핑, one sentence: papers, story count, how many are R/A) · the pack (DeckBox prism; 지수 N + 뉴스 N, status
   title, ONE state-based CTA: 카드 N장 넘겨 보기 / 이어서 보기 / 새 카드 N장 보기 / 처음부터 다시 보기 with a check when done; a quiet
   처음부터 다시 보기 link only mid-pack; no stat chips, sector bar or read count, which repeated the pack and the section packs;
-  restart; no market tiles on home, the index boards stay the first cards of the pack) ·
+  no market tiles on home, the index boards stay the first cards of the pack) ·
   핵심 뉴스: every R/A story in one sideways row (native scroll-snap, 86% wide slides on phones, two per row on desktop; dots tinted by
   tier, count, prev/next). Each slide: night map at the place, tier-coloured figure, headline, summary, up to three points, outlets,
   and 언론사별 시각 behind a toggle ·
