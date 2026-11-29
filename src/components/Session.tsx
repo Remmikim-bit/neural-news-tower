@@ -10,6 +10,7 @@ import { useStore } from '../store'
 import { HoloCard } from './HoloCard'
 import { MiniCard } from './MiniCard'
 import { useShare } from './ShareSheet'
+import { watchFrames } from '../lib/device'
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const
 const DEAL = { type: 'spring' as const, stiffness: 340, damping: 26 }
@@ -124,6 +125,7 @@ function Play({ pack, date, i, setI, onDone }: { pack: Pack; date: string; i: nu
 
   useEffect(() => { if (card) markSeen(card.id) }, [card, markSeen])
   useEffect(() => { const t = window.setTimeout(() => { first.current = false }, 600); return () => clearTimeout(t) }, [])
+  useEffect(() => watchFrames(), []) // a phone that cannot keep up steps its effects down
 
   const decide = (kind: Kind, via: Via) => {
     if (!card || leaving) return

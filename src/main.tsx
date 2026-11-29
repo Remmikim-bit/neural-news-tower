@@ -3,11 +3,12 @@ import { createRoot } from 'react-dom/client'
 import { MotionConfig } from 'framer-motion'
 import App from './App'
 import { StoreProvider } from './store'
+import { fxIsMin } from './lib/device'
 import './styles.css'
 
-// effect level on <html data-fx>: CSS picks the full or the lite show from it, and follows a mouse being plugged in
+// effect level on <html data-fx>: full (mouse), lite (phone), min (a phone that measured slow). CSS picks the show from it.
 const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
-const setFx = () => { document.documentElement.dataset.fx = fine.matches ? 'full' : 'lite' }
+const setFx = () => { document.documentElement.dataset.fx = fine.matches ? 'full' : fxIsMin() ? 'min' : 'lite' }
 setFx()
 fine.addEventListener('change', setFx)
 

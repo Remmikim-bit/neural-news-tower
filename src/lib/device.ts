@@ -46,6 +46,29 @@ export const recalibrateGyro = () => { base = null }
 export const fxLevel = (): 'full' | 'lite' =>
   typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches ? 'full' : 'lite'
 
+/** Measure the frame rate while cards are on screen. A phone that cannot hold about 50fps steps down to
+ *  'min' (fewer layers, no loops) and remembers it; one that keeps up stays where it is. */
+const FX_KEY = 'nd-fx-min'
+export const fxIsMin = () => { try { return localStorage.getItem(FX_KEY) === '1' } catch { return false } }
+export function watchFrames(ms = 2500) {
+  const root = document.documentElement
+  if (root.dataset.fx !== 'lite') return () => {}
+  const gaps: number[] = []
+  let last = 0, raf = 0
+  const start = performance.now()
+  const tick = (t: number) => {
+    if (last) gaps.push(t - last)
+    last = t
+    if (t - start < ms) { raf = requestAnimationFrame(tick); return }
+    if (document.visibilityState !== 'visible' || gaps.length < 30) return
+    const sorted = [...gaps].sort((a, b) => a - b)
+    const p75 = sorted[Math.floor(sorted.length * 0.75)]
+    if (p75 > 20) { root.dataset.fx = 'min'; try { localStorage.setItem(FX_KEY, '1') } catch { /* private mode */ } }
+  }
+  const delay = window.setTimeout(() => { raf = requestAnimationFrame(tick) }, 700) // after the deal settles
+  return () => { clearTimeout(delay); cancelAnimationFrame(raf) }
+}
+
 /* ---------------------------------------------------------------- sharing */
 export function cardLink(card: NewsCard, date: string) {
   const u = new URL(location.origin)
