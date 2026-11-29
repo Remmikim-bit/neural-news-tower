@@ -84,12 +84,14 @@ The card below is drawn in full under an opaque cover that lifts when it reaches
 
 ## 7. Screens
 
-- **오늘 = the day's briefing** (`src/home.css`). Information first, nothing decorative. Title (date + 해외 신문 브리핑) with papers, story count,
-  key count and read count · one row to swipe the cards (label follows refill / resume / start, progress bar) · six market numbers
-  (나스닥, S&P 500, 코스피, 코스닥, 닛케이 225, USD/KRW; hidden when there are no quotes) · 핵심 뉴스 (R and A) · 그 밖의 뉴스 with section filter chips.
-  Every story shows tier, section, country, outlets, headline, summary and its key number; tapping opens it in place to the points,
-  any 보도 차이 between outlets, each outlet's take, and a link to the card sheet. R stories start open. Opening a story marks it read.
-  Plain Pretendard, one 720px column on every screen. `NewsCard.thumbnail` shows inside an open story when the deck carries one.
+- **오늘 = the day's briefing** (`src/home.css`). Information leads the order; the look is the cards'.
+  Hero (date, 오늘의 브리핑, chips: stories + papers, 핵심 count, countries → map; sector bar; read count) · the pack (DeckBox prism, status, CTA,
+  restart) · six market tiles (나스닥, S&P 500, 코스피, 코스닥, 닛케이 225, USD/KRW; up red, down blue; hidden without quotes) ·
+  핵심 뉴스: the lead (night map at the place, tier-coloured figure, headline, summary, all points open, outlets' takes behind a toggle)
+  and the other R/A stories as cards (map strip with the figure, headline, summary; tap opens points, 보도 차이, takes) ·
+  분야별 뉴스: section chips in sector colours, rows with a square map, sector stripe, headline, summary, figure; tap opens in place.
+  Cards wear black stock, the tier pattern, a 3px tier line on top and a tier glow for R/A. Opening a story marks it read.
+  Desktop: the pack sits sticky in a 340px right column; key cards and rows go two to a row. `NewsCard.thumbnail` replaces the map when present.
 - **Refill.** Unread = the day's cards − seen. When cards arrive after the pack was opened, the home's card row reads `새 카드 N장 넘겨보기` and opens only those N. The deck is re-fetched every 5 min and on focus.
 - **Deck session** (full screen, home hidden underneath) — opening → one card at a time → summary.
 - **보관함** — 이슈 타임라인 팩 (read or kept cards grouped by storyline, or by sector + shared key words, oldest first) · kept / read by sector, market boards on their own shelf.
