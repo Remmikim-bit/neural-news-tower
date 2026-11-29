@@ -52,6 +52,7 @@ export interface NewsCard {
   topic: string
   figure: string          // the key number, set at poster size
   figureLabel: string
+  image?: string          // news photo for the home page; until decks carry one, a map gradient stands in
 }
 
 export interface DeckPack {

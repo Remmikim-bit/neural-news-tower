@@ -499,12 +499,13 @@
 .secleg li { display: inline-flex; align-items: center; gap: var(--space-2xs); color: var(--ink-body); }
 .secleg li i { display: block; width: 8px; height: 8px; border-radius: 2px; }
 .secleg b { color: var(--ink-headline); }
-[data-sec="economy"] { background: var(--sec-economy); }
-[data-sec="politics"] { background: var(--sec-politics); }
-[data-sec="world"] { background: var(--sec-world); }
-[data-sec="security"] { background: var(--sec-security); }
-[data-sec="tech"] { background: var(--sec-tech); }
-[data-sec="society"] { background: var(--sec-society); }
+[data-sec="economy"] { --sc: var(--sec-economy); }
+[data-sec="politics"] { --sc: var(--sec-politics); }
+[data-sec="world"] { --sc: var(--sec-world); }
+[data-sec="security"] { --sc: var(--sec-security); }
+[data-sec="tech"] { --sc: var(--sec-tech); }
+[data-sec="society"] { --sc: var(--sec-society); }
+i[data-sec] { background: var(--sc); }
 
 .flags { display: flex; }
 .flags img { width: 26px; height: 19px; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 2px var(--card-front); }
