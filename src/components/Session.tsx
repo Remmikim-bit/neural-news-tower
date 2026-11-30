@@ -115,7 +115,7 @@ function Opening({ pack, onDone }: { pack: Pack; onDone: () => void }) {
  * A swipe is only an instruction. While the finger is down the card leans (at half the finger's travel) and the
  * stamp shows what letting go will do; letting go past the line hands over to a fixed, unhurried animation:
  *   sideways  PASS   stamp slams, card greys and shakes, then slides off that side
- *   down      KEEP   stamp slams, card glows green, then shrinks into the 킵 button (the count ticks)
+ *   down      KEEP   stamp slams, card glows green, then slides down at its own size (the count ticks)
  *   up        SHARE  card lifts, springs back, the share sheet opens
  * Short of the line, or back toward the middle, nothing happens: the card settles. No flicks, so a card can never
  * leave by accident. Undo puts the last card back. */
@@ -265,7 +265,6 @@ function StackCard({ card, depth, first, serial, date, flipped, act, onActed, on
   const x = useMotionValue(0)
   const y = useMotionValue(0)
   const rotate = useTransform(x, [-120, 0, 120], [-12, 0, 12])
-  const sc = useMotionValue(1)
   const op = useMotionValue(1)
   const dimV = useMotionValue(0)
   const glowV = useMotionValue(0)
@@ -298,16 +297,14 @@ function StackCard({ card, depth, first, serial, date, flipped, act, onActed, on
     void (async () => {
       setStamp(a.kind)
       if (a.kind === 'keep') {
-        animate(x, 0, quick); animate(y, 0, quick); animate(sc, 1.06, quick); animate(glowV, 1, { duration: 0.18 })
-        await wait(380)
+        // straight down, never resized: a card that changes size has to be drawn again every frame
+        animate(x, 0, quick); animate(glowV, 1, { duration: 0.16 })
+        await animate(y, 14, { duration: 0.16, ease: 'easeOut' })
+        await wait(160)
         if (!live) return
-        const me = ref.current?.getBoundingClientRect()
-        const btn = document.querySelector('.dock-glass__keep')?.getBoundingClientRect()
-        const dx = me && btn ? btn.left + btn.width / 2 - (me.left + me.width / 2) : 0
-        const dy = me && btn ? btn.top + btn.height / 2 - (me.top + me.height / 2) : 420
-        const fly = { duration: 0.42, ease: [0.5, 0, 0.75, 0.4] as const }
-        animate(x, dx, fly); animate(y, dy, fly); animate(sc, 0.12, fly); animate(op, 0, { duration: 0.42, ease: [0.7, 0, 1, 1] })
-        await wait(430)
+        const fly = { duration: 0.34, ease: [0.4, 0, 0.9, 0.5] as const }
+        animate(y, 560, fly); animate(op, 0, { duration: 0.34, ease: [0.6, 0, 1, 1] })
+        await wait(340)
       } else if (a.kind === 'pass') {
         const s = a.dir === 'left' ? -1 : 1
         animate(y, 0, quick); animate(dimV, 0.5, { duration: 0.16 })
@@ -320,7 +317,6 @@ function StackCard({ card, depth, first, serial, date, flipped, act, onActed, on
       } else {
         animate(x, 0, quick)
         await animate(y, -34, { type: 'spring', stiffness: 420, damping: 22 })
-        animate(sc, 1, quick)
         await animate(y, 0, { type: 'spring', stiffness: 380, damping: 26 })
         setStamp(null)
       }
@@ -335,7 +331,7 @@ function StackCard({ card, depth, first, serial, date, flipped, act, onActed, on
       drag={top && !flipped && !act} dragElastic={LEAN} dragConstraints={{ top: 0, left: 0, right: 0, bottom: 0 }} dragMomentum={false}
       onDragStart={() => setDragging(true)} onDragEnd={end}
       custom={{ depth, first }} variants={cardVariants} initial="dealt" animate="stack" exit="out">
-      <motion.div className="swipe__act" style={top ? { scale: sc, opacity: op } : undefined}>
+      <motion.div className="swipe__act" style={top ? { opacity: op } : undefined}>
         {top && <motion.div className="swipe__edge" style={{ opacity: glow }} aria-hidden="true" />}
         {top && <motion.div className="swipe__dim" style={{ opacity: dim }} aria-hidden="true" />}
         {top && (
