@@ -605,6 +605,10 @@ i[data-sec] { background: var(--sc); }
 .front__cat, .mini__cat { color: var(--tc); }
 .holo[data-tier="R"] .front__figure, .holo[data-tier="A"] .front__figure, .mini[data-tier="R"] .mini__figure, .mini[data-tier="A"] .mini__figure { color: var(--tc); }
 .front__country img { box-shadow: 0 0 0 1px var(--line-strong); }
+/* touched or leaving: frozen exactly where it is, so nothing is recomputed and no colour jumps */
+.swipe:is([data-hold], [data-act]) :is(.holo, .holo__glow), .swipe:is([data-hold], [data-act]) .front__pin::after, .swipe:is([data-hold], [data-act]) .front__edge::before { animation-play-state: paused !important; }
+/* the covered card keeps its print ready, but its foil is not drawn until it is on top */
+.swipe[data-depth="1"] :is(.front__foil, .holo__glow) { display: none; }
 .front__content { z-index: 4; } /* above the foil layers (3): nothing shines across the words */
 
 .mini { box-shadow: var(--shadow-lift); }

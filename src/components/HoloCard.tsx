@@ -14,7 +14,6 @@ interface Props {
   date: string
   flipped: boolean
   live?: boolean            // the top card: takes taps, tilts, shines
-  still?: boolean           // a finger is dragging the card: tilt eases flat so the two never fight
   onFlip: () => void
   onKeep: () => void
   onPass: () => void
@@ -36,7 +35,7 @@ function useTap(onTap: () => void) {
   }
 }
 
-export function HoloCard({ card, serial, date, flipped, live = true, still = false, onFlip, onKeep, onPass, onShare }: Props) {
+export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onKeep, onPass, onShare }: Props) {
   const tier = tierOf(card)
   const market = card.kind === 'market'
   const foil = !market                                     // every news card is foil; the tier sets its palette and strength
@@ -47,7 +46,7 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
   /* The holo works like simeydotme's Pokémon-card pen: a few CSS variables on this one element drive the tilt and
    * two card-sized foil layers whose gradients slide under a blend. The top card tilts on its own in a slow CSS
    * loop (no gyroscope); with a mouse over it, the pointer takes over until it leaves. No JS runs per frame. */
-  const flat = flipped || !live || still || reduce
+  const flat = flipped || !live || reduce
   const raf = useRef(0)
   const at = useRef({ x: 0.5, y: 0.5 })
   const paint = () => {

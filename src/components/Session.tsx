@@ -258,7 +258,6 @@ function StackCard({ card, depth, first, serial, date, flipped, act, onActed, on
 }) {
   const top = depth === 0
   const ref = useRef<HTMLDivElement>(null)
-  const [dragging, setDragging] = useState(false)
   const [stamp, setStamp] = useState<Kind | null>(null)
   const tier = card.kind === 'market' ? null : tierOf(card)
   const shiny = tier === 'R' || tier === 'A'
@@ -277,12 +276,24 @@ function StackCard({ card, depth, first, serial, date, flipped, act, onActed, on
   const dim = useTransform([passLean, dimV], ([a, b]: number[]) => Math.max(a * 0.25, b))
   const glow = useTransform([keepLean, glowV], ([a, b]: number[]) => Math.max(a * 0.6, b))
 
+  // a finger on the card freezes its turn where it is, with no render: stopping and restarting it made the foil jump
+  const hold = () => {
+    const el = ref.current
+    if (!el) return
+    el.dataset.hold = ''
+    const free = () => { delete el.dataset.hold; window.removeEventListener('pointerup', free); window.removeEventListener('pointercancel', free) }
+    window.addEventListener('pointerup', free)
+    window.addEventListener('pointercancel', free)
+  }
+  const shown = (v: MotionValue<number>) => v.get() > 0.005 ? 'visible' : 'hidden'
+  const edgeVis = useTransform(glow, () => shown(glow))
+  const dimVis = useTransform(dim, () => shown(dim))
+
   const settle = () => {
     const sp = { type: 'spring' as const, stiffness: 380, damping: 30 }
     animate(x, 0, sp); animate(y, 0, sp)
   }
   const end = () => {
-    setDragging(false)
     const it = intentOf(x.get() / LEAN, y.get() / LEAN)
     if (!it) return settle()
     onIntent(it.kind, it.dir)
@@ -326,14 +337,14 @@ function StackCard({ card, depth, first, serial, date, flipped, act, onActed, on
   }, [act]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <motion.div ref={ref} className="swipe" data-depth={depth} inert={top ? undefined : true}
+    <motion.div ref={ref} className="swipe" data-depth={depth} data-act={act ? '' : undefined} inert={top ? undefined : true}
       style={top ? { x, y, rotate, zIndex: 10 } : { zIndex: 10 - depth }}
       drag={top && !flipped && !act} dragElastic={LEAN} dragConstraints={{ top: 0, left: 0, right: 0, bottom: 0 }} dragMomentum={false}
-      onDragStart={() => setDragging(true)} onDragEnd={end}
+      onPointerDown={hold} onDragEnd={end}
       custom={{ depth, first }} variants={cardVariants} initial="dealt" animate="stack" exit="out">
       <motion.div className="swipe__act" style={top ? { opacity: op } : undefined}>
-        {top && <motion.div className="swipe__edge" style={{ opacity: glow }} aria-hidden="true" />}
-        {top && <motion.div className="swipe__dim" style={{ opacity: dim }} aria-hidden="true" />}
+        {top && <motion.div className="swipe__edge" style={{ opacity: glow, visibility: edgeVis }} aria-hidden="true" />}
+        {top && <motion.div className="swipe__dim" style={{ opacity: dim, visibility: dimVis }} aria-hidden="true" />}
         {top && (
           <>
             <motion.span className="stamp stamp--keep" data-slam={stamp === 'keep' || undefined} style={{ opacity: stampOp('keep', keepLean) }} aria-hidden="true">KEEP</motion.span>
@@ -342,13 +353,13 @@ function StackCard({ card, depth, first, serial, date, flipped, act, onActed, on
           </>
         )}
         {depth <= 1 && (
-          <HoloCard card={card} serial={serial} date={date} flipped={flipped} live={top && !act} still={dragging}
+          <HoloCard card={card} serial={serial} date={date} flipped={flipped} live={top}
             onFlip={onFlip} onKeep={() => onIntent('keep', 'down')} onPass={() => onIntent('pass', 'right')} onShare={() => onIntent('share', 'up')} />
         )}
         {top && shiny && <Reveal tier={tier} />}
         {/* the card underneath shows the mystery back until it is on top, then the cover lifts */}
         <motion.span className="stack-cover" aria-hidden="true" initial={false}
-          animate={{ opacity: top ? 0 : 1 }} transition={{ duration: top ? 0.2 : 0, delay: top ? 0.06 : 0 }}>
+          animate={top ? { opacity: 0, transitionEnd: { visibility: 'hidden' } } : { opacity: 1, visibility: 'visible' }} transition={{ duration: top ? 0.2 : 0, delay: top ? 0.06 : 0 }}>
           <span className="stack-ghost" data-depth={depth} />
         </motion.span>
       </motion.div>
@@ -365,8 +376,10 @@ const SPARKS = Array.from({ length: 14 }, (_, n) => {
 })
 function Reveal({ tier }: { tier: 'R' | 'A' }) {
   const reduce = useReducedMotion()
+  const [over, setOver] = useState(false)
   useEffect(() => { if (tier === 'R' && !reduce) navigator.vibrate?.(18) }, [tier, reduce])
-  if (reduce) return null
+  useEffect(() => { const t = window.setTimeout(() => setOver(true), 2200); return () => clearTimeout(t) }, [])
+  if (reduce || over) return null
   return (
     <span className="reveal" data-tier={tier} aria-hidden="true">
       <span className="reveal__flash" />
