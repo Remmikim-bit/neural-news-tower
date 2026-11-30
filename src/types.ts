@@ -39,6 +39,7 @@ export interface NewsCard {
   solemn?: boolean        // tragedy/war: matte style, no sparkle
   attention?: Attention   // set by the deck builder; derived from rarity for older decks
   storyline?: string      // stable slug shared by cards about the same unfolding story
+  event?: string          // id of the first card about the same event: other papers' cards stack under it
   kind?: 'news' | 'market'
   market?: MarketKey      // market cards: which board
   category?: Category

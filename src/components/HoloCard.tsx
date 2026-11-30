@@ -2,10 +2,11 @@ import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 
 import { motion, useAnimationControls, useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import type { NewsCard } from '../types'
-import { CATEGORY_LABEL, TIER_LABEL, categoryOf, outletsOf, tierOf } from '../lib/tier'
+import { CATEGORY_LABEL, TIER_LABEL, categoryOf, outletsOf, stackOf, tierOf } from '../lib/tier'
 import { flagUrl } from '../lib/device'
 import { ReadingBody } from './ReadingBody'
 import { MarketBoard } from './MarketBoard'
+import { useStore } from '../store'
 
 interface Props {
   card: NewsCard
@@ -86,7 +87,8 @@ export function HoloCard({ card, serial, date, flipped, live = true, still = fal
 
   const frontTap = useTap(onFlip)
   const backTap = useTap(onFlip)
-  const outlets = outletsOf(card)
+  const { archive } = useStore()
+  const outlets = [...new Set([card, ...stackOf(card, archive.map(x => x.card))].flatMap(outletsOf))]
   const [, m, d] = date.split('-')
   return (
     <div ref={ref} className="holo" data-tier={market ? undefined : tier} data-kind={market ? 'market' : undefined} data-flipped={face === 'back' || undefined}

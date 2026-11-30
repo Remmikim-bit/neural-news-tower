@@ -176,7 +176,7 @@ function Detail({ card, onCard }: { card: NewsCard; onCard: () => void }) {
           <li key={v.outlet} data-stance={v.view?.stance}>
             <span className="bx-views__who">{v.outlet}{v.view && <em>{v.view.label}</em>}</span>
             {v.view && <span>{v.view.take}</span>}
-            {v.facts.length > 0 && <ul className="bx-views__facts">{v.facts.map((f, k) => <li key={k}>{f.text}</li>)}</ul>}
+            {v.facts.length > 0 && <ul className="bx-views__facts">{v.facts.map((f, k) => <li key={k}>{f.text || f.quote}</li>)}</ul>}
           </li>
         ))}
       </ul>

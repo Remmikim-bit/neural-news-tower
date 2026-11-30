@@ -1,8 +1,8 @@
 import { motion, type Variants } from 'framer-motion'
 import type { NewsCard } from '../types'
 import { STANCE } from '../data/meta'
-import { outletViews, outletsOf } from '../lib/tier'
-import { SOCIAL, friendStates } from '../store'
+import { outletViews, outletsOf, stackOf } from '../lib/tier'
+import { SOCIAL, friendStates, useStore } from '../store'
 
 // paragraphs float up one after another as the reading view opens
 const list: Variants = { h: {}, s: { transition: { staggerChildren: 0.045, delayChildren: 0.08 } } }
@@ -12,6 +12,8 @@ const item: Variants = { h: { opacity: 0, y: 12 }, s: { opacity: 1, y: 0, transi
 export function ReadingBody({ card, date }: { card: NewsCard; date: string }) {
   const [, m, d] = date.split('-')
   const friends = SOCIAL ? friendStates(card) : []
+  const { archive, setOpenCard } = useStore()
+  const stack = stackOf(card, archive.map(x => x.card))
   return (
     <motion.div initial="h" animate="s" variants={list}>
       <motion.h2 className="read__title" variants={item}>{card.title}</motion.h2>
@@ -31,7 +33,7 @@ export function ReadingBody({ card, date }: { card: NewsCard; date: string }) {
               {v.view && <span>{v.view.take}</span>}
               {v.facts.length > 0 && (
                 <ul className="views-list__facts" aria-label={`${v.outlet}에서 전한 사실`}>
-                  {v.facts.map((f, i) => <li key={i}><span>{f.text}</span>{f.quote && <q lang="en">{f.quote}</q>}</li>)}
+                  {v.facts.map((f, i) => <li key={i}>{f.text && <span>{f.text}</span>}{f.quote && <q lang="en">{f.quote}</q>}</li>)}
                 </ul>
               )}
             </li>
@@ -39,6 +41,20 @@ export function ReadingBody({ card, date }: { card: NewsCard; date: string }) {
         </ul>
         {card.numberClash && <p className="clash-note">언론사마다 숫자가 달라요. {card.numberClash}</p>}
       </motion.section>
+
+      {stack.length > 0 && <motion.section className="read__section" variants={item}>
+        <h3>다른 신문의 같은 뉴스</h3>
+        <ul className="sent" data-no-flip>
+          {stack.map(c => (
+            <li key={c.id}>
+              <button type="button" className="sent__row" onClick={() => setOpenCard(c)}>
+                <span className="sent__title">{c.title}</span>
+                <span className="sent__to">{outletsOf(c).join(' · ')}, {c.hook}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </motion.section>}
 
       {card.evolution && (
         <motion.section className="read__section" variants={item}>

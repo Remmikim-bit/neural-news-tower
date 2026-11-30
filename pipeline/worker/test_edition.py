@@ -1,0 +1,145 @@
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import edition as E
+
+U, DAY = {"total": 10}, "2026-11-26"
+ARTS = [{"id": f"ft-0{k}-1", "paper": "ft", "page": k, "head": f"Head {w}", "words": 9, "sents": s} for k, w, s in
+        ((1, "one", ["Sales rose 5% to $1,200mn."]), (2, "two", ["Rates fell."]), (3, "three", ["It cut 40 jobs."]))]
+
+
+def raw(i, **kw):
+    return {"id": i, "title": "제목", "hook": "요약", "figure": "핵심", "figureLabel": "값", "storyline": "", "same": "", "category": "economy",
+            "country": {"code": "us", "name": "미국"}, "location": {"name": "뉴욕", "lat": 40, "lng": -74}, "bullets": ["본문"], "s": [], **kw}
+
+
+def fake(*answers):
+    it, bodies = iter(answers), []
+
+    def call(system, text, schema):
+        bodies.append(text)
+        x = next(it)
+        if isinstance(x, Exception):
+            raise x
+        return x if isinstance(x, tuple) else (json.dumps(x), "STOP", U)
+    call.bodies = bodies
+    return call
+
+
+def write(*answers, stories=("ft-01-1",)):
+    return E.write_cards(ARTS, [(s, "B") for s in stories], "FT", DAY, fake(*answers))
+
+
+class Case(unittest.TestCase):
+    def test_choose_keeps_only_real_ids_once(self):
+        c = fake({"stories": [{"id": "ft-99-1", "attention": "R"}, {"id": "ft-01-1", "attention": "R"}, {"id": "ft-01-1", "attention": "A"}, {"id": "ft-02-1", "attention": "Z"}]})
+        self.assertEqual(E.choose(ARTS, "x", c, 5)[0], [("ft-01-1", "R"), ("ft-02-1", "C")])
+
+    def test_choose_limit_and_bad_answers(self):
+        s = {"stories": [{"id": a["id"], "attention": "B"} for a in ARTS]}
+        self.assertEqual(len(E.choose(ARTS, "x", fake(s), 2)[0]), 2)
+        for x in ({"stories": []}, (json.dumps(s), "MAX_TOKENS", U)):
+            with self.assertRaises(ValueError):
+                E.choose(ARTS, "x", fake(x), 2)
+
+    def test_good_card(self):
+        cards, held, tok = write([raw("ft-01-1", bullets=["5% 증가"], s=[1, 9], storyline="a-b")])
+        c = cards[0]
+        self.assertEqual((held, tok, c["id"], c["rarity"], c["storyline"], c["country"]["code"]), ([], 10, "2026-11-26-ft-01-1", "rare", "a-b", "US"))
+        self.assertEqual(c["facts"], [{"text": "", "quote": "Sales rose 5% to $1,200mn.", "src": "FT"}])
+
+    def test_wrong_numbers_never_reach_the_card(self):
+        cards, held, _ = write([raw("ft-01-1", bullets=["6% 증가", "5% 증가"], s=[9, 0, -1, "1", True])])
+        self.assertEqual((cards[0]["bullets"], cards[0]["facts"], len(held)), (["5% 증가"], [], 1))
+        for k in ("title", "hook", "figure"):
+            cards, held, _ = write([raw("ft-01-1", **{k: "99%"})])
+            self.assertEqual((cards, len(held)), ([], 1), k)
+
+    def test_outlet_without_an_invented_view(self):
+        self.assertEqual(write([raw("ft-01-1")])[0][0]["perspectives"], [{"outlet": "FT", "label": "", "stance": "neutral", "take": ""}])
+
+    def test_list_rows_are_headlines(self):
+        self.assertEqual(E.short("ft-01-1 Big news | Deck line | First sentence (9w)"), "ft-01-1 Big news")
+        self.assertEqual(E.short("ft-08-4 (no headline) | Gold fell. (500w)"), "ft-08-4 Gold fell. (500w)")
+        self.assertEqual((E.short("## ft"), len(E.short("ft-01-1 " + "x" * 300))), ("## ft", 90))
+
+    def test_unusable_cards_are_held(self):
+        for kw in ({"bullets": ["6%"]}, {"country": {"code": "USA", "name": "x"}}, {"location": {"name": "x", "lat": 91, "lng": 0}}, {"category": "x"}, {"title": " "}):
+            cards, held, _ = write([raw("ft-01-1", **kw)])
+            self.assertEqual((cards, bool(held)), ([], True), kw)
+
+    def test_missing_is_asked_again_alone_then_reported(self):
+        stories = ("ft-01-1", "ft-02-1")
+        call = fake([raw("ft-02-1")], [raw("ft-01-1")])
+        cards, held, _ = E.write_cards(ARTS, [(s, "B") for s in stories], "FT", DAY, call)
+        self.assertEqual(([c["id"][-7:] for c in cards], held), (["ft-01-1", "ft-02-1"], []))
+        self.assertNotIn("ft-02-1", call.bodies[1])
+        self.assertEqual(len(write([raw("ft-02-1")], [], stories=stories)[1]), 1)
+
+    def test_bad_answers_do_not_crash(self):
+        for x in ({}, None, ["x"], [{}], [raw("ft-01-1", location=None)], [raw("ft-01-1", s=None)], ("{", "STOP", U), (json.dumps([raw("ft-01-1")]), "MAX_TOKENS", U), RuntimeError("503")):
+            cards, held, _ = write(x, x)
+            self.assertEqual((cards, len(held)), ([], 1), x)
+
+    def test_articles_are_never_mixed(self):
+        cards, held, _ = write([raw("ft-01-1", s=[2], bullets=["40명", "5%"]), raw("ft-03-1", s=[1])], stories=("ft-01-1", "ft-03-1"))
+        self.assertEqual((cards[0]["bullets"], cards[0]["facts"], len(held)), (["5%"], [], 1))
+        self.assertEqual(cards[1]["facts"][0]["quote"], "It cut 40 jobs.")
+
+    def deck(self, n, att, start=0):
+        return [{"id": f"c{k}", "attention": att, "rarity": E.RARITY[att]} for k in range(start, start + n)]
+
+    def test_refill_only_adds(self):
+        old = E.merge_deck(None, self.deck(2, "R"), "FT", DAY, "t1")
+        before = copy.deepcopy(old)
+        new = E.merge_deck(old, self.deck(3, "R", 1), "NYT", DAY, "t2")
+        self.assertEqual(old, before)
+        self.assertEqual(new["cards"][:2], before["cards"])
+        self.assertEqual([c["attention"] for c in new["cards"]], ["R", "R", "A", "A"])
+        self.assertEqual(new["editionNote"], "FT · NYT")
+        self.assertEqual(E.merge_deck(new, self.deck(3, "R", 1), "NYT", DAY, "t3")["cards"], new["cards"])
+
+    def test_tier_limits(self):
+        got = "".join(c["attention"] for c in E.merge_deck(None, self.deck(9, "R"), "FT", DAY, "t")["cards"])
+        self.assertEqual(got, "RRAAAAABB")
+
+    def test_files(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t)
+            (p / "2026-11-28.json").write_text("{}")
+            E.save_deck(p, E.merge_deck(None, [], "FT", DAY, "t"))
+            self.assertEqual(json.loads((p / "latest.json").read_text()), {"date": "2026-11-28"})
+            self.assertEqual(json.loads((p / "index.json").read_text())["dates"], ["2026-11-28", DAY])
+            self.assertEqual(list(p.glob("*.tmp")), [])
+
+    def test_md_lists_what_was_held(self):
+        cards, held, _ = write([raw("ft-01-1", bullets=["6%", "5%"])])
+        md = E.to_md(cards, held, "FT", DAY)
+        self.assertIn("## [B] 제목", md)
+        self.assertIn("확인 필요", md)
+
+    def test_command_end_to_end(self):
+        with tempfile.TemporaryDirectory() as t:
+            arts = copy.deepcopy(ARTS)
+            arts[0]["sents"] = [f"Filler sentence number {k} about the market." for k in range(200)]
+            old = E.T.cmd_list
+
+            def fake_list(dirs, out):
+                (out / "candidates.txt").write_text("## ft\nft-01-1 Head | x\n-- unsure (x):\nft-02-1 Ad | y\n")
+                return arts
+            E.T.cmd_list = fake_list
+            try:
+                call = fake({"stories": [{"id": "ft-02-1", "attention": "R"}, {"id": "ft-01-1", "attention": "B"}]}, [raw("ft-01-1")])
+                cards = E.main(["c", "--day", DAY, "--outlet", "FT", "--out", t], call)
+            finally:
+                E.T.cmd_list = old
+            self.assertEqual([c["id"] for c in cards], [DAY + "-ft-01-1"])   # an unlisted id cannot be chosen
+            self.assertEqual(call.bodies[0], "## ft\nft-01-1 Head")
+            self.assertLess(len(call.bodies[1]), 2000)
+            self.assertTrue((Path(t) / "decks" / (DAY + ".json")).exists() and (Path(t) / "summary.md").exists())
+
+
+unittest.main()

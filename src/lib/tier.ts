@@ -54,7 +54,7 @@ export function outletViews(card: NewsCard): OutletView[] {
   const by = new Map<string, OutletView>()
   for (const p of card.perspectives) {
     const k = outletShort(p.outlet)
-    if (!by.has(k)) by.set(k, { outlet: k, view: p, facts: [] })
+    if (!by.has(k)) by.set(k, { outlet: k, view: p.take ? p : undefined, facts: [] }) // no take: no view was judged, so none is shown
   }
   for (const f of card.facts) {
     const k = sourceShort(f.src)
@@ -86,9 +86,13 @@ export function shineOf(counts: Record<Tier, number>): Pack['shine'] {
   return counts.R > 0 && rare >= 6 ? 3 : rare >= 4 ? 2 : rare >= 1 ? 1 : 0
 }
 
+/** Other papers' cards about the same event. They are shown under the first one, never merged into its text. */
+export const stackOf = (card: NewsCard, all: NewsCard[]) => all.filter(c => c.id !== card.id && (c.event ?? c.id) === (card.event ?? card.id))
+
 /** One pack a day: the four market boards always lead, then the day's news. */
 export function packOf(deck: DailyDeck): Pack {
-  const news = deck.cards.filter(c => !isMarket(c))
+  const ids = new Set(deck.cards.map(c => c.id))
+  const news = deck.cards.filter(c => !isMarket(c) && !(c.event && ids.has(c.event)))
     .sort((a, b) => TIER_RANK[tierOf(a)] - TIER_RANK[tierOf(b)] || scoreOf(a) - scoreOf(b))
   const counts = countTiers(news)
   const [, m, d] = deck.date.split('-')
