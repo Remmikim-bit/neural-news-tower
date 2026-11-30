@@ -285,7 +285,7 @@
 .reveal[data-tier="R"] .reveal__label { background: linear-gradient(100deg, var(--ti-1), var(--ti-3), var(--ti-4)); }
 .reveal[data-tier="A"] { --rv-1: var(--gold-1); --rv-2: var(--gold-3); }
 
-.front__content { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-md) var(--space-md) var(--space-sm); pointer-events: none; }
+.front__content { position: absolute; inset: 0; display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-md) var(--space-md) var(--space-sm); pointer-events: none; }
 .front__meta-top { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-xs); font-weight: 600; }
 .tier { padding: var(--space-3xs) var(--space-xs); border-radius: 6px; font-size: var(--text-xs); font-weight: 800; }
 .front__country { display: inline-flex; align-items: center; gap: var(--space-2xs); }
@@ -605,7 +605,7 @@ i[data-sec] { background: var(--sc); }
 .front__cat, .mini__cat { color: var(--tc); }
 .holo[data-tier="R"] .front__figure, .holo[data-tier="A"] .front__figure, .mini[data-tier="R"] .mini__figure, .mini[data-tier="A"] .mini__figure { color: var(--tc); }
 .front__country img { box-shadow: 0 0 0 1px var(--line-strong); }
-.front__content { z-index: 2; }
+.front__content { z-index: 4; } /* above the foil layers (3): nothing shines across the words */
 
 .mini { box-shadow: var(--shadow-lift); }
 .mini > :not(.mini__pattern):not(.mini__edge):not(.mini__foil) { position: relative; }
