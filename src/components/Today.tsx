@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, motion, type Variants } from 'framer-motion'
+import { motion, type Variants } from 'framer-motion'
 import { CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Play, RotateCcw, Sparkles } from 'lucide-react'
 import type { Category, NewsCard } from '../types'
 import { CATEGORY_LABEL, TIER_LABEL, TIER_RANK, categoryOf, countTiers, isMarket, outletShort, outletViews, outletsOf, packOf, scoreOf, shineOf, tierOf, type Pack } from '../lib/tier'
@@ -29,7 +29,6 @@ export function Today({ onOpen }: { onOpen: (p: Pack, o?: OpenOpts) => void; onT
   const { deck, seen, markSeen, setOpenCard, packIds, notePack } = useStore()
   const pack = useMemo(() => (deck ? packOf(deck) : null), [deck])
   const news = useMemo(() => (pack ? pack.cards.filter(c => !isMarket(c)).sort(rank) : []), [pack])
-  const [open, setOpen] = useState<Record<string, boolean>>({})
   const [editions, setEditions] = useState<string[]>([])
 
   useEffect(() => {
@@ -68,13 +67,6 @@ export function Today({ onOpen }: { onOpen: (p: Pack, o?: OpenOpts) => void; onT
   }
   const again = read > 0 && !done
 
-  const isOpen = (c: NewsCard) => open[c.id] ?? false
-  const toggle = (c: NewsCard) => {
-    const next = !isOpen(c)
-    setOpen(o => ({ ...o, [c.id]: next }))
-    if (next) markSeen(c.id)
-  }
-
   return (
     <motion.div className="bx" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.05 } } }}>
       {/* ---------------------------------------------------------------- what today is, in one sentence */}
@@ -107,7 +99,7 @@ export function Today({ onOpen }: { onOpen: (p: Pack, o?: OpenOpts) => void; onT
       {keys.length > 0 && (
         <motion.section className="bx-sec" aria-labelledby="bx-key" variants={rise}>
           <SecHead id="bx-key" title="핵심 뉴스" n={keys.length} note="R 극도로 중요 · A 매우 중요" />
-          <KeyCarousel cards={keys} seen={seen} isOpen={isOpen} onToggle={toggle} onCard={setOpenCard} />
+          <KeyCarousel cards={keys} seen={seen} onRead={markSeen} onCard={setOpenCard} />
         </motion.section>
       )}
 
@@ -151,8 +143,6 @@ function SecHead({ id, title, n, note }: { id: string; title: string; n: number;
 }
 
 /* ------------------------------------------------------------------ story parts */
-type StoryProps = { card: NewsCard; read: boolean; open: boolean; onToggle: () => void; onCard: () => void }
-
 function Meta({ card, read }: { card: NewsCard; read: boolean }) {
   const t = tierOf(card)
   const sec = categoryOf(card)
@@ -170,6 +160,7 @@ function Meta({ card, read }: { card: NewsCard; read: boolean }) {
 function Detail({ card, onCard }: { card: NewsCard; onCard: () => void }) {
   return (
     <motion.div className="bx-detail" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}>
+      <ul className="bx-points">{card.bullets.slice(0, 3).map((b, k) => <li key={k}>{b}</li>)}</ul>
       {card.numberClash && <p className="bx-clash"><b>언론사마다 숫자가 달라요</b>{card.numberClash}</p>}
       <ul className="bx-views">
         {outletViews(card).map(v => (
@@ -185,16 +176,20 @@ function Detail({ card, onCard }: { card: NewsCard; onCard: () => void }) {
   )
 }
 
-function Toggle({ open, onToggle, label }: { open: boolean; onToggle: () => void; label: string }) {
+function Toggle({ open, onToggle, title }: { open: boolean; onToggle: () => void; title: string }) {
   return (
-    <button type="button" className="bx-toggle" aria-expanded={open} onClick={onToggle}>
-      {open ? '접기' : label}<ChevronDown size={16} aria-hidden="true" />
+    <button type="button" className="bx-toggle" aria-expanded={open} aria-label={`${title} ${open ? '접기' : '펼쳐 보기'}`} onClick={onToggle}>
+      {open ? '접기' : '펼쳐 보기'}<ChevronDown size={16} aria-hidden="true" />
     </button>
   )
 }
 
-/** 핵심 뉴스 as one row you swipe sideways. Native scroll-snap does the moving, so it stays smooth on phones. */
-function KeyCarousel({ cards, seen, isOpen, onToggle, onCard }: { cards: NewsCard[]; seen: Record<string, unknown>; isOpen: (c: NewsCard) => boolean; onToggle: (c: NewsCard) => void; onCard: (c: NewsCard) => void }) {
+/** 핵심 뉴스 as one row you swipe sideways. Native scroll-snap does the moving, so it stays smooth on phones.
+ *  The cards never grow: the one you open unfolds under the row, so every card keeps the same size. */
+function KeyCarousel({ cards, seen, onRead, onCard }: { cards: NewsCard[]; seen: Record<string, unknown>; onRead: (id: string) => void; onCard: (c: NewsCard) => void }) {
+  const [openId, setOpenId] = useState<string | null>(null)
+  const opened = cards.find(c => c.id === openId)
+  const show = (c: NewsCard | null) => { setOpenId(c?.id ?? null); if (c) onRead(c.id) }
   const track = useRef<HTMLDivElement>(null)
   const [at, setAt] = useState(0)
   useEffect(() => {
@@ -213,6 +208,11 @@ function KeyCarousel({ cards, seen, isOpen, onToggle, onCard }: { cards: NewsCar
     el.addEventListener('scroll', onScroll, { passive: true })
     return () => { cancelAnimationFrame(raf); el.removeEventListener('scroll', onScroll) }
   }, [cards.length])
+  // one card on screen: swiping on turns the page that is unfolded; with several in view it stays with the one you opened
+  useEffect(() => {
+    const el = track.current, first = el?.firstElementChild as HTMLElement | null
+    if (openId && el && first && el.clientWidth < first.offsetWidth * 1.5 && cards[at]) show(cards[at])
+  }, [at]) // eslint-disable-line react-hooks/exhaustive-deps
   const goTo = (k: number) => {
     const el = track.current
     const first = el?.firstElementChild as HTMLElement | null
@@ -225,7 +225,7 @@ function KeyCarousel({ cards, seen, isOpen, onToggle, onCard }: { cards: NewsCar
       <div className="bx-track" ref={track} role="list" aria-label="핵심 뉴스">
         {cards.map((c, k) => (
           <div key={c.id} role="listitem" className="bx-slide">
-            <KeySlide card={c} read={!!seen[c.id]} open={isOpen(c)} onToggle={() => onToggle(c)} onCard={() => onCard(c)} live={k === at} />
+            <KeySlide card={c} read={!!seen[c.id]} open={c.id === openId} onToggle={() => show(c.id === openId ? null : c)} live={k === at} />
           </div>
         ))}
       </div>
@@ -237,16 +237,17 @@ function KeyCarousel({ cards, seen, isOpen, onToggle, onCard }: { cards: NewsCar
           <button type="button" className="bx-carousel__arrow" onClick={() => goTo(at + 1)} disabled={at === cards.length - 1} aria-label="다음 뉴스 보기"><ChevronRight size={18} /></button>
         </div>
       )}
+        {opened && <section key={opened.id} className="bx-fold" data-tier={tierOf(opened)} aria-label={opened.title}><h3 className="bx-fold__title">{opened.title}</h3><Detail card={opened} onCard={() => onCard(opened)} /></section>}
     </div>
   )
 }
 
-function KeySlide({ card, read, open, onToggle, onCard, live }: StoryProps & { live: boolean }) {
+function KeySlide({ card, read, open, onToggle, live }: { card: NewsCard; read: boolean; open: boolean; onToggle: () => void; live: boolean }) {
   return (
     <article className="bx-lead" data-tier={tierOf(card)} data-open={open || undefined}>
       <span className="bx-edge" aria-hidden="true" />
-      <button type="button" className="bx-lead__art" onClick={onCard} aria-label={`${card.title} 카드로 보기`}>
-        <StoryArt card={card} aspect={16 / 9} span={110} live={live} />
+      <button type="button" className="bx-lead__art" onClick={onToggle} tabIndex={-1} aria-hidden="true">
+        <StoryArt card={card} aspect={5 / 2} span={110} live={live} />
         {card.figure && (
           <span className="bx-lead__fig">
             <b>{card.figure}</b>
@@ -259,10 +260,10 @@ function KeySlide({ card, read, open, onToggle, onCard, live }: StoryProps & { l
         <Meta card={card} read={read} />
         <h3 className="bx-lead__title">{card.title}</h3>
         <p className="bx-lead__hook">{card.hook}</p>
-        {card.bullets.length > 0 && <ul className="bx-points">{card.bullets.slice(0, 3).map((b, k) => <li key={k}>{b}</li>)}</ul>}
-        <p className="bx-outlets">{outletsOf(card).join(' · ')}</p>
-        <AnimatePresence initial={false}>{open && <Detail key="d" card={card} onCard={onCard} />}</AnimatePresence>
-        <Toggle open={open} onToggle={onToggle} label="언론사별 시각 보기" />
+        <div className="bx-lead__foot">
+          <span className="bx-outlets">{outletsOf(card).join(' · ')}</span>
+          <Toggle open={open} onToggle={onToggle} title={card.title} />
+        </div>
       </div>
     </article>
   )
@@ -317,6 +318,9 @@ function StoryArt({ card, aspect, span, live }: { card: NewsCard; aspect: number
   )
 }
 
+/** The pack's face: the card back you find inside, under a rainbow foil that keeps moving and follows the light. */
+export const Prism = () => <span className="prism" aria-hidden="true"><i className="prism__wash" /><i className="prism__lines" /><i className="prism__spec" /></span>
+
 /* ------------------------------------------------------------------ the day's pack: a metal prism that answers the pointer and the scroll */
 export function DeckBox({ pack, read, added = 0, onOpen }: { pack: Pack; read: number; added?: number; onOpen: () => void }) {
   const ref = useRef<HTMLButtonElement>(null)
@@ -364,7 +368,7 @@ export function DeckBox({ pack, read, added = 0, onOpen }: { pack: Pack; read: n
         ))}
       </span>
       <motion.span className="deckbox__face" variants={{ rest: { y: 0 }, hover: { y: -4, transition: SPRING } }}>
-        <span className="prism" aria-hidden="true"><i className="prism__a" /><i className="prism__b" /><i className="prism__spec" /><i className="prism__grain" /></span>
+        <Prism />
         <span className="deckbox__veil" />
         <span className="deckbox__top">
           <span className="deckbox__cat">{pack.label}</span>

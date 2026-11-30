@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform,
   type MotionValue, type Variants,
@@ -7,6 +7,7 @@ import { BookOpen, Bookmark, ChevronLeft, Send, Undo2, X } from 'lucide-react'
 import type { NewsCard } from '../types'
 import { tierOf, type Pack } from '../lib/tier'
 import { useStore } from '../store'
+import { Prism } from './Today'
 import { HoloCard } from './HoloCard'
 import { MiniCard } from './MiniCard'
 import { useShare } from './ShareSheet'
@@ -89,7 +90,7 @@ function Opening({ pack, onDone }: { pack: Pack; onDone: () => void }) {
     <motion.span className={`opening__half opening__half--${side}`} aria-hidden="true"
       animate={split ? { x: side === 'l' ? -90 : 90, rotate: side === 'l' ? -8 : 8, opacity: 0 } : { x: 0, rotate: 0, opacity: 1 }}
       transition={{ duration: 0.42, ease: EASE_OUT }}>
-      <i data-shine={pack.shine} />
+      <Prism />
     </motion.span>
   )
 
@@ -190,11 +191,29 @@ function Play({ pack, date, i, setI, onDone, onStep, onUndo }: {
     return () => window.removeEventListener('keydown', onKey)
   })
 
+  // the card grows to fill the screen to be read and shrinks back: measure both sizes, then play the difference as one transform
+  const stage = useRef<HTMLDivElement>(null)
+  const was = useRef(flipped)
+  const reduce = useReducedMotion()
+  useLayoutEffect(() => {
+    const el = stage.current, play = el?.parentElement
+    if (!el || !play || was.current === flipped) return
+    was.current = flipped
+    el.getAnimations().forEach(a => a.cancel())
+    const to = el.getBoundingClientRect()
+    play.toggleAttribute('data-reading', !flipped)
+    const from = el.getBoundingClientRect()
+    play.toggleAttribute('data-reading', flipped)
+    if (reduce) { el.animate([{ opacity: 0.4 }, { opacity: 1 }], 200); return }
+    el.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }],
+      { duration: flipped ? 420 : 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' })
+  }, [flipped, reduce])
+
   const visible = pack.cards.slice(i, i + 3)
 
   return (
     <motion.div className="play" data-reading={flipped || undefined} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
-      <div className="play__stage">
+      <div className="play__stage" ref={stage}>
         <AnimatePresence mode="popLayout">
           {visible.map((c, depth) => (
             <StackCard key={c.id} card={c} depth={depth} first={first.current}

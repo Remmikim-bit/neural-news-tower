@@ -74,7 +74,7 @@
 .deckbox__stack i { position: absolute; inset: 0; border-radius: 14px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); translate: calc(var(--k) * 3px) calc(var(--k) * 4px); }
 .deckbox__face { position: relative; display: block; aspect-ratio: 5 / 7; border-radius: 14px; overflow: hidden; background: var(--card-front); box-shadow: var(--shadow-lift), 0 0 0 1px var(--line-strong); transition: transform var(--dur-short) var(--ease-out); }
 .deckbox[data-big] .deckbox__face { aspect-ratio: 1 / 1; }
-.deckbox[data-done] .deckbox__face { filter: saturate(0.4) brightness(0.7); }
+.deckbox[data-done] .deckbox__face { filter: brightness(0.8); }
 .deckbox__veil { position: absolute; inset: 0; background: linear-gradient(to bottom, var(--veil-soft) 0%, transparent 30%, transparent 50%, var(--veil) 100%); }
 .deckbox__top { position: absolute; left: var(--space-md); right: var(--space-md); top: var(--space-md); display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); }
 .deckbox__cat { font-size: var(--text-lg); font-weight: 800; letter-spacing: -0.02em; color: var(--ink-headline); }
@@ -107,8 +107,6 @@
 .opening__half { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-lift), 0 0 0 1px var(--line-strong); }
 .opening__half--l { clip-path: inset(0 50% 0 0 round 14px 0 0 14px); }
 .opening__half--r { clip-path: inset(0 0 0 50% round 0 14px 14px 0); }
-.opening__half img, .opening__half i { display: block; width: 100%; height: 100%; object-fit: cover; }
-.opening__half i { background: radial-gradient(90% 70% at 30% 20%, var(--mesh-a), transparent 60%), var(--card-front); }
 .shockwave { position: absolute; left: 50%; top: 50%; width: 100%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; border: 2px solid var(--spec-hot); box-shadow: 0 8px 40px 6px var(--spec-warm), inset 0 0 30px var(--spec-warm); }
 .shockwave--2 { border-color: var(--sir-gold); box-shadow: 0 8px 30px 4px var(--sir-glow); }
 .opening__label { font-size: var(--text-lg); font-weight: 800; color: var(--ink-headline); }
@@ -129,7 +127,9 @@
 .stamp--keep { left: 50%; translate: -50% 0; rotate: -6deg; color: var(--signal-keep); background: var(--keep-wash); }
 .stamp--pass { left: 50%; translate: -50% 0; rotate: -8deg; color: var(--signal-drop); background: var(--drop-wash); }
 .stamp--share { top: auto; bottom: var(--space-xl); left: 50%; translate: -50% 0; rotate: 4deg; color: var(--ti-1); background: color-mix(in srgb, var(--ti-1) 14%, transparent); }
-.play[data-reading] .dock-glass { opacity: 0.25; pointer-events: none; }
+/* reading: the card fills the screen and its own buttons are the only ones */
+.play[data-reading] :is(.dock-glass, .play__note, .swipe:not([data-depth="0"])) { visibility: hidden; }
+.play[data-reading] .play__stage { position: absolute; inset: var(--space-xs) var(--space-sm) calc(var(--space-sm) + env(safe-area-inset-bottom)); width: auto; max-width: 680px; margin-inline: auto; aspect-ratio: auto; }
 /* what just happened, with a way back: sits just above the dock */
 .note[data-kind="hint"] { color: var(--ink-meta); font-weight: 600; }
 .play__note { position: relative; height: 0; width: 100%; display: flex; justify-content: center; z-index: 40; }
@@ -436,7 +436,6 @@
 @media (min-width: 40rem) { :root { --card-w: min(86vw, 360px, max(240px, calc((100dvh - 260px) * 0.716))); } .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 64rem) {
   :root { --app-w: 960px; }
-  .play[data-reading] .play__stage { width: min(440px, calc((100dvh - 200px) * 0.716)); }
   .drawer__read { max-width: 62ch; }
 }
 
@@ -476,9 +475,6 @@
 /* ================================================================ the day's pack: gradient by rarity, no imagery */
 .deckbox__veil { background: linear-gradient(to bottom, transparent 40%, var(--veil) 100%); }
 
-.opening__half i { display: block; width: 100%; height: 100%; background: linear-gradient(155deg, var(--pack-1a), var(--pack-1b)); }
-.opening__half i[data-shine="2"] { background: linear-gradient(155deg, var(--pack-2a), var(--pack-2b)); }
-.opening__half i[data-shine="3"] { background: radial-gradient(120% 80% at 20% 0%, var(--pack-3a), transparent 60%), linear-gradient(155deg, var(--pack-2a), var(--pack-3b)); box-shadow: inset 0 0 0 1px var(--sir-edge); }
 
 /* what is inside the pack */
 .inside { margin-bottom: var(--space-xl); }
@@ -667,18 +663,19 @@ i[data-sec] { background: var(--sc); }
 @media (prefers-reduced-motion: reduce) { .front__edge::before { animation-duration: 30s; } .mk__status[data-live]::before { animation-duration: 3s; } }
 
 /* ================================================================ the day's pack: a metal prism, lit by the pointer or the scroll */
-.deckbox { --px: 38%; --py: 28%; --ang: 40deg; --prism-o: 0.16; }
-.deckbox[data-shine="1"] { --prism-o: 0.28; }
-.deckbox[data-shine="2"] { --prism-o: 0.42; }
-.deckbox[data-shine="3"] { --prism-o: 0.58; }
-.prism { position: absolute; inset: 0; background: linear-gradient(160deg, var(--black-2), var(--black-1)); }
+.deckbox, .opening__half { --px: 38%; --py: 28%; }
+@property --drift { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.prism { position: absolute; inset: 0; background: var(--black-1) url(/card-back.jpg) center / 100% 100% no-repeat; }
 .prism i { position: absolute; inset: 0; pointer-events: none; }
-.prism__a { opacity: var(--prism-o); background: conic-gradient(from var(--ang) at 28% 30%, var(--ti-1), var(--gold-1), var(--ti-4), var(--ti-2), var(--ti-5), var(--ti-3), var(--ti-1));
-  -webkit-mask-image: radial-gradient(85% 65% at 26% 24%, var(--mask), transparent 72%); mask-image: radial-gradient(85% 65% at 26% 24%, var(--mask), transparent 72%); }
-.prism__b { opacity: calc(var(--prism-o) * 0.8); background: conic-gradient(from calc(var(--ang) * -1.6 + 120deg) at 78% 76%, var(--ti-3), var(--ti-1), var(--emerald-1), var(--ti-4), var(--gold-3), var(--ti-3));
-  -webkit-mask-image: radial-gradient(70% 55% at 80% 80%, var(--mask), transparent 70%); mask-image: radial-gradient(70% 55% at 80% 80%, var(--mask), transparent 70%); }
-.prism__spec { mix-blend-mode: overlay; opacity: 0.6; background: radial-gradient(42% 30% at var(--px) var(--py), var(--spec-hot), transparent 70%), radial-gradient(18% 12% at calc(100% - var(--px)) calc(100% - var(--py)), var(--spec-warm), transparent 70%); }
-.prism__grain { opacity: 0.16; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+/* the rainbow tints the print (blend: color keeps its lines and light), and its bands drift across the face */
+.prism__wash, .prism__lines { animation: rainbow-drift 9s linear infinite;
+  background: repeating-linear-gradient(125deg, var(--rb-1) var(--drift), var(--rb-2) calc(14% + var(--drift)), var(--rb-3) calc(28% + var(--drift)), var(--rb-4) calc(43% + var(--drift)), var(--rb-5) calc(57% + var(--drift)), var(--rb-6) calc(71% + var(--drift)), var(--rb-7) calc(86% + var(--drift)), var(--rb-1) calc(100% + var(--drift))); }
+.prism__wash { mix-blend-mode: color; opacity: 0.9; }
+.prism__lines { opacity: 0.8; animation-duration: 6s; animation-direction: reverse; -webkit-mask: url(/holo-lines.svg) 0 0 / 100% 100% no-repeat; mask: url(/holo-lines.svg) 0 0 / 100% 100% no-repeat; }
+.prism__spec { mix-blend-mode: overlay; opacity: 0.75; background: radial-gradient(46% 34% at var(--px) var(--py), var(--spec-hot), transparent 70%), radial-gradient(20% 14% at calc(100% - var(--px)) calc(100% - var(--py)), var(--spec-warm), transparent 70%); }
+@keyframes rainbow-drift { to { --drift: 100%; } }
+:root[data-fx="min"] .prism i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .prism i { animation-duration: 40s; } }
 .deckbox[data-shine="3"] .deckbox__face { box-shadow: var(--shadow-lift), 0 0 0 1px var(--ti-glow), 0 12px 44px -10px var(--ti-glow); }
 .deckbox[data-shine="2"] .deckbox__face { box-shadow: var(--shadow-lift), 0 0 0 1px var(--gold-glow); }
 .deckbox__face { background: var(--black-1); }

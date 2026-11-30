@@ -64,6 +64,9 @@
   --spec-band: rgba(255, 255, 255, 0.5);
   --spec-band-2: rgba(203, 213, 225, 0.22);
 
+  /* the pack face: a full turn of the spectrum that ends where it starts, so it can loop */
+  --rb-1: #ff5a6e; --rb-2: #ffa24d; --rb-3: #ffe45c; --rb-4: #5df08f; --rb-5: #4fd8ff; --rb-6: #6f8bff; --rb-7: #d57bff;
+
   /* sectors: muted inks, one per category */
   --sec-economy: #5FD3A6; --sec-politics: #E8A25C; --sec-world: #6FB6E8; --sec-security: #E06A6A; --sec-tech: #B9C2D6; --sec-society: #D9C27A;
 
