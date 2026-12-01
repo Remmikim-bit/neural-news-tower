@@ -13,8 +13,8 @@
 
   --ink-headline: oklch(98.2% 0.005 255);
   --ink-body: #CBD5E1;
-  --ink-meta: oklch(56% 0.035 258);
-  --ink-dim: #475569;
+  --ink-meta: oklch(66% 0.035 258);
+  --ink-dim: #8390A5;
 
   --signal-keep: #00F5A0;
   --signal-drop: #FF3B5C;
@@ -39,6 +39,13 @@
   --etch-b: rgba(255, 255, 255, 0.06);
 
   --mask: #000;
+  /* the holo wash, per tier */
+  --foil-a1: #b8860b; --foil-a2: #fff1c2; --foil-a3: rgba(245, 208, 97, 0.8); --foil-a4: #ffe9a3; --foil-a5: #ff9f43;
+  --foil-b1: #0f9d74; --foil-b2: #8ff5cf; --foil-b3: rgba(81, 214, 253, 0.7); --foil-b4: #b8ffd9; --foil-b5: #2dd4bf;
+  --foil-c1: #9a5b2c; --foil-c2: #f2c08a; --foil-c3: rgba(255, 140, 90, 0.7); --foil-c4: #ffd9b3; --foil-c5: #e76f51;
+  --foil-d1: #64748b; --foil-d2: #e2e8f0; --foil-d3: rgba(148, 163, 184, 0.7); --foil-d4: #f1f5f9; --foil-d5: #94a3b8;
+  --foil-r1: #0093ff; --foil-r2: #51d6fd; --foil-r3: rgba(255, 66, 236, 0.76); --foil-r4: #ddb4eb; --foil-r5: magenta;
+  --shade-1: rgba(0, 0, 0, 0.55); --shade-2: rgba(0, 0, 0, 0.45); --shade-3: rgba(0, 0, 0, 0.35);
 
   /* paper card (일반): warm off-white stock on the obsidian stage */
   /* newsprint: grey-beige, low glare on the dark stage */

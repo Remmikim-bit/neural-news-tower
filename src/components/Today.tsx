@@ -72,8 +72,10 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
     <motion.div className="bx" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.05 } } }}>
       {/* ---------------------------------------------------------------- what today is, in one sentence */}
       <motion.header className="bx-hero" variants={rise}>
-        <AccountPill onOpen={() => onTab?.('vault')} />
+        <div className="bx-hero__row">
         <p className="bx-hero__date">{d.getMonth() + 1}월 {d.getDate()}일 {WEEKDAY[d.getDay()]}</p>
+        <AccountPill onOpen={() => onTab?.('vault')} />
+        </div>
         <h1 className="bx-hero__title">오늘의 브리핑</h1>
         <p className="bx-hero__lede">
           {papers.length ? `${papers.join(' · ')} 지면에서` : '오늘 해외 신문에서'} 뉴스 <b className="mono">{news.length}</b>건을 골랐어요.
@@ -85,8 +87,8 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
       <motion.section className="bx-pack" aria-label="오늘 팩" data-done={done || undefined} variants={rise}>
         <div className="bx-pack__box"><DeckBox pack={pack} read={read} added={added.length} onOpen={primary.run} /></div>
         <div className="bx-pack__text">
-          <p className="bx-eyebrow">지수 <b className="mono">{n - news.length}</b>장 + 뉴스 <b className="mono">{news.length}</b>장{read > 0 && <> · <b className="mono">{read}</b>장 봤어요</>}</p>
           <h2 className="bx-pack__title" aria-live="polite">{done && <CheckCircle2 size={20} aria-hidden="true" />}{deckTitle}</h2>
+          <p className="bx-pack__sub">지수 <b className="mono">{n - news.length}</b>장 + 뉴스 <b className="mono">{news.length}</b>장{read > 0 && <>, <b className="mono">{read}</b>장 봤어요</>}</p>
           <div className="bx-pack__actions">
             <motion.button type="button" className="cta bx-pack__cta" onClick={primary.run} whileTap={{ scale: 0.95 }} transition={SPRING}>
               <span className="cta__sheen" aria-hidden="true" />
@@ -100,7 +102,7 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
       {/* ---------------------------------------------------------------- what matters most, side by side */}
       {keys.length > 0 && (
         <motion.section className="bx-sec" aria-labelledby="bx-key" variants={rise}>
-          <SecHead id="bx-key" title="핵심 뉴스" n={keys.length} note="R 극도로 중요 · A 매우 중요" />
+          <SecHead id="bx-key" title="핵심 뉴스" n={keys.length} note="R은 극도로, A는 매우 중요" />
           <KeyCarousel cards={keys} seen={seen} onRead={markSeen} onCard={setOpenCard} />
         </motion.section>
       )}

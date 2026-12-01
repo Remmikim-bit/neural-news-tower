@@ -257,6 +257,12 @@ class Publish(unittest.TestCase):
         log = subprocess.run(["git", "-C", self.t / "r.git", "log", "--oneline", "main"], capture_output=True, text=True).stdout
         self.assertEqual(log.count("\n"), 3)
 
+    def test_only_safe_ids_reach_the_account_database(self):
+        (self.t / "2026-12-01.json").write_text(json.dumps({"cards": [{"id": "x'); drop table cards;--"}, {"id": "2026-12-01-ft-1"}]}))
+        rows = self.P.card_rows(self.t)
+        self.assertEqual(len(rows), 5)
+        self.assertEqual(rows[-1], "('2026-12-01-ft-1','2026-12-01',5,'{}')")
+
     def test_failed_push_keeps_the_file(self):
         self.put("a"); self.sh("mv r.git gone")
         with self.assertRaises(subprocess.CalledProcessError):

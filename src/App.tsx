@@ -1,11 +1,14 @@
 import { lazy, Suspense, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { SOCIAL, useStore } from './store'
+import { initialTab, useAccount } from './account'
+import { useStore } from './store'
 import type { Pack } from './lib/tier'
 import { Today, type OpenOpts } from './components/Today'
 import { Session } from './components/Session'
 import { CardSheet } from './components/CardSheet'
-import { Friends, Wallet } from './components/WalletFriends'
+import { Friends } from './components/Friends'
+import { Wallet } from './components/Wallet'
+import { LoginSheet } from './components/Account'
 import { ShareProvider } from './components/ShareSheet'
 
 const GlobeView = lazy(() => import('./components/GlobeView'))
@@ -15,18 +18,24 @@ const TABS: { key: Tab; label: string }[] = [
   { key: 'today', label: '오늘' },
   { key: 'globe', label: '지도' },
   { key: 'vault', label: '보관함' },
-  ...(SOCIAL ? [{ key: 'friends' as const, label: '친구' }] : []),
+  { key: 'friends', label: '친구' },
 ]
 
 export default function App() {
-  const { deck, error } = useStore()
-  const [tab, setTab] = useState<Tab>('today')
+  return <ShareProvider><Shell /></ShareProvider>
+}
+
+function Shell() {
+  const { deck, error, seen } = useStore()
+  const { user, sent } = useAccount()
+  // cards friends sent that have not been opened yet
+  const waiting = user ? new Set(sent.filter(s => s.receiver === user.id && !seen[s.card_id]).map(s => s.card_id)).size : 0
+  const [tab, setTab] = useState<Tab>(() => TABS.find(t => t.key === initialTab())?.key ?? 'today')
   const [open, setOpen] = useState<{ pack: Pack; resume?: boolean } | null>(null)
   const pack = open?.pack ?? null
   const setPack = (p: Pack | null, o?: OpenOpts) => setOpen(p ? { pack: p, resume: o?.resume } : null)
 
   return (
-    <ShareProvider>
       <div className="app" data-tab={tab} data-session={pack ? true : undefined}>
         <main className="screen" inert={pack ? true : undefined}>
           {error && (
@@ -38,7 +47,7 @@ export default function App() {
           {!deck && !error && <div className="state state--loading" aria-busy="true"><div className="skeleton-deck" /></div>}
           {deck && (
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ type: 'spring', stiffness: 380, damping: 34 }}>
+              <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.06 } }} transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}>
                   {tab === 'today' && <Today onOpen={setPack} onTab={setTab} />}
                   {tab === 'globe' && (
                     <Suspense fallback={<div className="state state--loading" aria-busy="true"><p>지도를 펼치고 있어요</p></div>}>
@@ -46,7 +55,7 @@ export default function App() {
                     </Suspense>
                   )}
                   {tab === 'vault' && <Wallet onOpen={setPack} />}
-                  {SOCIAL && tab === 'friends' && <Friends />}
+                  {tab === 'friends' && <Friends />}
               </motion.div>
             </AnimatePresence>
           )}
@@ -56,7 +65,7 @@ export default function App() {
           {TABS.map(t => (
             <button key={t.key} type="button" aria-current={tab === t.key ? 'page' : undefined} onClick={() => setTab(t.key)}>
               {tab === t.key && <motion.span layoutId="activeTabIndicator" className="dock__pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
-              <span className="dock__label">{t.label}</span>
+              <span className="dock__label">{t.label}{t.key === 'friends' && waiting > 0 && <b className="dock__n" aria-label={`새로 받은 카드 ${waiting}장`}>{waiting}</b>}</span>
             </button>
           ))}
         </nav>
@@ -65,7 +74,7 @@ export default function App() {
           {open && <Session key={open.pack.id} pack={open.pack} resume={open.resume} onClose={() => setPack(null)} onNext={p => setPack(p)} />}
         </AnimatePresence>
         <CardSheet />
+        <LoginSheet />
       </div>
-    </ShareProvider>
   )
 }

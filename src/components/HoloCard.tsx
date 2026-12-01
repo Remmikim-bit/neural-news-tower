@@ -13,6 +13,7 @@ interface Props {
   serial: string            // "03/06"
   date: string
   flipped: boolean
+  still?: boolean           // growing or shrinking: no loop, no foil motion
   live?: boolean            // the top card: takes taps, tilts, shines
   onFlip: () => void
   onKeep: () => void
@@ -35,7 +36,7 @@ function useTap(onTap: () => void) {
   }
 }
 
-export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onKeep, onPass, onShare }: Props) {
+export function HoloCard({ card, serial, date, flipped, live = true, still = false, onFlip, onKeep, onPass, onShare }: Props) {
   const tier = tierOf(card)
   const market = card.kind === 'market'
   const foil = !market                                     // every news card is foil; the tier sets its palette and strength
@@ -46,7 +47,7 @@ export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onK
   /* The holo works like simeydotme's Pokémon-card pen: a few CSS variables on this one element drive the tilt and
    * two card-sized foil layers whose gradients slide under a blend. The top card tilts on its own in a slow CSS
    * loop (no gyroscope); with a mouse over it, the pointer takes over until it leaves. No JS runs per frame. */
-  const flat = flipped || !live || reduce
+  const flat = flipped || !live || still || reduce
   const raf = useRef(0)
   const at = useRef({ x: 0.5, y: 0.5 })
   const paint = () => {
@@ -91,7 +92,7 @@ export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onK
   const [, m, d] = date.split('-')
   return (
     <div ref={ref} className="holo" data-tier={market ? undefined : tier} data-kind={market ? 'market' : undefined} data-flipped={face === 'back' || undefined}
-      data-live={live && !flipped && !reduce ? true : undefined} data-flat={flat || undefined} onPointerMove={move} onPointerLeave={reset}>
+      data-live={live && !flipped && !still && !reduce ? true : undefined} data-flat={flat || undefined} onPointerMove={move} onPointerLeave={reset}>
       <div className="holo__tilt">
         {shiny && <span className="holo__glow" aria-hidden="true" />}
         <motion.div className="holo__body" animate={body} initial={false}>
@@ -149,7 +150,7 @@ export function HoloCard({ card, serial, date, flipped, live = true, onFlip, onK
               <button type="button" className="back__flip" onClick={onFlip} tabIndex={flipped ? 0 : -1}>앞면 보기</button>
             </header>
             <div className="back__scroll" tabIndex={flipped ? 0 : -1}>
-              {flipped && (market ? <MarketBoard card={card} date={date} variant="sheet" /> : <ReadingBody card={card} date={date} />)}
+              {(market ? <MarketBoard card={card} date={date} variant="sheet" /> : <ReadingBody card={card} date={date} />)}
               <p className="back__hint">아무 곳이나 누르면 앞면으로 돌아가요</p>
             </div>
             <footer className="back__actions" data-no-flip>

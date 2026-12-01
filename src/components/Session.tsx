@@ -195,6 +195,8 @@ function Play({ pack, date, i, setI, onDone, onStep, onUndo }: {
   const stage = useRef<HTMLDivElement>(null)
   const was = useRef(flipped)
   const reduce = useReducedMotion()
+  // until the card has landed, nothing behind it or under it is drawn and its foil stays still
+  const [moving, setMoving] = useState(false)
   useLayoutEffect(() => {
     const el = stage.current, play = el?.parentElement
     if (!el || !play || was.current === flipped) return
@@ -205,20 +207,22 @@ function Play({ pack, date, i, setI, onDone, onStep, onUndo }: {
     const from = el.getBoundingClientRect()
     play.toggleAttribute('data-reading', flipped)
     if (reduce) { el.animate([{ opacity: 0.4 }, { opacity: 1 }], 200); return }
-    el.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }],
+    setMoving(true)
+    const a = el.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }],
       { duration: flipped ? 420 : 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' })
+    a.onfinish = () => setMoving(false)
   }, [flipped, reduce])
 
   const visible = pack.cards.slice(i, i + 3)
 
   return (
-    <motion.div className="play" data-reading={flipped || undefined} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
+    <motion.div className="play" data-reading={flipped || undefined} data-moving={moving || undefined} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
       <div className="play__stage" ref={stage}>
         <AnimatePresence mode="popLayout">
           {visible.map((c, depth) => (
             <StackCard key={c.id} card={c} depth={depth} first={first.current}
               serial={`${String(i + depth + 1).padStart(2, '0')}/${String(pack.cards.length).padStart(2, '0')}`} date={pack.dates?.[c.id] ?? date}
-              flipped={depth === 0 && flipped} act={depth === 0 ? act : null} onActed={acted}
+              flipped={depth === 0 && flipped} still={moving} act={depth === 0 ? act : null} onActed={acted}
               onFlip={() => setFlipped(f => !f)} onIntent={go} />
           )).reverse()}
         </AnimatePresence>
@@ -252,8 +256,8 @@ function Play({ pack, date, i, setI, onDone, onStep, onUndo }: {
 
 const wait = (ms: number) => new Promise(r => window.setTimeout(r, ms))
 
-function StackCard({ card, depth, first, serial, date, flipped, act, onActed, onFlip, onIntent }: {
-  card: NewsCard; depth: number; first: boolean; serial: string; date: string; flipped: boolean
+function StackCard({ card, depth, first, serial, date, flipped, still, act, onActed, onFlip, onIntent }: {
+  card: NewsCard; depth: number; first: boolean; serial: string; date: string; flipped: boolean; still: boolean
   act: Act | null; onActed: (a: Act) => void; onFlip: () => void; onIntent: (k: Kind, d: Dir) => void
 }) {
   const top = depth === 0
@@ -313,8 +317,8 @@ function StackCard({ card, depth, first, serial, date, flipped, act, onActed, on
         await animate(y, 14, { duration: 0.16, ease: 'easeOut' })
         await wait(160)
         if (!live) return
-        const fly = { duration: 0.34, ease: [0.4, 0, 0.9, 0.5] as const }
-        animate(y, 560, fly); animate(op, 0, { duration: 0.34, ease: [0.6, 0, 1, 1] })
+        const fly = { duration: 0.34, ease: EASE_OUT }
+        animate(y, 560, fly); animate(op, 0, { duration: 0.2, ease: 'linear', delay: 0.06 })
         await wait(340)
       } else if (a.kind === 'pass') {
         const s = a.dir === 'left' ? -1 : 1
@@ -322,8 +326,8 @@ function StackCard({ card, depth, first, serial, date, flipped, act, onActed, on
         await animate(x, [x.get(), s * 14, s * -10, s * 7, 0], { duration: 0.34, ease: 'easeOut' })
         await wait(140)
         if (!live) return
-        const fly = { duration: 0.34, ease: [0.4, 0, 0.9, 0.5] as const }
-        animate(x, s * 520, fly); animate(y, 40, fly); animate(op, 0, { duration: 0.34, ease: [0.6, 0, 1, 1] })
+        const fly = { duration: 0.34, ease: EASE_OUT }
+        animate(x, s * 520, fly); animate(y, 40, fly); animate(op, 0, { duration: 0.2, ease: 'linear', delay: 0.06 })
         await wait(340)
       } else {
         animate(x, 0, quick)
@@ -353,7 +357,7 @@ function StackCard({ card, depth, first, serial, date, flipped, act, onActed, on
           </>
         )}
         {depth <= 1 && (
-          <HoloCard card={card} serial={serial} date={date} flipped={flipped} live={top}
+          <HoloCard card={card} serial={serial} date={date} flipped={flipped} live={top} still={still}
             onFlip={onFlip} onKeep={() => onIntent('keep', 'down')} onPass={() => onIntent('pass', 'right')} onShare={() => onIntent('share', 'up')} />
         )}
         {top && shiny && <Reveal tier={tier} />}

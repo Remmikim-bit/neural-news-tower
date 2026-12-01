@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, Layers, Send } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Layers } from 'lucide-react'
 import { CATEGORY_LABEL, categoryOf, countTiers, isMarket, shineOf, timelinesOf, type Pack, type Timeline } from '../lib/tier'
-import type { Category, NewsCard } from '../types'
-import { FRIENDS, friendStates, useStore, type Archived } from '../store'
+import type { Category } from '../types'
+import { useAccount } from '../account'
+import { useStore, type Archived } from '../store'
 import { MiniCard } from './MiniCard'
 import { useShare } from './ShareSheet'
 import { Account } from './Account'
@@ -26,6 +27,14 @@ export function Wallet({ onOpen }: { onOpen: (p: Pack) => void }) {
   const { archive, seen, starred, setOpenCard, resetProgress } = useStore()
   const [tab, setTab] = useState<'kept' | 'read'>('kept')
   const [asking, setAsking] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const { clearRecords } = useAccount()
+  const clear = async () => {
+    setBusy(true)
+    try { await clearRecords(); resetProgress(); setAsking(false); toast('기록을 모두 지웠어요') }
+    catch { toast('인터넷 연결을 확인하고 다시 눌러 주세요') }
+    finally { setBusy(false) }
+  }
   const { toast } = useShare()
   const pick = tab === 'kept' ? starred : seen
   const mine = useMemo(() => archive.filter(x => pick[x.card.id]), [archive, pick])
@@ -97,105 +106,11 @@ export function Wallet({ onOpen }: { onOpen: (p: Pack) => void }) {
             <p>읽은 기록과 킵한 카드를 모두 지울까요? 지우면 되돌릴 수 없어요.</p>
             <div className="confirm__actions">
               <button type="button" className="act" onClick={() => setAsking(false)}>닫기</button>
-              <button type="button" className="act act--danger" onClick={() => { resetProgress(); setAsking(false); toast('기록을 모두 지웠어요') }}>지우기</button>
+              <button type="button" className="act act--danger" disabled={busy} onClick={() => void clear()}>지우기</button>
             </div>
           </div>
         )
         : <button type="button" className="link link--quiet" onClick={() => setAsking(true)}>기록 지우기</button>}
-    </div>
-  )
-}
-
-/** Who reacted to a card: overlapping faces and a count, opening to the full list. */
-function Who({ states }: { states: ReturnType<typeof friendStates> }) {
-  const [open, setOpen] = useState(false)
-  const first = states[0]
-  return (
-    <div className="who">
-      <button type="button" className="who__toggle" aria-expanded={open} onClick={() => setOpen(o => !o)}>
-        <span className="faces faces--sm" aria-hidden="true">{states.slice(0, 3).map(s => <i key={s.friend.id} data-state={s.state}>{s.friend.name[0]}</i>)}</span>
-        <span>{first.friend.name}{states.length > 1 ? ` 외 ${states.length - 1}명` : ''}</span>
-        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={PRESS} aria-hidden="true"><ChevronDown size={15} /></motion.span>
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.ul className="who__list" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }} transition={PRESS}>
-            {states.map(s => (
-              <li key={s.friend.id} data-state={s.state}>
-                <span className="avatar" aria-hidden="true">{s.friend.name[0]}</span>
-                {s.friend.name}<span className="who__state">{s.state === 'kept' ? '킵' : '읽음'}</span>
-              </li>
-            ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-/** 친구: the circle, the cards friends reacted to most (ranked), and what I sent. */
-export function Friends() {
-  const { deck, sent, setOpenCard, findCard } = useStore()
-  const { share } = useShare()
-  const picks = useMemo(() => {
-    if (!deck) return []
-    const score = (s: ReturnType<typeof friendStates>) => s.reduce((n, x) => n + (x.state === 'kept' ? 2 : 1), 0)
-    return deck.cards
-      .map(c => ({ c, states: friendStates(c) }))
-      .filter(x => x.states.length)
-      .sort((a, b) => score(b.states) - score(a.states))
-      .slice(0, 8)
-  }, [deck])
-  if (!deck) return null
-  const mySent = Object.keys(sent).map(id => findCard(id)?.card).filter((c): c is NewsCard => !!c)
-  const keptToday = (fid: string) => deck.cards.filter(c => friendStates(c).some(s => s.friend.id === fid && s.state === 'kept')).length
-
-  return (
-    <div className="page">
-      <header className="page__head">
-        <h1 className="page__title">친구</h1>
-        <p className="page__sub">지금은 샘플 친구예요. 로그인을 할 수 있게 되면 진짜 친구를 볼 수 있어요.</p>
-      </header>
-
-      <ul className="circle">
-        {FRIENDS.map(f => (
-          <li key={f.id}>
-            <span className="avatar avatar--lg" aria-hidden="true">{f.name[0]}</span>
-            <span className="circle__name">{f.name}</span>
-            <span className="circle__n"><b className="mono">{keptToday(f.id)}</b>장 킵</span>
-          </li>
-        ))}
-      </ul>
-
-      <h2 className="rail__head">친구들이 본 카드</h2>
-      <div className="rail rail--big" role="list">
-        {picks.map(({ c, states }, k) => (
-          <div key={c.id} className="rail__slide" role="listitem">
-            <button type="button" className="rail__card" onClick={() => setOpenCard(c)} aria-label={`${k + 1}위 ${c.title}`}>
-              <span className="rank mono" data-top={k < 3 || undefined}>#{k + 1}</span>
-              <MiniCard card={c} size="md" />
-            </button>
-            <Who states={states} />
-            <motion.button type="button" className="pill pill--send" onClick={() => share(c)} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.92 }} transition={PRESS}><Send size={14} strokeWidth={2.4} aria-hidden="true" />나도 보내기</motion.button>
-          </div>
-        ))}
-      </div>
-
-      <h2 className="rail__head">내가 보낸 카드</h2>
-      {mySent.length === 0
-        ? <p className="quiet">카드 뒷면이나 카드를 넘기는 화면에서 보내기를 누르면 친구에게 보낼 수 있어요.</p>
-        : (
-          <ul className="sent">
-            {mySent.map(c => (
-              <li key={c.id}>
-                <button type="button" className="sent__row" onClick={() => setOpenCard(c)}>
-                  <span className="sent__title">{c.title}</span>
-                  <span className="sent__to">{sent[c.id].map(id => FRIENDS.find(f => f.id === id)?.name).join(', ')}에게</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
     </div>
   )
 }

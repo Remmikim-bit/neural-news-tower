@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { REACTIONS, SOCIAL, similarCards, useStore } from '../store'
+import { useAccount } from '../account'
+import { similarCards, useStore } from '../store'
 import { flagUrl } from '../lib/device'
 import { CATEGORY_LABEL, categoryOf } from '../lib/tier'
 import { MiniCard } from './MiniCard'
@@ -12,8 +13,9 @@ const SHEET_EASE = [0.32, 0.72, 0, 1] as const
 
 /** A card opened from the vault, friends, the map or a shared link. */
 export function CardSheet() {
-  const { openCard: card, setOpenCard, deck, markSeen, reactions, react, starred, toggleStar, findCard } = useStore()
+  const { openCard: card, setOpenCard, deck, markSeen, starred, toggleStar, findCard } = useStore()
   const { share } = useShare()
+  const { friends } = useAccount()
   const reduce = useReducedMotion()
   const closeRef = useRef<HTMLButtonElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -59,7 +61,7 @@ export function CardSheet() {
                 {card.country && <img src={flagUrl(card.country.code)} alt="" width={16} height={12} />}
                 {market ? card.title : <>{card.country?.name ?? card.location.name}, {CATEGORY_LABEL[categoryOf(card)]}</>}
               </span>
-              <button ref={closeRef} type="button" className="act act--small" onClick={() => setOpenCard(null)}>닫기</button>
+              <button ref={closeRef} type="button" className="act" onClick={() => setOpenCard(null)}>닫기</button>
             </div>
 
             <div className="drawer__scroll" ref={scrollRef}>
@@ -67,12 +69,7 @@ export function CardSheet() {
                 <MiniCard card={card} size="md" />
                 <div className="drawer__actions">
                   <button type="button" className="act" aria-pressed={!!starred[card.id]} onClick={() => toggleStar(card.id)}>{starred[card.id] ? '킵했어요' : '킵'}</button>
-                  <button type="button" className="act" onClick={() => share(card)}>{SOCIAL ? '친구에게 보내기' : '공유하기'}</button>
-                  {SOCIAL && <div className="reactions" role="group" aria-label="반응">
-                    {REACTIONS.map(r => (
-                      <button key={r} type="button" className="chip" aria-pressed={reactions[card.id] === r} onClick={() => react(card.id, r)}>{r}</button>
-                    ))}
-                  </div>}
+                  <button type="button" className="act" onClick={() => share(card)}>{friends.length ? '친구에게 보내기' : '공유하기'}</button>
                 </div>
               </div>
 

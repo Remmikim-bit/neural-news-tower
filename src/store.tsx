@@ -1,22 +1,19 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { DailyDeck, NewsCard } from './types'
 import { marketCards, marketFromId } from './lib/market'
 
-export type Reaction = '중요해' | '놀랐어' | '글쎄' | '공감'
-export const REACTIONS: Reaction[] = ['중요해', '놀랐어', '글쎄', '공감']
-
-interface Persisted {
+export interface Persisted {
   seen: Record<string, number>          // cardId -> when read
   starred: Record<string, true>         // the vault (kept cards)
   passed: Record<string, true>
-  reactions: Record<string, Reaction>
-  sent: Record<string, string[]>        // cardId -> friend ids it was sent to
   streakDays: string[]
+  owner: string | null                  // the account these records belong to; null: a guest's
+  dirty: Record<string, true>           // cards changed here and not yet saved to the account
   packIds: Record<string, string[]>     // edition date -> card ids the pack held when last opened (to spot refills)
 }
 
 const KEY = 'newsdeck:v3'
-const empty: Persisted = { seen: {}, starred: {}, passed: {}, reactions: {}, sent: {}, streakDays: [], packIds: {} }
+const empty: Persisted = { seen: {}, starred: {}, passed: {}, owner: null, dirty: {}, streakDays: [], packIds: {} }
 
 function load(): Persisted {
   try {
@@ -27,31 +24,33 @@ function load(): Persisted {
   }
 }
 
-/** Friends are sample data until accounts exist; everything social stays hidden until then. */
-export const SOCIAL = false
+export interface Row { card_id: string; seen: string | null; kept: boolean; passed: boolean }
+export const rowOf = (s: Persisted, id: string): Row => ({ card_id: id, seen: s.seen[id] ? new Date(s.seen[id]).toISOString() : null, kept: !!s.starred[id], passed: !!s.passed[id] })
 
-// --- friends: a sample circle until accounts exist ------------------------------------------
-// Each friend's activity is derived from the card ids, so it works with any day's deck.
-export interface Friend { id: string; name: string }
-export const FRIENDS: Friend[] = [
-  { id: 'f1', name: '지은' }, { id: 'f2', name: '민수' }, { id: 'f3', name: '태호' }, { id: 'f4', name: '서연' },
-]
-export type FriendState = 'kept' | 'read'
-
-function hash(s: string) {
-  let h = 2166136261
-  for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
-  return h >>> 0
-}
-/** What each friend did with a card: kept it, read it, or nothing. */
-export function friendStates(card: NewsCard): { friend: Friend; state: FriendState }[] {
-  const weight = card.rarity === 'legendary' ? 3 : card.rarity === 'holo' ? 2 : 1
-  return FRIENDS.flatMap((f): { friend: Friend; state: FriendState }[] => {
-    const r = hash(f.id + card.id) % 10
-    if (r < weight) return [{ friend: f, state: 'kept' }]
-    if (r < weight * 2 + 1) return [{ friend: f, state: 'read' }]
-    return []
-  })
+/** The account's records meet this device's. First login adds what was read here as a guest; after that the account
+ *  decides, except for changes still waiting to be sent and cards the server does not have. Another person's records
+ *  left on this device never go into the new account. */
+export function mergeServer(s: Persisted, rows: Row[], have: Set<string>, uid: string): Persisted {
+  const other = s.owner !== null && s.owner !== uid
+  const out: Persisted = { ...s, owner: uid, dirty: other ? {} : { ...s.dirty }, seen: {}, starred: {}, passed: {} }
+  const put = (r: Row) => {
+    delete out.seen[r.card_id]; delete out.starred[r.card_id]; delete out.passed[r.card_id]
+    if (r.seen) out.seen[r.card_id] = Date.parse(r.seen)
+    if (r.kept) out.starred[r.card_id] = true
+    if (r.passed) out.passed[r.card_id] = true
+  }
+  const server = new Map(rows.map(r => [r.card_id, r]))
+  rows.forEach(put)
+  if (other) return out
+  for (const id of new Set([...Object.keys(s.seen), ...Object.keys(s.starred), ...Object.keys(s.passed), ...Object.keys(s.dirty)])) {
+    const l = rowOf(s, id), r = server.get(id)
+    if (s.owner === null) {
+      const kept = l.kept || !!r?.kept
+      put({ card_id: id, seen: r?.seen ?? l.seen, kept, passed: !kept && (l.passed || !!r?.passed) })
+      out.dirty[id] = true
+    } else if (s.dirty[id] || !have.has(id)) put(l)
+  }
+  return out
 }
 
 export interface Archived { card: NewsCard; date: string }
@@ -71,8 +70,9 @@ interface Store extends Persisted {
   /** undo a keep or a pass: put the card's vault and pass marks back as they were */
   restore: (id: string, was: { kept: boolean; passed: boolean }) => void
   toggleStar: (id: string) => void
-  react: (id: string, r: Reaction) => void
-  sendTo: (id: string, friendId: string) => void
+  sync: (f: (s: Persisted) => Persisted) => void
+  /** the rows as they are now, for the account */
+  snapshot: (ids: string[]) => Row[]
   resetProgress: () => void
 }
 
@@ -140,43 +140,37 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (s.seen[id]) return s
     const today = new Date().toISOString().slice(0, 10)
     const streakDays = s.streakDays.includes(today) ? s.streakDays : [...s.streakDays, today]
-    return { ...s, seen: { ...s.seen, [id]: Date.now() }, streakDays }
+    return { ...s, seen: { ...s.seen, [id]: Date.now() }, streakDays, dirty: { ...s.dirty, [id]: true } }
   }), [])
   const keep = useCallback((id: string) => setP(s => {
     const passed = { ...s.passed }; delete passed[id]
-    return { ...s, starred: { ...s.starred, [id]: true }, passed }
+    return { ...s, starred: { ...s.starred, [id]: true }, passed, dirty: { ...s.dirty, [id]: true } }
   }), [])
-  const pass = useCallback((id: string) => setP(s => ({ ...s, passed: { ...s.passed, [id]: true } })), [])
+  const pass = useCallback((id: string) => setP(s => ({ ...s, passed: { ...s.passed, [id]: true }, dirty: { ...s.dirty, [id]: true } })), [])
   const restore = useCallback((id: string, was: { kept: boolean; passed: boolean }) => setP(s => {
     const starred = { ...s.starred }, passed = { ...s.passed }
     if (was.kept) starred[id] = true; else delete starred[id]
     if (was.passed) passed[id] = true; else delete passed[id]
-    return { ...s, starred, passed }
+    return { ...s, starred, passed, dirty: { ...s.dirty, [id]: true } }
   }), [])
   const toggleStar = useCallback((id: string) => setP(s => {
     const starred = { ...s.starred }
     if (starred[id]) delete starred[id]; else starred[id] = true
-    return { ...s, starred }
+    return { ...s, starred, dirty: { ...s.dirty, [id]: true } }
   }), [])
-  const react = useCallback((id: string, r: Reaction) => setP(s => {
-    const reactions = { ...s.reactions }
-    if (reactions[id] === r) delete reactions[id]; else reactions[id] = r
-    return { ...s, reactions }
-  }), [])
-  const sendTo = useCallback((id: string, friendId: string) => setP(s => {
-    const cur = s.sent[id] ?? []
-    return cur.includes(friendId) ? s : { ...s, sent: { ...s.sent, [id]: [...cur, friendId] } }
-  }), [])
-  const resetProgress = useCallback(() => setP(empty), [])
+  const resetProgress = useCallback(() => setP(s => ({ ...empty, owner: s.owner })), [])
+  const cur = useRef(p)
+  cur.current = p
+  const snapshot = useCallback((ids: string[]) => ids.map(id => rowOf(cur.current, id)), [])
   const notePack = useCallback((date: string, ids: string[]) => setP(s => {
     const cur = s.packIds[date] ?? []
     return ids.every(i => cur.includes(i)) ? s : { ...s, packIds: { ...s.packIds, [date]: [...new Set([...cur, ...ids])] } }
   }), [])
 
   const value = useMemo<Store>(() => ({
-    ...p, deck, error, openCard, setOpenCard, markSeen, keep, pass, restore, toggleStar, react, sendTo, resetProgress,
+    ...p, deck, error, openCard, setOpenCard, markSeen, keep, pass, restore, toggleStar, sync: setP, snapshot, resetProgress,
     latestDate, archive, findCard, notePack,
-  }), [p, deck, error, openCard, markSeen, keep, pass, restore, toggleStar, react, sendTo, resetProgress, latestDate, archive, findCard, notePack])
+  }), [p, deck, error, openCard, markSeen, keep, pass, restore, toggleStar, snapshot, resetProgress, latestDate, archive, findCard, notePack])
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

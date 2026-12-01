@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import type { NewsCard } from '../types'
-import { FRIENDS, SOCIAL, useStore } from '../store'
+import { AccountProvider, useAccount } from '../account'
+import { useStore } from '../store'
 import { shareCard } from '../lib/device'
 import { MiniCard } from './MiniCard'
 
@@ -19,6 +20,7 @@ export const useShare = () => {
 export function ShareProvider({ children }: { children: ReactNode }) {
   const [card, setCard] = useState<NewsCard | null>(null)
   const [msg, setMsg] = useState<string | null>(null)
+  const close = useCallback(() => setCard(null), [])
   const timer = useRef(0)
   const toast = useCallback((m: string) => {
     setMsg(m)
@@ -27,8 +29,10 @@ export function ShareProvider({ children }: { children: ReactNode }) {
   }, [])
   return (
     <Ctx.Provider value={{ share: setCard, toast }}>
-      {children}
-      <ShareSheet card={card} onClose={() => setCard(null)} toast={toast} />
+      <AccountProvider toast={toast}>
+        {children}
+        <ShareSheet card={card} onClose={close} toast={toast} />
+      </AccountProvider>
       <div className="toast-zone" aria-live="polite">
         <AnimatePresence>
           {msg && (
@@ -43,7 +47,17 @@ export function ShareProvider({ children }: { children: ReactNode }) {
 }
 
 function ShareSheet({ card, onClose, toast }: { card: NewsCard | null; onClose: () => void; toast: (m: string) => void }) {
-  const { deck, sent, sendTo } = useStore()
+  const { deck, findCard } = useStore()
+  const { user, friends, sent, send } = useAccount()
+  const [busy, setBusy] = useState<string | null>(null)
+  const social = friends.length > 0
+  const give = async (to: string, name: string) => {
+    if (!card) return
+    setBusy(to)
+    try { await send(card.id, to); toast(`${name}에게 보냈어요`) }
+    catch { toast('인터넷 연결을 확인하고 다시 보내 주세요') }
+    finally { setBusy(null) }
+  }
   const reduce = useReducedMotion()
   const first = useRef<HTMLButtonElement>(null)
   useEffect(() => { if (card) first.current?.focus({ preventScroll: true }) }, [card])
@@ -58,25 +72,25 @@ function ShareSheet({ card, onClose, toast }: { card: NewsCard | null; onClose: 
       {card && deck && (
         <motion.div className="scrim scrim--top" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           transition={{ duration: 0.26, ease: SHEET_EASE }} onClick={onClose}>
-          <motion.div className="share" role="dialog" aria-modal="true" aria-label={SOCIAL ? '친구에게 보내기' : '카드 공유하기'}
+          <motion.div className="share" role="dialog" aria-modal="true" aria-label={social ? '친구에게 보내기' : '카드 공유하기'}
             initial={reduce ? { opacity: 0 } : { y: '100%' }} animate={reduce ? { opacity: 1 } : { y: 0 }} exit={reduce ? { opacity: 0 } : { y: '100%' }}
             transition={{ type: 'spring', stiffness: 380, damping: 34 }} onClick={e => e.stopPropagation()}>
             <div className="share__head">
               <MiniCard card={card} />
               <div>
-                <h2 className="share__title">{SOCIAL ? '친구에게 보내기' : '카드 공유하기'}</h2>
+                <h2 className="share__title">{social ? '친구에게 보내기' : '카드 공유하기'}</h2>
                 <p className="share__sub">{card.title}</p>
               </div>
             </div>
-            {SOCIAL && <ul className="share__friends">
-              {FRIENDS.map((f, i) => {
-                const done = sent[card.id]?.includes(f.id)
+            {social && <ul className="share__friends">
+              {friends.map((f, i) => {
+                const done = sent.some(s => s.card_id === card.id && s.sender === user?.id && s.receiver === f.id)
                 return (
                   <li key={f.id}>
                     <span className="avatar" aria-hidden="true">{f.name[0]}</span>
                     <span className="share__name">{f.name}</span>
-                    <button ref={i === 0 ? first : undefined} type="button" className="act act--small" disabled={done}
-                      onClick={() => { sendTo(card.id, f.id); toast(`${f.name}에게 보냈어요`) }}>
+                    <button ref={i === 0 ? first : undefined} type="button" className="act" disabled={done || busy === f.id}
+                      onClick={() => void give(f.id, f.name)}>
                       {done ? '보냈어요' : '보내기'}
                     </button>
                   </li>
@@ -84,8 +98,8 @@ function ShareSheet({ card, onClose, toast }: { card: NewsCard | null; onClose: 
               })}
             </ul>}
             <div className="share__out">
-              <button ref={SOCIAL ? undefined : first} type="button" className="act act--wide" onClick={async () => {
-                const r = await shareCard(card, deck.date)
+              <button ref={social ? undefined : first} type="button" className="act act--wide" onClick={async () => {
+                const r = await shareCard(card, findCard(card.id)?.date ?? deck.date)
                 if (r === 'copied') toast('링크를 복사했어요')
                 if (r !== 'cancelled') onClose()
               }}>링크 복사하거나 다른 앱으로 보내기</button>
