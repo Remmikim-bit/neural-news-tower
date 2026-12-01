@@ -6,6 +6,7 @@ import type { Category, NewsCard } from '../types'
 import { FRIENDS, friendStates, useStore, type Archived } from '../store'
 import { MiniCard } from './MiniCard'
 import { useShare } from './ShareSheet'
+import { Account } from './Account'
 
 const PRESS = { type: 'spring' as const, stiffness: 500, damping: 24 }
 const md = (date: string) => `${Number(date.slice(5, 7))}.${Number(date.slice(8))}`
@@ -43,6 +44,8 @@ export function Wallet({ onOpen }: { onOpen: (p: Pack) => void }) {
         <h1 className="page__title">보관함</h1>
         <p className="page__sub">킵한 카드 <b className="mono">{Object.keys(starred).length}</b>장, 읽은 카드 <b className="mono">{Object.keys(seen).length}</b>장</p>
       </header>
+
+      <Account />
 
       <section className="timelines" aria-label="이슈 타임라인 팩">
         <h2 className="sec-title"><Layers size={16} aria-hidden="true" /> 이슈 타임라인 팩</h2>

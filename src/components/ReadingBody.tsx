@@ -13,6 +13,7 @@ export function ReadingBody({ card, date }: { card: NewsCard; date: string }) {
   const [, m, d] = date.split('-')
   const friends = SOCIAL ? friendStates(card) : []
   const { archive, setOpenCard } = useStore()
+  const views = outletViews(card).filter(v => v.view || v.facts.length)
   const stack = stackOf(card, archive.map(x => x.card))
   return (
     <motion.div initial="h" animate="s" variants={list}>
@@ -20,10 +21,10 @@ export function ReadingBody({ card, date }: { card: NewsCard; date: string }) {
       <motion.p className="read__src" variants={item}>{outletsOf(card).join(' · ')}, {Number(m)}월 {Number(d)}일</motion.p>
       <div className="read__body">{card.bullets.map((b, i) => <motion.p key={i} variants={item}>{b}</motion.p>)}</div>
 
-      <motion.section className="read__section" variants={item}>
+      {(views.length > 0 || card.numberClash) && <motion.section className="read__section" variants={item}>
         <h3>언론사별 시각</h3>
         <ul className="views-list">
-          {outletViews(card).map(v => (
+          {views.map(v => (
             <li key={v.outlet}>
               <span className="views-list__who">
                 <b>{v.outlet}</b>
@@ -40,7 +41,7 @@ export function ReadingBody({ card, date }: { card: NewsCard; date: string }) {
           ))}
         </ul>
         {card.numberClash && <p className="clash-note">언론사마다 숫자가 달라요. {card.numberClash}</p>}
-      </motion.section>
+      </motion.section>}
 
       {stack.length > 0 && <motion.section className="read__section" variants={item}>
         <h3>다른 신문의 같은 뉴스</h3>

@@ -13,7 +13,7 @@ ARTS = [{"id": f"ft-0{k}-1", "paper": "ft", "page": k, "head": f"Head {w}", "wor
 
 def raw(i, **kw):
     return {"id": i, "title": "제목", "hook": "요약", "figure": "핵심", "figureLabel": "값", "storyline": "", "same": "", "category": "economy",
-            "country": {"code": "us", "name": "미국"}, "location": {"name": "뉴욕", "lat": 40, "lng": -74}, "bullets": ["본문"], "s": [], **kw}
+            "country": {"code": "us", "name": "미국"}, "location": {"name": "뉴욕", "lat": 40, "lng": -74}, "bullets": ["본문"], **kw}
 
 
 def fake(*answers):
@@ -46,13 +46,27 @@ class Case(unittest.TestCase):
                 E.choose(ARTS, "x", fake(x), 2)
 
     def test_good_card(self):
-        cards, held, tok = write([raw("ft-01-1", bullets=["5% 증가"], s=[1, 9], storyline="a-b")])
+        cards, held, tok = write([raw("ft-01-1", bullets=["5% 증가"], storyline="a-b")])
         c = cards[0]
         self.assertEqual((held, tok, c["id"], c["rarity"], c["storyline"], c["country"]["code"]), ([], 10, "2026-11-26-ft-01-1", "rare", "a-b", "US"))
-        self.assertEqual(c["facts"], [{"text": "", "quote": "Sales rose 5% to $1,200mn.", "src": "FT"}])
+        self.assertNotIn("Sales rose", json.dumps(c))
+        self.assertEqual(c["facts"], [])
+
+    def test_quotes_never_reach_the_card(self):
+        for q in ("의장은 “금리를 더 내릴 준비가 되어 있다”고 말했다", '"금리를 더 내릴 준비가 되어 있다"', "‘금리를 더 내릴 준비가 되어 있다’", "「금리를 더 내릴 준비가 되어 있다」", "The bank said that it would cut rates again soon"):
+            cards, held, _ = write([raw("ft-01-1", bullets=[q, "본문"])])
+            self.assertEqual((cards[0]["bullets"], len(held)), (["본문"], 1), q)
+            for k in ("title", "hook", "figureLabel"):
+                self.assertEqual(write([raw("ft-01-1", **{k: q})], [raw("ft-01-1")])[0][0]["hook"], "요약", (k, q))   # asked again
+                self.assertEqual(write([raw("ft-01-1", **{k: q})], [raw("ft-01-1", **{k: q})])[0], [], (k, q))
+        for fine in ("‘빅쇼트’ 재조명", "미국 '셧다운' 종료", "Financial Times Alphaville 보도"):
+            self.assertEqual(write([raw("ft-01-1", hook=fine)])[0][0]["hook"], fine)
+
+    def test_at_most_two_lines(self):
+        self.assertEqual(write([raw("ft-01-1", bullets=["가", "나", "다"])])[0][0]["bullets"], ["가", "나"])
 
     def test_wrong_numbers_never_reach_the_card(self):
-        cards, held, _ = write([raw("ft-01-1", bullets=["6% 증가", "5% 증가"], s=[9, 0, -1, "1", True])])
+        cards, held, _ = write([raw("ft-01-1", bullets=["6% 증가", "5% 증가"])])
         self.assertEqual((cards[0]["bullets"], cards[0]["facts"], len(held)), (["5% 증가"], [], 1))
         for k in ("title", "hook", "figure"):
             cards, held, _ = write([raw("ft-01-1", **{k: "99%"})])
@@ -80,14 +94,14 @@ class Case(unittest.TestCase):
         self.assertEqual(len(write([raw("ft-02-1")], [], stories=stories)[1]), 1)
 
     def test_bad_answers_do_not_crash(self):
-        for x in ({}, None, ["x"], [{}], [raw("ft-01-1", location=None)], [raw("ft-01-1", s=None)], ("{", "STOP", U), (json.dumps([raw("ft-01-1")]), "MAX_TOKENS", U), RuntimeError("503")):
+        for x in ({}, None, ["x"], [{}], [raw("ft-01-1", location=None)], [raw("ft-01-1", bullets=None)], ("{", "STOP", U), (json.dumps([raw("ft-01-1")]), "MAX_TOKENS", U), RuntimeError("503")):
             cards, held, _ = write(x, x)
             self.assertEqual((cards, len(held)), ([], 1), x)
 
     def test_articles_are_never_mixed(self):
-        cards, held, _ = write([raw("ft-01-1", s=[2], bullets=["40명", "5%"]), raw("ft-03-1", s=[1])], stories=("ft-01-1", "ft-03-1"))
+        cards, held, _ = write([raw("ft-01-1", bullets=["40명", "5%"]), raw("ft-03-1", bullets=["40명"])], stories=("ft-01-1", "ft-03-1"))
         self.assertEqual((cards[0]["bullets"], cards[0]["facts"], len(held)), (["5%"], [], 1))
-        self.assertEqual(cards[1]["facts"][0]["quote"], "It cut 40 jobs.")
+        self.assertEqual(cards[1]["bullets"], ["40명"])
 
     def deck(self, n, att, start=0):
         return [{"id": f"c{k}", "attention": att, "rarity": E.RARITY[att]} for k in range(start, start + n)]

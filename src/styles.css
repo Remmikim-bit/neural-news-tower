@@ -809,3 +809,13 @@ i[data-sec] { background: var(--sc); }
 
 /* type stays readable over the foil */
 .holo .front__title, .holo .front__hook, .holo .front__figure-label, .holo .front__meta-top, .holo .front__foot { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 12px rgba(0, 0, 0, 0.35); }
+
+/* ================================================================ account */
+.account-pill { position: absolute; top: -8px; right: 0; min-height: 44px; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.account { display: flex; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-xl); padding: var(--space-md); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--ink-body); font-size: var(--text-sm); line-height: 1.55; }
+.account__who { display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.account__who b { color: var(--ink-headline); }
+.account__actions { display: flex; align-items: center; justify-content: space-between; }
+.account__actions .act { min-height: 44px; }
+.account__remove { min-height: 44px; color: var(--ink-meta); }
+.account .confirm { margin-top: 0; padding: 0; background: none; box-shadow: none; }

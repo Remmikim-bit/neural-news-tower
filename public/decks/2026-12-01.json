@@ -23,23 +23,7 @@
   {
    "id": "2026-12-01-p2-01-1",
    "hook": "필리핀 전 대통령 두테르테의 인류에 대한 범죄 혐의 재판이 시작된다.",
-   "facts": [
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "Murders like these occurred during the war on drugs waged by Rodrigo Duterte when he was the president of the Philippines from 2016 to 2022, in which the police and unidentified death squads killed people suspected of being drug dealers and users, taking an estimated 30,000 lives."
-    },
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "But it will be far from home, in The Hague, where she will testify at the International Criminal Court's trial of Mr. Duterte for crimes against humanity, which begins Monday."
-    },
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "In July, Secretary of State Marco Rubio accused the I.C.C. of \"grave overreach,\" citing its investigations of Americans for potential crimes during the war in Afghanistan."
-    }
-   ],
+   "facts": [],
    "title": "두테르테 ICC 재판 개시",
    "topic": "두테르테 ICC 재판 개시",
    "types": [],
@@ -75,23 +59,7 @@
   {
    "id": "2026-12-01-p2-01-2",
    "hook": "부유한 국가들의 기록적인 공공 부채가 저소득 국가의 차입 비용을 늘리고 있다.",
-   "facts": [
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "Their combined debt surged last year to $9.4 trillion, according to a World Bank report this month."
-    },
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "The poorest of the poor countries fare the worst: They are facing interest rates not seen since the late 1980s."
-    },
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "A series of crises, beginning with the Covid-19 pandemic, and continuing with energy shocks, supply chain disruptions and rising prices stemming from the wars in Ukraine and Iran have strained national budgets and pumped up debts."
-    }
-   ],
+   "facts": [],
    "title": "부유국 채무 여파 저소득국 압박",
    "topic": "부유국 채무 여파 저소득국 압박",
    "types": [],
@@ -127,23 +95,7 @@
   {
    "id": "2026-12-01-p2-01-3",
    "hook": "콜롬비아 반군과의 평화협정 체결 이후 국내 지지율이 최저 수준으로 떨어졌다.",
-   "facts": [
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "On Nov. 24, 2016, the world watched as the Colombian president, Juan Manuel Santos, signed an accord with the country's largest insurgency, the Revolutionary Armed Forces of Colombia."
-    },
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "But today, domestic support for the accord is at its lowest level since the signing."
-    },
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "The country's newly elected right-wing president, Abelardo De La Espriella, has criticized the deal and promised to dismantle it, and the country's conflicts and criminal economies have only multiplied, fueling new cycles of violence."
-    }
-   ],
+   "facts": [],
    "title": "콜롬비아 평화협정 지지율 하락",
    "topic": "콜롬비아 평화협정 지지율 하락",
    "types": [],
@@ -178,28 +130,7 @@
   {
    "id": "2026-12-01-p2-01-5",
    "hook": "러시아 푸틴 정부가 스탈린 시절 굴라크 강제수용소 희생자 추모를 억압하고 있다.",
-   "facts": [
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "The government of President Vladimir V."
-    },
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "Putin is waging a national campaign to suppress the memory of millions who, like Mr. Smiryaka's grandfather, were swallowed by the Gulag from the 1920s to the 1950s."
-    },
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "About 1.5 million of those imprisoned — both political dissidents and ordinary criminals — died from extreme cold, starvation, disease and intense labor."
-    },
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "A new official narrative has reframed Stalin as the essential architect of the Soviet victory in World War II and played down the repressions as an unavoidable byproduct of building a modern Soviet state."
-    }
-   ],
+   "facts": [],
    "title": "러시아 굴라크 수용소 기억 지우기",
    "topic": "러시아 굴라크 수용소 기억 지우기",
    "types": [],
@@ -234,23 +165,7 @@
   {
    "id": "2026-12-01-p2-04-1",
    "hook": "아이티 국민들이 갱단 폭력 진압을 위해 나이프 부켈레 엘살바도르 대통령에게 기대를 걸고 있다.",
-   "facts": [
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "At a recent soccer match between the United States and Haiti in Miami, the name that the crowds roared did not belong to any of the goal-scoring players but was that of El Salvador's president, Nayib Bukele."
-    },
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "Mr. Bukele, a former marketing executive, is managing to convince many Haitians that he can accomplish what others have not: stamp out the scourge of illegal armed groups that have taken much of the capital, pillaged communities and forced more than 1.5 million people from their homes."
-    },
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "An explosion of gang violence that occurred after the 2021 assassination of Haiti's last elected president, Jovenel Moise, worsened considerably in early 2024, when warring gangs joined forces."
-    }
-   ],
+   "facts": [],
    "title": "부켈레에 기대를 거는 아이티",
    "topic": "부켈레에 기대를 거는 아이티",
    "types": [],
@@ -286,23 +201,7 @@
   {
    "id": "2026-12-01-p2-06-1",
    "hook": "선거구 획정 판결 이후 흑인 투표율이 증가해 공화당이 역풍을 맞고 있다.",
-   "facts": [
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "BY CARL HULSE Republicans celebrated last April when the U.S. Supreme Court held that a Louisiana House district drawn to give Black voters more say in who represented them was an unconstitutional racial gerrymander."
-    },
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "The gains included an increase from 30 to 34 percent of the electorate in Mississippi, which elected its first Black senator since Reconstruction and the first ever since the popular election of senators began."
-    },
-    {
-     "src": "NYT",
-     "text": "",
-     "quote": "In South Carolina, 10 statehouse seats flipped from Republican to Democrat."
-    }
-   ],
+   "facts": [],
    "title": "대법원 판결 후 역풍 맞은 미 공화당",
    "topic": "대법원 판결 후 역풍 맞은 미 공화당",
    "types": [],
@@ -338,23 +237,7 @@
   {
    "id": "2026-12-01-p3-01-1",
    "hook": "영국 미군 기지를 표적으로 삼으려 한 테러 모의의 배후로 이라크 국적 남성이 지목되었습니다.",
-   "facts": [
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "LONDON — As five men in white vans made their way toward a British air base used by U.S. bombers shortly after midnight Sept. 27, a sixth figure in Iran was secretly directing the operation."
-    },
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "Two-way dash cams gave him a live view of the route as well as the vans' interiors, enabling him to keep an eye on his untrained recruits for an alleged terror plot he masterminded."
-    },
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "The remote-control role of Mohammed Ali al-Hassani, an Iraqi national who resided for years in England, provides what security officials described as the clearest link established to date between the attempted attack and a network of operatives overseeing Iran's campaign of retaliation against the United States and its allies."
-    }
-   ],
+   "facts": [],
    "title": "영국 미군 기지 조종한 이라크인 배후 정황",
    "topic": "영국 미군 기지 조종한 이라크인 배후 정황",
    "types": [],
@@ -389,23 +272,7 @@
   {
    "id": "2026-12-01-p3-11-1",
    "hook": "스페인 총선에서 보수 국민당이 승리하고 극우 복스당이 급부상하며 좌파 정권이 퇴진하게 되었습니다.",
-   "facts": [
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "ALCALA DE HENARES, SPAIN — Spain's conservative People's Party declared victory in a national parliamentary election on Sunday as a surge in support for the far-right Vox party helped topple leftist Prime Minister Pedro Sánchez, who had led the country for more than eight years."
-    },
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "With more than 95 percent of the vote counted, the conservative PP, led by Alberto Núñez Feijóo, was on track to win 133 of the 350 seats in the Congress of Deputies — four seats fewer than it won in 2023, according to preliminary results."
-    },
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "Vox, meanwhile, was on track to win 52 seats, up from 33, a huge increase that meant the far-right was likely to enter government in Spain for the first time since the dictatorship of Francisco Franco, who died in 1975."
-    }
-   ],
+   "facts": [],
    "title": "스페인 우파 총선 승리, 산체스 집권 종식",
    "topic": "스페인 우파 총선 승리, 산체스 집권 종식",
    "types": [],
@@ -441,23 +308,7 @@
   {
    "id": "2026-12-01-p3-01-2",
    "hook": "엔비디아의 젠슨 황 최고경영자가 의회 증언을 앞두고 혹독한 모의 청문회 훈련을 거치고 있습니다.",
-   "facts": [
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "When Washington lawyers prepare powerful chief executives to testify before Congress, they assign members of their teams to impersonate lawmakers, studying their mannerisms and questioning styles."
-    },
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "\"The truth is, this may be the very first time that they're in a setting where other people can cut them off with hostile questions, and they need to answer with deference and respect,\" said Alyssa DaCunha, a congressional investigations attorney at WilmerHale."
-    },
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "Jensen Huang, Nvidia's newly reinstalled chief executive, will have his unwanted turn in front of the congressional lights this SEE HUANG ON A7 Congress waits: What lawmakers want to know from Huang."
-    }
-   ],
+   "facts": [],
    "title": "젠슨 황, 청문회 앞두고 고강도 모의 청문",
    "topic": "젠슨 황, 청문회 앞두고 고강도 모의 청문",
    "types": [],
@@ -492,23 +343,7 @@
   {
    "id": "2026-12-01-p3-01-5",
    "hook": "중간선거 직후 미국 여러 주에서 낙태 금지법을 폐지하고 낙태권을 법제화하려는 법안이 발의되고 있습니다.",
-   "facts": [
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "Less than a week after the midterm elections, a Texas Democrat filed a bill in the state House to repeal the near-complete abortion ban there, one of the nation's most restrictive."
-    },
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "While voters were not nearly as motivated by abortion as they were the economy this year, Democrats are seizing on the election results as their most sweeping opportunity to reshape abortion law since the Supreme Court overturned Roe v."
-    },
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "Lawmakers there and elsewhere who support abortion rights are taking advantage, particularly in the six states where Democrats will hold new trifectas, meaning they will control the House, Senate and governorship."
-    }
-   ],
+   "facts": [],
    "title": "미 6개 주 민주당 주도로 낙태권 법제화 추진",
    "topic": "미 6개 주 민주당 주도로 낙태권 법제화 추진",
    "types": [],
@@ -543,28 +378,7 @@
   {
    "id": "2026-12-01-p3-09-1",
    "hook": "엘살바도르가 아이티 수도를 점령한 갱단을 상대로 자체 헬기 공격까지 감행하며 개입을 확대하고 있습니다.",
-   "facts": [
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "PORT-AU-PRINCE, When heavily armed gang members attacked a forward operating base of the international Gang Suppression Force north of Haiti's principal airport, the U.S.-backed, troops turned to a force newly arrived from El Salvador for help."
-    },
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "They control roughly 90 percent of Port-au-Prince, the U.N. office here estimates, and major roads in and out of the capital."
-    },
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "Bukele said last month that El Salvador would cover 90 percent of the cost of the deployment."
-    },
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "According to Merlo, Bukele's goals have extended beyond recovering the four missing technicians, whatever their condition, to \"doing what he did in El Salvador, which is to liberate 10 million Haitians from being under the the constant threat of death by gangs.\""
-    }
-   ],
+   "facts": [],
    "title": "부켈레, 아이티 갱단 소탕에 파병군 투입",
    "topic": "부켈레, 아이티 갱단 소탕에 파병군 투입",
    "types": [],
@@ -598,28 +412,7 @@
   {
    "id": "2026-12-01-p3-10-1",
    "hook": "OPEC+가 중동과 우크라이나 분쟁으로 인한 시장 불확실성을 이유로 2027년 산유량 쿼터 결정을 미루었습니다.",
-   "facts": [
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "OPEC and its allies delayed a decision to set quotas for 2027, citing \"market uncertainty\" over the Middle East and Ukraine conflicts."
-    },
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "An oversupply of oil has generally meant lower prices, but observers warned the 2027 glut may not translate to lower gas prices given how volatile the situation in the Middle East still is."
-    },
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "Haider al-Aboudi, a spokesperson for the Iraqi government, told The Post the assessment found the country's production capacity at 4.92 million barrels a day, but \"Iraq believes this figure does not accurately reflect its true oil production potential.\""
-    },
-    {
-     "src": "WaPo",
-     "text": "",
-     "quote": "The country exports 3.6 million barrels a day out of its current 4.431million quota."
-    }
-   ],
+   "facts": [],
    "title": "OPEC+, 2027년 생산 목표 합의 연기",
    "topic": "OPEC+, 2027년 생산 목표 합의 연기",
    "types": [],
@@ -654,23 +447,7 @@
   {
    "id": "2026-12-01-p4-02-1",
    "hook": "트럼프 평화위원회가 가자지구 국제평화유지군 파견 협정을 체결했다.",
-   "facts": [
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "ABIGAIL HAUSLOHNER — WASHINGTON NERI ZILBER — TEL AVIV Donald Trump's Board of Peace said yesterday it had reached “formal agreements\" to deploy an international peacekeeping force to Gaza, after months of delays in implementing the US president's peace and reconstruction plan for the war-ravaged territory."
-    },
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "Morocco, Kosovo and Albania have signed agreements to participate in the peacekeeping force, known as the Inter- Letters to the editor letters.editor@ft.com national Stabilisation Force, said Nickolay Mladenov, the US-appointed High Representative for Gaza."
-    },
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "Benjamin Netanyahu's security cabinet on Sunday approved a “Status of Forces\" agreement that would allow the ISF, stipulated by the framework, to operate a “pilot” programme in Gaza."
-    }
-   ],
+   "facts": [],
    "title": "트럼프 평화위원회 가자 파병 합의",
    "topic": "트럼프 평화위원회 가자 파병 합의",
    "types": [],
@@ -707,23 +484,7 @@
    "id": "2026-12-01-p4-01-1",
    "hook": "스페인 극우 Vox당이 이민자 추방 공약을 세우며 연정 협상에 나섰다.",
    "event": "2026-12-01-p3-11-1",
-   "facts": [
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "BARNEY JOPSON AND CARMEN MUELA — MADRID Spain's far-right leader Santiago Abascal yesterday stood by his campaign pledge to deport immigrants, setting the stage for tense talks with the conservative People's Party over forming the country's next government after Pedro Sánchez was swept from power in Sunday's election."
-    },
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "Sánchez resigned as leader of the Socialist party yesterday, leaving him as a caretaker leader until the next government is formed in January."
-    },
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "The PP and Vox, which needed 176 seats to secure a majority in the 350-seat Congress, won 184."
-    }
-   ],
+   "facts": [],
    "title": "스페인 우파 연정 협상 진통 예고",
    "topic": "스페인 우파 연정 협상 진통 예고",
    "types": [],
@@ -758,23 +519,7 @@
   {
    "id": "2026-12-01-p4-02-4",
    "hook": "파키스탄이 사우디아라비아의 후티 반군 대응을 돕기 위해 군대를 파견한다.",
-   "facts": [
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "MICHAEL STOTT — NEW DELHI AHMED AL OMRAN — JEDDAH Pakistan is dispatching troops to Saudi Arabia to support the kingdom's fight against Houthi militants, Islamabad's first deployment abroad under a recent defence pact with Riyadh and Turkey."
-    },
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "Saudi Arabia has sought assistance from western and regional allies including Turkey, Pakistan, Egypt and Syria to defend against Houthi missile and drone attacks, which have risen since the US-led war on Iran in February."
-    },
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "Political analysts said Islamabad's involvement in the Saudi-Houthi war would be unpopular in Pakistan, which is home to a large Shia minority and where many support the Iranian regime for standing up to the US and Israel."
-    }
-   ],
+   "facts": [],
    "title": "파키스탄 사우디 지원 파병 결정",
    "topic": "파키스탄 사우디 지원 파병 결정",
    "types": [],
@@ -809,23 +554,7 @@
   {
    "id": "2026-12-01-p4-01-2",
    "hook": "앤스로픽이 안전성과 보안 강화를 이유로 차세대 AI 모델 출시를 연기했다.",
-   "facts": [
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "TIM BRADSHAW — LONDON Anthropic has delayed work on creating its next AI model by “at least\" six weeks to bolster its safety and security, pushing any potential launch into next year amid growing concerns over the risks of the fast-developing technology."
-    },
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "Dario Amodei, Anthropic chief executive, said in a blog post yesterday that the company was moving dozens of technical staff who would normally work on building its models into new projects designed to ensure its systems are more secure and resistant to misuse."
-    },
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "Anthropic has fixed more than 18,000 security issues in its internal systems, reflecting AI's increasing ability to find vulnerabilities."
-    }
-   ],
+   "facts": [],
    "title": "앤스로픽 차세대 AI 개발 연기",
    "topic": "앤스로픽 차세대 AI 개발 연기",
    "types": [],
@@ -861,23 +590,7 @@
   {
    "id": "2026-12-01-p4-03-5",
    "hook": "사르코지 전 프랑스 대통령이 리비아 불법 자금 수수 항소심에서 징역 5년형을 선고받았다.",
-   "facts": [
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "SARAH WHITE AND DOMITILLE ALAIN — PARIS Former French president Nicolas Sarkozy was sentenced to five years in prison yesterday after an appeals court upheld a conviction for criminal conspiracy over alleged secret campaign donations from the late Libyan dictator Muammer Gaddafi."
-    },
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "His lawyers said he would appeal to France's highest court, suspending the ruling until a final decision."
-    },
-    {
-     "src": "FT",
-     "text": "",
-     "quote": "But the appeals court went further than the original trial, finding Sarkozy had “sealed a corruption pact with Libyan authorities\" and acted on it by allegedly helping rehabilitate Gaddafi's standing and inviting him on a state visit to France shortly after taking office."
-    }
-   ],
+   "facts": [],
    "title": "사르코지 리비아 자금 항소심 징역형",
    "topic": "사르코지 리비아 자금 항소심 징역형",
    "types": [],

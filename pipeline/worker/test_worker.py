@@ -25,7 +25,7 @@ def meta(fn):
 
 def raw(i, **kw):
     return {"id": i, "title": "제목", "hook": "요약", "figure": "핵심", "figureLabel": "값", "storyline": "", "same": "", "category": "economy",
-            "country": {"code": "US", "name": "미국"}, "location": {"name": "뉴욕", "lat": 40, "lng": -74}, "bullets": ["본문"], "s": [1], **kw}
+            "country": {"code": "US", "name": "미국"}, "location": {"name": "뉴욕", "lat": 40, "lng": -74}, "bullets": ["본문"], **kw}
 
 
 class Case(unittest.TestCase):

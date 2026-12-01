@@ -5,6 +5,7 @@ import type { Category, NewsCard } from '../types'
 import { CATEGORY_LABEL, TIER_LABEL, TIER_RANK, categoryOf, countTiers, isMarket, outletShort, outletViews, outletsOf, packOf, scoreOf, shineOf, tierOf, type Pack } from '../lib/tier'
 import { useStore } from '../store'
 import { flagUrl } from '../lib/device'
+import { AccountPill } from './Account'
 import '../home.css'
 
 const WEEKDAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일']
@@ -25,7 +26,7 @@ const isKey = (c: NewsCard) => { const t = tierOf(c); return t === 'R' || t === 
 
 /** Home is the day's briefing. Information comes first in the order of the page (what matters most, its point,
  *  its number, where it happened), dressed in the same black stock and 관심요구도 marks as the cards. */
-export function Today({ onOpen }: { onOpen: (p: Pack, o?: OpenOpts) => void; onTab?: (t: Tab) => void }) {
+export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => void; onTab?: (t: Tab) => void }) {
   const { deck, seen, markSeen, setOpenCard, packIds, notePack } = useStore()
   const pack = useMemo(() => (deck ? packOf(deck) : null), [deck])
   const news = useMemo(() => (pack ? pack.cards.filter(c => !isMarket(c)).sort(rank) : []), [pack])
@@ -71,6 +72,7 @@ export function Today({ onOpen }: { onOpen: (p: Pack, o?: OpenOpts) => void; onT
     <motion.div className="bx" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.05 } } }}>
       {/* ---------------------------------------------------------------- what today is, in one sentence */}
       <motion.header className="bx-hero" variants={rise}>
+        <AccountPill onOpen={() => onTab?.('vault')} />
         <p className="bx-hero__date">{d.getMonth() + 1}월 {d.getDate()}일 {WEEKDAY[d.getDay()]}</p>
         <h1 className="bx-hero__title">오늘의 브리핑</h1>
         <p className="bx-hero__lede">
