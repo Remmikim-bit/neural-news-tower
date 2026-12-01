@@ -1,7 +1,7 @@
 {
  "date": "2026-12-01",
- "editionNote": "NYT · WaPo",
- "generatedAt": "2026-12-01T12:12:51+09:00",
+ "editionNote": "NYT · WaPo · FT",
+ "generatedAt": "2026-12-01T13:48:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "WaPo",
+   "pubDate": "2026-12-01",
+   "format": "cards"
+  },
+  {
+   "outlet": "FT",
    "pubDate": "2026-12-01",
    "format": "cards"
   }
@@ -642,6 +647,264 @@
      "take": "",
      "label": "",
      "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p4-02-1",
+   "hook": "트럼프 평화위원회가 가자지구 국제평화유지군 파견 협정을 체결했다.",
+   "facts": [
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "ABIGAIL HAUSLOHNER — WASHINGTON NERI ZILBER — TEL AVIV Donald Trump's Board of Peace said yesterday it had reached “formal agreements\" to deploy an international peacekeeping force to Gaza, after months of delays in implementing the US president's peace and reconstruction plan for the war-ravaged territory."
+    },
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "Morocco, Kosovo and Albania have signed agreements to participate in the peacekeeping force, known as the Inter- Letters to the editor letters.editor@ft.com national Stabilisation Force, said Nickolay Mladenov, the US-appointed High Representative for Gaza."
+    },
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "Benjamin Netanyahu's security cabinet on Sunday approved a “Status of Forces\" agreement that would allow the ISF, stipulated by the framework, to operate a “pilot” programme in Gaza."
+    }
+   ],
+   "title": "트럼프 평화위원회 가자 파병 합의",
+   "topic": "트럼프 평화위원회 가자 파병 합의",
+   "types": [],
+   "figure": "2mn",
+   "rarity": "rare",
+   "bullets": [
+    "도널드 트럼프의 평화위원회가 가자지구에 국제평화유지군을 파견하는 공식 협정에 도달했다고 발표했다.",
+    "모로코, 코소보, 알바니아 등이 국제안정화군 참가 협정에 서명했다.",
+    "이스라엘 안보각료회의는 가자지구 내 시범 프로그램 운용을 허용하는 지위협정을 승인했다."
+   ],
+   "country": {
+    "code": "PS",
+    "name": "Palestine"
+   },
+   "category": "world",
+   "location": {
+    "lat": 31.5,
+    "lng": 34.4667,
+    "name": "Gaza"
+   },
+   "attention": "B",
+   "storyline": "gaza-conflict",
+   "figureLabel": "위협받는 피란민",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p4-01-1",
+   "hook": "스페인 극우 Vox당이 이민자 추방 공약을 세우며 연정 협상에 나섰다.",
+   "event": "2026-12-01-p3-11-1",
+   "facts": [
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "BARNEY JOPSON AND CARMEN MUELA — MADRID Spain's far-right leader Santiago Abascal yesterday stood by his campaign pledge to deport immigrants, setting the stage for tense talks with the conservative People's Party over forming the country's next government after Pedro Sánchez was swept from power in Sunday's election."
+    },
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "Sánchez resigned as leader of the Socialist party yesterday, leaving him as a caretaker leader until the next government is formed in January."
+    },
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "The PP and Vox, which needed 176 seats to secure a majority in the 350-seat Congress, won 184."
+    }
+   ],
+   "title": "스페인 우파 연정 협상 진통 예고",
+   "topic": "스페인 우파 연정 협상 진통 예고",
+   "types": [],
+   "figure": "184",
+   "rarity": "rare",
+   "bullets": [
+    "스페인 극우 정당 Vox의 산티아고 아바스칼 대표가 이민자 추방 공약을 고수하며 보수 국민당과의 연정 협상을 앞두고 있다.",
+    "국민당과 Vox는 총 350석 중 과반인 176석을 넘어선 184석을 확보했다."
+   ],
+   "country": {
+    "code": "ES",
+    "name": "Spain"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 40.4168,
+    "lng": -3.7038,
+    "name": "Madrid"
+   },
+   "attention": "B",
+   "storyline": "spain-election-2026",
+   "figureLabel": "PP-Vox 확보 의석",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p4-02-4",
+   "hook": "파키스탄이 사우디아라비아의 후티 반군 대응을 돕기 위해 군대를 파견한다.",
+   "facts": [
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "MICHAEL STOTT — NEW DELHI AHMED AL OMRAN — JEDDAH Pakistan is dispatching troops to Saudi Arabia to support the kingdom's fight against Houthi militants, Islamabad's first deployment abroad under a recent defence pact with Riyadh and Turkey."
+    },
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "Saudi Arabia has sought assistance from western and regional allies including Turkey, Pakistan, Egypt and Syria to defend against Houthi missile and drone attacks, which have risen since the US-led war on Iran in February."
+    },
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "Political analysts said Islamabad's involvement in the Saudi-Houthi war would be unpopular in Pakistan, which is home to a large Shia minority and where many support the Iranian regime for standing up to the US and Israel."
+    }
+   ],
+   "title": "파키스탄 사우디 지원 파병 결정",
+   "topic": "파키스탄 사우디 지원 파병 결정",
+   "types": [],
+   "figure": "16",
+   "rarity": "rare",
+   "bullets": [
+    "파키스탄이 사우디아라비아, 튀르키예와 체결한 방위 협정에 따라 사우디의 후티 격퇴를 지원할 병력을 파병한다.",
+    "사우디아라비아는 미사일 및 드론 공격에 대응하기 위해 서방과 지역 우방국에 도움을 요청해 왔다.",
+    "분석가들은 시아파 소수 집단이 존재하는 파키스탄 국내에서 이번 파병이 반발을 살 수 있다고 평가했다."
+   ],
+   "country": {
+    "code": "PK",
+    "name": "Pakistan"
+   },
+   "category": "security",
+   "location": {
+    "lat": 33.6844,
+    "lng": 73.0479,
+    "name": "Islamabad"
+   },
+   "attention": "B",
+   "figureLabel": "파괴된 목표물 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p4-01-2",
+   "hook": "앤스로픽이 안전성과 보안 강화를 이유로 차세대 AI 모델 출시를 연기했다.",
+   "facts": [
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "TIM BRADSHAW — LONDON Anthropic has delayed work on creating its next AI model by “at least\" six weeks to bolster its safety and security, pushing any potential launch into next year amid growing concerns over the risks of the fast-developing technology."
+    },
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "Dario Amodei, Anthropic chief executive, said in a blog post yesterday that the company was moving dozens of technical staff who would normally work on building its models into new projects designed to ensure its systems are more secure and resistant to misuse."
+    },
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "Anthropic has fixed more than 18,000 security issues in its internal systems, reflecting AI's increasing ability to find vulnerabilities."
+    }
+   ],
+   "title": "앤스로픽 차세대 AI 개발 연기",
+   "topic": "앤스로픽 차세대 AI 개발 연기",
+   "types": [],
+   "figure": "18,000",
+   "rarity": "rare",
+   "bullets": [
+    "앤스로픽이 안전성과 보안 강화를 위해 차세대 AI 모델 제작 작업을 최소 6주 연기해 출시가 내년으로 미뤄졌다.",
+    "다리오 아모데이 최고경영자는 인력을 오용 방지 및 시스템 보안 프로젝트에 배치하고 있다고 밝혔다.",
+    "앤스로픽은 자체 내부 시스템에서 18,000개 이상의 보안 문제를 해결했다고 설명했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "London"
+   },
+   "attention": "B",
+   "storyline": "ai-safety",
+   "figureLabel": "수정된 보안 문제 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p4-03-5",
+   "hook": "사르코지 전 프랑스 대통령이 리비아 불법 자금 수수 항소심에서 징역 5년형을 선고받았다.",
+   "facts": [
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "SARAH WHITE AND DOMITILLE ALAIN — PARIS Former French president Nicolas Sarkozy was sentenced to five years in prison yesterday after an appeals court upheld a conviction for criminal conspiracy over alleged secret campaign donations from the late Libyan dictator Muammer Gaddafi."
+    },
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "His lawyers said he would appeal to France's highest court, suspending the ruling until a final decision."
+    },
+    {
+     "src": "FT",
+     "text": "",
+     "quote": "But the appeals court went further than the original trial, finding Sarkozy had “sealed a corruption pact with Libyan authorities\" and acted on it by allegedly helping rehabilitate Gaddafi's standing and inviting him on a state visit to France shortly after taking office."
+    }
+   ],
+   "title": "사르코지 리비아 자금 항소심 징역형",
+   "topic": "사르코지 리비아 자금 항소심 징역형",
+   "types": [],
+   "figure": "€100,000",
+   "rarity": "rare",
+   "bullets": [
+    "니콜라 사르코지 전 프랑스 대통령이 카다피 측의 불법 대선 자금 수수 공모 혐의 항소심에서 징역 5년형을 선고받았다.",
+    "사르코지 측은 최상급 법원에 상고할 계획이며 이에 따라 판결 집행은 최종 결정 전까지 유예된다.",
+    "항소심 재판부는 사르코지가 리비아 당국과 부패 협약을 맺고 이를 실행했다고 인정했다."
+   ],
+   "country": {
+    "code": "FR",
+    "name": "France"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "name": "Paris"
+   },
+   "attention": "B",
+   "figureLabel": "부과된 벌금액",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "FT",
      "stance": "neutral"
     }
    ]
