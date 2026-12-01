@@ -1,0 +1,329 @@
+{
+ "date": "2026-12-01",
+ "editionNote": "NYT",
+ "generatedAt": "2026-12-01T11:49:51+09:00",
+ "sources": [
+  {
+   "outlet": "NYT",
+   "pubDate": "2026-12-01",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-01-p2-01-1",
+   "hook": "필리핀 전 대통령 두테르테의 인류에 대한 범죄 혐의 재판이 시작된다.",
+   "facts": [
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "Murders like these occurred during the war on drugs waged by Rodrigo Duterte when he was the president of the Philippines from 2016 to 2022, in which the police and unidentified death squads killed people suspected of being drug dealers and users, taking an estimated 30,000 lives."
+    },
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "But it will be far from home, in The Hague, where she will testify at the International Criminal Court's trial of Mr. Duterte for crimes against humanity, which begins Monday."
+    },
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "In July, Secretary of State Marco Rubio accused the I.C.C. of \"grave overreach,\" citing its investigations of Americans for potential crimes during the war in Afghanistan."
+    }
+   ],
+   "title": "두테르테 ICC 재판 개시",
+   "topic": "두테르테 ICC 재판 개시",
+   "types": [],
+   "figure": "30,000",
+   "rarity": "legendary",
+   "bullets": [
+    "2016년부터 2022년까지 두테르테 전 필리핀 대통령이 주도한 마약과의 전쟁 기간 중 경찰과 사망 단체에 의해 약 30,000명이 목숨을 잃었다.",
+    "헤이그의 국제형사재판소에서 두테르테의 인류에 대한 범죄 혐의에 대한 재판이 월요일에 시작되며 피살자 유족들이 증언할 예정이다.",
+    "미국 트럼프 행정부와 마르코 루비오 국무장관은 아프가니스탄 및 가자지구 관련 조사와 수배령을 이유로 ICC를 비판했다."
+   ],
+   "country": {
+    "code": "NL",
+    "name": "네덜란드"
+   },
+   "category": "world",
+   "location": {
+    "lat": 52.0705,
+    "lng": 4.3007,
+    "name": "The Hague"
+   },
+   "attention": "R",
+   "storyline": "duterte-icc-trial",
+   "figureLabel": "마약 전쟁 사망 추정",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p2-01-2",
+   "hook": "부유한 국가들의 기록적인 공공 부채가 저소득 국가의 차입 비용을 늘리고 있다.",
+   "facts": [
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "Their combined debt surged last year to $9.4 trillion, according to a World Bank report this month."
+    },
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "The poorest of the poor countries fare the worst: They are facing interest rates not seen since the late 1980s."
+    },
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "A series of crises, beginning with the Covid-19 pandemic, and continuing with energy shocks, supply chain disruptions and rising prices stemming from the wars in Ukraine and Iran have strained national budgets and pumped up debts."
+    }
+   ],
+   "title": "부유국 채무 여파 저소득국 압박",
+   "topic": "부유국 채무 여파 저소득국 압박",
+   "types": [],
+   "figure": "$9.4 trillion",
+   "rarity": "legendary",
+   "bullets": [
+    "세계은행 보고서에 따르면 덜 부유한 국가들의 합산 부채는 지난해 $9.4 trillion으로 급증했다.",
+    "가장 가난한 국가들은 1980년대 후반 이후 볼 수 없었던 수준의 고금리 부담에 직면해 있다.",
+    "팬데믹과 에너지 충격, 우크라이나 및 이란 전쟁으로 인한 공급망 혼란과 물가 상승이 각국 재정을 악화시켰다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington, D.C."
+   },
+   "attention": "R",
+   "storyline": "global-debt-crisis",
+   "figureLabel": "합산 부채 규모",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p2-01-3",
+   "hook": "콜롬비아 반군과의 평화협정 체결 이후 국내 지지율이 최저 수준으로 떨어졌다.",
+   "facts": [
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "On Nov. 24, 2016, the world watched as the Colombian president, Juan Manuel Santos, signed an accord with the country's largest insurgency, the Revolutionary Armed Forces of Colombia."
+    },
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "But today, domestic support for the accord is at its lowest level since the signing."
+    },
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "The country's newly elected right-wing president, Abelardo De La Espriella, has criticized the deal and promised to dismantle it, and the country's conflicts and criminal economies have only multiplied, fueling new cycles of violence."
+    }
+   ],
+   "title": "콜롬비아 평화협정 지지율 하락",
+   "topic": "콜롬비아 평화협정 지지율 하락",
+   "types": [],
+   "figure": "2016년",
+   "rarity": "holo",
+   "bullets": [
+    "현재 해당 평화협정에 대한 국내 지지율은 체결 이후 가장 낮은 수준으로 떨어졌다.",
+    "새로 당선된 우파 대통령 아벨라르도 데 라 에스프리엘라는 협정을 비판하고 해체를 공언했으며 무력 충돌과 범죄 경제가 다시 늘고 있다."
+   ],
+   "country": {
+    "code": "CO",
+    "name": "콜롬비아"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 4.711,
+    "lng": -74.0721,
+    "name": "Bogota"
+   },
+   "attention": "A",
+   "storyline": "colombia-peace-accord",
+   "figureLabel": "평화협정 체결 연도",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p2-01-5",
+   "hook": "러시아 푸틴 정부가 스탈린 시절 굴라크 강제수용소 희생자 추모를 억압하고 있다.",
+   "facts": [
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "The government of President Vladimir V."
+    },
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "Putin is waging a national campaign to suppress the memory of millions who, like Mr. Smiryaka's grandfather, were swallowed by the Gulag from the 1920s to the 1950s."
+    },
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "About 1.5 million of those imprisoned — both political dissidents and ordinary criminals — died from extreme cold, starvation, disease and intense labor."
+    },
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "A new official narrative has reframed Stalin as the essential architect of the Soviet victory in World War II and played down the repressions as an unavoidable byproduct of building a modern Soviet state."
+    }
+   ],
+   "title": "러시아 굴라크 수용소 기억 지우기",
+   "topic": "러시아 굴라크 수용소 기억 지우기",
+   "types": [],
+   "figure": "1.5 million",
+   "rarity": "holo",
+   "bullets": [
+    "1920년대부터 1950년대까지 수감된 굴라크 수용자 중 약 1.5 million명이 혹한, 기아, 질병 및 강제 노동으로 사망했다.",
+    "푸틴 정부는 굴라크 희생자 수백만 명을 추모하는 노력을 억압하는 전국적인 캠페인을 펼치고 있다."
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "society",
+   "location": {
+    "lat": 67.6,
+    "lng": 64.1,
+    "name": "Yur-Shor"
+   },
+   "attention": "A",
+   "storyline": "russia-stalin-gulag-history",
+   "figureLabel": "굴라크 사망자 추정치",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p2-04-1",
+   "hook": "아이티 국민들이 갱단 폭력 진압을 위해 나이프 부켈레 엘살바도르 대통령에게 기대를 걸고 있다.",
+   "facts": [
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "At a recent soccer match between the United States and Haiti in Miami, the name that the crowds roared did not belong to any of the goal-scoring players but was that of El Salvador's president, Nayib Bukele."
+    },
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "Mr. Bukele, a former marketing executive, is managing to convince many Haitians that he can accomplish what others have not: stamp out the scourge of illegal armed groups that have taken much of the capital, pillaged communities and forced more than 1.5 million people from their homes."
+    },
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "An explosion of gang violence that occurred after the 2021 assassination of Haiti's last elected president, Jovenel Moise, worsened considerably in early 2024, when warring gangs joined forces."
+    }
+   ],
+   "title": "부켈레에 기대를 거는 아이티",
+   "topic": "부켈레에 기대를 거는 아이티",
+   "types": [],
+   "figure": "1.5 million",
+   "rarity": "rare",
+   "bullets": [
+    "아이티에서는 무장 집단의 폭력으로 인해 1.5 million명 이상이 집을 잃고 피난길에 올랐다.",
+    "2021년 조브넬 모이즈 대통령 암살 이후 폭발한 갱단 폭력은 2024년 초에 더욱 악화되었다.",
+    "엘살바도르의 나이프 부켈레 대통령이 무장 단체를 소탕할 수 있다는 기대감이 아이티 집회 등에서 확산되고 있다."
+   ],
+   "country": {
+    "code": "HT",
+    "name": "아이티"
+   },
+   "category": "world",
+   "location": {
+    "lat": 18.5944,
+    "lng": -72.3074,
+    "name": "Port-au-Prince"
+   },
+   "attention": "B",
+   "storyline": "haiti-gang-violence",
+   "figureLabel": "아이티 피난민 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p2-06-1",
+   "hook": "선거구 획정 판결 이후 흑인 투표율이 증가해 공화당이 역풍을 맞고 있다.",
+   "facts": [
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "BY CARL HULSE Republicans celebrated last April when the U.S. Supreme Court held that a Louisiana House district drawn to give Black voters more say in who represented them was an unconstitutional racial gerrymander."
+    },
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "The gains included an increase from 30 to 34 percent of the electorate in Mississippi, which elected its first Black senator since Reconstruction and the first ever since the popular election of senators began."
+    },
+    {
+     "src": "NYT",
+     "text": "",
+     "quote": "In South Carolina, 10 statehouse seats flipped from Republican to Democrat."
+    }
+   ],
+   "title": "대법원 판결 후 역풍 맞은 미 공화당",
+   "topic": "대법원 판결 후 역풍 맞은 미 공화당",
+   "types": [],
+   "figure": "10",
+   "rarity": "rare",
+   "bullets": [
+    "미 대법원은 루이지애나주의 흑인 우위 하원 선거구 획정에 대해 위헌 판결을 내렸으며 공화당은 이를 환영했다.",
+    "미시시피에서는 유권자 중 흑인 비중이 30%에서 34%로 증가하며 재건 시대 이후 첫 흑인 상원의원이 당선되었다.",
+    "사우스캐롤라이나에서는 10개 주하원 의석이 공화당에서 민주당으로 뒤집혔다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-redistricting-elections",
+   "figureLabel": "사우스캐롤라이나 뒤집힌 의석",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  }
+ ]
+}
