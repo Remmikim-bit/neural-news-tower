@@ -28,8 +28,8 @@ export default function Flow({ onOpen }: { onOpen: (p: Pack) => void }) {
   const { archive, setOpenCard, latestDate } = useStore()
   const realDays = useMemo(() => [...new Set(archive.map(x => x.date))].sort().slice(-7), [archive])
   const real = useMemo(() => issuesOf(archive, realDays), [archive, realDays])
-  const [picked, setMode] = useState<'real' | 'sample' | null>(null)
-  const sample = (picked ?? (realDays.length < 4 ? 'sample' : 'real')) === 'sample'
+  const [mode, setMode] = useState<'real' | 'sample'>('real')
+  const sample = mode === 'sample'
   const days = sample ? SAMPLE_DAYS : realDays
   const issues = sample ? SAMPLE : real
   const [at, setAt] = useState<number | null>(null)
