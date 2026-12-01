@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { motion, type Variants } from 'framer-motion'
 import { CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Play, RotateCcw, Sparkles } from 'lucide-react'
 import type { Category, NewsCard } from '../types'
@@ -6,10 +6,11 @@ import { CATEGORY_LABEL, TIER_LABEL, TIER_RANK, categoryOf, countTiers, isMarket
 import { useStore } from '../store'
 import { flagUrl } from '../lib/device'
 import { AccountPill } from './Account'
+import { Desk } from './Desk'
 import '../home.css'
 
 const WEEKDAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일']
-const SECTIONS: Category[] = ['economy', 'politics', 'world', 'security', 'tech', 'society']
+export const SECTIONS: Category[] = ['economy', 'politics', 'world', 'security', 'tech', 'society']
 const SPRING = { type: 'spring' as const, stiffness: 340, damping: 26 }
 
 type Tab = 'today' | 'globe' | 'vault' | 'friends'
@@ -20,9 +21,12 @@ function subPack(pack: Pack, cards: NewsCard[], label: string, key = String(card
   return { ...pack, id: `${pack.id}:${key}`, label, cards, counts, shine: shineOf(counts) }
 }
 /** Cards deal low tier → high tier, so the best card of a pack comes last. */
-const reveal = (a: NewsCard, b: NewsCard) => TIER_RANK[tierOf(a)] - TIER_RANK[tierOf(b)] || scoreOf(a) - scoreOf(b)
-const rank = (a: NewsCard, b: NewsCard) => TIER_RANK[tierOf(b)] - TIER_RANK[tierOf(a)] || scoreOf(b) - scoreOf(a)
+export const reveal = (a: NewsCard, b: NewsCard) => TIER_RANK[tierOf(a)] - TIER_RANK[tierOf(b)] || scoreOf(a) - scoreOf(b)
+export const rank = (a: NewsCard, b: NewsCard) => TIER_RANK[tierOf(b)] - TIER_RANK[tierOf(a)] || scoreOf(b) - scoreOf(a)
 const isKey = (c: NewsCard) => { const t = tierOf(c); return t === 'R' || t === 'A' }
+
+const wideQ = window.matchMedia('(min-width: 64rem)')
+const useWide = () => useSyncExternalStore(f => { wideQ.addEventListener('change', f); return () => wideQ.removeEventListener('change', f) }, () => wideQ.matches)
 
 /** Home is the day's briefing. Information comes first in the order of the page (what matters most, its point,
  *  its number, where it happened), dressed in the same black stock and 관심요구도 marks as the cards. */
@@ -30,6 +34,7 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
   const { deck, seen, markSeen, setOpenCard, packIds, notePack } = useStore()
   const pack = useMemo(() => (deck ? packOf(deck) : null), [deck])
   const news = useMemo(() => (pack ? pack.cards.filter(c => !isMarket(c)).sort(rank) : []), [pack])
+  const wide = useWide()
   const [editions, setEditions] = useState<string[]>([])
 
   useEffect(() => {
@@ -67,6 +72,21 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
     primary = { label: '처음부터 다시 보기', icon: <RotateCcw size={16} strokeWidth={2.2} aria-hidden="true" />, run: () => go(pack) }
   }
   const again = read > 0 && !done
+  const lede = <>
+          {papers.length ? `${papers.join(' · ')} 지면에서` : '오늘 해외 신문에서'} 뉴스 <b className="mono">{news.length}</b>건을 골랐어요.
+          {keys.length > 0 && <> 그중 <b className="mono" data-tier="R">{keys.length}</b>건은 꼭 볼 만해요.</>}
+  </>
+  const sub = <>지수 <b className="mono">{n - news.length}</b>장 + 뉴스 <b className="mono">{news.length}</b>장{read > 0 && <>, <b className="mono">{read}</b>장 봤어요</>}</>
+  const foot = (
+      <footer className="bx-foot">
+        {earlier.length > 0 && (
+          <p className="bx-foot__past">지난 브리핑 {earlier.map(x => { const [, m, dd] = x.split('-'); return <a key={x} href={`/?d=${x}`}>{Number(m)}.{Number(dd)}</a> })}</p>
+        )}
+        <p>출처 {papers.length ? papers.join(' · ') : deck.editionNote}. 요약은 각 신문 지면을 바탕으로 정리했어요.</p>
+      </footer>
+  )
+  if (wide) return <Desk date={deck.date} pack={pack} keys={keys} read={read} added={added.length} done={done} lede={lede} title={deckTitle} sub={sub} again={again} foot={foot}
+    primary={primary} onAgain={() => go(pack)} onOpen={(p, o) => go(p, o)} onAccount={() => onTab?.('vault')} />
 
   return (
     <motion.div className="bx" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.05 } } }}>
@@ -78,8 +98,7 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
         </div>
         <h1 className="bx-hero__title">오늘의 브리핑</h1>
         <p className="bx-hero__lede">
-          {papers.length ? `${papers.join(' · ')} 지면에서` : '오늘 해외 신문에서'} 뉴스 <b className="mono">{news.length}</b>건을 골랐어요.
-          {keys.length > 0 && <> 그중 <b className="mono" data-tier="R">{keys.length}</b>건은 꼭 볼 만해요.</>}
+          {lede}
         </p>
       </motion.header>
 
@@ -88,7 +107,7 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
         <div className="bx-pack__box"><DeckBox pack={pack} read={read} added={added.length} onOpen={primary.run} /></div>
         <div className="bx-pack__text">
           <h2 className="bx-pack__title" aria-live="polite">{done && <CheckCircle2 size={20} aria-hidden="true" />}{deckTitle}</h2>
-          <p className="bx-pack__sub">지수 <b className="mono">{n - news.length}</b>장 + 뉴스 <b className="mono">{news.length}</b>장{read > 0 && <>, <b className="mono">{read}</b>장 봤어요</>}</p>
+          <p className="bx-pack__sub">{sub}</p>
           <div className="bx-pack__actions">
             <motion.button type="button" className="cta bx-pack__cta" onClick={primary.run} whileTap={{ scale: 0.95 }} transition={SPRING}>
               <span className="cta__sheen" aria-hidden="true" />
@@ -125,12 +144,7 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
         </motion.section>
       )}
 
-      <footer className="bx-foot">
-        {earlier.length > 0 && (
-          <p className="bx-foot__past">지난 브리핑 {earlier.map(x => { const [, m, dd] = x.split('-'); return <a key={x} href={`/?d=${x}`}>{Number(m)}.{Number(dd)}</a> })}</p>
-        )}
-        <p>출처 {papers.length ? papers.join(' · ') : deck.editionNote}. 요약은 각 신문 지면을 바탕으로 정리했어요.</p>
-      </footer>
+      {foot}
     </motion.div>
   )
 }
@@ -147,7 +161,7 @@ function SecHead({ id, title, n, note }: { id: string; title: string; n: number;
 }
 
 /* ------------------------------------------------------------------ story parts */
-function Meta({ card, read }: { card: NewsCard; read: boolean }) {
+export function Meta({ card, read }: { card: NewsCard; read: boolean }) {
   const t = tierOf(card)
   const sec = categoryOf(card)
   return (
@@ -304,7 +318,7 @@ function SecPack({ sec, cards, read, onOpen }: { sec: Category; cards: NewsCard[
 }
 
 /** Where it happened: the night map, centred on the story's place, tinted by its tier. A photo takes the frame when the deck has one. */
-function StoryArt({ card, aspect, span, live }: { card: NewsCard; aspect: number; span: number; live?: boolean }) {
+export function StoryArt({ card, aspect, span, live }: { card: NewsCard; aspect: number; span: number; live?: boolean }) {
   if (card.thumbnail) return <span className="bx-art" data-art="photo" aria-hidden="true"><img src={card.thumbnail} alt="" loading="lazy" decoding="async" /></span>
   const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
   const { lat, lng } = card.location

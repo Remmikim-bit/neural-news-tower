@@ -188,16 +188,3 @@
   .bx-spacks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bx-pack { grid-template-columns: 110px minmax(0, 1fr); }
 }
-@media (min-width: 64rem) {
-  .bx { max-width: 1080px; padding-top: var(--space-2xl); display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: var(--space-2xl); align-items: start; }
-  .bx > * { grid-column: 1; }
-  .bx > .bx-hero { grid-column: 1; }
-  .bx > .bx-pack { grid-column: 2; grid-row: 1 / span 4; align-self: start; position: sticky; top: 88px; margin-top: var(--space-md); grid-template-columns: minmax(0, 1fr); }
-  .bx-pack__box { width: 200px; margin: 0 auto var(--space-sm); }
-  .bx-pack__box .deckbox[data-big] .deckbox__count b { font-size: 64px; }
-  .bx-pack__box .deckbox__bottom { left: var(--space-md); bottom: var(--space-md); }
-  .bx-carousel { margin-inline: 0; }
-  .bx-fold { margin-inline: 0; }
-  .bx-track { grid-auto-columns: calc(50% - var(--space-sm) / 2); padding-inline: 0; scroll-padding-inline: 0; }
-  .bx-foot { grid-column: 1 / -1; }
-}
