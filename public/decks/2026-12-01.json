@@ -1,7 +1,7 @@
 {
  "date": "2026-12-01",
  "editionNote": "NYT · WaPo · FT",
- "generatedAt": "2026-12-01T13:48:51+09:00",
+ "generatedAt": "2026-12-01T23:45:46+09:00",
  "sources": [
   {
    "outlet": "NYT",
@@ -618,6 +618,180 @@
      "take": "",
      "label": "",
      "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p5-01-1",
+   "hook": "세계적 신뢰 감소에도 미국 시장으로 외국 자금 유입이 계속되고 있다.",
+   "facts": [],
+   "title": "미국 신뢰 하락 속 투자 지속",
+   "topic": "미국 신뢰 하락 속 투자 지속",
+   "types": [],
+   "figure": "37 percent",
+   "rarity": "rare",
+   "bullets": [
+    "세계 36개국 조사에서 미국에 긍정적인 응답은 37 percent에 그쳤다.",
+    "관세가 11.2 percent까지 올랐으나 수출은 2025년 최고치를 기록했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-economy-global-trust",
+   "figureLabel": "미국 긍정 평가 비율",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p5-01-3",
+   "hook": "스페인 선거 결과가 유럽 대륙 전체의 정치적 지형 변화를 예고하고 있다.",
+   "event": "2026-12-01-p3-11-1",
+   "facts": [],
+   "title": "유럽 우파 정당의 세력 확대",
+   "topic": "유럽 우파 정당의 세력 확대",
+   "types": [],
+   "figure": "2027",
+   "rarity": "rare",
+   "bullets": [
+    "좌파 총리가 집권하던 스페인에서 우파 진영이 승리를 거두었다."
+   ],
+   "country": {
+    "code": "ES",
+    "name": "스페인"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 40.4168,
+    "lng": -3.7038,
+    "name": "마드리드"
+   },
+   "attention": "B",
+   "storyline": "spain-election-2027",
+   "figureLabel": "유럽 선거 집중 해",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p5-03-1",
+   "hook": "프랑스 도로에서 극우 단체와 극좌 시위대가 상호 대치하는 상황이 발생했다.",
+   "facts": [],
+   "title": "프랑스 시위 현장 극우 세력",
+   "topic": "프랑스 시위 현장 극우 세력",
+   "types": [],
+   "figure": "44,500",
+   "rarity": "rare",
+   "bullets": [
+    "내무부 발표 기준 전국에서 44,500 명이 시위에 참여했다.",
+    "극우 단체 측은 공격받지 않는 한 시위대와 충돌하지 않는다고 주장했다."
+   ],
+   "country": {
+    "code": "FR",
+    "name": "프랑스"
+   },
+   "category": "society",
+   "location": {
+    "lat": 49.4431,
+    "lng": 1.0993,
+    "name": "루앙"
+   },
+   "attention": "B",
+   "storyline": "france-far-right-unrest",
+   "figureLabel": "전국 시위 참여 인원",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p5-05-1",
+   "hook": "미국 공화당 인사들이 MAGA 이념의 정통성과 정책 방향을 두고 갈라서고 있다.",
+   "facts": [],
+   "title": "공화당 내부 MAGA 주도권 다툼",
+   "topic": "공화당 내부 MAGA 주도권 다툼",
+   "types": [],
+   "figure": "2028",
+   "rarity": "rare",
+   "bullets": [
+    "주요 후원자와 의원들이 정책 이행과 관세 조치에 불만을 표시했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "maga-republican-party-future",
+   "figureLabel": "다음 차기 대선 연도",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-01-p5-06-1",
+   "hook": "정부 예산 삭감으로 노스캐롤라이나 대학의 연구 프로젝트가 차질을 빚고 있다.",
+   "facts": [],
+   "title": "행정부 압박에 연구비 축소",
+   "topic": "행정부 압박에 연구비 축소",
+   "types": [],
+   "figure": "$27mn",
+   "rarity": "rare",
+   "bullets": [
+    "연간 $500mn 이상을 지원받던 NIH 보조금이 약 $27mn 줄었다.",
+    "대학 시스템은 채용을 제한하고 성공 가능성이 높은 항소에 집중하기로 했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 35.9132,
+    "lng": -79.0558,
+    "name": "채플힐"
+   },
+   "attention": "B",
+   "storyline": "unc-research-funding-cuts",
+   "figureLabel": "NIH 보조금 감소액",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
      "stance": "neutral"
     }
    ]
