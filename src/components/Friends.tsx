@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, Send } from 'lucide-react'
 import type { NewsCard } from '../types'
 import { useAccount, type Friend, type FriendState } from '../account'
+import { tierOf } from '../lib/tier'
 import { useStore } from '../store'
 import { MiniCard } from './MiniCard'
 import { useShare } from './ShareSheet'
@@ -90,9 +91,10 @@ export function Friends() {
   const keptToday = (f: Friend) => deck.cards.filter(c => statesOf(c.id).some(s => s.friend.id === f.id && s.state === 'kept')).length
 
   return (
-    <div className="page">
+    <div className="page circle-page">
       {head}
 
+      <div className="circle-page__main">
       {invite && (
         <section className="account" aria-label="받은 초대">
           <p><b>친구 초대를 받았어요.</b> 친구를 맺으면 서로 읽은 카드와 킵한 카드를 볼 수 있어요. 패스한 카드는 보이지 않아요.</p>
@@ -116,7 +118,7 @@ export function Friends() {
           <ul className="sent">
             {received.map(({ s, c }) => (
               <li key={s.id}>
-                <button type="button" className="sent__row" onClick={() => setOpenCard(c)}>
+                <button type="button" className="sent__row" data-tier={tierOf(c)} onClick={() => setOpenCard(c)}>
                   <span className="sent__title">{c.title}</span>
                   <span className="sent__to">{nameOf(s.sender)} 친구가 보냈어요</span>
                 </button>
@@ -144,6 +146,10 @@ export function Friends() {
         </>
       )}
 
+      {!received.length && !picks.length && status === 'ready' && <p className="quiet circle-page__none">{friends.length ? '친구가 카드를 읽거나 보내면 여기에 모여요.' : '친구를 초대하면 함께 읽은 카드가 여기에 모여요.'}</p>}
+      </div>
+
+      <div className="circle-page__side">
       <h2 className="rail__head">내 친구{friends.length > 0 && ` ${friends.length}명`}</h2>
       {status === 'loading' && <p className="quiet" aria-busy="true">친구를 불러오고 있어요</p>}
       {status === 'ready' && friends.length === 0 && <p className="quiet">초대 링크를 보내면 친구가 여기에 나타나요.</p>}
@@ -193,6 +199,7 @@ export function Friends() {
           </ul>
         </>
       )}
+      </div>
     </div>
   )
 }

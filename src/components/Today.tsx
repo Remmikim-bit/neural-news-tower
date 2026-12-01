@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, type Variants } from 'framer-motion'
 import { CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Play, RotateCcw, Sparkles } from 'lucide-react'
 import type { Category, NewsCard } from '../types'
 import { CATEGORY_LABEL, TIER_LABEL, TIER_RANK, categoryOf, countTiers, isMarket, outletShort, outletViews, outletsOf, packOf, scoreOf, shineOf, tierOf, type Pack } from '../lib/tier'
 import { useStore } from '../store'
-import { flagUrl } from '../lib/device'
+import { flagUrl, useWide } from '../lib/device'
 import { AccountPill } from './Account'
 import { Desk } from './Desk'
+import { Logo } from './Logo'
 import '../home.css'
 
 const WEEKDAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일']
@@ -24,9 +25,6 @@ function subPack(pack: Pack, cards: NewsCard[], label: string, key = String(card
 export const reveal = (a: NewsCard, b: NewsCard) => TIER_RANK[tierOf(a)] - TIER_RANK[tierOf(b)] || scoreOf(a) - scoreOf(b)
 export const rank = (a: NewsCard, b: NewsCard) => TIER_RANK[tierOf(b)] - TIER_RANK[tierOf(a)] || scoreOf(b) - scoreOf(a)
 const isKey = (c: NewsCard) => { const t = tierOf(c); return t === 'R' || t === 'A' }
-
-const wideQ = window.matchMedia('(min-width: 64rem)')
-const useWide = () => useSyncExternalStore(f => { wideQ.addEventListener('change', f); return () => wideQ.removeEventListener('change', f) }, () => wideQ.matches)
 
 /** Home is the day's briefing. Information comes first in the order of the page (what matters most, its point,
  *  its number, where it happened), dressed in the same black stock and 관심요구도 marks as the cards. */
@@ -86,13 +84,14 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
       </footer>
   )
   if (wide) return <Desk date={deck.date} pack={pack} keys={keys} read={read} added={added.length} done={done} lede={lede} title={deckTitle} sub={sub} again={again} foot={foot}
-    primary={primary} onAgain={() => go(pack)} onOpen={(p, o) => go(p, o)} onAccount={() => onTab?.('vault')} />
+    primary={primary} onAgain={() => go(pack)} onOpen={(p, o) => go(p, o)} />
 
   return (
     <motion.div className="bx" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.05 } } }}>
       {/* ---------------------------------------------------------------- what today is, in one sentence */}
       <motion.header className="bx-hero" variants={rise}>
         <div className="bx-hero__row">
+        <Logo size={26} />
         <p className="bx-hero__date">{d.getMonth() + 1}월 {d.getDate()}일 {WEEKDAY[d.getDay()]}</p>
         <AccountPill onOpen={() => onTab?.('vault')} />
         </div>

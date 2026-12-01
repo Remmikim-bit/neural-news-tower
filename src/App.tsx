@@ -8,7 +8,9 @@ import { Session } from './components/Session'
 import { CardSheet } from './components/CardSheet'
 import { Friends } from './components/Friends'
 import { Wallet } from './components/Wallet'
-import { LoginSheet } from './components/Account'
+import { AccountPill, LoginSheet } from './components/Account'
+import { Logo } from './components/Logo'
+import { useWide } from './lib/device'
 import { ShareProvider } from './components/ShareSheet'
 
 const GlobeView = lazy(() => import('./components/GlobeView'))
@@ -28,6 +30,7 @@ export default function App() {
 function Shell() {
   const { deck, error, seen } = useStore()
   const { user, sent } = useAccount()
+  const wide = useWide()
   // cards friends sent that have not been opened yet
   const waiting = user ? new Set(sent.filter(s => s.receiver === user.id && !seen[s.card_id]).map(s => s.card_id)).size : 0
   const [tab, setTab] = useState<Tab>(() => TABS.find(t => t.key === initialTab())?.key ?? 'today')
@@ -37,6 +40,12 @@ function Shell() {
 
   return (
       <div className="app" data-tab={tab} data-session={pack ? true : undefined}>
+        {wide && (
+          <header className="top" inert={pack ? true : undefined}>
+            <button type="button" className="top__logo" onClick={() => setTab('today')} aria-label="NewsDeck, 오늘 화면으로"><Logo /><span>NewsDeck</span></button>
+            <AccountPill onOpen={() => setTab('vault')} />
+          </header>
+        )}
         <main className="screen" inert={pack ? true : undefined}>
           {error && (
             <div className="state">

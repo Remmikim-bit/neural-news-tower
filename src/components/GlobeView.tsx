@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import Globe, { type GlobeMethods } from 'react-globe.gl'
 import type { NewsCard } from '../types'
 import { TIER_LABEL, TIER_RANK, tierOf } from '../lib/tier'
+import { useWide } from '../lib/device'
 import { useStore } from '../store'
 
 // WebGL cannot read CSS variables, so the tokens are resolved once at mount
@@ -26,6 +27,7 @@ export default function GlobeView() {
   const box = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 360, h: 420 })
   const [t] = useState(tokens)
+  const wide = useWide()
 
   useEffect(() => {
     const el = box.current
@@ -38,7 +40,7 @@ export default function GlobeView() {
   const ready = () => {
     const g = ref.current
     if (!g) return
-    g.pointOfView({ lat: 32, lng: 127, altitude: 2.2 }, 0)
+    g.pointOfView(wide && sorted[0] ? { lat: sorted[0].location.lat, lng: sorted[0].location.lng, altitude: 2 } : { lat: 32, lng: 127, altitude: 2.2 }, 0)
     const c = g.controls()
     c.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     c.autoRotateSpeed = 0.3
@@ -47,6 +49,14 @@ export default function GlobeView() {
   const cards = deck?.cards ?? []
   const rings = useMemo(() => cards.filter(c => tierOf(c) === 'R' && !c.solemn), [cards])
   const colour = (c: NewsCard) => { const k = tierOf(c); return `rgb(${k === 'R' && !c.solemn ? t.accent : k === 'A' ? t.paper : t.kraft})` }
+
+  // computers: the globe turns to the row under the pointer or the focus, without opening it
+  const look = (c: NewsCard) => {
+    const g = ref.current
+    if (!wide || !g) return
+    g.controls().autoRotate = false
+    g.pointOfView({ lat: c.location.lat, lng: c.location.lng, altitude: 1.8 }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 480)
+  }
 
   // fly to the place, and open the card the moment the camera lands; no fly at all under reduced motion
   const FLY_MS = 480
@@ -94,13 +104,14 @@ export default function GlobeView() {
       </div>
 
       <div className="page">
+        {wide && <h1 className="page__title">지도</h1>}
         <h2 className="section-head">장소로 찾기</h2>
         <table className="places">
           <tbody>
             {sorted.map(c => (
               <tr key={c.id} data-seen={seen[c.id] ? '' : undefined}>
                 <th scope="row">{c.location.name}</th>
-                <td><button className="link" onClick={() => focus(c)}>{c.title}</button></td>
+                <td><button className="link" onClick={() => (wide ? setOpenCard(c) : focus(c))} onMouseEnter={() => look(c)} onFocus={() => look(c)}>{c.title}</button></td>
                 <td className="places__r"><span className="bx-tier" data-tier={tierOf(c)}><b>{tierOf(c)}</b>{TIER_LABEL[tierOf(c)]}</span></td>
               </tr>
             ))}

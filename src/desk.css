@@ -1,8 +1,6 @@
 /* ================================================================ home on a computer (64rem and up; phones use home.css alone)
  * One line for the briefing and its pack, one story on stage, then the week as a table you can open anywhere. */
 .desk { max-width: 1200px; margin-inline: auto; padding: 80px 0 var(--space-xl); }
-.desk__me { position: absolute; top: var(--space-sm); right: var(--space-md); }
-.desk__me .account-pill { max-width: 220px; }
 .desk .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .desk__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2xl); margin-bottom: var(--space-lg); }

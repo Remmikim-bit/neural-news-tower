@@ -5,6 +5,7 @@ import App from './App'
 import { StoreProvider } from './store'
 import { fxIsMin } from './lib/device'
 import './styles.css'
+import './wide.css'
 
 // effect level on <html data-fx>: full (mouse), lite (phone), min (a phone that measured slow). CSS picks the show from it.
 const fine = window.matchMedia('(hover: hover) and (pointer: fine)')

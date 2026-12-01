@@ -1,4 +1,9 @@
+import { useSyncExternalStore } from 'react'
 import type { NewsCard } from '../types'
+
+const wideQ = window.matchMedia('(min-width: 64rem)')
+/** A computer screen: pages lay out in columns and the header carries the logo and the account. */
+export const useWide = () => useSyncExternalStore(f => { wideQ.addEventListener('change', f); return () => wideQ.removeEventListener('change', f) }, () => wideQ.matches)
 
 /** Effect level. 'full' (a mouse and a real GPU budget): 3D tilt, blend-mode foil, spinning edges, glass blur.
  *  'lite' (phones): the same show built only from transform and opacity, which the GPU moves without repainting. */

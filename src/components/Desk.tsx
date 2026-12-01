@@ -3,7 +3,6 @@ import { CheckCircle2, ChevronRight, RotateCcw } from 'lucide-react'
 import type { NewsCard } from '../types'
 import { CATEGORY_LABEL, TIERS, TIER_LABEL, categoryOf, countTiers, isMarket, outletsOf, shineOf, tierOf, type Pack } from '../lib/tier'
 import { useStore } from '../store'
-import { AccountPill } from './Account'
 import { DeckBox, Meta, SECTIONS, StoryArt, rank, reveal, type OpenOpts } from './Today'
 import '../desk.css'
 
@@ -15,15 +14,14 @@ interface Props {
   date: string; pack: Pack; keys: NewsCard[]; read: number; added: number; done: boolean
   lede: ReactNode; title: string; sub: ReactNode; again: boolean; foot: ReactNode
   primary: { label: string; icon: ReactNode; run: () => void }
-  onAgain: () => void; onOpen: (p: Pack, o?: OpenOpts) => void; onAccount: () => void
+  onAgain: () => void; onOpen: (p: Pack, o?: OpenOpts) => void
 }
 
 /** Home on a computer: the briefing and its pack in one line, one story at a time, then the week by section. */
-export function Desk({ date, pack, keys, read, added, done, lede, title, sub, again, foot, primary, onAgain, onOpen, onAccount }: Props) {
+export function Desk({ date, pack, keys, read, added, done, lede, title, sub, again, foot, primary, onAgain, onOpen }: Props) {
   const day = new Date(`${date}T00:00:00Z`)
   return (
     <div className="desk">
-      <div className="desk__me"><AccountPill onOpen={onAccount} /></div>
       <header className="desk__top">
         <div className="desk__brief">
           <p className="desk__date">{day.getUTCMonth() + 1}월 {day.getUTCDate()}일 {DAY[day.getUTCDay()]}요일</p>

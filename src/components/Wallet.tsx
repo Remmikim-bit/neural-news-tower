@@ -4,6 +4,7 @@ import { Layers } from 'lucide-react'
 import { CATEGORY_LABEL, categoryOf, countTiers, isMarket, shineOf, timelinesOf, type Pack, type Timeline } from '../lib/tier'
 import type { Category } from '../types'
 import { useAccount } from '../account'
+import { useWide } from '../lib/device'
 import { useStore, type Archived } from '../store'
 import { MiniCard } from './MiniCard'
 import { useShare } from './ShareSheet'
@@ -26,6 +27,8 @@ function timelinePack(t: Timeline): Pack {
 export function Wallet({ onOpen }: { onOpen: (p: Pack) => void }) {
   const { archive, seen, starred, setOpenCard, resetProgress } = useStore()
   const [tab, setTab] = useState<'kept' | 'read'>('kept')
+  const wide = useWide()
+  const [sec, setSec] = useState<string | null>(null)
   const [asking, setAsking] = useState(false)
   const [busy, setBusy] = useState(false)
   const { clearRecords } = useAccount()
@@ -46,9 +49,11 @@ export function Wallet({ onOpen }: { onOpen: (p: Pack) => void }) {
     for (const x of mine) { const k = isMarket(x.card) ? 'market' : categoryOf(x.card); by.set(k, [...(by.get(k) ?? []), x]) }
     return [...by].map(([k, items]) => ({ id: k, label: k === 'market' ? '시장 지표' : CATEGORY_LABEL[k], items }))
   }, [mine])
+  // computers: a sector is picked in the side column and the cards run on as one shelf
+  const shown = wide && sec && groups.some(g => g.id === sec) ? groups.filter(g => g.id === sec) : groups
 
   return (
-    <div className="page">
+    <div className="page vault">
       <header className="page__head">
         <h1 className="page__title">보관함</h1>
         <p className="page__sub">킵한 카드 <b className="mono">{Object.keys(starred).length}</b>장, 읽은 카드 <b className="mono">{Object.keys(seen).length}</b>장</p>
@@ -56,6 +61,7 @@ export function Wallet({ onOpen }: { onOpen: (p: Pack) => void }) {
 
       <Account />
 
+      <div className="vault__main">
       <section className="timelines" aria-label="이슈 타임라인 팩">
         <h2 className="sec-title"><Layers size={16} aria-hidden="true" /> 이슈 타임라인 팩</h2>
         {timelines.length === 0
@@ -82,12 +88,21 @@ export function Wallet({ onOpen }: { onOpen: (p: Pack) => void }) {
         <button role="tab" aria-selected={tab === 'read'} onClick={() => setTab('read')}>읽은 카드</button>
       </div>
 
+      {wide && groups.length > 0 && (
+        <nav className="vault__secs" aria-label="분야">
+          {[{ id: null as string | null, label: '모든 분야', n: mine.length }, ...groups.map(g => ({ id: g.id as string, label: g.label, n: g.items.length }))].map(g => (
+            <button key={g.label} type="button" data-sec={g.id ?? undefined} aria-pressed={shown === groups ? g.id === null : g.id === sec} onClick={() => setSec(g.id)}>{g.label}<span className="mono">{g.n}</span></button>
+          ))}
+        </nav>
+      )}
+
+      <div className="vault__cards">
       {mine.length === 0 && (
         <div className="empty">
           <p>{tab === 'kept' ? '팩에서 카드를 아래로 내리면 여기에 킵할 수 있어요.' : '카드를 읽으면 여기에 모여요.'}</p>
         </div>
       )}
-      {groups.map(g => (
+      {shown.map(g => (
         <section key={g.id} className="vault-group">
           <h2 className="vault-group__head">{g.label} <span className="mono">{g.items.length}</span></h2>
           <div className="vault-grid">
@@ -99,6 +114,8 @@ export function Wallet({ onOpen }: { onOpen: (p: Pack) => void }) {
           </div>
         </section>
       ))}
+      </div>
+      </div>
       {/* an in-page confirm instead of the browser's: 닫기 on the left, the action on the right */}
       {asking
         ? (
