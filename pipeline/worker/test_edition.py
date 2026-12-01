@@ -62,6 +62,29 @@ class Case(unittest.TestCase):
         for fine in ("‘빅쇼트’ 재조명", "미국 '셧다운' 종료", "Financial Times Alphaville 보도"):
             self.assertEqual(write([raw("ft-01-1", hook=fine)])[0][0]["hook"], fine)
 
+    def test_a_story_keeps_its_name(self):
+        name = lambda key, known=(), **kw: E.write_cards(ARTS, [("ft-01-1", "B")], "FT", DAY, fake([raw("ft-01-1", storyline=key, **kw)]), known=known)[0][0].get("storyline")
+        self.assertEqual(name("spain-election-2027"), "spain-election")
+        self.assertEqual(name("2027-spain-election"), "2027-spain-election")
+        self.assertEqual(name("spain-election-2027", [("spain-election-2027", "제목")]), "spain-election-2027")   # an old name is kept as it is
+        self.assertEqual(name("g20-2026-summit"), "g20-summit")
+        for bad in ("", "-", "Spain", "스페인", "a--b", "x" * 61):
+            self.assertIsNone(name(bad), bad)
+        twin = {"id": "t", "title": "제목", "storyline": "from-the-twin", "perspectives": [{"outlet": "NYT"}]}
+        for today, same, want in (([twin], "t", "from-the-twin"), ([twin], "", "own"), ([{**twin, "storyline": ""}], "t", "own")):
+            c = E.write_cards(ARTS, [("ft-01-1", "B")], "FT", DAY, fake([raw("ft-01-1", storyline="own", same=same)]), today)[0][0]
+            self.assertEqual(c["storyline"], want)
+
+    def test_known_names_are_shown(self):
+        sent = []
+        def call(system, text, schema):
+            sent.append(text)
+            return json.dumps([raw("ft-01-1")]), "STOP", {"total": 1}
+        E.write_cards(ARTS, [("ft-01-1", "B")], "FT", DAY, call, known=[("haiti-gangs", "아이티")])
+        E.write_cards(ARTS, [("ft-01-1", "B")], "FT", DAY, call)
+        self.assertIn("\n\n지난 이슈:\nhaiti-gangs 아이티", sent[0])
+        self.assertNotIn("지난 이슈", sent[1])
+
     def test_at_most_two_lines(self):
         self.assertEqual(write([raw("ft-01-1", bullets=["가", "나", "다"])])[0][0]["bullets"], ["가", "나"])
 

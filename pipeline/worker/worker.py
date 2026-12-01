@@ -161,6 +161,18 @@ def run_ocr(name):
                 raise RuntimeError(f"{script}: {r.stderr[-300:]}")
 
 
+def recent_issues(conn, paper):
+    """The last two weeks' story names with their newest headline, newest first."""
+    # shortcut: papers worked on at the same moment do not see each other's names, matters only for a story new that day
+    rows = conn.execute("""select data->>'storyline' k, data->>'title' t from cards where data ? 'storyline' and paper_id <> %s
+        and edition between %s::date - 14 and %s::date order by edition, paper_id, position""", (paper["id"], paper["edition"], paper["edition"])).fetchall()
+    seen = {}
+    for r in rows:
+        seen.pop(r["k"], None)
+        seen[r["k"]] = r["t"]
+    return list(reversed(seen.items()))[:40]
+
+
 def process(conn, paper, call, ocr=run_ocr):
     name, day = f"p{paper['id']}", paper["edition"].isoformat()
     if not (CACHE / f"{name}_s" / "done").exists():
@@ -173,7 +185,7 @@ def process(conn, paper, call, ocr=run_ocr):
         stories, _ = E.choose(shown, listing, call, STORIES)
         conn.execute("update papers set stories = %s where id = %s", (json.dumps(stories), paper["id"]))
     today = [r["data"] for r in conn.execute("select data from cards where edition = %s and paper_id <> %s order by paper_id, position", (paper["edition"], paper["id"]))]
-    cards, held, _ = E.write_cards(E.trim(arts), stories, paper["outlet"], day, call, today)
+    cards, held, _ = E.write_cards(E.trim(arts), stories, paper["outlet"], day, call, today, recent_issues(conn, paper))
     if not cards:
         raise ValueError("no card passed the checks: " + "; ".join(f"{h}: {p}" for h, p in held)[:300])
     with conn.transaction():

@@ -234,6 +234,41 @@ class Case(unittest.TestCase):
                          ["FT", "NYT", "NYT", "WSJ", "The Times", "Le Monde"])
 
 
+class Issues(unittest.TestCase):
+    def test_recent_names(self):
+        c = W.db(); c.autocommit = True
+        c.execute("drop table if exists gemini_calls, cards, papers"); c.execute(W.SCHEMA)
+        def card(n, edition, key, title):
+            c.execute("insert into papers (sha256, filename, outlet, edition) values (%s, 'f', 'FT', %s)", (str(n), edition))
+            data = {"title": title, **({"storyline": key} if key else {})}
+            c.execute("insert into cards values (%s, (select max(id) from papers), %s, 0, %s)", (str(n), edition, json.dumps(data)))
+        card(1, "2026-11-16", "a", "첫날")
+        card(2, "2026-11-15", "old", "오래됨")
+        card(3, "2026-11-20", "b", "처음")
+        card(4, "2026-11-25", "b", "둘째")
+        card(5, "2026-11-30", "a", "새 제목")
+        card(6, "2026-11-30", None, "이름 없음")
+        card(7, "2026-12-01", "later", "나중 신문")
+        card(8, "2026-11-30", "mine", "내 카드")
+        me = {"id": c.execute("select max(id) m from papers").fetchone()["m"], "edition": DAY}
+        self.assertEqual(W.recent_issues(c, me), [("a", "새 제목"), ("b", "둘째")])
+        for n in range(50):
+            card(100 + n, "2026-11-29", f"k{n}", "t")
+        self.assertEqual(len(W.recent_issues(c, me)), 40)
+        seen = []
+        real, W.E.write_cards = W.E.write_cards, lambda *a: seen.append(a) or ([{"id": "x"}], [], 0)
+        lists = W.E.listing_of, W.E.trim
+        W.E.listing_of, W.E.trim = (lambda *a: ([], "", [])), (lambda a: a)
+        try:
+            (W.CACHE / f"p{me['id']}_s").mkdir(parents=True, exist_ok=True)
+            W.process(c, {**me, "outlet": "FT", "stories": [["a", "B"]]}, None, lambda n: None)
+        finally:
+            W.E.write_cards = real
+            W.E.listing_of, W.E.trim = lists
+        self.assertEqual(len(seen[0][-1]), 40)
+        c.execute("drop table gemini_calls, cards, papers"); c.execute(W.SCHEMA)
+
+
 class Publish(unittest.TestCase):
     def setUp(self):
         import publish

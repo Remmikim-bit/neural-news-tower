@@ -7,11 +7,14 @@ B = [("worker.py", a, b) for a, b in [("for update skip locked limit 1", "limit 
  ("if not 1 <= count <= 200:", "if False:"), ("n, refused = home, 0", "n, refused = 0, 0"), ("if time.time() < self.rest.get(label, 0):", "if False:"), ("for model in sorted(self.models,", "for model in sorted(self.models[:1],"), ("m != last or time.time() > until)", "0)"), ("key=lambda m: m != last or time.time() > until", "key=lambda m: m != last"), ("if status in (429, 401, 403):", "if status:"), ("refused == len(self.models)", "refused"), ("    if not stories:", "    if True:"),
  ('if not (CACHE / f"{name}_s" / "done").exists():', "if True:"), ("status = 'queued' and next_try <= now()", "status = 'queued'"), ("if not cards:\n        raise", "if False:\n        raise"),
  ("export(conn, p[\"edition\"])\n", "pass\n"), ("24 if busy else 3", "99"), ("raise T.Busy(", "raise RuntimeError("), ("d < today - timedelta(days=2)", "False"), ('p.replace(bad / p.name)', "pass"),
- ("call, today)\n    if not cards", "call)\n    if not cards"), ('cards where edition = %s and paper_id <> %s order', 'cards where edition <> %s and paper_id <> %s order')]]
+ ("call, today, recent_issues(conn, paper))\n    if not cards", "call, (), recent_issues(conn, paper))\n    if not cards"), ('cards where edition = %s and paper_id <> %s order', 'cards where edition <> %s and paper_id <> %s order')]]
 B += [("publish.py", "    for p, b in files:\n        if p.read_bytes() == b:", "    for p, b in []:\n        if p.read_bytes() == b:"), ("publish.py", 'if old and len(deck["cards"]) == len(old["cards"]):', "if False:"), ("publish.py", 'git("push", "-q", "origin", "HEAD:main")', "pass"),
  ("publish.py", "E.merge_deck(deck, [", "E.merge_deck(None, ["), ("edition.py", '["outlet"] != outlet), None)', '["outlet"]), None)'), ("edition.py", 'if c["id"] == raw["same"] and', "if"), ("edition.py", "            except T.Busy:\n                raise\n", "")]
 B += [("edition.py", a, b) for a, b in [("if any(QUOTED.search(text(k))", "if False and any(QUOTED.search(text(k))"), (" and not QUOTED.search(b)]", "]"),
  ('"facts": [],', '"facts": [{"text": "", "quote": art["sents"][0], "src": outlet}],'), ("QUOTED.search(b)][:2]", "QUOTED.search(b)]")]]
+B += [("worker.py", "%s::date - 14", "%s::date - 999"), ("worker.py", "- 14 and %s::date order", "- 14 and %s::date + 99 order"), ("worker.py", "        seen.pop(r[\"k\"], None)\n", ""),
+ ("worker.py", "today, recent_issues(conn, paper))", "today)"), ("worker.py", "seen.items()))[:40]", "seen.items()))"), ("worker.py", "storyline' and paper_id <> %s", "storyline' and paper_id >= 0 * %s"),
+ ("edition.py", 'key = twin.get("storyline") if twin else None', "key = None"), ("edition.py", ' in dict(known) else', ' in () else'), ("edition.py", "len(key) <= 60", "True"), ("edition.py", "            if known:\n", "            if False:\n")]
 ok = 0
 for f, a, b in B:
     s = Path(f).read_text(encoding="utf-8")
