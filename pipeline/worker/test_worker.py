@@ -230,8 +230,8 @@ class Case(unittest.TestCase):
         self.assertEqual(W.edition_of("2026-01-22", DAY), date(2026, 1, 22))
 
     def test_outlets(self):
-        self.assertEqual([W.outlet_of(x) for x in ("FT ME", "NYT International", "The New York Times", "The Wall Street Journal", "The Times UK", "Le Monde")],
-                         ["FT", "NYT", "NYT", "WSJ", "The Times", "Le Monde"])
+        self.assertEqual([W.outlet_of(x) for x in ("FT ME", "NYT International", "The New York Times", "The Wall Street Journal", "The Times UK", "Le Monde", "WaPo Weekend")],
+                         ["FT", "NYT", "NYT", "WSJ", "The Times", "Le Monde", "WaPo"])
 
 
 class Issues(unittest.TestCase):

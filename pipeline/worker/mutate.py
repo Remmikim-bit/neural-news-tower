@@ -15,6 +15,8 @@ B += [("edition.py", a, b) for a, b in [("if any(QUOTED.search(text(k))", "if Fa
 B += [("worker.py", "%s::date - 14", "%s::date - 999"), ("worker.py", "- 14 and %s::date order", "- 14 and %s::date + 99 order"), ("worker.py", "        seen.pop(r[\"k\"], None)\n", ""),
  ("worker.py", "today, recent_issues(conn, paper))", "today)"), ("worker.py", "seen.items()))[:40]", "seen.items()))"), ("worker.py", "storyline' and paper_id <> %s", "storyline' and paper_id >= 0 * %s"),
  ("edition.py", 'key = twin.get("storyline") if twin else None', "key = None"), ("edition.py", ' in dict(known) else', ' in () else'), ("edition.py", "len(key) <= 60", "True"), ("edition.py", "            if known:\n", "            if False:\n")]
+B += [("filename.py", a, b) for a, b in [("(?<=[\\s_-])(", "(?<=_)("), ("(?:st|nd|rd|th)?[\\s_.-]+\" + MONTH", "[\\s_.-]+\" + MONTH"), ("today.year - 1, ", ""), (", today.year + 1)", ")"), ("                continue\n", "                break\n"),
+ ("stem.translate(SUP)", "stem"), (r"\s*\(\d{1,2}\)$", "$^"), ("wednes|thurs|fri|satur", "x")]] + [("worker.py", r"\bwapo\b|", "")]
 ok = 0
 for f, a, b in B:
     s = Path(f).read_text(encoding="utf-8")

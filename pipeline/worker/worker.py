@@ -16,6 +16,7 @@ from psycopg.rows import dict_row
 
 import articles as A
 import edition as E
+import filename as F
 import two_step as T
 
 W = Path(os.environ.get("WORK", "/w"))
@@ -43,7 +44,7 @@ def db():
 
 def outlet_of(name):
     for pat, short in ((r"\bFT\b|financial times", "FT"), (r"\bNYT\b|new york times", "NYT"), (r"\bWSJ\b|wall street", "WSJ"),
-                       (r"\bWP\b|washington post", "WaPo"), (r"\btimes\b", "The Times")):
+                       (r"\bWP\b|\bwapo\b|washington post", "WaPo"), (r"\btimes\b", "The Times")):
         if re.search(pat, name, re.I):
             return short
     return name[:40]
@@ -287,7 +288,7 @@ def main():
     for home in range(len(keys)):
         threading.Thread(target=forever, args=(lambda c, h=home: step(c, pool, h, say), 5), daemon=True).start()
     print(f"worker up, {len(keys)} keys", flush=True)
-    forever(lambda c: ingest(c, G.parse_meta, pages, say), 5)
+    forever(lambda c: ingest(c, F.parse_meta, pages, say), 5)
 
 
 def conn_editions():

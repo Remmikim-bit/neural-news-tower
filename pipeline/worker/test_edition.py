@@ -179,4 +179,23 @@ class Case(unittest.TestCase):
             self.assertTrue((Path(t) / "decks" / (DAY + ".json")).exists() and (Path(t) / "summary.md").exists())
 
 
+class Filenames(unittest.TestCase):
+    def test_names_and_dates(self):
+        from datetime import date
+        import filename as F
+        D = "2026-11-27"
+        for fn, outlet, pub in [
+            ("FT Asia ²⁷¹¹²⁰²⁶.pdf", "FT Asia", D), ("FT UK 271126.pdf", "FT UK", D), ("WSJ_2711.pdf", "WSJ", D), ("FT ME 27-11-2026.pdf", "FT ME", D),
+            ("The Times UK-20261127.pdf", "The Times UK", D), ("The New York Times - Fri,_11_27_26.pdf", "The New York Times", D),
+            ("Financial Times Europe - November 27, 2026.pdf", "Financial Times Europe", D), ("The-New-York-Times-International-November-27-2026.pdf", "The New York Times International", D),
+            ("The Guardian Weekly 27 November 2026.pdf", "The Guardian Weekly", D), ("The-Times-UK-27-November-2026.pdf", "The Times UK", D), ("The Observer_27th_Nov_2026.pdf", "The Observer", D),
+            ("The Observer Friday 27 November 2026 (1).pdf", "The Observer", D), ("The Sun 27 November 2026.pdf", "The Sun", D), ("WSJ Friday, November 27, 2026.pdf", "WSJ", D),
+            ("NYT 2711.pdf", "NYT", D), ("NYT International 2711.pdf", "NYT International", D), ("WaPo 2711.pdf", "WaPo", D), ("NYT 2711 (2).pdf", "NYT", D),
+            ("NYT 0112.pdf", "NYT", "2026-12-01"), ("NYT 3112.pdf", "NYT", "2026-12-31"), ("WSJ_2902.pdf", "WSJ 2902", None), ("The Economist 2026.pdf", "The Economist 2026", None),
+            ("Le Monde.pdf", "Le Monde", None), ("Summary 1 2026.pdf", "Summary 1 2026", None), ("²⁷¹¹²⁰²⁶.pdf", "²⁷¹¹²⁰²⁶", D), ("FT 99999999 27112026.pdf", "FT 99999999", D), ("FT 99992026 27112026.pdf", "FT 99992026", D)]:
+            self.assertEqual(F.parse_meta(fn, date(2026, 11, 27)), {"outlet": outlet, "pub_date": pub}, fn)
+        self.assertEqual(F.parse_meta("NYT 3112.pdf", date(2027, 1, 2))["pub_date"], "2026-12-31")
+        self.assertEqual(F.parse_meta("WSJ 0101.pdf", date(2026, 12, 31))["pub_date"], "2027-01-01")
+
+
 unittest.main()
