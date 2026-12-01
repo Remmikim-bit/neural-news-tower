@@ -18,7 +18,7 @@
 .screen { padding: calc(var(--space-md) + env(safe-area-inset-top)) var(--space-md) 0; }
 .dock {
   position: fixed; left: 50%; bottom: 0; translate: -50% 0; z-index: var(--z-sticky);
-  width: min(100%, var(--app-w)); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, var(--app-w)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   padding: var(--space-2xs) var(--space-xs) calc(var(--space-2xs) + env(safe-area-inset-bottom));
   background: var(--veil); backdrop-filter: blur(16px); border-top: 1px solid var(--line);
 }

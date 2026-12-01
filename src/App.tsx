@@ -13,11 +13,13 @@ import { Logo } from './components/Logo'
 import { useWide } from './lib/device'
 import { ShareProvider } from './components/ShareSheet'
 
+const Flow = lazy(() => import('./components/Flow'))
 const GlobeView = lazy(() => import('./components/GlobeView'))
 
-type Tab = 'today' | 'globe' | 'vault' | 'friends'
+type Tab = 'today' | 'flow' | 'globe' | 'vault' | 'friends'
 const TABS: { key: Tab; label: string }[] = [
   { key: 'today', label: '오늘' },
+  { key: 'flow', label: '흐름' },
   { key: 'globe', label: '지도' },
   { key: 'vault', label: '보관함' },
   { key: 'friends', label: '친구' },
@@ -58,6 +60,7 @@ function Shell() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.06 } }} transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}>
                   {tab === 'today' && <Today onOpen={setPack} onTab={setTab} />}
+                  {tab === 'flow' && <Suspense fallback={<div className="state state--loading" aria-busy="true"><p>흐름을 그리고 있어요</p></div>}><Flow onOpen={setPack} /></Suspense>}
                   {tab === 'globe' && (
                     <Suspense fallback={<div className="state state--loading" aria-busy="true"><p>지도를 펼치고 있어요</p></div>}>
                       <GlobeView />

@@ -1,0 +1,72 @@
+/* ================================================================ 이슈 흐름 (experiment): a river of issues and the board of one day
+ * Colour is what an issue is doing, in both: green new, orange growing, grey steady, blue shrinking. Labels and icons say it too. */
+.flow { --p-new: #2FA87E; --p-up: #E06A35; --p-steady: #7C8699; --p-down: #4A7DE0; --p-quiet: #49546A; padding-bottom: var(--space-xl); }
+.flow [data-phase="new"] { --p: var(--p-new); } .flow [data-phase="up"] { --p: var(--p-up); } .flow [data-phase="steady"] { --p: var(--p-steady); }
+.flow [data-phase="down"] { --p: var(--p-down); } .flow [data-phase="quiet"] { --p: var(--p-quiet); }
+.flow__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); }
+.flow__head .seg { width: 240px; margin: 0; }
+.flow__note { margin-top: var(--space-md); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--ink-body); font-size: var(--text-sm); line-height: 1.6; }
+.flow__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin: var(--space-lg) 0 var(--space-md); }
+.flow__bar .act { min-width: 164px; min-height: 48px; }
+.flow__days { position: relative; height: 56px; }
+.flow__days button { position: absolute; top: 0; width: 72px; min-height: 48px; padding: 0; translate: -50% 0; border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink-body); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.flow__days button span { display: block; color: var(--ink-meta); font-size: var(--text-xs); }
+.flow__days button[aria-pressed="true"] { background: var(--surface-3); color: var(--ink-headline); font-weight: 800; }
+
+.river { margin-inline: calc(var(--space-md) * -1); padding-inline: var(--space-md); overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.river__box { position: relative; min-width: 880px; }
+.river svg { display: block; width: 100%; height: auto; overflow: visible; }
+.river__day { stroke: var(--line); } .river__day[data-now] { stroke: var(--ink-meta); }
+.river__floor { stroke: var(--line-strong); stroke-dasharray: 2 6; }
+.river__quiet { fill: var(--ink-meta); font-size: 12px; }
+.ribbon { cursor: pointer; outline: none; }
+.ribbon path { fill: var(--p); fill-opacity: 0.42; transition: fill-opacity 260ms var(--ease-out); }
+.ribbon rect { fill: var(--p); transition: fill-opacity 260ms var(--ease-out); }
+.ribbon path[data-future] { fill-opacity: 0.05; } .ribbon rect[data-future] { fill-opacity: 0.12; }
+.ribbon[data-dim] path { fill-opacity: 0.08; } .ribbon[data-dim] rect { fill-opacity: 0.2; }
+.ribbon[data-dim] path[data-future], .ribbon[data-dim] rect[data-future] { fill-opacity: 0.04; }
+.ribbon:is([aria-pressed="true"], :focus-visible):not([data-dim]) path:not([data-future]) { fill-opacity: 0.75; }
+.ribbon:focus-visible rect { stroke: var(--ink-headline); stroke-width: 2; }
+.river__labels { pointer-events: none; }
+.river__labels text { fill: var(--ink-headline); font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--bg-void); stroke-width: 4px; stroke-linejoin: round; }
+.river__labels line { stroke: var(--ink-meta); }
+.river__labels [data-dim] { opacity: 0.25; }
+.river__tip { position: absolute; z-index: 2; left: 0; top: 0; min-width: 200px; max-width: 280px; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm); background: var(--surface-3); box-shadow: 0 0 0 1px var(--line-strong); color: var(--ink-body); font-size: var(--text-sm); pointer-events: none; }
+.river__tip b { color: var(--ink-headline); }
+.river__tip th { padding-right: var(--space-sm); font-weight: 400; text-align: left; } .river__tip td { padding-right: var(--space-sm); }
+.flow__legend { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); margin: var(--space-sm) 0 0; padding: 0; list-style: none; color: var(--ink-body); font-size: var(--text-sm); }
+.flow__legend li { display: inline-flex; align-items: center; gap: var(--space-2xs); }
+.flow__legend i { width: 14px; height: 10px; border-radius: 2px; background: var(--p); }
+.flow__how { color: var(--ink-meta); }
+
+.issue { margin-top: var(--space-lg); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--surface-2); }
+.issue__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+.issue__head h2 { font-size: 22px; letter-spacing: -0.03em; } .issue__head p { color: var(--ink-meta); font-size: var(--text-sm); }
+.issue ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(148px, 1fr); gap: var(--space-sm); margin: var(--space-md) 0 0; padding: 0 0 var(--space-2xs); list-style: none; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.issue li { padding-top: var(--space-xs); border-top: 3px solid var(--p, var(--line)); color: var(--ink-meta); }
+.issue li[data-phase] strong { color: var(--ink-headline); } .issue li strong { display: block; font-size: var(--text-sm); }
+.issue__day { font-size: var(--text-xs); }
+.issue li button { display: flex; gap: var(--space-xs); align-items: baseline; width: 100%; min-height: 44px; padding: var(--space-xs) 0; border: 0; background: none; color: var(--ink-body); font-size: var(--text-sm); line-height: 1.45; text-align: left; }
+
+.flow__title { margin: var(--space-xl) 0 var(--space-sm); font-size: 28px; letter-spacing: -0.035em; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-md); align-items: start; }
+.board__col { min-width: 0; display: grid; gap: var(--space-xs); }
+.board__col h3 { display: flex; align-items: center; gap: var(--space-2xs); padding: var(--space-xs) 0; border-top: 3px solid var(--p); color: var(--ink-headline); font-size: var(--text-md); white-space: nowrap; }
+.board__col h3 span { margin-left: auto; color: var(--ink-meta); font-size: var(--text-sm); }
+.board__col > p { color: var(--ink-meta); font-size: var(--text-sm); }
+.ticket { display: grid; gap: var(--space-2xs); width: 100%; min-height: 96px; padding: var(--space-sm); border: 0; border-radius: var(--radius-sm); background: var(--surface-2); color: var(--ink-body); text-align: left; }
+.ticket b { color: var(--ink-headline); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.ticket__meta { display: flex; justify-content: space-between; color: var(--ink-meta); font-size: var(--text-xs); } .ticket__meta em { color: var(--ink-headline); font-style: normal; font-weight: 700; }
+.ticket__foot { display: flex; align-items: end; justify-content: space-between; gap: var(--space-xs); color: var(--ink-meta); font-size: var(--text-xs); }
+.ticket[aria-pressed="true"] { background: var(--surface-3); box-shadow: inset 0 0 0 2px var(--p); }
+.board__col[data-phase="quiet"] .ticket { background: none; box-shadow: inset 0 0 0 1px var(--line); } .board__col[data-phase="quiet"] .ticket b { color: var(--ink-body); }
+.spark rect { fill: var(--p-steady); } .spark rect[data-now] { fill: var(--p); } .spark rect[data-off] { fill: var(--line); }
+@media (hover: hover) and (pointer: fine) { .ticket:not([aria-pressed="true"]):hover, .flow__days button:not([aria-pressed="true"]):hover { background: var(--surface-3); } }
+@media (max-width: 63.99rem) {
+  .board { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; margin-inline: calc(var(--space-md) * -1); padding-inline: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-md); scrollbar-width: none; }
+  .board__col { scroll-snap-align: start; }
+  .flow__head .seg { width: 100%; } .flow__bar .act { width: 100%; }
+  .issue { padding: var(--space-md); }
+}
+@media (min-width: 64rem) { .flow__head { margin-top: 0; } }
+@media (prefers-reduced-motion: reduce) { .ribbon path, .ribbon rect { transition: none; } }
