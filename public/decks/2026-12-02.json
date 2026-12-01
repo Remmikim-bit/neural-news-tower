@@ -1,0 +1,119 @@
+{
+ "date": "2026-12-02",
+ "editionNote": "WSJ",
+ "generatedAt": "2026-12-02T07:08:51+09:00",
+ "sources": [
+  {
+   "outlet": "WSJ",
+   "pubDate": "2026-12-02",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-02-p6-01-4",
+   "hook": "이란이 호르무즈 해협의 핵심 인프라인 예인선으로 공격 대상을 확대했습니다.",
+   "facts": [],
+   "title": "이란 호르무즈 해협 예인선 공격",
+   "topic": "이란 호르무즈 해협 예인선 공격",
+   "types": [],
+   "figure": "26",
+   "rarity": "legendary",
+   "bullets": [
+    "이란 당국이 해협 통과를 금지하는 선박 목록에 예인선 등 서비스 선박 26척을 추가했습니다.",
+    "예인선은 사고 선박 구조와 화물 이적을 돕는 필수 자산으로 공격 시 물류 비용이 급등합니다."
+   ],
+   "country": {
+    "code": "IR",
+    "name": "이란"
+   },
+   "category": "security",
+   "location": {
+    "lat": 26.5667,
+    "lng": 56.25,
+    "name": "호르무즈 해협"
+   },
+   "attention": "R",
+   "storyline": "iran-hormuz-shipping-attack",
+   "figureLabel": "척의 서비스 선박 금지",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p6-07-3",
+   "hook": "이스라엘 안보 내각이 가자지구의 전후 관리와 재건을 위한 국제군 배치를 승인했습니다.",
+   "facts": [],
+   "title": "이스라엘 가자지구 국제군 진입 허용",
+   "topic": "이스라엘 가자지구 국제군 진입 허용",
+   "types": [],
+   "figure": "70%",
+   "rarity": "legendary",
+   "bullets": [
+    "트럼프 대통령의 종전 계획에 따라 국제안정화군이 투입되어 치안 유지와 경찰 교육을 맡습니다.",
+    "이스라엘군은 국제군이 하마스를 대체함에 따라 점령지에서 단계적으로 철수할 예정입니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "world",
+   "location": {
+    "lat": 31.3547,
+    "lng": 34.3088,
+    "name": "가자지구"
+   },
+   "attention": "R",
+   "storyline": "gaza-conflict",
+   "figureLabel": "이스라엘군 점유 면적",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p6-04-2",
+   "hook": "다리오 아모데이 CEO가 고성능 AI 모델 개발에 법적 속도 제한을 도입해야 한다고 주장했습니다.",
+   "facts": [],
+   "title": "앤스로픽 CEO 강력한 AI 개발 속도 조절 제안",
+   "topic": "앤스로픽 CEO 강력한 AI 개발 속도 조절 제안",
+   "types": [],
+   "figure": "14",
+   "rarity": "rare",
+   "bullets": [
+    "새 모델이 다른 AI의 능력을 강화하기 전 60~90일의 대기 기간을 두는 5대 규제 원칙을 제시했습니다.",
+    "앤스로픽은 차세대 모델 훈련을 6주 연기하고 자체적으로 14일의 검증 기간을 갖기로 했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "name": "샌프란시스코"
+   },
+   "attention": "B",
+   "storyline": "ai-safety",
+   "figureLabel": "일간 자발적 대기",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  }
+ ]
+}
