@@ -1,5 +1,4 @@
 import type { Attention, Category, DailyDeck, Fact, NewsCard, Perspective, TypeKey } from '../types'
-import { marketCards } from './market'
 
 /** 관심요구도 is the card's tier: R highest, D lowest. */
 export type Tier = Attention
@@ -89,14 +88,14 @@ export function shineOf(counts: Record<Tier, number>): Pack['shine'] {
 /** Other papers' cards about the same event. They are shown under the first one, never merged into its text. */
 export const stackOf = (card: NewsCard, all: NewsCard[]) => all.filter(c => c.id !== card.id && (c.event ?? c.id) === (card.event ?? card.id))
 
-/** One pack a day: the four market boards always lead, then the day's news. */
+/** One pack a day: the day's news. The market boards live on the home page, not in the pack. */
 export function packOf(deck: DailyDeck): Pack {
   const ids = new Set(deck.cards.map(c => c.id))
   const news = deck.cards.filter(c => !isMarket(c) && !(c.event && ids.has(c.event)))
     .sort((a, b) => TIER_RANK[tierOf(a)] - TIER_RANK[tierOf(b)] || scoreOf(a) - scoreOf(b))
   const counts = countTiers(news)
   const [, m, d] = deck.date.split('-')
-  return { id: deck.date, date: deck.date, label: `${Number(m)}월 ${Number(d)}일 팩`, cards: [...marketCards(deck.date), ...news], counts, shine: shineOf(counts) }
+  return { id: deck.date, date: deck.date, label: `${Number(m)}월 ${Number(d)}일 팩`, cards: news, counts, shine: shineOf(counts) }
 }
 /** Kept for callers that list packs: a day is one pack. */
 export const packsOf = (deck: DailyDeck): Pack[] => [packOf(deck)]
