@@ -85,8 +85,8 @@ export function Today({ onOpen, onTab, onIssue }: { onOpen: (p: Pack, o?: OpenOp
     </motion.button>
   )
   const lede = <>
-          {papers.length ? `${papers.join(' · ')} 지면에서` : '오늘 해외 신문에서'} 뉴스 <b className="mono">{news.length}</b>건을 골랐어요.
-          {keys.length > 0 && <> 그중 <b className="mono" data-tier="R">{keys.length}</b>건은 꼭 볼 만해요.</>}
+          {papers.length > 1 ? `신문 ${papers.length}곳을 넘기며 골랐어요.` : '신문을 넘기며 골랐어요.'}
+          {keys.length > 0 && <> <b className="mono" data-tier="R">{keys.length}</b>건은 꼭 볼 만해요.</>}
   </>
   const sub = <><Tally counts={pack.counts} />{read > 0 && <span className="bx-pack__read"><b className="mono">{read}</b>장 봤어요</span>}</>
   const foot = (
@@ -264,7 +264,7 @@ function KeySlide({ card, read, open, onToggle, live }: { card: NewsCard; read: 
     <article className="bx-lead" data-tier={tierOf(card)} data-open={open || undefined}>
       <span className="bx-edge" aria-hidden="true" />
       <button type="button" className="bx-lead__art" onClick={onToggle} tabIndex={-1} aria-hidden="true">
-        <StoryArt card={card} aspect={5 / 2} span={110} live={live} />
+        <StoryArt card={card} aspect={5 / 2} span={110} live={live} pinAt={card.figure ? 0.84 : undefined} />
         {card.figure && (
           <span className="bx-lead__fig">
             <b>{card.figure}</b>
@@ -287,19 +287,20 @@ function KeySlide({ card, read, open, onToggle, live }: { card: NewsCard; read: 
 }
 
 /** Where it happened: the night map, centred on the story's place, tinted by its tier. A photo takes the frame when the deck has one. */
-export function StoryArt({ card, aspect, span, live }: { card: NewsCard; aspect: number; span: number; live?: boolean }) {
+/** pinAt: where across the frame the place sits (0 left, 1 right); the map wraps sideways so any place can land there. */
+export function StoryArt({ card, aspect, span, live, pinAt }: { card: NewsCard; aspect: number; span: number; live?: boolean; pinAt?: number }) {
   if (card.thumbnail) return <span className="bx-art" data-art="photo" aria-hidden="true"><img src={card.thumbnail} alt="" loading="lazy" decoding="async" /></span>
   const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
   const { lat, lng } = card.location
   const fx = (lng + 180) / 360, fy = (90 - lat) / 180
   const mw = 360 / span, mh = mw / 2, h = 1 / aspect           // in frame widths; the map is 2:1
-  const px = clamp01((fx * mw - 0.5) / (mw - 1))
+  const px = pinAt === undefined ? clamp01((fx * mw - 0.5) / (mw - 1)) : (fx * mw - pinAt) / (mw - 1)
   const py = mh > h ? clamp01((fy * mh - h / 2) / (mh - h)) : 0.5
-  const pinX = (fx * mw - px * (mw - 1)) * 100
+  const pinX = pinAt === undefined ? (fx * mw - px * (mw - 1)) * 100 : pinAt * 100
   const pinY = mh > h ? ((fy * mh - py * (mh - h)) / h) * 100 : fy * 100
   return (
     <span className="bx-art" data-art="map" aria-hidden="true"
-      style={{ backgroundSize: `${(mw * 100).toFixed(0)}% auto`, backgroundPosition: `${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%` }}>
+      style={{ backgroundSize: `${(mw * 100).toFixed(0)}% auto`, backgroundRepeat: pinAt === undefined ? undefined : 'repeat-x', backgroundPosition: `${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%` }}>
       <i className="bx-pin" data-live={live || undefined} style={{ left: `${pinX.toFixed(1)}%`, top: `${pinY.toFixed(1)}%` }} />
     </span>
   )
