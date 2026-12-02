@@ -4,27 +4,26 @@ import type { NewsCard } from '../types'
 import { CATEGORY_LABEL, TIER_LABEL, categoryOf, outletsOf, tierOf, type Pack } from '../lib/tier'
 import { useStore } from '../store'
 import { DeckBox, Meta, StoryArt } from './Today'
+import { DateNav } from './DateNav'
 import '../desk.css'
 
-const DAY = ['일', '월', '화', '수', '목', '금', '토']
 
 interface Props {
   date: string; pack: Pack; keys: NewsCard[]; read: number; added: number; done: boolean
-  lede: ReactNode; arrival: ReactNode; markets: ReactNode; flow: ReactNode; title: string; sub: ReactNode; again: boolean; foot: ReactNode
+  lede: ReactNode; arrival: ReactNode; heading: string; markets: ReactNode; flow: ReactNode; title: string; sub: ReactNode; again: boolean; foot: ReactNode
   primary: { label: string; icon: ReactNode; run: () => void }
   onAgain: () => void
 }
 
 /** Home on a computer: the briefing and its pack in one line, one story at a time, then the week by section. */
-export function Desk({ date, pack, keys, read, added, done, lede, arrival, markets, flow, title, sub, again, foot, primary, onAgain }: Props) {
-  const day = new Date(`${date}T00:00:00Z`)
+export function Desk({ date, pack, keys, read, added, done, lede, arrival, heading, markets, flow, title, sub, again, foot, primary, onAgain }: Props) {
   return (
-    <div className="desk">
+    <div className="desk" key={date}>
       {arrival}
       <header className="desk__top">
         <div className="desk__brief">
-          <p className="desk__date">{day.getUTCMonth() + 1}월 {day.getUTCDate()}일 {DAY[day.getUTCDay()]}요일</p>
-          <h1>오늘의 브리핑</h1>
+          <DateNav date={date} />
+          <h1>{heading}</h1>
           <p className="desk__lede">{lede}</p>
         </div>
         <section className="desk__pack" aria-label="오늘 팩">

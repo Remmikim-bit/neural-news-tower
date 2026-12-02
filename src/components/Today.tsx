@@ -9,10 +9,10 @@ import { AccountPill } from './Account'
 import { Desk } from './Desk'
 import { Markets, Tally } from './Markets'
 import { FlowNow } from './FlowNow'
+import { DateNav, PastBar } from './DateNav'
 import { Logo } from './Logo'
 import '../home.css'
 
-const WEEKDAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일']
 const SPRING = { type: 'spring' as const, stiffness: 340, damping: 26 }
 
 type Tab = 'today' | 'flow' | 'globe' | 'vault' | 'friends'
@@ -35,21 +35,17 @@ function ago(iso: string) {
 }
 
 export function Today({ onOpen, onTab, onIssue }: { onOpen: (p: Pack, o?: OpenOpts) => void; onTab?: (t: Tab) => void; onIssue?: (id: string) => void }) {
-  const { deck, seen, markSeen, setOpenCard, packIds, notePack } = useStore()
+  const { deck, seen, markSeen, setOpenCard, packIds, notePack, latestDate, goDate } = useStore()
   const pack = useMemo(() => (deck ? packOf(deck) : null), [deck])
   const news = useMemo(() => (pack ? pack.cards.filter(c => !isMarket(c)).sort(rank) : []), [pack])
   const wide = useWide()
-  const [editions, setEditions] = useState<string[]>([])
-
-  useEffect(() => {
-    fetch('/decks/index.json').then(r => (r.ok ? r.json() : { dates: [] })).then((i: { dates?: string[] }) => setEditions(i.dates ?? [])).catch(() => {})
-  }, [])
 
   if (!deck || !pack) return null
   const d = new Date(`${deck.date}T00:00:00+09:00`)
+  const isPast = !!latestDate && deck.date !== latestDate
   const papers = [...new Set((deck as { sources?: { outlet: string }[] }).sources?.map(s => outletShort(s.outlet)) ?? [])]
   const keys = news.filter(isKey)
-  const earlier = editions.filter(x => x < deck.date).slice(0, 6)
+  const heading = isPast ? `${d.getMonth() + 1}월 ${d.getDate()}일의 브리핑` : '오늘의 브리핑'
 
   // the card pack: how much is left, and where opening it starts
   const n = pack.cards.length
@@ -65,18 +61,18 @@ export function Today({ onOpen, onTab, onIssue }: { onOpen: (p: Pack, o?: OpenOp
     deckTitle = `${unseen.length}장 남았어요`     // the strip at the top already says what came
     primary = { label: `새 카드 ${added.length}장 보기`, icon: <Sparkles size={16} strokeWidth={2.2} aria-hidden="true" />, run: () => go(subPack(pack, added, `새 카드 ${added.length}장`), { resume: true }) }
   } else if (read === 0) {
-    deckTitle = '오늘 팩이 왔어요'
+    deckTitle = isPast ? `${d.getMonth() + 1}월 ${d.getDate()}일 팩이에요` : '오늘 팩이 왔어요'
     primary = { label: `카드 ${n}장 넘겨 보기`, icon: <Play size={16} strokeWidth={2.2} aria-hidden="true" />, run: () => go(pack) }
   } else if (!done) {
     deckTitle = `${unseen.length}장 남았어요`
     primary = { label: '이어서 보기', icon: <Play size={16} strokeWidth={2.2} aria-hidden="true" />, run: () => go(subPack(pack, unseen, pack.label), { resume: true }) }
   } else {
-    deckTitle = '오늘 팩을 다 봤어요'
+    deckTitle = isPast ? '이날 팩을 다 봤어요' : '오늘 팩을 다 봤어요'
     primary = { label: '처음부터 다시 보기', icon: <RotateCcw size={16} strokeWidth={2.2} aria-hidden="true" />, run: () => go(pack) }
   }
   const again = read > 0 && !done
   // what arrived since the pack was last opened, said once at the very top
-  const arrival = added.length > 0 && (
+  const arrival = !isPast && added.length > 0 && (
     <motion.button type="button" className="arrival" onClick={primary.run} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}>
       <span className="arrival__tag">새로 왔어요</span>
       <span className="arrival__what">
@@ -94,26 +90,23 @@ export function Today({ onOpen, onTab, onIssue }: { onOpen: (p: Pack, o?: OpenOp
   const sub = <><Tally counts={pack.counts} />{read > 0 && <span className="bx-pack__read"><b className="mono">{read}</b>장 봤어요</span>}</>
   const foot = (
       <footer className="bx-foot">
-        {earlier.length > 0 && (
-          <p className="bx-foot__past">지난 브리핑 {earlier.map(x => { const [, m, dd] = x.split('-'); return <a key={x} href={`/?d=${x}`}>{Number(m)}.{Number(dd)}</a> })}</p>
-        )}
         <p>출처 {papers.length ? papers.join(' · ') : deck.editionNote}. 요약은 각 신문 지면을 바탕으로 정리했어요.</p>
       </footer>
   )
   if (wide) return <Desk date={deck.date} pack={pack} keys={keys} read={read} added={added.length} done={done} lede={lede} title={deckTitle} sub={sub} again={again} foot={foot}
-    primary={primary} onAgain={() => go(pack)} arrival={arrival} markets={<Markets date={deck.date} />} flow={<FlowNow onIssue={id => onIssue?.(id)} onAll={() => onTab?.('flow')} />} />
+    primary={primary} onAgain={() => go(pack)} arrival={isPast ? <PastBar date={deck.date} onToday={() => goDate(null)} /> : arrival} heading={heading} markets={<Markets date={deck.date} />} flow={!isPast && <FlowNow onIssue={id => onIssue?.(id)} onAll={() => onTab?.('flow')} />} />
 
   return (
-    <motion.div className="bx" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.05 } } }}>
+    <motion.div key={deck.date} className="bx" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.05 } } }}>
       {/* ---------------------------------------------------------------- what today is, in one sentence */}
-      {arrival}
+      {isPast ? <PastBar date={deck.date} onToday={() => goDate(null)} /> : arrival}
       <motion.header className="bx-hero" variants={rise}>
         <div className="bx-hero__row">
         <Logo size={26} />
-        <p className="bx-hero__date">{d.getMonth() + 1}월 {d.getDate()}일 {WEEKDAY[d.getDay()]}</p>
+        <DateNav date={deck.date} />
         <AccountPill onOpen={() => onTab?.('vault')} />
         </div>
-        <h1 className="bx-hero__title">오늘의 브리핑</h1>
+        <h1 className="bx-hero__title">{heading}</h1>
         <p className="bx-hero__lede">
           {lede}
         </p>
@@ -144,7 +137,7 @@ export function Today({ onOpen, onTab, onIssue }: { onOpen: (p: Pack, o?: OpenOp
       )}
 
       {/* ---------------------------------------------------------------- what is moving now */}
-      <FlowNow onIssue={id => onIssue?.(id)} onAll={() => onTab?.('flow')} />
+      {!isPast && <FlowNow onIssue={id => onIssue?.(id)} onAll={() => onTab?.('flow')} />}
 
       <Markets date={deck.date} />
       {foot}

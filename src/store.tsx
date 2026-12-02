@@ -58,6 +58,10 @@ export interface Archived { card: NewsCard; date: string }
 interface Store extends Persisted {
   deck: DailyDeck | null
   latestDate: string | null             // the newest edition: its market boards are live
+  /** every edition there is, newest first */
+  dates: string[]
+  /** the edition on screen; null goes back to the newest. Changes the address (?d=) without reloading, so back and links work */
+  goDate: (d: string | null) => void
   archive: Archived[]                   // every card of every edition, market boards included
   findCard: (id: string) => Archived | null
   notePack: (date: string, ids: string[]) => void
@@ -86,13 +90,22 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const [latestDate, setLatestDate] = useState<string | null>(null)
   const [past, setPast] = useState<DailyDeck[]>([])
+  const [dates, setDates] = useState<string[]>([])
+  // the edition being looked at: one value for the whole app, so other screens can follow it later
+  const [view, setView] = useState<string | null>(() => new URLSearchParams(location.search).get('d'))
+  const opened = useRef(false)
+  useEffect(() => {
+    const pop = () => setView(new URLSearchParams(location.search).get('d'))
+    window.addEventListener('popstate', pop)
+    return () => window.removeEventListener('popstate', pop)
+  }, [])
 
   useEffect(() => {
     const q = new URLSearchParams(location.search)
-    const wantDate = q.get('d')
+    const wantDate = view
     const get = (u: string) => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
     let alive = true
-    let first = true
+    let first = !opened.current
     const sync = () => get('/decks/latest.json')
       .then((i: { date: string }) => {
         if (!alive) return
@@ -105,6 +118,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setDeck(cur => (cur && cur.date === d.date && cur.cards.length === d.cards.length && cur.generatedAt === d.generatedAt ? cur : d))
         if (first) {
           first = false
+          opened.current = true
           const id = q.get('card')
           const c = id && ([...marketCards(d.date), ...d.cards].find(x => x.id === id))
           if (c) setOpenCard(c)
@@ -118,11 +132,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     document.addEventListener('visibilitychange', back)
     window.addEventListener('focus', back)
     get('/decks/index.json')
-      .then((i: { dates?: string[] }) => Promise.all((i.dates ?? []).slice(0, 30).map(dt => get(`/decks/${dt}.json`).catch(() => null))))
+      .then((i: { dates?: string[] }) => { if (alive) setDates([...(i.dates ?? [])].sort().reverse()); return Promise.all((i.dates ?? []).slice(0, 30).map(dt => get(`/decks/${dt}.json`).catch(() => null))) })
       .then(ds => { if (alive) setPast(ds.filter(Boolean) as DailyDeck[]) })
       .catch(() => {})
     return () => { alive = false; clearInterval(every); document.removeEventListener('visibilitychange', back); window.removeEventListener('focus', back) }
-  }, [])
+  }, [view])
+
+  const goDate = useCallback((d: string | null) => {
+    const want = d && d !== latestDate ? d : null
+    history.pushState(null, '', want ? `/?d=${want}` : '/')
+    const ready = want ? past.find(x => x.date === want) : null
+    if (ready) setDeck(ready)          // already here: no wait
+    setView(want)
+  }, [latestDate, past])
 
   const archive = useMemo<Archived[]>(() => {
     const decks = new Map(past.map(d => [d.date, d]))
@@ -169,8 +191,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Store>(() => ({
     ...p, deck, error, openCard, setOpenCard, markSeen, keep, pass, restore, toggleStar, sync: setP, snapshot, resetProgress,
-    latestDate, archive, findCard, notePack,
-  }), [p, deck, error, openCard, markSeen, keep, pass, restore, toggleStar, snapshot, resetProgress, latestDate, archive, findCard, notePack])
+    latestDate, archive, findCard, notePack, dates, goDate,
+  }), [p, deck, error, openCard, markSeen, keep, pass, restore, toggleStar, snapshot, resetProgress, latestDate, archive, findCard, notePack, dates, goDate])
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
