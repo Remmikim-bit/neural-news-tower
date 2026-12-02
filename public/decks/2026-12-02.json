@@ -1,7 +1,7 @@
 {
  "date": "2026-12-02",
- "editionNote": "WSJ · WaPo · FT",
- "generatedAt": "2026-12-02T19:10:51+09:00",
+ "editionNote": "WSJ · WaPo · FT · NYT",
+ "generatedAt": "2026-12-02T19:13:46+09:00",
  "sources": [
   {
    "outlet": "WSJ",
@@ -15,6 +15,11 @@
   },
   {
    "outlet": "FT",
+   "pubDate": "2026-12-02",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-02",
    "format": "cards"
   }
@@ -678,6 +683,181 @@
      "take": "",
      "label": "",
      "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p10-01-3",
+   "hook": "세계 곳곳에서 국가 간 분쟁이 늘며 강대국 충돌 가능성이 대두했습니다.",
+   "facts": [],
+   "title": "지정학 분쟁 격화에 대형 전쟁 우려",
+   "topic": "지정학 분쟁 격화에 대형 전쟁 우려",
+   "types": [],
+   "figure": "8",
+   "rarity": "rare",
+   "bullets": [
+    "스웨덴 웁살라대 연구진은 2023년부터 2025년 사이 국가 간 분쟁 수가 매년 두 배로 늘어 8건을 기록했다고 밝혔습니다.",
+    "우크라이나와 중동 사태 확산 속 미 국방부는 중국이 2030년까지 핵탄두 1,000개를 보유할 것으로 예상했습니다."
+   ],
+   "country": {
+    "code": "SE",
+    "name": "Sweden"
+   },
+   "category": "security",
+   "location": {
+    "lat": 59.8586,
+    "lng": 17.6389,
+    "name": "Uppsala University"
+   },
+   "attention": "B",
+   "storyline": "global-conflict-escalation",
+   "figureLabel": "국가 간 분쟁 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p10-04-2",
+   "hook": "도널드 트럼프 대통령의 온건한 행보가 정부 내 강경파를 곤란하게 했습니다.",
+   "facts": [],
+   "title": "트럼프 대중 온건 태도에 강경파 반발",
+   "topic": "트럼프 대중 온건 태도에 강경파 반발",
+   "types": [],
+   "figure": "20%",
+   "rarity": "rare",
+   "bullets": [
+    "트럼프 대통령이 시진핑 중국 국가주석을 만난 데 이어 엔비디아 CEO의 복귀를 지지하자 대중 강경파의 반발이 이어졌습니다.",
+    "취임 직후 대중 관세를 20%까지 올렸던 트럼프 대통령은 경제적 휴전에 합의하며 내부 강경파 입지를 흔들었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-china-relations",
+   "figureLabel": "대중관세 최고율",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p10-01-1",
+   "hook": "농경지에서 출발한 대만 과학단지가 세계 반도체 생산의 중심이 됐습니다.",
+   "facts": [],
+   "title": "대만 반도체 산업의 급격한 성과",
+   "topic": "대만 반도체 산업의 급격한 성과",
+   "types": [],
+   "figure": "180,000",
+   "rarity": "rare",
+   "bullets": [
+    "1982년 농지였던 신주 과학단지는 현재 약 600개 기업과 180,000명의 직원이 일하는 반도체 거점으로 성장했습니다.",
+    "대만은 미국 주요 수입원 중 중국을 앞질렀으며 올해 10%가 넘는 높은 경제 성장률을 기록할 것으로 예상됩니다."
+   ],
+   "country": {
+    "code": "TW",
+    "name": "Taiwan"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 24.7818,
+    "lng": 121.0069,
+    "name": "Hsinchu Science Park"
+   },
+   "attention": "B",
+   "storyline": "taiwan-semiconductor-growth",
+   "figureLabel": "단지 근무 직원 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p10-03-1",
+   "hook": "스페인 총선에서 국민당이 승리하며 극우 정당 복스와 연정 가능성이 커졌습니다.",
+   "facts": [],
+   "title": "스페인 우파 집권과 극우 정당 부상",
+   "topic": "스페인 우파 집권과 극우 정당 부상",
+   "types": [],
+   "figure": "132",
+   "rarity": "rare",
+   "bullets": [
+    "페드로 산체스 총리가 이끄는 좌파 정부가 패배한 가운데 연정 형성을 둘러싼 우당 간 협상이 주목받고 있습니다.",
+    "국민당은 132석을 확보해 과반인 176석에 미달했으며 극우 복스의 외부 지지 여부가 핵심 변수로 떠올랐습니다."
+   ],
+   "country": {
+    "code": "ES",
+    "name": "Spain"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 40.4168,
+    "lng": -3.7038,
+    "name": "Madrid"
+   },
+   "attention": "B",
+   "storyline": "spain-election-2026",
+   "figureLabel": "국민당 확보 의석수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p10-06-1",
+   "hook": "스타트업 창업자가 사법 당국의 수사 속에서 법적 대응을 이어갔습니다.",
+   "facts": [],
+   "title": "아마존 상대 법정 싸움 벌인 CEO",
+   "topic": "아마존 상대 법정 싸움 벌인 CEO",
+   "types": [],
+   "figure": "$30mn",
+   "rarity": "rare",
+   "bullets": [
+    "여성 전용 공유 공간 리비터를 창업한 에이미 넬슨은 3년간 $30mn의 투자금을 모으고 공간 10곳을 열었습니다.",
+    "2024년 법무부가 유죄 인정 기소를 철회하고 기소 계획을 취소하면서 수년간 이어진 법적 분쟁이 일단락됐습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "society",
+   "location": {
+    "lat": 47.6062,
+    "lng": -122.3321,
+    "name": "Seattle"
+   },
+   "attention": "B",
+   "storyline": "amy-nelson-amazon-legal-battle",
+   "figureLabel": "투자 유치 금액",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
      "stance": "neutral"
     }
    ]
