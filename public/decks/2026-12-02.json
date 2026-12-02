@@ -1,7 +1,7 @@
 {
  "date": "2026-12-02",
  "editionNote": "WSJ · WaPo · FT",
- "generatedAt": "2026-12-02T13:07:51+09:00",
+ "generatedAt": "2026-12-02T19:10:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
@@ -467,6 +467,217 @@
      "take": "",
      "label": "",
      "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p9-01-1",
+   "hook": "버크셔 해서웨이를 거대 기업으로 키워낸 워런 버핏이 별세했다.",
+   "facts": [],
+   "title": "투자의 전설 워런 버핏 96세로 별세",
+   "topic": "투자의 전설 워런 버핏 96세로 별세",
+   "types": [],
+   "figure": "96",
+   "rarity": "rare",
+   "bullets": [
+    "버크셔 해서웨이는 워런 버핏 전 회장이 96세를 일기로 사망했다고 밝혔다.",
+    "70년 넘는 기간 동안 방직 회사를 시가총액 상위 거대 기업으로 키워냈다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 41.2565,
+    "lng": -95.9345,
+    "name": "Omaha"
+   },
+   "attention": "B",
+   "storyline": "warren-buffett-death",
+   "figureLabel": "향년 나이",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p9-06-2",
+   "hook": "러시아가 키이우 핵심 교량을 타격하며 공습을 감행했다.",
+   "facts": [],
+   "title": "러시아의 공습으로 키이우 핵심 교량 손상",
+   "topic": "러시아의 공습으로 키이우 핵심 교량 손상",
+   "types": [],
+   "figure": "40",
+   "rarity": "rare",
+   "bullets": [
+    "미사일 40기와 드론을 동원한 공격으로 5명이 숨지고 교량이 파손됐다.",
+    "파편이 주우크라이나 영국 대사 관저를 타격해 영국 외교부가 주영 러시아 대사를 summons했다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "security",
+   "location": {
+    "lat": 50.4501,
+    "lng": 30.5234,
+    "name": "Kyiv"
+   },
+   "attention": "B",
+   "storyline": "russia-ukraine-infrastructure-strikes",
+   "figureLabel": "미사일 발사 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p9-03-1",
+   "hook": "척 슈머 의원이 도전자를 제치고 상원 민주당 원내대표직을 지켰다.",
+   "event": "2026-12-02-p7-07-2",
+   "facts": [],
+   "title": "척 슈머 미 상원 민주당 대표 재선출",
+   "topic": "척 슈머 미 상원 민주당 대표 재선출",
+   "types": [],
+   "figure": "38",
+   "rarity": "rare",
+   "bullets": [
+    "비밀투표 결과 38표를 얻어 12표에 그친 크리스 반 홀런 의원을 제쳤다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-senate-democratic-leadership",
+   "figureLabel": "획득 표 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p9-06-1",
+   "hook": "이란이 미국 해상 봉쇄에도 육상과 해상 경로로 석유 제품을 수출하고 있다.",
+   "facts": [],
+   "title": "이란 봉쇄망 뚫고 석유 제품 유출 지속",
+   "topic": "이란 봉쇄망 뚫고 석유 제품 유출 지속",
+   "types": [],
+   "figure": "$1 billion",
+   "rarity": "rare",
+   "bullets": [
+    "액화석유가스와 원유 제품이 트럭 및 선박을 통해 아시아와 중동으로 운송됐다.",
+    "미군 중앙사령부는 봉쇄를 통해 이란의 대규모 원유 수출을 차단했다고 밝혔다."
+   ],
+   "country": {
+    "code": "IR",
+    "name": "이란"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 35.6892,
+    "lng": 51.389,
+    "name": "Tehran"
+   },
+   "attention": "B",
+   "storyline": "iran-oil-blockade-evasion",
+   "figureLabel": "우회 수출 화물 가치",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p9-07-2",
+   "hook": "김정은 국무위원장이 베이징을 방문해 시진핑 주석과 정상회담을 가졌다.",
+   "event": "2026-12-02-p7-14-2",
+   "facts": [],
+   "title": "김정은 북한 국무위원장 중국 방문",
+   "topic": "김정은 북한 국무위원장 중국 방문",
+   "types": [],
+   "figure": "5",
+   "rarity": "rare",
+   "bullets": [
+    "전용열차를 타고 베이징에 도착해 인민대회당에서 환영식을 받았다.",
+    "러시아와의 밀착으로 외교적 입지를 다진 가운데 5번째 방중이 이뤄졌다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "world",
+   "location": {
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "name": "Beijing"
+   },
+   "attention": "B",
+   "storyline": "kim-jong-un-china-state-visit",
+   "figureLabel": "방중 횟수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p9-18-1",
+   "hook": "미 하원이 에너지 등 인프라 건설 허가 절차를 단축하는 법안을 가결했다.",
+   "facts": [],
+   "title": "미 하원 에너제틱 인프라 인허가 단축 법안 통과",
+   "topic": "미 하원 에너제틱 인프라 인허가 단축 법안 통과",
+   "types": [],
+   "figure": "249-176",
+   "rarity": "rare",
+   "bullets": [
+    "찬성 249표 대 반대 176표로 통과됐으며 공화당 다수와 일부 민주당 의원이 찬성했다.",
+    "환경 오염 우려에도 불구하고 인프라 구축 비용을 낮추기 위해 승인됐다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-permitting-reform-bill",
+   "figureLabel": "하원 표결 결과",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WSJ",
      "stance": "neutral"
     }
    ]
