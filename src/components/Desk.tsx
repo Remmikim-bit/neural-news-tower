@@ -4,7 +4,8 @@ import type { NewsCard } from '../types'
 import { CATEGORY_LABEL, TIER_LABEL, categoryOf, outletsOf, tierOf, type Pack } from '../lib/tier'
 import { useStore } from '../store'
 import { DeckBox, Meta, StoryArt } from './Today'
-import { DateNav } from './DateNav'
+import { motion } from 'framer-motion'
+import { DateNav, Turn, useDateTurn } from './DateNav'
 import '../desk.css'
 
 
@@ -17,8 +18,10 @@ interface Props {
 
 /** Home on a computer: the briefing and its pack in one line, one story at a time, then the week by section. */
 export function Desk({ date, pack, keys, read, added, done, lede, arrival, heading, markets, flow, title, sub, again, foot, primary, onAgain }: Props) {
+  const turn = useDateTurn(date)
   return (
-    <div className="desk" key={date}>
+    <Turn on={!!turn}>
+    <motion.div className="desk" key={date} animate={turn ? { x: [turn * 24, 0], opacity: [0, 1] } : undefined} transition={{ x: { type: 'spring', duration: 0.5, bounce: 0.1 }, opacity: { duration: 0.2 } }}>
       {arrival}
       <header className="desk__top">
         <div className="desk__brief">
@@ -40,7 +43,8 @@ export function Desk({ date, pack, keys, read, added, done, lede, arrival, headi
       {flow}
       {markets}
       {foot}
-    </div>
+    </motion.div>
+    </Turn>
   )
 }
 

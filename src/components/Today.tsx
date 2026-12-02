@@ -9,7 +9,7 @@ import { AccountPill } from './Account'
 import { Desk } from './Desk'
 import { Markets, Tally } from './Markets'
 import { FlowNow } from './FlowNow'
-import { DateNav, PastBar } from './DateNav'
+import { DateNav, PastBar, Turn, useDateTurn } from './DateNav'
 import { Logo } from './Logo'
 import '../home.css'
 
@@ -39,6 +39,7 @@ export function Today({ onOpen, onTab, onIssue }: { onOpen: (p: Pack, o?: OpenOp
   const pack = useMemo(() => (deck ? packOf(deck) : null), [deck])
   const news = useMemo(() => (pack ? pack.cards.filter(c => !isMarket(c)).sort(rank) : []), [pack])
   const wide = useWide()
+  const turn = useDateTurn(deck?.date ?? '')
 
   if (!deck || !pack) return null
   const d = new Date(`${deck.date}T00:00:00+09:00`)
@@ -97,7 +98,8 @@ export function Today({ onOpen, onTab, onIssue }: { onOpen: (p: Pack, o?: OpenOp
     primary={primary} onAgain={() => go(pack)} arrival={isPast ? <PastBar date={deck.date} onToday={() => goDate(null)} /> : arrival} heading={heading} markets={<Markets date={deck.date} />} flow={!isPast && <FlowNow onIssue={id => onIssue?.(id)} onAll={() => onTab?.('flow')} />} />
 
   return (
-    <motion.div key={deck.date} className="bx" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.05 } } }}>
+    <Turn on={!!turn}>
+    <motion.div key={deck.date} className="bx" initial="h" animate="s" variants={{ s: { ...(turn && { x: [turn * 18, 0], opacity: [0, 1] }), transition: { x: { type: 'spring', duration: 0.5, bounce: 0.1 }, opacity: { duration: 0.2 }, staggerChildren: 0.05 } } }}>
       {/* ---------------------------------------------------------------- what today is, in one sentence */}
       {isPast ? <PastBar date={deck.date} onToday={() => goDate(null)} /> : arrival}
       <motion.header className="bx-hero" variants={rise}>
@@ -142,6 +144,7 @@ export function Today({ onOpen, onTab, onIssue }: { onOpen: (p: Pack, o?: OpenOp
       <Markets date={deck.date} />
       {foot}
     </motion.div>
+    </Turn>
   )
 }
 

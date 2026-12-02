@@ -24,7 +24,7 @@ const SAMPLE: Issue[] = ([
 ] as [string, Issue['category'], number[]][]).map(([label, category, weights], i) => ({ id: `sample-${i}`, label, category, items: [], weights }))
 
 export default function Flow({ onOpen, focus }: { onOpen: (p: Pack) => void; focus?: string | null }) {
-  const { setOpenCard, latestDate } = useStore()
+  const { setOpenCard, latestDate, deck, goDate } = useStore()
   const live = useFlow()
   const realDays = live.days
   const [mode, setMode] = useState<'real' | 'sample'>('real')
@@ -32,7 +32,10 @@ export default function Flow({ onOpen, focus }: { onOpen: (p: Pack) => void; foc
   const days = sample ? SAMPLE_DAYS : realDays
   const issues = sample ? SAMPLE : live.issues
   const [at, setAt] = useState<number | null>(null)
-  const t = Math.min(at ?? days.length - 1, days.length - 1)
+  // the flow follows the briefing on screen: change the day here or on home, and the other side moves with it
+  const shownDay = sample ? -1 : days.indexOf(deck?.date ?? '')
+  const t = Math.min(at ?? (shownDay >= 0 ? shownDay : days.length - 1), days.length - 1)
+  useEffect(() => { if (!playing) setAt(null) }, [deck?.date]) // eslint-disable-line react-hooks/exhaustive-deps
   const [sel, setSel] = useState<string | null>(focus ?? null)
   const chosen = issues.find(i => i.id === sel) ?? null
   // arriving from home with a story picked: its detail comes into view
@@ -82,7 +85,7 @@ export default function Flow({ onOpen, focus }: { onOpen: (p: Pack) => void; foc
           <button type="button" className="sealed-mini sealed-mini--all" onClick={() => setSealed({ title: `지금 들어온 속보 ${news.length}건`, items: checked })}><b>속보 {news.length}건</b><span className="sealed-mini__meta">전부 보기</span></button>
         </div>
       )}
-      <River days={days} issues={issues} t={t} sel={sel} onSel={id => setSel(s => (s === id ? null : id))} onDay={k => { setPlaying(false); setAt(k) }}
+      <River days={days} issues={issues} t={t} sel={sel} onSel={id => setSel(s => (s === id ? null : id))} onDay={k => { setPlaying(false); if (sample) setAt(k); else { setAt(null); goDate(days[k]) } }}
         now={news.length ? { count: news.length, linked, since, deskAt: desk.reviewedAt, onAll: () => setSealed({ title: `지금 들어온 속보 ${news.length}건`, items: checked }), onIssue: (i: Issue) => setSealed({ title: i.label, items: linked.get(i.id) ?? [] }) } : null} />
       <Sealed title={sealed?.title ?? null} items={sealed?.items ?? []} deskAt={desk.reviewedAt} onClose={() => setSealed(null)} />
       <ul className="flow__legend" aria-label="색 설명">{PHASES.map(p => <li key={p.key}><i data-phase={p.key} aria-hidden="true" />{p.label}</li>)}<li className="flow__how">두께는 그날의 무게예요. 중요한 카드일수록, 여러 신문이 다룰수록 두꺼워요.</li><li className="flow__desk" hidden={!news.length || undefined}><i data-desk="ok" aria-hidden="true" />데스크 확인<i data-desk="auto" aria-hidden="true" />자동 연결{desk.reviewedAt && <span>, 데스크가 {deskAgo(desk.reviewedAt)} 봤어요</span>}</li></ul>

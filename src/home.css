@@ -208,3 +208,11 @@
 .bx-hero__row .datenav { margin-right: auto; min-width: 0; }
 .bx-hero__row .datenav__day { padding-inline: var(--space-2xs); white-space: nowrap; }
 @media (max-width: 26rem) { .bx-hero__row .datenav__day svg { display: none; } .bx-hero__row .datenav__step { min-width: 40px; } }
+
+/* the day turns like a desk calendar page; each day in the list shows its pack's make-up */
+.datenav__roll { display: inline-block; perspective: 300px; overflow: hidden; vertical-align: bottom; }
+.datenav__roll > span { display: inline-block; transform-origin: 50% 50% -8px; }
+.datenav__bar { display: flex; gap: 1px; width: 36px; height: 3px; margin-top: var(--space-3xs); border-radius: 2px; overflow: hidden; background: var(--line); }
+.datenav__bar i { display: block; background: var(--tc); }
+.datenav__bar i[data-tier="R"] { background: linear-gradient(90deg, var(--ti-1), var(--ti-4)); }
+.datenav__bar i[data-tier="D"] { background: var(--edge-d); }
