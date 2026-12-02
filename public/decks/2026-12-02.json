@@ -1,7 +1,7 @@
 {
  "date": "2026-12-02",
- "editionNote": "WSJ · WaPo",
- "generatedAt": "2026-12-02T10:29:51+09:00",
+ "editionNote": "WSJ · WaPo · FT",
+ "generatedAt": "2026-12-02T13:07:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "WaPo",
+   "pubDate": "2026-12-02",
+   "format": "cards"
+  },
+  {
+   "outlet": "FT",
    "pubDate": "2026-12-02",
    "format": "cards"
   }
@@ -324,6 +329,144 @@
      "take": "",
      "label": "",
      "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p8-01-2",
+   "hook": "경쟁사 상장 이후 오픈AI의 기업 가치 하락과 자금 조달 지연 우려가 높아지고 있다.",
+   "facts": [],
+   "title": "오픈AI 자금 조달 난항 우려",
+   "topic": "오픈AI 자금 조달 난항 우려",
+   "types": [],
+   "figure": "$20bn",
+   "rarity": "holo",
+   "bullets": [
+    "목표 기업 가치와 투자 유치 금액을 낮췄음에도 자금 조달 마감이 지연되고 있다.",
+    "지난 분기 영업 손실은 $13.5bn으로 경쟁사에 비해 현금 소모 속도가 빠른 편이다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "name": "샌프란시스코"
+   },
+   "attention": "A",
+   "storyline": "openai-funding-valuation",
+   "figureLabel": "조달 목표액",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p8-01-4",
+   "hook": "포드가 비용 부담과 규제 여파로 독일 내 자동차 생산을 완전히 종료하기로 했다.",
+   "facts": [],
+   "title": "포드 독일 완성차 생산 중단",
+   "topic": "포드 독일 완성차 생산 중단",
+   "types": [],
+   "figure": "2,300",
+   "rarity": "rare",
+   "bullets": [
+    "2028년 중반부터 쾰른 공장의 차량 생산을 중단하며 대규모 일자리가 줄어들 예정이다.",
+    "높은 에너지 비용과 대당 $3,300에 달하는 인건비로 수익성 확보가 어렵다는 입장이다."
+   ],
+   "country": {
+    "code": "DE",
+    "name": "독일"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 50.9375,
+    "lng": 6.9603,
+    "name": "쾰른"
+   },
+   "attention": "B",
+   "storyline": "ford-germany-plant-closure",
+   "figureLabel": "감축 인원 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p8-02-4",
+   "hook": "국제 유가 하락 덕분에 유로존 물가상승률이 3.7%로 내리며 시장 예상치를 밑돌았다.",
+   "facts": [],
+   "title": "유로존 물가상승률 3.7% 축소",
+   "topic": "유로존 물가상승률 3.7% 축소",
+   "types": [],
+   "figure": "3.7%",
+   "rarity": "rare",
+   "bullets": [
+    "에너지 물가 상승 폭이 18.1%로 축소되며 전체 소비재 가격 압박이 완화됐다."
+   ],
+   "country": {
+    "code": "EU",
+    "name": "유럽연합"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "런던"
+   },
+   "attention": "B",
+   "storyline": "eurozone-inflation-ecb",
+   "figureLabel": "11월 물가상승률",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p8-05-1",
+   "hook": "AI 투자 열풍이 식고 원자재 가격이 떨어지며 대형 광산 업체들의 가치가 폭락했다.",
+   "facts": [],
+   "title": "광산기업 시총 $500bn 증발",
+   "topic": "광산기업 시총 $500bn 증발",
+   "types": [],
+   "figure": "$500bn",
+   "rarity": "rare",
+   "bullets": [
+    "은 시세 역시 온스당 $44 밑으로 떨어지는 등 주요 금속 자산 전반에서 매도세가 이어졌다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "런던"
+   },
+   "attention": "B",
+   "storyline": "mining-stocks-ai-reversal",
+   "figureLabel": "시가총액 감소액",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "FT",
      "stance": "neutral"
     }
    ]
