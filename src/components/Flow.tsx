@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Pause, Play, TrendingDown, TrendingUp, Minus, Sparkles, MoonStar } from 'lucide-react'
 import { CATEGORY_LABEL, countTiers, shineOf, tierOf, type Pack } from '../lib/tier'
-import { issuesOf, phaseOf, returned, type Issue, type Phase } from '../lib/issues'
+import { issueOfHeadline, issuesOf, phaseOf, returned, type Issue, type Phase } from '../lib/issues'
+import { Sealed, type Breaking } from './Sealed'
 import { useStore } from '../store'
 import '../flow.css'
 
@@ -38,6 +39,12 @@ export default function Flow({ onOpen }: { onOpen: (p: Pack) => void }) {
   const chosen = issues.find(i => i.id === sel) ?? null
   const [playing, setPlaying] = useState(false)
   const [open, setOpen] = useState<Phase | null>(null)
+  // headlines from the last day: dots in a "지금" column, never cards
+  const [breaking, setBreaking] = useState<Breaking[]>([])
+  useEffect(() => { fetch('/api/breaking').then(r => (r.ok ? r.json() : { items: [] })).then(j => setBreaking(j.items ?? [])).catch(() => {}) }, [])
+  const news = sample ? [] : breaking
+  const linked = useMemo(() => { const m = new Map<string, Breaking[]>(); for (const b of news) { const i = issueOfHeadline(b.title, issues); if (i) m.set(i.id, [...(m.get(i.id) ?? []), b]) } return m }, [news, issues])
+  const [sealed, setSealed] = useState<{ title: string; items: Breaking[] } | null>(null)
   const reduce = useReducedMotion()
 
   useEffect(() => {
@@ -67,7 +74,9 @@ export default function Flow({ onOpen }: { onOpen: (p: Pack) => void }) {
         </button>
       </div>
 
-      <River days={days} issues={issues} t={t} sel={sel} onSel={id => setSel(s => (s === id ? null : id))} onDay={k => { setPlaying(false); setAt(k) }} />
+      <River days={days} issues={issues} t={t} sel={sel} onSel={id => setSel(s => (s === id ? null : id))} onDay={k => { setPlaying(false); setAt(k) }}
+        now={news.length ? { count: news.length, linked, onAll: () => setSealed({ title: `지금 들어온 속보 ${news.length}건`, items: news }), onIssue: (i: Issue) => setSealed({ title: i.label, items: linked.get(i.id) ?? [] }) } : null} />
+      <Sealed title={sealed?.title ?? null} items={sealed?.items ?? []} onClose={() => setSealed(null)} />
       <ul className="flow__legend" aria-label="색 설명">{PHASES.map(p => <li key={p.key}><i data-phase={p.key} aria-hidden="true" />{p.label}</li>)}<li className="flow__how">두께는 그날의 무게예요. 중요한 카드일수록, 여러 신문이 다룰수록 두꺼워요.</li></ul>
 
       {chosen && <Detail issue={chosen} days={days} t={t} onCard={setOpenCard} onOpen={onOpen} />}
@@ -116,13 +125,13 @@ const SHOW = 14
 interface Seg { d: string; phase: Phase; k: number }
 interface Ribbon { issue: Issue; segs: Seg[]; bars: { x: number; y: number; h: number; k: number }[]; birth: number }
 
-function layout(issues: Issue[], n: number) {
+function layout(issues: Issue[], n: number, slots = n) {
   // a chart of every one-day story is noise: those that last or weigh most are drawn, the board below lists all
   const top = [...issues].sort((a, b) => score(b) - score(a)).slice(0, SHOW)
   const gap = 8
   const sums = Array.from({ length: n }, (_, k) => top.reduce((s, i) => s + i.weights[k], 0))
   const scale = Math.min(...sums.map((s, k) => (FLOOR - TOP - gap * Math.max(0, top.filter(i => i.weights[k]).length - 1)) / Math.max(1, s)), 16)
-  const x = (k: number) => (n === 1 ? LEFT : LEFT + (k * (W - LEFT - RIGHT - BAR)) / (n - 1))
+  const x = (k: number) => (slots === 1 ? LEFT : LEFT + (k * (W - LEFT - RIGHT - BAR)) / (slots - 1))
   const pos = top.map(() => [] as ({ y: number; h: number } | null)[])
   for (let k = 0; k < n; k++) {
     let y = TOP
@@ -152,8 +161,12 @@ function layout(issues: Issue[], n: number) {
 }
 const score = (i: Issue) => i.weights.filter(w => w > 0).length * 100 + Math.max(...i.weights) * 3 + i.weights[i.weights.length - 1]
 
-function River({ days, issues, t, sel, onSel, onDay }: { days: string[]; issues: Issue[]; t: number; sel: string | null; onSel: (id: string) => void; onDay: (k: number) => void }) {
-  const { ribbons, x, hidden } = useMemo(() => layout(issues, days.length), [issues, days])
+interface Now { count: number; linked: Map<string, Breaking[]>; onAll: () => void; onIssue: (i: Issue) => void }
+function River({ days, issues, t, sel, onSel, onDay, now }: { days: string[]; issues: Issue[]; t: number; sel: string | null; onSel: (id: string) => void; onDay: (k: number) => void; now: Now | null }) {
+  const n = days.length
+  // the column after the last briefing holds what is happening now
+  const { ribbons, x, hidden } = useMemo(() => layout(issues, n, now ? n + 1 : n), [issues, n, now])
+  const xNow = x(n)
   const [tip, setTip] = useState<{ id: string; x: number; y: number } | null>(null)
   const hot = tip?.id ?? sel
   const tipped = ribbons.find(r => r.issue.id === tip?.id)
@@ -165,7 +178,7 @@ function River({ days, issues, t, sel, onSel, onDay }: { days: string[]; issues:
     if (over > 0) for (let i = out.length - 1; i >= 0; i--) out[i].y = Math.min(out[i].y, FLOOR + 6 - (out.length - 1 - i) * 19)
     return out
   }, [ribbons, t])
-  const lx = x(t) + BAR + 12
+  const lx = (now && t === n - 1 ? xNow : x(t)) + BAR + 12
   // where the graph is wider than the screen, the day being looked at stays in view
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => { const el = box.current; if (el) el.scrollTo({ left: (lx / W) * el.scrollWidth - el.clientWidth / 2, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }, [lx])
@@ -174,10 +187,12 @@ function River({ days, issues, t, sel, onSel, onDay }: { days: string[]; issues:
       <div className="river__box" onPointerLeave={() => setTip(null)}>
         <div className="flow__days" role="group" aria-label="날짜">
           {days.map((d, k) => <button key={d} type="button" aria-pressed={k === t} style={{ left: `${((x(k) + BAR / 2) / W) * 100}%` }} onClick={() => onDay(k)}><span>{weekday(d)}</span>{md(d)}</button>)}
+          {now && <button type="button" className="flow__now" style={{ left: `${((xNow + BAR / 2) / W) * 100}%` }} onClick={now.onAll}><span>지금</span>속보 {now.count}</button>}
         </div>
         <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="이슈별 흐름 그래프. 아래 이슈 보드에서 같은 내용을 글로 볼 수 있어요.">
           {days.map((d, k) => <line key={d} x1={x(k) + BAR / 2} x2={x(k) + BAR / 2} y1={0} y2={H} className="river__day" data-now={k === t || undefined} />)}
           <line x1={0} x2={W} y1={FLOOR + 10} y2={FLOOR + 10} className="river__floor" />
+          {now && <line x1={xNow + BAR / 2} x2={xNow + BAR / 2} y1={0} y2={H} className="river__nowline" />}
           <text x={0} y={H - 2} className="river__quiet">조용해진 이슈</text>
           {ribbons.map(r => (
             <g key={r.issue.id} className="ribbon" role="button" tabIndex={0} aria-pressed={sel === r.issue.id} aria-label={`${r.issue.label}, 무게 ${r.issue.weights.join(', ')}`}
@@ -189,10 +204,26 @@ function River({ days, issues, t, sel, onSel, onDay }: { days: string[]; issues:
               {r.bars.map(b => <rect key={b.k} x={b.x} y={b.y} width={BAR} height={Math.max(2, b.h)} rx={2} data-phase={phaseOf(r.issue.weights, b.k) ?? undefined} data-future={b.k > t || undefined} />)}
             </g>
           ))}
+          {now && ribbons.map(r => {
+            const b = now.linked.get(r.issue.id)
+            if (!b) return null
+            const last = r.bars.find(q => q.k === n - 1), y = last ? last.y + last.h / 2 : null
+            const from = last ? x(n - 1) + BAR : xNow - 40
+            const cy = y ?? FLOOR - 4
+            return (
+              <g key={r.issue.id} className="river__ping" role="button" tabIndex={0} aria-label={`${r.issue.label}에 새 소식 ${b.length}건`} data-dim={(hot !== null && hot !== r.issue.id) || undefined}
+                onClick={() => now.onIssue(r.issue)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); now.onIssue(r.issue) } }}>
+                <line x1={from} y1={cy} x2={xNow + BAR / 2} y2={cy} />
+                <circle cx={xNow + BAR / 2} cy={cy} r={14} className="river__hit" />
+                <circle cx={xNow + BAR / 2} cy={cy} r={6} />
+                {b.length > 1 && <text x={xNow + BAR / 2} y={cy - 11}>{b.length}</text>}
+              </g>
+            )
+          })}
           <g className="river__labels" aria-hidden="true">
             {labels.map(l => (
               <g key={l.id} data-dim={(hot !== null && hot !== l.id) || undefined}>
-                {Math.abs(l.y - l.at) > 6 && <line x1={x(t) + BAR} y1={l.at} x2={lx - 2} y2={l.y} />}
+                {(Math.abs(l.y - l.at) > 6 || lx > x(t) + BAR + 12) && <line x1={(lx > x(t) + BAR + 12 ? xNow + BAR + 4 : x(t) + BAR)} y1={l.at} x2={lx - 2} y2={l.y} />}
                 <text x={lx} y={l.y + 4.5}>{l.text.length > 17 ? `${l.text.slice(0, 16)}…` : l.text}</text>
               </g>
             ))}

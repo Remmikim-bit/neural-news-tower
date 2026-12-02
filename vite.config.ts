@@ -5,6 +5,10 @@ import react from '@vitejs/plugin-react'
 const api = (): Plugin => ({
   name: 'local-api',
   configureServer(server) {
+    server.middlewares.use('/api/breaking', async (req, res) => {
+      const mod = await server.ssrLoadModule('/api/breaking.js')
+      await mod.default(req, res)
+    })
     server.middlewares.use('/api/quotes', async (req, res) => {
       const mod = await server.ssrLoadModule('/api/quotes.js')
       req.url = `/api/quotes${req.url ?? ''}`

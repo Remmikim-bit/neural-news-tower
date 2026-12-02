@@ -70,3 +70,22 @@
 }
 @media (min-width: 64rem) { .flow__head { margin-top: 0; } }
 @media (prefers-reduced-motion: reduce) { .ribbon path, .ribbon rect { transition: none; } }
+
+/* ---------------------------------------------------------------- 지금: headlines that are not cards yet */
+.river__nowline { stroke: var(--ink-meta); stroke-dasharray: 3 5; }
+.flow__days .flow__now { color: var(--ink-headline); font-weight: 800; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.flow__days .flow__now span { color: var(--p-up); }
+.river__ping { cursor: pointer; outline: none; }
+.river__ping line { stroke: var(--p-up); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.river__ping circle:not(.river__hit) { fill: var(--p-up); stroke: var(--bg-void); stroke-width: 3; }
+.river__ping .river__hit { fill: transparent; }
+.river__ping text { fill: var(--ink-headline); font-size: 11px; font-weight: 800; text-anchor: middle; }
+.river__ping:focus-visible circle:not(.river__hit) { stroke: var(--ink-headline); }
+.river__ping[data-dim] { opacity: 0.3; }
+.sealed__promise { margin-top: var(--space-xs); color: var(--ink-body); }
+.sealed__list { display: grid; gap: var(--space-sm); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+.sealed__card { display: grid; gap: var(--space-xs); padding: var(--space-md); border-radius: var(--radius-sm);
+  background: linear-gradient(var(--veil), var(--veil)), var(--black-1) url(/card-back.jpg) center / cover no-repeat; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.sealed__card b { color: var(--ink-headline); font-size: var(--text-md); line-height: 1.45; overflow-wrap: anywhere; }
+.sealed__meta { color: var(--ink-meta); font-size: var(--text-xs); }
+.sealed__card .act { justify-self: start; }

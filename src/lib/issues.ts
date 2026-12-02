@@ -39,6 +39,32 @@ export function issuesOf(all: Item[], days: string[]): Issue[] {
   })
 }
 
+// words every other headline has: they never tie a headline to a story on their own
+const HEADLINE = new Set(['속보', '단독', '영상', '현장영상', '종합', '법안', '통과', '대표', '위원장', '국무위원장', '장관', '정상', '회담', '방문', '경고', '촉구', '사건', '공격', '대응', '강화', '시장', '경제', '정책', '전쟁', '무기', '행정부', '정부', '발전', '세계', '국제', '사망', '첫'])
+const plain = (s: Set<string>) => new Set([...s].filter(w => !HEADLINE.has(w) && ![...HEADLINE].some(h => w.startsWith(`${h} `) || w.endsWith(` ${h}`))))
+
+/** The issue a headline continues: two words in common, or the name a card of the issue opens with (김정은, 포드) when at
+ *  most two stories have it. A country or a common noun alone (이스라엘, 반도체) is never enough. The closest comes first. */
+export function issueOfHeadline(title: string, issues: Issue[]): Issue | null {
+  const w = words({ title, topic: title } as NewsCard), one = plain(w.one), two = plain(w.two)
+  const countries = new Set([...issues.flatMap(i => i.items.map(x => x.card.country?.name.slice(0, 2) ?? '')), ...'북한 남한 한국 미국 중국 일본 러시 우크 이란 이스 대만 유럽 영국 독일 프랑 인도 가자'.split(' ')])
+  const bags = issues.map(i => {
+    const b = i.items.map(x => words(x.card))
+    // the word a title opens with, cut the same way as every other word (김정은 -> 김정)
+    const lead = i.items.map(x => { const f = x.card.title.replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/)[0] ?? ''; return [...words({ title: f, topic: f } as NewsCard).one][0] ?? '' })
+      .filter(n => n.length >= 2 && !/^[A-Za-z]{1,4}$/.test(n) && !countries.has(n.slice(0, 2)))   // AI, EU: acronyms are topics, not names
+    return { i, one: plain(new Set(b.flatMap(o => [...o.one]))), two: plain(new Set(b.flatMap(o => [...o.two]))), lead: new Set(lead) }
+  })
+  const named = (word: string) => bags.filter(b => b.lead.has(word)).length
+  let best: Issue | null = null, most = 0
+  for (const b of bags) {
+    const same = [...one].filter(x => b.one.has(x)), pairs = shared(two, b.two), name = same.some(x => b.lead.has(x) && named(x) <= 2)
+    const n = same.length + 2 * pairs + (name ? 1 : 0)
+    if ((same.length >= 2 || pairs >= 1 || name) && n > most) { best = b.i; most = n }
+  }
+  return best
+}
+
 /** Where an issue stands on a day; null before it appears, and once it has been quiet for three briefings. */
 export function phaseOf(w: number[], t: number): Phase | null {
   const first = w.findIndex(x => x > 0)
