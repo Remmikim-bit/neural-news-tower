@@ -1,0 +1,224 @@
+{
+ "date": "2026-12-03",
+ "editionNote": "WaPo",
+ "generatedAt": "2026-12-03T01:15:51+09:00",
+ "sources": [
+  {
+   "outlet": "WaPo",
+   "pubDate": "2026-12-03",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-03-p11-08-1",
+   "hook": "총기 난사 참사 유족들이 AR-15 소총 규제를 요청하는 입장을 내놓았습니다.",
+   "facts": [],
+   "title": "미 대법원 총기 규제 심리",
+   "topic": "미 대법원 총기 규제 심리",
+   "types": [],
+   "figure": "1600만",
+   "rarity": "legendary",
+   "bullets": [
+    "샌디훅 초등학교 총기 난사 사건 유족들이 소총 규제 입법을 촉구해 왔습니다.",
+    "미국 내 소총 총기 소유자가 16 million 명에 달한다는 조사가 나왔습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 41.414,
+    "lng": -73.284,
+    "name": "샌디훅"
+   },
+   "attention": "R",
+   "storyline": "us-supreme-court-ar15-case",
+   "figureLabel": "소총 소유자 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p11-11-3",
+   "hook": "초정통파 정당의 동참으로 네타냐후 정부를 교체할 연정 구성이 추진됩니다.",
+   "facts": [],
+   "title": "이스라엘 야권 연정 구성 추진",
+   "topic": "이스라엘 야권 연정 구성 추진",
+   "types": [],
+   "figure": "",
+   "rarity": "legendary",
+   "bullets": [
+    "초정통파 정당이 병역 면제 갈등 끝에 야권 연합에 합류하기로 결정했습니다.",
+    "새 연정 구성을 이끄는 측은 미국 대통령과 중동 정세 및 이란 문제를 논의했습니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 31.7683,
+    "lng": 35.2137,
+    "name": "예루살렘"
+   },
+   "attention": "R",
+   "storyline": "israel-opposition-coalition-talks",
+   "figureLabel": "협상 권한 부여일",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p11-01-1",
+   "hook": "척 슈머 의원이 경선을 거쳐 미국 민주당 상원 원내대표로 다시 선출되었습니다.",
+   "facts": [],
+   "title": "슈머 민주당 상원 원내대표 재선",
+   "topic": "슈머 민주당 상원 원내대표 재선",
+   "types": [],
+   "figure": "38-12",
+   "rarity": "holo",
+   "bullets": [
+    "비밀 투표로 실시된 경선에서 슈머 의원이 경쟁 후보를 38-12로 누르고 승리했습니다.",
+    "당선 직후 당내 단합을 도모하며 포퓰리즘 경제 법안 추진 의지를 나타냈습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "A",
+   "storyline": "us-senate-democratic-leadership",
+   "figureLabel": "경선 투표 결과",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p11-10-2",
+   "hook": "UN 인권사무소가 레바논 내 민간인과 구조대원에 대한 공격을 비판했습니다.",
+   "facts": [],
+   "title": "UN 이스라엘 전쟁범죄 가능성 발표",
+   "topic": "UN 이스라엘 전쟁범죄 가능성 발표",
+   "types": [],
+   "figure": "60",
+   "rarity": "holo",
+   "bullets": [
+    "UN 인권사무소 보고서는 민간인과 구조대원 대상 공격이 전쟁범죄에 해당할 수 있다고 밝혔습니다.",
+    "이스라엘 외무부는 편향된 결과라며 반발한 반면 군당국은 내용을 검토하겠다고 밝혔습니다."
+   ],
+   "country": {
+    "code": "LB",
+    "name": "레바논"
+   },
+   "category": "world",
+   "location": {
+    "lat": 33.8938,
+    "lng": 35.5018,
+    "name": "베이루트"
+   },
+   "attention": "A",
+   "storyline": "un-israel-lebanon-war-crimes-report",
+   "figureLabel": "파괴된 마을 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p11-06-2",
+   "hook": "환경 영향 평가와 규제를 완화하는 인프라 법안이 하원을 통과했습니다.",
+   "facts": [],
+   "title": "에너지 인프라 규제 완화안 통과",
+   "topic": "에너지 인프라 규제 완화안 통과",
+   "types": [],
+   "figure": "249-176",
+   "rarity": "rare",
+   "bullets": [
+    "하원 표결에서 249-176으로 환경 법안 수정안이 가결되어 대통령 서명을 앞두고 있습니다.",
+    "시민단체들은 이 법안이 역사적 문화유산 및 원주민 유적지 보호 조항을 약화시킬 것을 우려합니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-permitting-reform-bill",
+   "figureLabel": "하원 표결 결과",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p11-13-2",
+   "hook": "인공지능 연구 기업이 차세대 암호화 표준의 약점을 찾아냈다고 발표했습니다.",
+   "facts": [],
+   "title": "AI 이용 암호화 이론적 허점 발견",
+   "topic": "AI 이용 암호화 이론적 허점 발견",
+   "types": [],
+   "figure": "2024",
+   "rarity": "rare",
+   "bullets": [
+    "양자 컴퓨터 시대에 대비해 도입된 차세대 기술의 취약점을 AI 연구로 포착했습니다.",
+    "전문가들은 이 공격 방식이 현실에서 실제로 실행되기에는 한계가 있다고 지적했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "name": "샌프란시스코"
+   },
+   "attention": "B",
+   "storyline": "anthropic-post-quantum-encryption-research",
+   "figureLabel": "표준 발표 연도",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  }
+ ]
+}
