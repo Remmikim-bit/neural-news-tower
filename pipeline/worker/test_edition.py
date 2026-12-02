@@ -198,4 +198,16 @@ class Filenames(unittest.TestCase):
         self.assertEqual(F.parse_meta("WSJ 0101.pdf", date(2026, 12, 31))["pub_date"], "2027-01-01")
 
 
+
+class KoFigure(unittest.TestCase):
+    """the big number reads in Korean; anything that would stay English is dropped rather than shown"""
+    def test_cases(self):
+        for raw, want in [("$20bn", "200억 달러"), ("€557M", "5억 5700만 유로"), ("$3.5T", "3조 5000억 달러"), ("$9.4 trillion", "9조 4000억 달러"),
+                          ("$1.25bn", "12억 5000만 달러"), ("US$2bn", "20억 달러"), ("$3bn to $5bn", "30억~50억 달러"), ("1.5 million", "150만"),
+                          ("2mn", "200만"), ("$3,485", "3,485달러"), ("90 percent", "90%"), ("4.7 per cent", "4.7%"), ("3 to 5 inches", "3~5인치"),
+                          ("10,000 lbs", "10,000파운드"), ("400 people", "400명"), ("249-176", "249-176"), ("A7", "A7"), ("−4.7%", "−4.7%"),
+                          ("700,000+", "700,000+"), ("1,000+마일", "1,000+마일"), ("2011년", "2011년"), ("Brent $80", ""), ("up to 5 days", "")]:
+            self.assertEqual(E.ko_figure(raw), want, raw)
+
+
 unittest.main()

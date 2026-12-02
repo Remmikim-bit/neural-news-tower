@@ -40,6 +40,51 @@ def choose(arts, listing, call, n):
     return out, usage
 
 
+# the big number on a card, said the Korean way. Code, not the model: the number was checked against the paper as written,
+# and a fixed rule cannot get it wrong ($20bn -> 200억 달러, 3 to 5 inches -> 3~5인치, 90 percent -> 90%)
+SCALE = {"tn": 12, "trillion": 12, "t": 12, "bn": 9, "billion": 9, "b": 9, "mn": 6, "million": 6, "m": 6, "thousand": 3, "k": 3}
+CUR = {"US$": "달러", "$": "달러", "€": "유로", "£": "파운드", "¥": "엔", "₩": "원"}
+WORD = {"percent": "%", "per cent": "%", "inches": "인치", "inch": "인치", "miles": "마일", "mile": "마일", "feet": "피트", "foot": "피트",
+        "lbs": "파운드", "pounds": "파운드", "tonnes": "톤", "tons": "톤", "barrels": "배럴", "acres": "에이커", "points": "포인트",
+        "people": "명", "votes": "표", "seats": "석", "years": "년", "days": "일", "hours": "시간", "degrees": "도",
+        "dollars": "달러", "euros": "유로", "yuan": "위안", "yen": "엔", "rupees": "루피"}
+FIG = re.compile(r"(?P<cur>US\$|[$€£¥₩])?(?P<n>\d[\d,]*(?:\.\d+)?)(?:\s*(?P<scale>trillion|billion|million|thousand|tn|bn|mn|[tbmk])(?![A-Za-z]))?", re.I)
+
+
+def ko_amount(v):
+    """30000000000 -> '300억'; 557000000 -> '5억 5700만': 조, 억, 만 the way a Korean paper writes money."""
+    from decimal import Decimal
+    v, out = Decimal(v), []
+    for size, name in ((10 ** 12, "조"), (10 ** 8, "억"), (10 ** 4, "만")):
+        if v >= size:
+            q = int(v // size)
+            out.append(f"{q}{name}")
+            v -= q * size
+    if v:
+        out.append(f"{v.normalize():f}")
+    return " ".join(out) or "0"
+
+
+def ko_figure(fig):
+    """-> the figure in Korean units, or '' when English words would still be left (the card then shows no big number)."""
+    from decimal import Decimal
+    s, cur = re.sub(r"(\d[A-Za-z]{0,2})\s+to\s+(?=(?:US\$|[$€£¥₩])?\d)", r"\1~", fig.strip(), flags=re.I), []
+
+    def num(m):
+        if m["cur"]:
+            cur.append(CUR[m["cur"].upper() if m["cur"].upper() == "US$" else m["cur"]])
+        n = m["n"]
+        if m["scale"]:
+            return ko_amount(Decimal(n.replace(",", "")) * 10 ** SCALE[m["scale"].lower()])
+        return n
+    s = FIG.sub(num, s)
+    for w in sorted(WORD, key=len, reverse=True):
+        s = re.sub(r"\s*\b" + w + r"\b", WORD[w], s, flags=re.I)
+    if cur:
+        s += (" " if re.search(r"[조억만]$", s) else "") + cur[0]
+    return "" if re.search(r"[A-Za-z]{2,}", s) else s
+
+
 # quoted speech or copied English; a short name in quotation marks is fine
 QUOTED = re.compile(r"[“\"‘'「『«][^“”\"‘’'「」『』«»]{12,}[”\"’'」』»]|(?:[A-Za-z][A-Za-z'’-]*[ ,]+){7,}")
 
@@ -64,7 +109,7 @@ def to_card(art, raw, attention, outlet, day, today=(), known=()):
     lat, lng = float(loc["lat"]), float(loc["lng"])
     if not bullets or not re.fullmatch("[A-Z]{2}", code) or not (abs(lat) <= 90 and abs(lng) <= 180) or raw["category"] not in CATEGORIES:
         return None, problems + ["no usable text, country, place or category"]
-    card = {"id": f"{day}-{art['id']}", "topic": text("title"), "title": text("title"), "hook": text("hook"), "figure": text("figure"),
+    card = {"id": f"{day}-{art['id']}", "topic": text("title"), "title": text("title"), "hook": text("hook"), "figure": ko_figure(text("figure")),
             "figureLabel": text("figureLabel"), "category": raw["category"], "attention": attention, "rarity": RARITY[attention],
             "types": [], "country": {"code": code, "name": str(raw["country"]["name"])},
             "location": {"name": str(loc["name"]), "lat": lat, "lng": lng}, "bullets": bullets,
