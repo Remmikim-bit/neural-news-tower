@@ -109,7 +109,7 @@ function Opening({ pack, onDone }: { pack: Pack; onDone: () => void }) {
       </motion.div>
       <p className="opening__label">{pack.label} <span className="mono">{pack.cards.length}</span>장</p>
       {/* what is inside, said as the pack splits: one mark after another */}
-      <Tally counts={pack.counts} className={`opening__tally${split ? ' is-open' : ''}`} />
+      {split ? <Tally counts={pack.counts} className="opening__tally" /> : <span className="tally-mini opening__tally" aria-hidden="true" />}
     </motion.div>
   )
 }

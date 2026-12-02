@@ -1,5 +1,7 @@
 /* NewsDeck tokens — DESIGN.md §3. Component CSS uses these, never literals. */
 :root {
+  /* what an issue is doing: green new, orange growing, grey steady, blue shrinking, slate quiet */
+  --p-new: #2FA87E; --p-up: #E06A35; --p-steady: #7C8699; --p-down: #4A7DE0; --p-quiet: #49546A;
   color-scheme: dark;
 
   --bg-void: #06070A;

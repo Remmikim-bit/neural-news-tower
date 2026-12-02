@@ -95,7 +95,7 @@ export function Today({ onOpen, onTab, onIssue }: { onOpen: (p: Pack, o?: OpenOp
       </footer>
   )
   if (wide) return <Desk date={deck.date} pack={pack} keys={keys} read={read} added={added.length} done={done} lede={lede} title={deckTitle} sub={sub} again={again} foot={foot}
-    primary={primary} onAgain={() => go(pack)} arrival={isPast ? <PastBar date={deck.date} onToday={() => goDate(null)} /> : arrival} heading={heading} markets={<Markets date={deck.date} />} flow={!isPast && <FlowNow onIssue={id => onIssue?.(id)} onAll={() => onTab?.('flow')} />} />
+    primary={primary} onAgain={() => go(pack)} arrival={arrival} heading={heading} markets={<Markets date={deck.date} />} flow={!isPast && <FlowNow onIssue={id => onIssue?.(id)} onAll={() => onTab?.('flow')} />} />
 
   return (
     <Turn on={!!turn}>

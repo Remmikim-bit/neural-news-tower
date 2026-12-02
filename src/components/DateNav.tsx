@@ -23,7 +23,7 @@ export function Turn({ on, children }: { on: boolean; children: ReactNode }) {
 const long = (d: string) => `${at(d).getUTCMonth() + 1}월 ${at(d).getUTCDate()}일 ${DAY[at(d).getUTCDay()]}요일`
 
 /** ‹ 12월 2일 수요일 ›  : a day back or forward, or the list of every briefing. Days without a paper are skipped. */
-export function DateNav({ date }: { date: string }) {
+export function DateNav({ date, back }: { date: string; back?: boolean }) {
   const { dates, goDate, latestDate, archive } = useStore()
   const turn = useDateTurn(date)
   // each day in the list carries its pack's make-up: R A B C D as a thin bar
@@ -50,6 +50,7 @@ export function DateNav({ date }: { date: string }) {
         <span className="datenav__roll"><Turn on={!!turn}><motion.span key={date} animate={turn ? { y: [turn * -14, 0], opacity: [0, 1], rotateX: [turn * 60, 0] } : undefined} transition={{ type: 'spring', duration: 0.42, bounce: 0.18 }}>{long(date)}</motion.span></Turn></span>
       </button>
       <button type="button" className="datenav__step" disabled={!newer} onClick={() => newer && go(newer)} aria-label={newer ? `다음 브리핑, ${long(newer)}` : '다음 브리핑 없음'}><ChevronRight size={18} aria-hidden="true" /></button>
+      {back && date !== latestDate && <button type="button" className="datenav__today" onClick={() => { goDate(null); window.scrollTo({ top: 0 }) }}><CornerDownLeft size={14} aria-hidden="true" />오늘로</button>}
       {open && (
         <div className="datenav__list" role="group" aria-label="브리핑 날짜">
           {list.map(d => (

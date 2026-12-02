@@ -25,7 +25,7 @@ export function Desk({ date, pack, keys, read, added, done, lede, arrival, headi
       {arrival}
       <header className="desk__top">
         <div className="desk__brief">
-          <DateNav date={date} />
+          <DateNav date={date} back />
           <h1>{heading}</h1>
           <p className="desk__lede">{lede}</p>
         </div>
