@@ -1,10 +1,15 @@
 {
  "date": "2026-12-02",
- "editionNote": "WSJ",
- "generatedAt": "2026-12-02T07:08:51+09:00",
+ "editionNote": "WSJ · WaPo",
+ "generatedAt": "2026-12-02T10:29:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
+   "pubDate": "2026-12-02",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-02",
    "format": "cards"
   }
@@ -111,6 +116,214 @@
      "take": "",
      "label": "",
      "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p7-07-2",
+   "hook": "반 홀런 의원이 척 슈머 원내대표에 도전장을 내밀며 차별화를 시도했습니다.",
+   "facts": [],
+   "title": "미 상원 민주당 지도부 선출 경쟁",
+   "topic": "미 상원 민주당 지도부 선출 경쟁",
+   "types": [],
+   "figure": "631일",
+   "rarity": "holo",
+   "bullets": [
+    "반 홀런 상원의원은 초기 100일 이후의 정책 방향에서 확연한 차이가 발생할 것이라고 밝혔습니다.",
+    "청각·치과·안과 지원과 대상 연령 확대 등 메디케어와 메디케이드의 보장 범위 확장을 추진합니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington, D.C."
+   },
+   "attention": "A",
+   "storyline": "us-senate-democratic-leadership",
+   "figureLabel": "차이가 드러날 기간",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p7-14-2",
+   "hook": "김정은 위원장이 시진핑 주석의 초청으로 중국을 국빈 방문합니다.",
+   "facts": [],
+   "title": "김정은 북한 국무위원장 중국 방문 예정",
+   "topic": "김정은 북한 국무위원장 중국 방문 예정",
+   "types": [],
+   "figure": "2011년",
+   "rarity": "holo",
+   "bullets": [
+    "양국 발표에 따르면 구체적인 방문 일정이나 세부사항은 공개되지 않았으나 조만간 진행됩니다.",
+    "2011년 집권 이후 수차례 방중이 있었으나 공식적인 국빈 방문 형태로 발표된 것은 이번이 처음입니다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "world",
+   "location": {
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "name": "Beijing"
+   },
+   "attention": "A",
+   "storyline": "kim-jong-un-china-state-visit",
+   "figureLabel": "집권 연도",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p7-02-2",
+   "hook": "로스앤젤레스 지역에 생명을 위협하는 수준의 폭우와 돌발 홍수 경보가 발령됐습니다.",
+   "facts": [],
+   "title": "LA 메트로 전역 폭우 및 침수 경보",
+   "topic": "LA 메트로 전역 폭우 및 침수 경보",
+   "types": [],
+   "figure": "3 to 5 inches",
+   "rarity": "holo",
+   "bullets": [
+    "기상청은 도심에 최고 3 to 5 inches, 산악지대에 5 to 10 inches의 비가 내릴 것으로 전망했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 34.0522,
+    "lng": -118.2437,
+    "name": "Los Angeles"
+   },
+   "attention": "A",
+   "storyline": "los-angeles-heavy-rain-flooding",
+   "figureLabel": "LA 도심 예상 강수량",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p7-07-1",
+   "hook": "연방법원이 포트후드 총기 난사 사건 피고인의 총살형 집행을 유예했습니다.",
+   "facts": [],
+   "title": "포트후드 총기난사범 집행 일시 중지",
+   "topic": "포트후드 총기난사범 집행 일시 중지",
+   "types": [],
+   "figure": "13명",
+   "rarity": "holo",
+   "bullets": [
+    "피고인은 군 판사의 변호권 침해와 육군장관 대행의 집행 명령 권한 부재를 주장하고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 31.1352,
+    "lng": -97.7779,
+    "name": "Fort Hood"
+   },
+   "attention": "A",
+   "storyline": "fort-hood-shooter-execution-stay",
+   "figureLabel": "총기 난사 사망자 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p7-13-1",
+   "hook": "두테르테 전 필리핀 대통령의 인도에 반한 죄 혐의 재판이 헤이그에서 열렸습니다.",
+   "facts": [],
+   "title": "두테르테 전 필리핀 대통령 ICC 재판 시작",
+   "topic": "두테르테 전 필리핀 대통령 ICC 재판 시작",
+   "types": [],
+   "figure": "8,320명",
+   "rarity": "rare",
+   "bullets": [
+    "아시아 전직 국가원수 최초로 피고인석에 선 그는 살인 및 살인미수 혐의에 대해 무죄를 주장했습니다.",
+    "재판부는 500명 이상의 피해자 참여를 허가했으며 검찰은 약 100명의 증인을 신청할 예정입니다."
+   ],
+   "country": {
+    "code": "PH",
+    "name": "필리핀"
+   },
+   "category": "world",
+   "location": {
+    "lat": 52.0705,
+    "lng": 4.3007,
+    "name": "The Hague"
+   },
+   "attention": "B",
+   "storyline": "duterte-icc-trial",
+   "figureLabel": "민간 조사 피해자 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-p7-02-1",
+   "hook": "뇌신경 신호를 분석해 언어를 재생하는 뇌-컴퓨터 인터페이스 장치가 임상시험 중입니다.",
+   "facts": [],
+   "title": "뇌 임플란트로 언어 장애 회복 임상 진행",
+   "topic": "뇌 임플란트로 언어 장애 회복 임상 진행",
+   "types": [],
+   "figure": "400개 이상",
+   "rarity": "rare",
+   "bullets": [
+    "400개 이상의 전극이 언어 관련 뇌 영역의 신경 신호를 수집하여 컴퓨터 음성으로 출력합니다.",
+    "연구진은 루게릭병이나 뇌간 중풍 등으로 말을 하기 어려운 환자 10명을 모집해 임상을 확대합니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 42.2808,
+    "lng": -83.743,
+    "name": "Ann Arbor"
+   },
+   "attention": "B",
+   "storyline": "brain-computer-interface-speech-implant",
+   "figureLabel": "내장 전극 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
      "stance": "neutral"
     }
    ]
