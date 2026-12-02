@@ -225,10 +225,10 @@ function KeyCarousel({ cards, seen, onRead, onCard }: { cards: NewsCard[]; seen:
     el.addEventListener('scroll', onScroll, { passive: true })
     return () => { cancelAnimationFrame(raf); el.removeEventListener('scroll', onScroll) }
   }, [cards.length])
-  // one card on screen: swiping on turns the page that is unfolded; with several in view it stays with the one you opened
+  // the unfolded story is always the one in the middle: swiping on turns the page
   useEffect(() => {
     const el = track.current, first = el?.firstElementChild as HTMLElement | null
-    if (openId && el && first && el.clientWidth < first.offsetWidth * 1.5 && cards[at]) show(cards[at])
+    if (openId && el && first && cards[at]) show(cards[at])
   }, [at]) // eslint-disable-line react-hooks/exhaustive-deps
   const goTo = (k: number) => {
     const el = track.current
@@ -241,7 +241,7 @@ function KeyCarousel({ cards, seen, onRead, onCard }: { cards: NewsCard[]; seen:
     <div className="bx-carousel">
       <div className="bx-track" ref={track} role="list" aria-label="핵심 뉴스">
         {cards.map((c, k) => (
-          <div key={c.id} role="listitem" className="bx-slide">
+          <div key={c.id} role="listitem" className="bx-slide" data-on={k === at || undefined} onClickCapture={k === at ? undefined : e => { e.preventDefault(); e.stopPropagation(); goTo(k) }}>
             <KeySlide card={c} read={!!seen[c.id]} open={c.id === openId} onToggle={() => show(c.id === openId ? null : c)} live={k === at} />
           </div>
         ))}
