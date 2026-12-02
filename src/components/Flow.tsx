@@ -7,6 +7,7 @@ import { Sealed, type Breaking } from './Sealed'
 import { useStore } from '../store'
 import '../flow.css'
 
+const deskAgo = (iso: string) => { const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000)); return m < 2 ? '방금' : m < 60 ? `${m}분 전` : `${Math.floor(m / 60)}시간 전` }
 const DAY = ['일', '월', '화', '수', '목', '금', '토']
 const md = (d: string) => `${Number(d.slice(5, 7))}.${Number(d.slice(8))}`
 const weekday = (d: string) => DAY[new Date(`${d}T00:00:00Z`).getUTCDay()]
@@ -43,7 +44,15 @@ export default function Flow({ onOpen }: { onOpen: (p: Pack) => void }) {
   const [breaking, setBreaking] = useState<Breaking[]>([])
   useEffect(() => { fetch('/api/breaking').then(r => (r.ok ? r.json() : { items: [] })).then(j => setBreaking(j.items ?? [])).catch(() => {}) }, [])
   const news = sample ? [] : breaking
-  const linked = useMemo(() => { const m = new Map<string, Breaking[]>(); for (const b of news) { const i = issueOfHeadline(b.title, issues); if (i) m.set(i.id, [...(m.get(i.id) ?? []), b]) } return m }, [news, issues])
+  // the desk (Gemini, every few hours) has the last word; until it has looked, shared words make the join
+  const [desk, setDesk] = useState<{ reviewedAt?: string; links: Record<string, { card: string }> }>({ links: {} })
+  useEffect(() => { fetch('/breaking/review.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).then(j => j?.links && setDesk(j)).catch(() => {}) }, [])
+  const checked = useMemo(() => news.map((b): Breaking => {
+    const v = desk.links[b.title]
+    if (!v) return { ...b, desk: 'auto', issue: issueOfHeadline(b.title, issues)?.id }
+    return { ...b, desk: 'ok', issue: v.card ? issues.find(i => i.items.some(x => x.card.id === v.card))?.id : undefined }
+  }), [news, desk, issues])
+  const linked = useMemo(() => { const m = new Map<string, Breaking[]>(); for (const b of checked) if (b.issue) m.set(b.issue, [...(m.get(b.issue) ?? []), b]); return m }, [checked])
   const [sealed, setSealed] = useState<{ title: string; items: Breaking[] } | null>(null)
   const reduce = useReducedMotion()
 
@@ -75,9 +84,9 @@ export default function Flow({ onOpen }: { onOpen: (p: Pack) => void }) {
       </div>
 
       <River days={days} issues={issues} t={t} sel={sel} onSel={id => setSel(s => (s === id ? null : id))} onDay={k => { setPlaying(false); setAt(k) }}
-        now={news.length ? { count: news.length, linked, onAll: () => setSealed({ title: `지금 들어온 속보 ${news.length}건`, items: news }), onIssue: (i: Issue) => setSealed({ title: i.label, items: linked.get(i.id) ?? [] }) } : null} />
-      <Sealed title={sealed?.title ?? null} items={sealed?.items ?? []} onClose={() => setSealed(null)} />
-      <ul className="flow__legend" aria-label="색 설명">{PHASES.map(p => <li key={p.key}><i data-phase={p.key} aria-hidden="true" />{p.label}</li>)}<li className="flow__how">두께는 그날의 무게예요. 중요한 카드일수록, 여러 신문이 다룰수록 두꺼워요.</li></ul>
+        now={news.length ? { count: news.length, linked, deskAt: desk.reviewedAt, onAll: () => setSealed({ title: `지금 들어온 속보 ${news.length}건`, items: checked }), onIssue: (i: Issue) => setSealed({ title: i.label, items: linked.get(i.id) ?? [] }) } : null} />
+      <Sealed title={sealed?.title ?? null} items={sealed?.items ?? []} deskAt={desk.reviewedAt} onClose={() => setSealed(null)} />
+      <ul className="flow__legend" aria-label="색 설명">{PHASES.map(p => <li key={p.key}><i data-phase={p.key} aria-hidden="true" />{p.label}</li>)}<li className="flow__how">두께는 그날의 무게예요. 중요한 카드일수록, 여러 신문이 다룰수록 두꺼워요.</li><li className="flow__desk" hidden={!news.length || undefined}><i data-desk="ok" aria-hidden="true" />데스크 확인<i data-desk="auto" aria-hidden="true" />자동 연결{desk.reviewedAt && <span>, 데스크가 {deskAgo(desk.reviewedAt)} 봤어요</span>}</li></ul>
 
       {chosen && <Detail issue={chosen} days={days} t={t} onCard={setOpenCard} onOpen={onOpen} />}
 
@@ -161,7 +170,7 @@ function layout(issues: Issue[], n: number, slots = n) {
 }
 const score = (i: Issue) => i.weights.filter(w => w > 0).length * 100 + Math.max(...i.weights) * 3 + i.weights[i.weights.length - 1]
 
-interface Now { count: number; linked: Map<string, Breaking[]>; onAll: () => void; onIssue: (i: Issue) => void }
+interface Now { count: number; linked: Map<string, Breaking[]>; deskAt?: string; onAll: () => void; onIssue: (i: Issue) => void }
 function River({ days, issues, t, sel, onSel, onDay, now }: { days: string[]; issues: Issue[]; t: number; sel: string | null; onSel: (id: string) => void; onDay: (k: number) => void; now: Now | null }) {
   const n = days.length
   // the column after the last briefing holds what is happening now
@@ -211,11 +220,11 @@ function River({ days, issues, t, sel, onSel, onDay, now }: { days: string[]; is
             const from = last ? x(n - 1) + BAR : xNow - 40
             const cy = y ?? FLOOR - 4
             return (
-              <g key={r.issue.id} className="river__ping" role="button" tabIndex={0} aria-label={`${r.issue.label}에 새 소식 ${b.length}건`} data-dim={(hot !== null && hot !== r.issue.id) || undefined}
+              <g key={r.issue.id} className="river__ping" role="button" tabIndex={0} aria-label={`${r.issue.label}에 새 소식 ${b.length}건, ${b.every(x => x.desk === 'ok') ? '데스크 확인' : '자동 연결, 데스크 확인 전'}`} data-desk={b.every(x => x.desk === 'ok') ? 'ok' : 'auto'} data-dim={(hot !== null && hot !== r.issue.id) || undefined}
                 onClick={() => now.onIssue(r.issue)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); now.onIssue(r.issue) } }}>
                 <line x1={from} y1={cy} x2={xNow + BAR / 2} y2={cy} />
                 <circle cx={xNow + BAR / 2} cy={cy} r={14} className="river__hit" />
-                <circle cx={xNow + BAR / 2} cy={cy} r={6} />
+                <circle cx={xNow + BAR / 2} cy={cy} r={6} className="river__dot" />
                 {b.length > 1 && <text x={xNow + BAR / 2} y={cy - 11}>{b.length}</text>}
               </g>
             )

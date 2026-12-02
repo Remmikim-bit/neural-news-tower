@@ -89,3 +89,16 @@
 .sealed__card b { color: var(--ink-headline); font-size: var(--text-md); line-height: 1.45; overflow-wrap: anywhere; }
 .sealed__meta { color: var(--ink-meta); font-size: var(--text-xs); }
 .sealed__card .act { justify-self: start; }
+
+/* ---------------------------------------------------------------- the desk: joins it confirmed are solid, the rest are drawn in outline */
+.river__ping[data-desk="auto"] .river__dot { fill: var(--bg-void); stroke: var(--p-up); stroke-width: 2; stroke-dasharray: 3 2; }
+.river__ping[data-desk="auto"] line { opacity: 0.6; }
+.flow__desk { display: inline-flex; align-items: center; gap: var(--space-2xs); color: var(--ink-meta); }
+.flow__desk i { width: 10px; height: 10px; border-radius: 50%; margin-left: var(--space-xs); }
+.flow__desk i:first-child { margin-left: 0; }
+.flow__desk i[data-desk="ok"] { background: var(--p-up); }
+.flow__desk i[data-desk="auto"] { box-shadow: inset 0 0 0 2px var(--p-up); }
+.sealed__stamp { justify-self: start; display: inline-flex; align-items: center; gap: var(--space-2xs); padding: var(--space-3xs) var(--space-xs); border-radius: 6px; font-size: var(--text-xs); font-weight: 800; }
+.sealed__stamp[data-desk="ok"] { rotate: -3deg; border: 1.5px solid var(--p-up); color: var(--p-up); background: color-mix(in srgb, var(--p-up) 12%, transparent); }
+.sealed__stamp[data-desk="auto"] { border: 1.5px dashed var(--line-strong); color: var(--ink-meta); }
+.flow__desk[hidden] { display: none; }

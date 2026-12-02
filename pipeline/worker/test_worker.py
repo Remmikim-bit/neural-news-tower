@@ -298,6 +298,15 @@ class Publish(unittest.TestCase):
         self.assertEqual(len(rows), 5)
         self.assertEqual(rows[-1], "('2026-12-01-ft-1','2026-12-01',5,'{}')")
 
+    def test_desk_review_goes_up_once(self):
+        r = self.t / "review.json"
+        self.assertFalse(self.P.publish_review(r, self.site))
+        r.write_text('{"links": {}}')
+        self.assertTrue(self.P.publish_review(r, self.site))
+        self.assertFalse(self.P.publish_review(r, self.site))
+        shown = subprocess.run(["git", "-C", self.t / "r.git", "show", "main:public/breaking/review.json"], capture_output=True, text=True).stdout
+        self.assertEqual(shown, '{"links": {}}')
+
     def test_failed_push_keeps_the_file(self):
         self.put("a"); self.sh("mv r.git gone")
         with self.assertRaises(subprocess.CalledProcessError):
