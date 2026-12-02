@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { BadgeCheck, CircleDashed, ExternalLink } from 'lucide-react'
 
 /** desk: 'ok' once Gemini has looked at the join, 'auto' while only shared words made it */
-export interface Breaking { title: string; source: string; link: string; at: number; desk?: 'ok' | 'auto'; issue?: string }
+export interface Breaking { title: string; source: string; link: string; at: number; topic?: 'world' | 'business'; desk?: 'ok' | 'auto'; issue?: string }
 const SHEET_EASE = [0.32, 0.72, 0, 1] as const
 const ago = (at: number) => { const m = Math.max(0, Math.round((Date.now() - at) / 60000)); return m < 2 ? '방금' : m < 60 ? `${m}분 전` : `${Math.floor(m / 60)}시간 전` }
 

@@ -35,6 +35,7 @@ function Shell() {
   const wide = useWide()
   // cards friends sent that have not been opened yet
   const waiting = user ? new Set(sent.filter(s => s.receiver === user.id && !seen[s.card_id]).map(s => s.card_id)).size : 0
+  const [flowFocus, setFlowFocus] = useState<string | null>(null)
   const [tab, setTab] = useState<Tab>(() => TABS.find(t => t.key === initialTab())?.key ?? 'today')
   const [open, setOpen] = useState<{ pack: Pack; resume?: boolean } | null>(null)
   const pack = open?.pack ?? null
@@ -59,8 +60,8 @@ function Shell() {
           {deck && (
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.06 } }} transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}>
-                  {tab === 'today' && <Today onOpen={setPack} onTab={setTab} />}
-                  {tab === 'flow' && <Suspense fallback={<div className="state state--loading" aria-busy="true"><p>흐름을 그리고 있어요</p></div>}><Flow onOpen={setPack} /></Suspense>}
+                  {tab === 'today' && <Today onOpen={setPack} onTab={setTab} onIssue={id => { setFlowFocus(id); setTab('flow') }} />}
+                  {tab === 'flow' && <Suspense fallback={<div className="state state--loading" aria-busy="true"><p>흐름을 그리고 있어요</p></div>}><Flow onOpen={setPack} focus={flowFocus} /></Suspense>}
                   {tab === 'globe' && (
                     <Suspense fallback={<div className="state state--loading" aria-busy="true"><p>지도를 펼치고 있어요</p></div>}>
                       <GlobeView />
@@ -75,7 +76,7 @@ function Shell() {
 
         <nav className="dock" aria-label="화면" inert={pack ? true : undefined}>
           {TABS.map(t => (
-            <button key={t.key} type="button" aria-current={tab === t.key ? 'page' : undefined} onClick={() => setTab(t.key)}>
+            <button key={t.key} type="button" aria-current={tab === t.key ? 'page' : undefined} onClick={() => { setFlowFocus(null); setTab(t.key) }}>
               {tab === t.key && <motion.span layoutId="activeTabIndicator" className="dock__pill" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
               <span className="dock__label">{t.label}{t.key === 'friends' && waiting > 0 && <b className="dock__n" aria-label={`새로 받은 카드 ${waiting}장`}>{waiting}</b>}</span>
             </button>

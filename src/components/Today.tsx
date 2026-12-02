@@ -1,21 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, type Variants } from 'framer-motion'
 import { CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Play, RotateCcw, Sparkles } from 'lucide-react'
-import type { Category, NewsCard } from '../types'
+import type { NewsCard } from '../types'
 import { CATEGORY_LABEL, TIER_LABEL, TIER_RANK, categoryOf, countTiers, isMarket, outletShort, outletViews, outletsOf, packOf, scoreOf, shineOf, tierOf, type Pack } from '../lib/tier'
 import { useStore } from '../store'
 import { flagUrl, useWide } from '../lib/device'
 import { AccountPill } from './Account'
 import { Desk } from './Desk'
 import { Markets, Tally } from './Markets'
+import { FlowNow } from './FlowNow'
 import { Logo } from './Logo'
 import '../home.css'
 
 const WEEKDAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일']
-export const SECTIONS: Category[] = ['economy', 'politics', 'world', 'security', 'tech', 'society']
 const SPRING = { type: 'spring' as const, stiffness: 340, damping: 26 }
 
-type Tab = 'today' | 'globe' | 'vault' | 'friends'
+type Tab = 'today' | 'flow' | 'globe' | 'vault' | 'friends'
 export interface OpenOpts { resume?: boolean }
 
 function subPack(pack: Pack, cards: NewsCard[], label: string, key = String(cards.length)): Pack {
@@ -23,7 +23,6 @@ function subPack(pack: Pack, cards: NewsCard[], label: string, key = String(card
   return { ...pack, id: `${pack.id}:${key}`, label, cards, counts, shine: shineOf(counts) }
 }
 /** Cards deal low tier → high tier, so the best card of a pack comes last. */
-export const reveal = (a: NewsCard, b: NewsCard) => TIER_RANK[tierOf(a)] - TIER_RANK[tierOf(b)] || scoreOf(a) - scoreOf(b)
 export const rank = (a: NewsCard, b: NewsCard) => TIER_RANK[tierOf(b)] - TIER_RANK[tierOf(a)] || scoreOf(b) - scoreOf(a)
 const isKey = (c: NewsCard) => { const t = tierOf(c); return t === 'R' || t === 'A' }
 
@@ -35,7 +34,7 @@ function ago(iso: string) {
   return m < 2 ? '방금' : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.floor(m / 60)}시간 전` : `${Math.floor(m / 1440)}일 전`
 }
 
-export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => void; onTab?: (t: Tab) => void }) {
+export function Today({ onOpen, onTab, onIssue }: { onOpen: (p: Pack, o?: OpenOpts) => void; onTab?: (t: Tab) => void; onIssue?: (id: string) => void }) {
   const { deck, seen, markSeen, setOpenCard, packIds, notePack } = useStore()
   const pack = useMemo(() => (deck ? packOf(deck) : null), [deck])
   const news = useMemo(() => (pack ? pack.cards.filter(c => !isMarket(c)).sort(rank) : []), [pack])
@@ -50,7 +49,6 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
   const d = new Date(`${deck.date}T00:00:00+09:00`)
   const papers = [...new Set((deck as { sources?: { outlet: string }[] }).sources?.map(s => outletShort(s.outlet)) ?? [])]
   const keys = news.filter(isKey)
-  const present = SECTIONS.filter(s => news.some(c => categoryOf(c) === s))
   const earlier = editions.filter(x => x < deck.date).slice(0, 6)
 
   // the card pack: how much is left, and where opening it starts
@@ -103,7 +101,7 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
       </footer>
   )
   if (wide) return <Desk date={deck.date} pack={pack} keys={keys} read={read} added={added.length} done={done} lede={lede} title={deckTitle} sub={sub} again={again} foot={foot}
-    primary={primary} onAgain={() => go(pack)} onOpen={(p, o) => go(p, o)} arrival={arrival} markets={<Markets date={deck.date} />} />
+    primary={primary} onAgain={() => go(pack)} arrival={arrival} markets={<Markets date={deck.date} />} flow={<FlowNow onIssue={id => onIssue?.(id)} onAll={() => onTab?.('flow')} />} />
 
   return (
     <motion.div className="bx" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.05 } } }}>
@@ -145,23 +143,8 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
         </motion.section>
       )}
 
-      {/* ---------------------------------------------------------------- one pack per section, dealt like the day's pack */}
-      {present.length > 0 && (
-        <motion.section className="bx-sec" aria-labelledby="bx-packs" variants={rise}>
-          <SecHead id="bx-packs" title="분야별 카드팩" n={present.length} note="팩을 열면 카드를 넘겨 볼 수 있어요" />
-          <div className="bx-spacks">
-            {present.map(sec => {
-              const cards = news.filter(c => categoryOf(c) === sec).sort(reveal)
-              const left = cards.filter(c => !seen[c.id])
-              const label = `${CATEGORY_LABEL[sec]} 팩`
-              const open = () => left.length && left.length < cards.length
-                ? go(subPack(pack, left, label, `sec-${sec}-left`), { resume: true })
-                : go(subPack(pack, cards, label, `sec-${sec}`))
-              return <SecPack key={sec} sec={sec} cards={cards} read={cards.length - left.length} onOpen={open} />
-            })}
-          </div>
-        </motion.section>
-      )}
+      {/* ---------------------------------------------------------------- what is moving now */}
+      <FlowNow onIssue={id => onIssue?.(id)} onAll={() => onTab?.('flow')} />
 
       <Markets date={deck.date} />
       {foot}
@@ -304,36 +287,6 @@ function KeySlide({ card, read, open, onToggle, live }: { card: NewsCard; read: 
         </div>
       </div>
     </article>
-  )
-}
-
-/** A section's pack: the same black stock as the day's pack, lit in the section's colour. Static, so several of them cost nothing to scroll. */
-function SecPack({ sec, cards, read, onOpen }: { sec: Category; cards: NewsCard[]; read: number; onOpen: () => void }) {
-  const n = cards.length
-  const counts = countTiers(cards)
-  const top = [...cards].sort(rank)[0]
-  const done = read >= n
-  return (
-    <motion.button type="button" className="bx-spack" data-sec={sec} data-shine={shineOf(counts)} data-done={done || undefined} onClick={onOpen}
-      whileTap={{ scale: 0.97 }} transition={SPRING} aria-label={`${CATEGORY_LABEL[sec]} 팩 ${n}장 열기. ${top.title}`}>
-      <span className="bx-spack__stack" aria-hidden="true"><i /><i /></span>
-      <span className="bx-spack__face">
-        <span className="bx-spack__glow" aria-hidden="true" />
-        <span className="bx-spack__top">
-          <span className="bx-spack__name"><i aria-hidden="true" />{CATEGORY_LABEL[sec]}</span>
-          {(counts.R > 0 || counts.A > 0) && (
-            <span className="bx-spack__tiers">
-              {counts.R > 0 && <span className="bx-tier" data-tier="R"><b>R</b>{counts.R}</span>}
-              {counts.A > 0 && <span className="bx-tier" data-tier="A"><b>A</b>{counts.A}</span>}
-            </span>
-          )}
-        </span>
-        <span className="bx-spack__count"><b className="mono">{n}</b>장</span>
-        <span className="bx-spack__teaser">{top.title}</span>
-        <span className="bx-spack__state">{done ? '다 봤어요' : read ? `${n - read}장 남았어요` : '팩 열기'}<ChevronRight size={14} aria-hidden="true" /></span>
-        <span className="bx-spack__progress" aria-hidden="true"><i style={{ transform: `scaleX(${read / n})` }} /></span>
-      </span>
-    </motion.button>
   )
 }
 

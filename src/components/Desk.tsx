@@ -1,24 +1,22 @@
-import { useMemo, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { CheckCircle2, ChevronRight, RotateCcw } from 'lucide-react'
+import { useState, type KeyboardEvent, type ReactNode } from 'react'
+import { CheckCircle2, RotateCcw } from 'lucide-react'
 import type { NewsCard } from '../types'
-import { CATEGORY_LABEL, TIERS, TIER_LABEL, categoryOf, countTiers, isMarket, outletsOf, shineOf, tierOf, type Pack } from '../lib/tier'
+import { CATEGORY_LABEL, TIER_LABEL, categoryOf, outletsOf, tierOf, type Pack } from '../lib/tier'
 import { useStore } from '../store'
-import { DeckBox, Meta, SECTIONS, StoryArt, rank, reveal, type OpenOpts } from './Today'
+import { DeckBox, Meta, StoryArt } from './Today'
 import '../desk.css'
 
 const DAY = ['일', '월', '화', '수', '목', '금', '토']
-const shift = (date: string, n: number) => new Date(Date.parse(`${date}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10)
-const md = (date: string) => `${Number(date.slice(5, 7))}.${Number(date.slice(8))}`
 
 interface Props {
   date: string; pack: Pack; keys: NewsCard[]; read: number; added: number; done: boolean
-  lede: ReactNode; arrival: ReactNode; markets: ReactNode; title: string; sub: ReactNode; again: boolean; foot: ReactNode
+  lede: ReactNode; arrival: ReactNode; markets: ReactNode; flow: ReactNode; title: string; sub: ReactNode; again: boolean; foot: ReactNode
   primary: { label: string; icon: ReactNode; run: () => void }
-  onAgain: () => void; onOpen: (p: Pack, o?: OpenOpts) => void
+  onAgain: () => void
 }
 
 /** Home on a computer: the briefing and its pack in one line, one story at a time, then the week by section. */
-export function Desk({ date, pack, keys, read, added, done, lede, arrival, markets, title, sub, again, foot, primary, onAgain, onOpen }: Props) {
+export function Desk({ date, pack, keys, read, added, done, lede, arrival, markets, flow, title, sub, again, foot, primary, onAgain }: Props) {
   const day = new Date(`${date}T00:00:00Z`)
   return (
     <div className="desk">
@@ -40,7 +38,7 @@ export function Desk({ date, pack, keys, read, added, done, lede, arrival, marke
         </section>
       </header>
       {keys.length > 0 && <Focus key={date} cards={keys} />}
-      <Week end={date} onOpen={onOpen} />
+      {flow}
       {markets}
       {foot}
     </div>
@@ -90,72 +88,6 @@ function Focus({ cards }: { cards: NewsCard[] }) {
           ))}
         </ol>
       </div>
-    </section>
-  )
-}
-
-/** 이번 주 분야별 흐름: sections down, days across. A square is that day's pack, a row's name is the whole week's. */
-function Week({ end, onOpen }: { end: string; onOpen: (p: Pack, o?: OpenOpts) => void }) {
-  const { archive, seen } = useStore()
-  const days = useMemo(() => Array.from({ length: 7 }, (_, k) => shift(end, k - 6)), [end])
-  const week = useMemo(() => {
-    const ids = new Set(archive.map(x => x.card.id))
-    return archive.filter(x => x.date >= days[0] && x.date <= end && !isMarket(x.card) && !(x.card.event && ids.has(x.card.event)))
-  }, [archive, days, end])
-  const live = days.filter(d => week.some(x => x.date === d))
-  const open = (items: typeof week, id: string, label: string) => {
-    const all = items.map(x => x.card).sort(reveal)
-    const left = all.filter(c => !seen[c.id])
-    const some = left.length > 0 && left.length < all.length
-    const cards = some ? left : all
-    const counts = countTiers(cards)
-    onOpen({ id: `${id}${some ? '-left' : ''}`, date: items[0].date, label, cards, counts, shine: shineOf(counts), dates: Object.fromEntries(items.map(x => [x.card.id, x.date])) }, some ? { resume: true } : undefined)
-  }
-  if (!week.length) return null
-  // a day without a briefing keeps its place as a thin strip
-  const rows = SECTIONS.filter(s => week.some(x => categoryOf(x.card) === s))
-  return (
-    <section className="week-map" aria-labelledby="week-map">
-      <header><h2 id="week-map">이번 주 분야별 흐름</h2><p>날짜 칸을 누르면 그날 카드팩을, 분야를 누르면 한 주 카드팩을 열어요. 막대 색은 중요도예요.</p></header>
-      <table>
-        <colgroup><col style={{ width: 168 }} />{days.map(d => <col key={d} style={{ width: live.includes(d) ? undefined : 36 }} />)}</colgroup>
-        <thead>
-          <tr><th scope="col"><span className="sr-only">분야</span></th>
-            {days.map(d => <th key={d} scope="col" data-today={d === end || undefined} data-off={!live.includes(d) || undefined}><span>{DAY[new Date(`${d}T00:00:00Z`).getUTCDay()]}</span>{live.includes(d) ? md(d) : Number(d.slice(8))}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(sec => {
-            const mine = week.filter(x => categoryOf(x.card) === sec)
-            return (
-              <tr key={sec} data-sec={sec}>
-                <th scope="row">
-                  <button type="button" onClick={() => open(mine, `week-${sec}-${end}`, `이번 주 ${CATEGORY_LABEL[sec]}`)}>
-                    <b>{CATEGORY_LABEL[sec]}</b><span>한 주 {mine.length}장<ChevronRight size={14} aria-hidden="true" /></span>
-                  </button>
-                </th>
-                {days.map(d => {
-                  const items = mine.filter(x => x.date === d)
-                  if (!items.length) return <td key={d} data-off={!live.includes(d) || undefined}>{live.includes(d) ? <span className="week-map__none">소식이 쉬어 가요</span> : <span className="sr-only">브리핑 쉬는 날</span>}</td>
-                  const cards = items.map(x => x.card), top = [...cards].sort(rank)[0], n = countTiers(cards), left = cards.filter(c => !seen[c.id]).length
-                  return (
-                    <td key={d}>
-                      <button type="button" className="cell" data-tier={tierOf(top)} data-done={!left || undefined} onClick={() => open(items, `sec-${sec}-${d}`, `${md(d)} ${CATEGORY_LABEL[sec]}`)}
-                        aria-label={`${md(d)} ${CATEGORY_LABEL[sec]} ${cards.length}장 열기. ${top.title}`}>
-                        <span className="cell__title">{top.title}</span>
-                        <span className="cell__foot">
-                          <span>{left ? `${cards.length}장` : `${cards.length}장 다 봤어요`}</span>
-                          <span className="cell__bar" aria-hidden="true">{TIERS.map(t => n[t] > 0 && <i key={t} data-tier={t} style={{ flexGrow: n[t] }} />)}</span>
-                        </span>
-                      </button>
-                    </td>
-                  )
-                })}
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
     </section>
   )
 }

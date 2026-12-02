@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Pause, Play, TrendingDown, TrendingUp, Minus, Sparkles, MoonStar } from 'lucide-react'
+import { Pause, Play } from 'lucide-react'
 import { CATEGORY_LABEL, countTiers, shineOf, tierOf, type Pack } from '../lib/tier'
-import { issueOfHeadline, issuesOf, phaseOf, returned, type Issue, type Phase } from '../lib/issues'
+import { phaseOf, returned, type Issue, type Phase } from '../lib/issues'
+import { markSeen, seenUntil, useFlow } from '../lib/useFlow'
+import { PHASE, PHASES, SealedMini, Spark } from './FlowNow'
 import { Sealed, type Breaking } from './Sealed'
 import { useStore } from '../store'
 import '../flow.css'
@@ -11,11 +13,6 @@ const deskAgo = (iso: string) => { const m = Math.max(0, Math.round((Date.now() 
 const DAY = ['일', '월', '화', '수', '목', '금', '토']
 const md = (d: string) => `${Number(d.slice(5, 7))}.${Number(d.slice(8))}`
 const weekday = (d: string) => DAY[new Date(`${d}T00:00:00Z`).getUTCDay()]
-const PHASES: { key: Phase; label: string; icon: typeof Play }[] = [
-  { key: 'new', label: '새로 떴어요', icon: Sparkles }, { key: 'up', label: '커지고 있어요', icon: TrendingUp }, { key: 'steady', label: '이어지고 있어요', icon: Minus },
-  { key: 'down', label: '작아지고 있어요', icon: TrendingDown }, { key: 'quiet', label: '조용해졌어요', icon: MoonStar },
-]
-const PHASE = Object.fromEntries(PHASES.map(p => [p.key, p])) as Record<Phase, (typeof PHASES)[number]>
 
 /* Invented weights, only to show how a full week would look while there are few real briefings. Never mixed with real ones. */
 const SAMPLE_DAYS = ['2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01']
@@ -26,33 +23,29 @@ const SAMPLE: Issue[] = ([
   ['예시: 특검 수사', 'politics', [0, 2, 3, 3, 5, 5, 8]], ['예시: 신약 승인', 'society', [0, 0, 0, 0, 3, 5, 3]], ['예시: 기후 회의', 'world', [8, 5, 3, 2, 2, 0, 0]],
 ] as [string, Issue['category'], number[]][]).map(([label, category, weights], i) => ({ id: `sample-${i}`, label, category, items: [], weights }))
 
-export default function Flow({ onOpen }: { onOpen: (p: Pack) => void }) {
-  const { archive, setOpenCard, latestDate } = useStore()
-  const realDays = useMemo(() => [...new Set(archive.map(x => x.date))].sort().slice(-7), [archive])
-  const real = useMemo(() => issuesOf(archive, realDays), [archive, realDays])
+export default function Flow({ onOpen, focus }: { onOpen: (p: Pack) => void; focus?: string | null }) {
+  const { setOpenCard, latestDate } = useStore()
+  const live = useFlow()
+  const realDays = live.days
   const [mode, setMode] = useState<'real' | 'sample'>('real')
   const sample = mode === 'sample'
   const days = sample ? SAMPLE_DAYS : realDays
-  const issues = sample ? SAMPLE : real
+  const issues = sample ? SAMPLE : live.issues
   const [at, setAt] = useState<number | null>(null)
   const t = Math.min(at ?? days.length - 1, days.length - 1)
-  const [sel, setSel] = useState<string | null>(null)
+  const [sel, setSel] = useState<string | null>(focus ?? null)
   const chosen = issues.find(i => i.id === sel) ?? null
+  // arriving from home with a story picked: its detail comes into view
+  useEffect(() => { if (focus) window.setTimeout(() => document.querySelector('.issue')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300) }, [focus])
   const [playing, setPlaying] = useState(false)
   const [open, setOpen] = useState<Phase | null>(null)
   // headlines from the last day: dots in a "지금" column, never cards
-  const [breaking, setBreaking] = useState<Breaking[]>([])
-  useEffect(() => { fetch('/api/breaking').then(r => (r.ok ? r.json() : { items: [] })).then(j => setBreaking(j.items ?? [])).catch(() => {}) }, [])
-  const news = sample ? [] : breaking
-  // the desk (Gemini, every few hours) has the last word; until it has looked, shared words make the join
-  const [desk, setDesk] = useState<{ reviewedAt?: string; links: Record<string, { card: string }> }>({ links: {} })
-  useEffect(() => { fetch('/breaking/review.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).then(j => j?.links && setDesk(j)).catch(() => {}) }, [])
-  const checked = useMemo(() => news.map((b): Breaking => {
-    const v = desk.links[b.title]
-    if (!v) return { ...b, desk: 'auto', issue: issueOfHeadline(b.title, issues)?.id }
-    return { ...b, desk: 'ok', issue: v.card ? issues.find(i => i.items.some(x => x.card.id === v.card))?.id : undefined }
-  }), [news, desk, issues])
-  const linked = useMemo(() => { const m = new Map<string, Breaking[]>(); for (const b of checked) if (b.issue) m.set(b.issue, [...(m.get(b.issue) ?? []), b]); return m }, [checked])
+  const news = sample ? [] : live.checked
+  const desk = live.desk
+  const checked = news
+  const linked = sample ? new Map<string, Breaking[]>() : live.linked
+  const [since] = useState(seenUntil)
+  useEffect(() => () => { if (live.checked.length) markSeen(Math.max(...live.checked.map(b => b.at))) }, [live.checked])
   const [sealed, setSealed] = useState<{ title: string; items: Breaking[] } | null>(null)
   const reduce = useReducedMotion()
 
@@ -83,8 +76,14 @@ export default function Flow({ onOpen }: { onOpen: (p: Pack) => void }) {
         </button>
       </div>
 
+      {news.length > 0 && (
+        <div className="sealed-rail flow__rail" aria-label="최신 속보">
+          {[...news].sort((a, b) => b.at - a.at).slice(0, 4).map(b => <SealedMini key={b.link} b={b} fresh={b.at > since} onOpen={() => setSealed({ title: b.issue ? (issues.find(i => i.id === b.issue)?.label ?? '속보') : '새 이야기', items: [b] })} />)}
+          <button type="button" className="sealed-mini sealed-mini--all" onClick={() => setSealed({ title: `지금 들어온 속보 ${news.length}건`, items: checked })}><b>속보 {news.length}건</b><span className="sealed-mini__meta">전부 보기</span></button>
+        </div>
+      )}
       <River days={days} issues={issues} t={t} sel={sel} onSel={id => setSel(s => (s === id ? null : id))} onDay={k => { setPlaying(false); setAt(k) }}
-        now={news.length ? { count: news.length, linked, deskAt: desk.reviewedAt, onAll: () => setSealed({ title: `지금 들어온 속보 ${news.length}건`, items: checked }), onIssue: (i: Issue) => setSealed({ title: i.label, items: linked.get(i.id) ?? [] }) } : null} />
+        now={news.length ? { count: news.length, linked, since, deskAt: desk.reviewedAt, onAll: () => setSealed({ title: `지금 들어온 속보 ${news.length}건`, items: checked }), onIssue: (i: Issue) => setSealed({ title: i.label, items: linked.get(i.id) ?? [] }) } : null} />
       <Sealed title={sealed?.title ?? null} items={sealed?.items ?? []} deskAt={desk.reviewedAt} onClose={() => setSealed(null)} />
       <ul className="flow__legend" aria-label="색 설명">{PHASES.map(p => <li key={p.key}><i data-phase={p.key} aria-hidden="true" />{p.label}</li>)}<li className="flow__how">두께는 그날의 무게예요. 중요한 카드일수록, 여러 신문이 다룰수록 두꺼워요.</li><li className="flow__desk" hidden={!news.length || undefined}><i data-desk="ok" aria-hidden="true" />데스크 확인<i data-desk="auto" aria-hidden="true" />자동 연결{desk.reviewedAt && <span>, 데스크가 {deskAgo(desk.reviewedAt)} 봤어요</span>}</li></ul>
 
@@ -123,10 +122,6 @@ function move(i: Issue, t: number) {
 }
 const md0 = (w: number[], t: number) => { let q = 0; while (q <= t && w[t - q] === 0) q++; return q }
 
-function Spark({ w, t }: { w: number[]; t: number }) {
-  const max = Math.max(...w, 1)
-  return <svg className="spark" width={w.length * 9} height={24} aria-hidden="true">{w.map((x, k) => <rect key={k} x={k * 9} y={24 - Math.max(2, (x / max) * 24)} width={6} height={Math.max(2, (x / max) * 24)} rx={1.5} data-off={k > t || undefined} data-now={k === t || undefined} />)}</svg>
-}
 
 /* ---------------------------------------------------------------- the river: one ribbon an issue, as thick as its weight */
 const W = 1168, H = 520, TOP = 8, FLOOR = 440, LEFT = 44, RIGHT = 190, BAR = 10
@@ -170,7 +165,7 @@ function layout(issues: Issue[], n: number, slots = n) {
 }
 const score = (i: Issue) => i.weights.filter(w => w > 0).length * 100 + Math.max(...i.weights) * 3 + i.weights[i.weights.length - 1]
 
-interface Now { count: number; linked: Map<string, Breaking[]>; deskAt?: string; onAll: () => void; onIssue: (i: Issue) => void }
+interface Now { count: number; linked: Map<string, Breaking[]>; since: number; deskAt?: string; onAll: () => void; onIssue: (i: Issue) => void }
 function River({ days, issues, t, sel, onSel, onDay, now }: { days: string[]; issues: Issue[]; t: number; sel: string | null; onSel: (id: string) => void; onDay: (k: number) => void; now: Now | null }) {
   const n = days.length
   // the column after the last briefing holds what is happening now
@@ -220,12 +215,13 @@ function River({ days, issues, t, sel, onSel, onDay, now }: { days: string[]; is
             const from = last ? x(n - 1) + BAR : xNow - 40
             const cy = y ?? FLOOR - 4
             return (
-              <g key={r.issue.id} className="river__ping" role="button" tabIndex={0} aria-label={`${r.issue.label}에 새 소식 ${b.length}건, ${b.every(x => x.desk === 'ok') ? '데스크 확인' : '자동 연결, 데스크 확인 전'}`} data-desk={b.every(x => x.desk === 'ok') ? 'ok' : 'auto'} data-dim={(hot !== null && hot !== r.issue.id) || undefined}
+              <g key={r.issue.id} className="river__ping" role="button" tabIndex={0} aria-label={`${r.issue.label}에 새 소식 ${b.length}건, ${b.every(x => x.desk === 'ok') ? '데스크 확인' : '자동 연결, 데스크 확인 전'}`} data-desk={b.every(x => x.desk === 'ok') ? 'ok' : 'auto'} data-fresh={b.some(x => x.at > now.since) || undefined} data-dim={(hot !== null && hot !== r.issue.id) || undefined}
                 onClick={() => now.onIssue(r.issue)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); now.onIssue(r.issue) } }}>
                 <line x1={from} y1={cy} x2={xNow + BAR / 2} y2={cy} />
-                <circle cx={xNow + BAR / 2} cy={cy} r={14} className="river__hit" />
-                <circle cx={xNow + BAR / 2} cy={cy} r={6} className="river__dot" />
-                {b.length > 1 && <text x={xNow + BAR / 2} y={cy - 11}>{b.length}</text>}
+                <circle cx={xNow + BAR / 2} cy={cy} r={18} className="river__hit" />
+                <circle cx={xNow + BAR / 2} cy={cy} r={9} className="river__glow" />
+                <circle cx={xNow + BAR / 2} cy={cy} r={8} className="river__dot" />
+                {b.length > 1 && <text x={xNow + BAR / 2} y={cy + 4}>{b.length}</text>}
               </g>
             )
           })}

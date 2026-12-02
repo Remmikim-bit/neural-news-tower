@@ -12,5 +12,7 @@ const got = parse([
   item('<![CDATA[<b>굵게</b>]]>', 'https://news.google.com/rss/articles/5', 'Wed, 02 Dec 2026 11:00:00 GMT', ''),
 ].join(''), now)
 assert.deepEqual(got.map(x => x.title), ['A & B "말" \'요\'', '출처 이름이 특수문자', '<b>굵게</b>'])   // React prints the last as text
+assert.ok(got.every(x => x.topic === 'world'))
+assert.equal(parse(item('경제 - 연합뉴스', 'https://news.google.com/x', 'Wed, 02 Dec 2026 12:00:00 GMT'), now, 'business')[0].topic, 'business')
 assert.deepEqual(got.map(x => x.link), ['https://news.google.com/rss/articles/1', 'https://news.google.com/rss/articles/4', 'https://news.google.com/rss/articles/5'])
 console.log('ok')
