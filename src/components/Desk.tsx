@@ -12,16 +12,17 @@ const md = (date: string) => `${Number(date.slice(5, 7))}.${Number(date.slice(8)
 
 interface Props {
   date: string; pack: Pack; keys: NewsCard[]; read: number; added: number; done: boolean
-  lede: ReactNode; title: string; sub: ReactNode; again: boolean; foot: ReactNode
+  lede: ReactNode; arrival: ReactNode; title: string; sub: ReactNode; again: boolean; foot: ReactNode
   primary: { label: string; icon: ReactNode; run: () => void }
   onAgain: () => void; onOpen: (p: Pack, o?: OpenOpts) => void
 }
 
 /** Home on a computer: the briefing and its pack in one line, one story at a time, then the week by section. */
-export function Desk({ date, pack, keys, read, added, done, lede, title, sub, again, foot, primary, onAgain, onOpen }: Props) {
+export function Desk({ date, pack, keys, read, added, done, lede, arrival, title, sub, again, foot, primary, onAgain, onOpen }: Props) {
   const day = new Date(`${date}T00:00:00Z`)
   return (
     <div className="desk">
+      {arrival}
       <header className="desk__top">
         <div className="desk__brief">
           <p className="desk__date">{day.getUTCMonth() + 1}월 {day.getUTCDate()}일 {DAY[day.getUTCDay()]}요일</p>

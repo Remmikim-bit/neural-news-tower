@@ -28,6 +28,12 @@ const isKey = (c: NewsCard) => { const t = tierOf(c); return t === 'R' || t === 
 
 /** Home is the day's briefing. Information comes first in the order of the page (what matters most, its point,
  *  its number, where it happened), dressed in the same black stock and 관심요구도 marks as the cards. */
+/** "방금", "12분 전", "3시간 전" */
+function ago(iso: string) {
+  const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000))
+  return m < 2 ? '방금' : m < 60 ? `${m}분 전` : m < 1440 ? `${Math.floor(m / 60)}시간 전` : `${Math.floor(m / 1440)}일 전`
+}
+
 export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => void; onTab?: (t: Tab) => void }) {
   const { deck, seen, markSeen, setOpenCard, packIds, notePack } = useStore()
   const pack = useMemo(() => (deck ? packOf(deck) : null), [deck])
@@ -57,7 +63,7 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
   const done = unseen.length === 0
   let deckTitle: string, primary: { label: string; icon: React.ReactNode; run: () => void }
   if (added.length) {
-    deckTitle = `새 카드가 ${added.length}장 왔어요`
+    deckTitle = `${unseen.length}장 남았어요`     // the strip at the top already says what came
     primary = { label: `새 카드 ${added.length}장 보기`, icon: <Sparkles size={16} strokeWidth={2.2} aria-hidden="true" />, run: () => go(subPack(pack, added, `새 카드 ${added.length}장`), { resume: true }) }
   } else if (read === 0) {
     deckTitle = '오늘 팩이 왔어요'
@@ -70,6 +76,18 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
     primary = { label: '처음부터 다시 보기', icon: <RotateCcw size={16} strokeWidth={2.2} aria-hidden="true" />, run: () => go(pack) }
   }
   const again = read > 0 && !done
+  // what arrived since the pack was last opened, said once at the very top
+  const arrival = added.length > 0 && (
+    <motion.button type="button" className="arrival" onClick={primary.run} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}>
+      <span className="arrival__tag">새로 왔어요</span>
+      <span className="arrival__what">
+        <b>{[...new Set(added.flatMap(outletsOf))].join(', ')}에서 카드 {added.length}장</b>
+        {countTiers(added).R > 0 && <span className="bx-tier" data-tier="R"><b>R</b>{countTiers(added).R}장</span>}
+      </span>
+      {deck.generatedAt && <time className="arrival__when" dateTime={deck.generatedAt}>{ago(deck.generatedAt)}</time>}
+      <ChevronRight size={18} aria-hidden="true" />
+    </motion.button>
+  )
   const lede = <>
           {papers.length ? `${papers.join(' · ')} 지면에서` : '오늘 해외 신문에서'} 뉴스 <b className="mono">{news.length}</b>건을 골랐어요.
           {keys.length > 0 && <> 그중 <b className="mono" data-tier="R">{keys.length}</b>건은 꼭 볼 만해요.</>}
@@ -84,11 +102,12 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
       </footer>
   )
   if (wide) return <Desk date={deck.date} pack={pack} keys={keys} read={read} added={added.length} done={done} lede={lede} title={deckTitle} sub={sub} again={again} foot={foot}
-    primary={primary} onAgain={() => go(pack)} onOpen={(p, o) => go(p, o)} />
+    primary={primary} onAgain={() => go(pack)} onOpen={(p, o) => go(p, o)} arrival={arrival} />
 
   return (
     <motion.div className="bx" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.05 } } }}>
       {/* ---------------------------------------------------------------- what today is, in one sentence */}
+      {arrival}
       <motion.header className="bx-hero" variants={rise}>
         <div className="bx-hero__row">
         <Logo size={26} />
