@@ -12,13 +12,13 @@ const md = (date: string) => `${Number(date.slice(5, 7))}.${Number(date.slice(8)
 
 interface Props {
   date: string; pack: Pack; keys: NewsCard[]; read: number; added: number; done: boolean
-  lede: ReactNode; arrival: ReactNode; title: string; sub: ReactNode; again: boolean; foot: ReactNode
+  lede: ReactNode; arrival: ReactNode; markets: ReactNode; title: string; sub: ReactNode; again: boolean; foot: ReactNode
   primary: { label: string; icon: ReactNode; run: () => void }
   onAgain: () => void; onOpen: (p: Pack, o?: OpenOpts) => void
 }
 
 /** Home on a computer: the briefing and its pack in one line, one story at a time, then the week by section. */
-export function Desk({ date, pack, keys, read, added, done, lede, arrival, title, sub, again, foot, primary, onAgain, onOpen }: Props) {
+export function Desk({ date, pack, keys, read, added, done, lede, arrival, markets, title, sub, again, foot, primary, onAgain, onOpen }: Props) {
   const day = new Date(`${date}T00:00:00Z`)
   return (
     <div className="desk">
@@ -41,6 +41,7 @@ export function Desk({ date, pack, keys, read, added, done, lede, arrival, title
       </header>
       {keys.length > 0 && <Focus key={date} cards={keys} />}
       <Week end={date} onOpen={onOpen} />
+      {markets}
       {foot}
     </div>
   )

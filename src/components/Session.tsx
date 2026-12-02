@@ -11,6 +11,7 @@ import { Prism } from './Today'
 import { HoloCard } from './HoloCard'
 import { MiniCard } from './MiniCard'
 import { useShare } from './ShareSheet'
+import { Tally } from './Markets'
 import { watchFrames } from '../lib/device'
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const
@@ -82,7 +83,7 @@ function Opening({ pack, onDone }: { pack: Pack; onDone: () => void }) {
   const finish = () => { if (!done.current) { done.current = true; onDone() } }
   useEffect(() => {
     const a = window.setTimeout(() => setSplit(true), 380)
-    const b = window.setTimeout(finish, 380 + 420 + (pack.counts.R ? 160 : 0))
+    const b = window.setTimeout(finish, 380 + 420 + 260 + (pack.counts.R ? 160 : 0))     // 260: the tally lands
     return () => { clearTimeout(a); clearTimeout(b) }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -106,7 +107,9 @@ function Opening({ pack, onDone }: { pack: Pack; onDone: () => void }) {
         {half('l')}
         {half('r')}
       </motion.div>
-      <p className="opening__label">{pack.label} <span className="mono">{pack.cards.length}</span>장{pack.counts.R ? `, R ${pack.counts.R}장` : ''}</p>
+      <p className="opening__label">{pack.label} <span className="mono">{pack.cards.length}</span>장</p>
+      {/* what is inside, said as the pack splits: one mark after another */}
+      <Tally counts={pack.counts} className={`opening__tally${split ? ' is-open' : ''}`} />
     </motion.div>
   )
 }

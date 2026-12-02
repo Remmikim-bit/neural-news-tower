@@ -7,6 +7,7 @@ import { useStore } from '../store'
 import { flagUrl, useWide } from '../lib/device'
 import { AccountPill } from './Account'
 import { Desk } from './Desk'
+import { Markets, Tally } from './Markets'
 import { Logo } from './Logo'
 import '../home.css'
 
@@ -92,7 +93,7 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
           {papers.length ? `${papers.join(' · ')} 지면에서` : '오늘 해외 신문에서'} 뉴스 <b className="mono">{news.length}</b>건을 골랐어요.
           {keys.length > 0 && <> 그중 <b className="mono" data-tier="R">{keys.length}</b>건은 꼭 볼 만해요.</>}
   </>
-  const sub = <>지수 <b className="mono">{n - news.length}</b>장 + 뉴스 <b className="mono">{news.length}</b>장{read > 0 && <>, <b className="mono">{read}</b>장 봤어요</>}</>
+  const sub = <><Tally counts={pack.counts} />{read > 0 && <span className="bx-pack__read"><b className="mono">{read}</b>장 봤어요</span>}</>
   const foot = (
       <footer className="bx-foot">
         {earlier.length > 0 && (
@@ -102,7 +103,7 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
       </footer>
   )
   if (wide) return <Desk date={deck.date} pack={pack} keys={keys} read={read} added={added.length} done={done} lede={lede} title={deckTitle} sub={sub} again={again} foot={foot}
-    primary={primary} onAgain={() => go(pack)} onOpen={(p, o) => go(p, o)} arrival={arrival} />
+    primary={primary} onAgain={() => go(pack)} onOpen={(p, o) => go(p, o)} arrival={arrival} markets={<Markets date={deck.date} />} />
 
   return (
     <motion.div className="bx" initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.05 } } }}>
@@ -162,6 +163,7 @@ export function Today({ onOpen, onTab }: { onOpen: (p: Pack, o?: OpenOpts) => vo
         </motion.section>
       )}
 
+      <Markets date={deck.date} />
       {foot}
     </motion.div>
   )
