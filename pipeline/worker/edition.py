@@ -9,6 +9,7 @@ import two_step as T
 S, N, arr, obj = T.S, {"type": "NUMBER"}, T.arr, T.obj
 CATEGORIES = ("economy", "politics", "world", "security", "tech", "society")
 RARITY = {"R": "legendary", "A": "holo", "B": "rare", "C": "rare", "D": "common"}
+PER_CALL = 7     # cards per call: about 1,000 output tokens each with the thinking, so one answer stays under T.MAX_OUT
 enum = lambda v: {"type": "STRING", "enum": list(v)}
 
 PICK = obj({"stories": arr(obj({"id": S, "attention": enum("RABCD")}))})
@@ -38,6 +39,20 @@ def choose(arts, listing, call, n):
     if not out:
         raise ValueError("selection named no known article")
     return out, usage
+
+
+def partial(txt):
+    """The whole cards at the front of a cut-off JSON list; the cut one is dropped."""
+    dec, out, i = json.JSONDecoder(), [], txt.find("[") + 1 if txt.lstrip().startswith("[") else 0
+    while i:
+        while i < len(txt) and txt[i] in " \t\r\n,":
+            i += 1
+        try:
+            x, i = dec.raw_decode(txt, i)
+        except ValueError:
+            break
+        out.append(x)
+    return out
 
 
 # the big number on a card, said the Korean way. Code, not the model: the number was checked against the paper as written,
@@ -136,7 +151,7 @@ def write_cards(arts, stories, outlet, day, call, today=(), known=()):
     batches, size = [[]], 0
     for m in picked:
         t = sum(map(A.tok, m[0]["sents"]))
-        if batches[-1] and size + t > T.BATCH:
+        if batches[-1] and (size + t > T.BATCH or len(batches[-1]) >= PER_CALL):
             batches.append([])
             size = 0
         batches[-1].append(m)
@@ -156,7 +171,10 @@ def write_cards(arts, stories, outlet, day, call, today=(), known=()):
             try:
                 txt, finish, usage = call(CARD_SYS, body, CARD)
                 tokens += usage.get("total", 0)
-                answers = json.loads(txt) if finish != "MAX_TOKENS" else []
+                if finish == "MAX_TOKENS":     # keep the cards that were finished, ask again for the rest
+                    error, answers = "MAX_TOKENS", partial(txt)
+                else:
+                    answers = json.loads(txt)
             except T.Busy:
                 raise
             except Exception as e:

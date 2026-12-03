@@ -89,6 +89,11 @@ class Case(unittest.TestCase):
         src = "after a two-month trial, Seven of one hundred, network"
         self.assertEqual(T.missing_nums("2 7", src), [])
         self.assertEqual(T.missing_nums("1 3 10 12", src), ["1", "3", "10", "12"])
+        wsj = "She became the fourth member of the board. The firm came third place, the third-largest bank, in its Eighth year."
+        self.assertEqual(T.missing_nums("4번째 위원, 3위, 3대 은행, 8년", wsj), [])
+        self.assertEqual(T.missing_nums("20 15 12", "twenty fifteen twelfth"), [])
+        # left out on purpose: first/second/one/hundred, fractions ("two-thirds" is not 3), longer words
+        self.assertEqual(T.missing_nums("1 2 100 3 4", "at first, the second half, hundreds of, two-thirds, fourths, thirdly"), ["1", "100", "3", "4"])
 
     def test_text_repairs(self):
         A.VOCAB.clear()

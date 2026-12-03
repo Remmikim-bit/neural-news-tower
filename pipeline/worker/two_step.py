@@ -20,7 +20,11 @@ class Busy(Exception):
 
 BATCH = 9000      # tokens of article text per call
 MAX_OUT = 8192
-WORDS = "two three four five six seven eight nine ten eleven twelve".split()
+WORDS = "two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
+# "fourth member", "third-largest": ordinals prove their number too. "first" and "second" are left out like "one":
+# "at first", "a second", "second half" say nothing about 1 or 2. No "hundred": "hundreds of" is no number.
+ORDINALS = "third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth".split()
+NUM_WORDS = {**{w: n for n, w in enumerate(WORDS, 2)}, **{w: n for n, w in enumerate(ORDINALS, 3)}}
 
 
 def cmd_list(dirs, out):
@@ -88,7 +92,7 @@ def canon(x):
 def missing_nums(text, src):
     have = {canon(x) for x in A.nums(src)}
     # "seven months" proves 7; "one" is left out, it is too common to prove anything
-    have |= {str(n) for n, w in enumerate(WORDS, 2) if re.search(rf"(?i)(?<![a-z]){w}(?![a-z])", src)}
+    have |= {str(n) for w, n in NUM_WORDS.items() if re.search(rf"(?i)(?<![a-z]){w}(?![a-z])", src)}
     return [x for x in A.nums(text) if canon(x) not in have]
 
 

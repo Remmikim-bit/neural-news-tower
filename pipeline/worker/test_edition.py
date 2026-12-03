@@ -117,9 +117,36 @@ class Case(unittest.TestCase):
         self.assertEqual(len(write([raw("ft-02-1")], [], stories=stories)[1]), 1)
 
     def test_bad_answers_do_not_crash(self):
-        for x in ({}, None, ["x"], [{}], [raw("ft-01-1", location=None)], [raw("ft-01-1", bullets=None)], ("{", "STOP", U), (json.dumps([raw("ft-01-1")]), "MAX_TOKENS", U), RuntimeError("503")):
+        for x in ({}, None, ["x"], [{}], [raw("ft-01-1", location=None)], [raw("ft-01-1", bullets=None)], ("{", "STOP", U), (json.dumps([raw("ft-01-1")])[:-30], "MAX_TOKENS", U), RuntimeError("503")):
             cards, held, _ = write(x, x)
             self.assertEqual((cards, len(held)), ([], 1), x)
+
+    def test_output_limits_the_batch(self):
+        arts = [{"id": f"ft-{k:02}-1", "paper": "ft", "page": k, "head": f"Head {k}", "words": 9, "sents": ["Rates fell."]} for k in range(1, 10)]
+        ids = [a["id"] for a in arts]
+        call = fake([raw(i) for i in ids[:7]], [raw(i) for i in ids[7:]])
+        cards, held, _ = E.write_cards(arts, [(i, "B") for i in ids], "FT", DAY, call)
+        self.assertEqual((len(cards), held, len(call.bodies)), (9, [], 2))
+        self.assertEqual([[i for i in ids if f"=== {i} |" in b] for b in call.bodies], [ids[:7], ids[7:]])
+        self.assertEqual(E.PER_CALL, 7)
+
+    def test_cut_off_answer_keeps_finished_cards(self):
+        stories = ("ft-01-1", "ft-02-1", "ft-03-1")
+        full = json.dumps([raw("ft-01-1"), raw("ft-02-1"), raw("ft-03-1")], ensure_ascii=False)
+        cut = full[:full.index('"ft-03-1"') + 30]          # third card cut in the middle
+        call = fake((cut, "MAX_TOKENS", U), [raw("ft-03-1")])
+        cards, held, _ = E.write_cards(ARTS, [(s, "B") for s in stories], "FT", DAY, call)
+        self.assertEqual(([c["id"][-7:] for c in cards], held), (list(stories), []))
+        self.assertNotIn("=== ft-01-1", call.bodies[1])
+        self.assertNotIn("=== ft-02-1", call.bodies[1])
+        self.assertIn("=== ft-03-1", call.bodies[1])
+        self.assertEqual(E.partial(full), json.loads(full))
+        self.assertEqual([E.partial(x) for x in ("", "{", '{"a": [1]}', "[", '[{"id": "x"}, {"id"')], [[], [], [], [], [{"id": "x"}]])
+
+    def test_cut_off_twice_is_reported_as_such(self):
+        cut = (json.dumps([raw("ft-01-1")])[:40], "MAX_TOKENS", U)
+        cards, held, _ = E.write_cards(ARTS, [("ft-01-1", "B"), ("ft-02-1", "B")], "FT", DAY, fake(cut, cut))
+        self.assertEqual((cards, held), ([], [("Head one", "not written (MAX_TOKENS)"), ("Head two", "not written (MAX_TOKENS)")]))
 
     def test_articles_are_never_mixed(self):
         cards, held, _ = write([raw("ft-01-1", bullets=["40명", "5%"]), raw("ft-03-1", bullets=["40명"])], stories=("ft-01-1", "ft-03-1"))
