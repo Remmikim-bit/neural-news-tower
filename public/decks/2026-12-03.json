@@ -1,10 +1,15 @@
 {
  "date": "2026-12-03",
- "editionNote": "WaPo",
- "generatedAt": "2026-12-03T01:15:51+09:00",
+ "editionNote": "WaPo · FT",
+ "generatedAt": "2026-12-03T17:10:51+09:00",
  "sources": [
   {
    "outlet": "WaPo",
+   "pubDate": "2026-12-03",
+   "format": "cards"
+  },
+  {
+   "outlet": "FT",
    "pubDate": "2026-12-03",
    "format": "cards"
   }
@@ -216,6 +221,180 @@
      "take": "",
      "label": "",
      "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p12-13-1",
+   "hook": "오마하의 현인으로 불린 워런 버핏이 96세를 일기로 세상을 떠났습니다.",
+   "facts": [],
+   "title": "투자의 전설 워런 버핏 별세",
+   "topic": "투자의 전설 워런 버핏 별세",
+   "types": [],
+   "figure": "1조 2000억 달러",
+   "rarity": "holo",
+   "bullets": [
+    "버크셔 해서웨이를 시가총액 $1.2tn 규모의 거대 기업으로 키워내며 월스트리트의 전설이 됨",
+    "1965년 이후 S&P 500 지수 수익률을 6mn%p 이상 앞지르는 압도적인 투자 성과 기록"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 41.2565,
+    "lng": -95.9345,
+    "name": "오마하"
+   },
+   "attention": "A",
+   "storyline": "warren-buffett-death",
+   "figureLabel": "버크셔 시가총액",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p12-02-1",
+   "hook": "마르코 루비오 미 국무장관이 러시아의 하이브리드 전쟁 확산 위험을 경고했습니다.",
+   "facts": [],
+   "title": "루비오 장관 하이브리드전 경고",
+   "topic": "루비오 장관 하이브리드전 경고",
+   "types": [],
+   "figure": "2",
+   "rarity": "holo",
+   "bullets": [
+    "러시아의 공세에 맞서 나토 동맹국들의 하이브리드 공격 방어 역량을 강화할 것을 촉구함",
+    "폴란드 영공을 위협하는 러시아 미사일을 우크라이나 상공에서 격추하는 방안에 긍정적 입장 표명"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 50.8503,
+    "lng": 4.3517,
+    "name": "브뤼셀"
+   },
+   "attention": "A",
+   "storyline": "russia-ukraine-hybrid-warfare",
+   "figureLabel": "사망한 리비아군",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p12-03-1",
+   "hook": "네브래스카주가 메디케이드 수급 조건으로 근로 의무를 도입하며 지원 대상이 줄고 있습니다.",
+   "facts": [],
+   "title": "트럼프표 메디케이드 삭감 현실화",
+   "topic": "트럼프표 메디케이드 삭감 현실화",
+   "types": [],
+   "figure": "9000억 달러",
+   "rarity": "holo",
+   "bullets": [
+    "근로 증명 절차 강화로 2034년까지 약 5.3mn명이 건강보험 혜택을 잃을 것으로 전망됨",
+    "주 정부의 수가 삭감까지 겹치며 농촌 지역 병원들의 경영난과 의료 공백 우려가 심화됨"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 41.2565,
+    "lng": -95.9345,
+    "name": "오마하"
+   },
+   "attention": "A",
+   "storyline": "us-medicaid-work-requirements",
+   "figureLabel": "10년간 예산 삭감액",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p12-04-2",
+   "hook": "레바논 정부가 폭발물 밀반입 사건을 특별법원에 넘기자 헤즈볼라 지지자들이 폭동을 일으켰습니다.",
+   "facts": [],
+   "title": "레바논 헤즈볼라 재판 회부에 시위",
+   "topic": "레바논 헤즈볼라 재판 회부에 시위",
+   "types": [],
+   "figure": "13",
+   "rarity": "rare",
+   "bullets": [
+    "헤즈볼라는 이번 사법 조치를 외부 세력에 굴복한 결정이라 비난하며 국가적 폭발 가능성을 경고"
+   ],
+   "country": {
+    "code": "LB",
+    "name": "레바논"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 33.8938,
+    "lng": 35.5018,
+    "name": "베이루트"
+   },
+   "attention": "B",
+   "storyline": "lebanon-hezbollah-judicial-clash",
+   "figureLabel": "기소된 피고인 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p12-05-1",
+   "hook": "구글의 전설적인 과학자 제프리 딘이 $1.2bn의 투자금을 유치하며 새 AI 기업을 세웠습니다.",
+   "facts": [],
+   "title": "구글 전 과학자 AI 스타트업 설립",
+   "topic": "구글 전 과학자 AI 스타트업 설립",
+   "types": [],
+   "figure": "12억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "오픈 소스 모델을 채택한 디스커버리 루프를 통해 과학적 진보를 가속화하는 AI 개발 목표",
+    "구글 출신 핵심 인재들을 영입하고 비노드 코슬라 등 거물급 투자자들로부터 대규모 자금 확보"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "name": "샌프란시스코"
+   },
+   "attention": "B",
+   "storyline": "discovery-loop-ai-launch",
+   "figureLabel": "시드 투자 유치액",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "FT",
      "stance": "neutral"
     }
    ]
