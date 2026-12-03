@@ -265,7 +265,16 @@ class Issues(unittest.TestCase):
         finally:
             W.E.write_cards = real
             W.E.listing_of, W.E.trim = lists
-        self.assertEqual(len(seen[0][-1]), 40)
+        self.assertEqual(len(seen[0][-2]), 40)
+        self.assertEqual(seen[0][-1], W.story_history(c, me))
+        # earlier days only, one headline a day, oldest first, C and D left out
+        card(9, "2026-11-25", "b", "같은 날 다른 신문")
+        card(10, "2026-11-28", "b", "셋째")
+        card(11, DAY, "b", "오늘 것")
+        c.execute("insert into papers (sha256, filename, outlet, edition) values ('12', 'f', 'FT', '2026-11-29')")
+        c.execute("insert into cards values ('12', (select max(id) from papers), '2026-11-29', 0, %s)", (json.dumps({"title": "약한 소식", "storyline": "b", "attention": "D"}),))
+        self.assertEqual(W.story_history(c, me)["b"], [("2026-11-20", "처음"), ("2026-11-25", "둘째"), ("2026-11-28", "셋째")])
+        self.assertNotIn(None, W.story_history(c, me))
         c.execute("drop table gemini_calls, cards, papers"); c.execute(W.SCHEMA)
 
 

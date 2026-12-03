@@ -174,6 +174,17 @@ def recent_issues(conn, paper):
     return list(reversed(seen.items()))[:40]
 
 
+def story_history(conn, paper):
+    """{storyline: [(day, headline), ...]} from earlier days, oldest first, one headline a day (the first paper's top card)."""
+    rows = conn.execute("""select distinct on (data->>'storyline', edition) data->>'storyline' k, edition::text d, data->>'title' t from cards
+        where data ? 'storyline' and coalesce(data->>'attention', 'B') not in ('C', 'D') and edition between %s::date - 14 and %s::date - 1
+        order by data->>'storyline', edition, paper_id, position""", (paper["edition"], paper["edition"])).fetchall()
+    out = {}
+    for r in rows:
+        out.setdefault(r["k"], []).append((r["d"], r["t"]))
+    return out
+
+
 def process(conn, paper, call, ocr=run_ocr):
     name, day = f"p{paper['id']}", paper["edition"].isoformat()
     if not (CACHE / f"{name}_s" / "done").exists():
@@ -186,7 +197,7 @@ def process(conn, paper, call, ocr=run_ocr):
         stories, _ = E.choose(shown, listing, call, STORIES)
         conn.execute("update papers set stories = %s where id = %s", (json.dumps(stories), paper["id"]))
     today = [r["data"] for r in conn.execute("select data from cards where edition = %s and paper_id <> %s and coalesce(data->>'attention', 'B') not in ('C', 'D') order by paper_id, position", (paper["edition"], paper["id"]))]
-    cards, held, _ = E.write_cards(E.trim(arts), stories, paper["outlet"], day, call, today, recent_issues(conn, paper))
+    cards, held, _ = E.write_cards(E.trim(arts), stories, paper["outlet"], day, call, today, recent_issues(conn, paper), story_history(conn, paper))
     if not cards:
         raise ValueError("no card passed the checks: " + "; ".join(f"{h}: {p}" for h, p in held)[:300])
     with conn.transaction():

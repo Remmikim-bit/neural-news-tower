@@ -85,6 +85,25 @@ class Case(unittest.TestCase):
         self.assertIn("\n\n지난 이슈:\nhaiti-gangs 아이티", sent[0])
         self.assertNotIn("지난 이슈", sent[1])
 
+    def test_each_paper_gets_its_view(self):
+        view = lambda **kw: write([raw("ft-01-1", **kw)])
+        cards, held, _ = view(take="인력 감축보다 수익성 회복을 강조", stance="supportive")
+        self.assertEqual((cards[0]["perspectives"], held), ([{"outlet": "FT", "label": "", "stance": "supportive", "take": "인력 감축보다 수익성 회복을 강조"}], []))
+        self.assertEqual(view(take="성장 둔화를 경고", stance="angry")[0][0]["perspectives"][0]["stance"], "neutral")
+        self.assertEqual(view()[0][0]["perspectives"][0], {"outlet": "FT", "label": "", "stance": "neutral", "take": ""})   # older answers
+        for bad in ("매출 99% 급증에 주목", "'We will not back down from this fight' 강조", "가" * 81):
+            cards, held, _ = view(take=bad, stance="alarm")
+            self.assertEqual((cards[0]["perspectives"][0]["take"], cards[0]["perspectives"][0]["stance"], len(held)), ("", "neutral", 1), bad)
+
+    def test_story_so_far_comes_from_published_days(self):
+        history = {"spain-election": [("2026-11-20", "첫 소식"), ("2026-11-24", "둘째"), ("2026-11-25", "셋째"), ("2026-11-26", "같은 날")]}
+        card = lambda key, h=history: E.write_cards(ARTS, [("ft-01-1", "B")], "FT", DAY, fake([raw("ft-01-1", storyline=key)]), history=h)[0][0]
+        self.assertEqual(card("spain-election")["evolution"], {"stage": 3, "steps": ["11월 24일 둘째", "11월 25일 셋째", "11월 26일 제목"]})
+        self.assertEqual(card("spain-election", {"spain-election": [("2026-11-26", "같은 날")]}).get("evolution"), None)
+        for key in ("new-story", ""):
+            self.assertNotIn("evolution", card(key))
+        self.assertNotIn("evolution", write([raw("ft-01-1", storyline="spain-election")])[0][0])   # no history given
+
     def test_at_most_two_lines(self):
         self.assertEqual(write([raw("ft-01-1", bullets=["가", "나", "다"])])[0][0]["bullets"], ["가", "나"])
 
