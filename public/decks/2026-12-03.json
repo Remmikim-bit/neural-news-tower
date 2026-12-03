@@ -1,7 +1,7 @@
 {
  "date": "2026-12-03",
- "editionNote": "WaPo · FT",
- "generatedAt": "2026-12-03T17:10:51+09:00",
+ "editionNote": "WaPo · FT · NYT",
+ "generatedAt": "2026-12-03T21:07:51+09:00",
  "sources": [
   {
    "outlet": "WaPo",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "FT",
+   "pubDate": "2026-12-03",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-03",
    "format": "cards"
   }
@@ -395,6 +400,146 @@
      "take": "",
      "label": "",
      "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p13-01-3",
+   "hook": "고수익과 안전한 보직을 약속받고 러시아군에 입대한 외국인들의 피해가 속출합니다.",
+   "facts": [],
+   "title": "러시아군에 속아 참전한 브라질인",
+   "topic": "러시아군에 속아 참전한 브라질인",
+   "types": [],
+   "figure": "25,000달러",
+   "rarity": "rare",
+   "bullets": [
+    "취사병 등 비전투 보직 약속과 달리 훈련 없이 우크라이나 최전선에 투입",
+    "입대 지원금은 계좌에서 사라지고 전투 중 중상을 입는 등 사기 포섭 사례 발생"
+   ],
+   "country": {
+    "code": "BR",
+    "name": "브라질"
+   },
+   "category": "world",
+   "location": {
+    "lat": 55.7558,
+    "lng": 37.6173,
+    "name": "모스크바"
+   },
+   "attention": "B",
+   "storyline": "foreign-fighters-russia-ukraine",
+   "figureLabel": "증발한 입대 지원금",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p13-04-3",
+   "hook": "필리핀의 마약 전쟁을 주도한 로드리고 두테르테 전 대통령이 법정에 섰습니다.",
+   "facts": [],
+   "title": "두테르테 전 대통령 ICC 재판",
+   "topic": "두테르테 전 대통령 ICC 재판",
+   "types": [],
+   "figure": "2013-2018",
+   "rarity": "rare",
+   "bullets": [
+    "반인도적 범죄 혐의로 국제형사재판소 재판 시작 및 피해자 가족들 참관",
+    "피고 측은 관할권 문제를 제기하며 필리핀 국내 재판 진행을 주장하며 맞대응"
+   ],
+   "country": {
+    "code": "PH",
+    "name": "필리핀"
+   },
+   "category": "world",
+   "location": {
+    "lat": 52.0705,
+    "lng": 4.3007,
+    "name": "헤이그"
+   },
+   "attention": "B",
+   "storyline": "duterte-icc-trial",
+   "figureLabel": "기소 대상 범죄 기간",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p13-01-2",
+   "hook": "미국과 중국, 러시아의 밀착 속에 영국의 국제적 입지가 좁아지고 있습니다.",
+   "facts": [],
+   "title": "영국 외교의 고립과 위기",
+   "topic": "영국 외교의 고립과 위기",
+   "types": [],
+   "figure": "5억 1000만",
+   "rarity": "rare",
+   "bullets": [
+    "미·중·러 3국 정상회담에서 배제되며 과거 강대국으로서의 영향력 상실 노출",
+    "트럼프 행정부의 포클랜드 영유권 재검토 시사로 영미 특별 관계에 균열 발생"
+   ],
+   "country": {
+    "code": "GB",
+    "name": "영국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "런던"
+   },
+   "attention": "B",
+   "storyline": "uk-diplomatic-isolation",
+   "figureLabel": "상실한 단일시장 소비자",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p13-07-2",
+   "hook": "미국의 수출 규제에도 불구하고 엔비디아의 최첨단 AI 칩이 중국에 유입되었습니다.",
+   "facts": [],
+   "title": "중국 내 엔비디아 칩 우회 반입",
+   "topic": "중국 내 엔비디아 칩 우회 반입",
+   "types": [],
+   "figure": "400",
+   "rarity": "rare",
+   "bullets": [
+    "엔비디아 CEO와 연관된 인물의 회사들이 규제 대상인 H100 등 첨단 칩 확보",
+    "미 정부의 공식 판매 허가가 나기 전부터 이미 중국 데이터 센터에 제품 인도"
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 31.2304,
+    "lng": 121.4737,
+    "name": "상하이"
+   },
+   "attention": "B",
+   "storyline": "nvidia-chips-china-smuggling",
+   "figureLabel": "유입된 서버 수량",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "NYT",
      "stance": "neutral"
     }
    ]
