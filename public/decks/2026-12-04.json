@@ -1,0 +1,210 @@
+{
+ "date": "2026-12-04",
+ "editionNote": "WSJ",
+ "generatedAt": "2026-12-04T00:30:51+09:00",
+ "sources": [
+  {
+   "outlet": "WSJ",
+   "pubDate": "2026-12-04",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-04-p15-01-1",
+   "hook": "총기 소유권을 확대해온 미 연방 대법원이 AR-15 규제에 신중한 태도를 보였습니다.",
+   "facts": [],
+   "title": "미 대법원 AR-15 금지 심리",
+   "topic": "미 대법원 AR-15 금지 심리",
+   "types": [],
+   "figure": "2",
+   "rarity": "legendary",
+   "bullets": [
+    "존 로버츠 대법관은 단일 총기범이 대규모 사상자를 내는 비극적 상황에 우려를 표했습니다.",
+    "에이미 코니 배럿 대법관은 대량 학살 방지를 위한 입법부의 규제 권한 필요성을 시사했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 3일 미 대법원 총기 규제 심리",
+     "12월 4일 미 대법원 AR-15 금지 심리"
+    ]
+   },
+   "storyline": "us-supreme-court-ar15-case",
+   "figureLabel": "핵심 보수 대법관 수",
+   "perspectives": [
+    {
+     "take": "보수 우위 대법원조차 AR-15의 살상력 앞에서는 무조건적 권리 옹호에 주춤하고 있다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p15-01-4",
+   "hook": "러시아 전문가들이 미국 본토 타격이 가능한 이란의 대륙간탄도미사일 개발을 돕고 있습니다.",
+   "facts": [],
+   "title": "러시아의 이란 ICBM 기술 지원",
+   "topic": "러시아의 이란 ICBM 기술 지원",
+   "types": [],
+   "figure": "",
+   "rarity": "legendary",
+   "bullets": [
+    "러시아 국영 우주 기업과 무기 수출국 엔지니어들이 이란의 장거리 로켓 엔진 제작을 지원합니다.",
+    "북한 ICBM에도 사용된 RD-250 엔진 기술이 이란의 차세대 발사체 개발에 활용되고 있습니다."
+   ],
+   "country": {
+    "code": "IR",
+    "name": "이란"
+   },
+   "category": "security",
+   "location": {
+    "lat": 35.6892,
+    "lng": 51.389,
+    "name": "테헤란"
+   },
+   "attention": "R",
+   "storyline": "russia-iran-missile-cooperation",
+   "figureLabel": "핵심 엔진 모델명",
+   "perspectives": [
+    {
+     "take": "러시아가 서방을 압박하기 위해 이란에 전략 무기 핵심 기술을 넘기며 밀착을 가속화한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p15-11-1",
+   "hook": "시진핑 주석의 개인적 친분 중심 대응이 미 의회의 초당적 압박에 직면할 전망입니다.",
+   "facts": [],
+   "title": "트럼프 2기 대중 정책의 변화",
+   "topic": "트럼프 2기 대중 정책의 변화",
+   "types": [],
+   "figure": "14",
+   "rarity": "holo",
+   "bullets": [
+    "첨단 칩 판매 금지와 투자 심사 강화 등 대중국 규제 입법이 가속화될 것으로 예측됩니다.",
+    "러시아는 우크라이나 키이우와 하르키우 도심을 공습해 민간인 14명이 사망하는 등 공세를 높였습니다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "name": "베이징"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 2일 트럼프 대중 온건 태도에 강경파 반발",
+     "12월 4일 트럼프 2기 대중 정책의 변화"
+    ]
+   },
+   "storyline": "us-china-relations",
+   "figureLabel": "우크라이나 사망자 수",
+   "perspectives": [
+    {
+     "take": "트럼프 개인을 상대하려는 중국의 전략이 미 의회의 제도적 대중 압박 강화로 한계에 부딪혔다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p15-08-1",
+   "hook": "러시아의 유럽 내 파괴 공작이 거세지는 가운데 나토 동맹국 간 대응 수위를 두고 이견이 나옵니다.",
+   "facts": [],
+   "title": "나토 내 러시아 하이브리드전 대응 갈등",
+   "topic": "나토 내 러시아 하이브리드전 대응 갈등",
+   "types": [],
+   "figure": "2022",
+   "rarity": "holo",
+   "bullets": [
+    "러시아는 유럽 전역에서 사이버 공격, 산업 사보타주, 암살 시도 등 하이브리드 전쟁을 벌이고 있습니다.",
+    "루비오 장관은 동맹국들과 만나 전쟁 확산 억제 방안을 논의했으나 구체적 해법 마련에 난항을 겪습니다."
+   ],
+   "country": {
+    "code": "BE",
+    "name": "벨기에"
+   },
+   "category": "security",
+   "location": {
+    "lat": 50.8503,
+    "lng": 4.3517,
+    "name": "브뤼셀"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 3일 루비오 장관 하이브리드전 경고",
+     "12월 4일 나토 내 러시아 하이브리드전 대응 갈등"
+    ]
+   },
+   "storyline": "russia-ukraine-hybrid-warfare",
+   "figureLabel": "우크라이나 전쟁 시작",
+   "perspectives": [
+    {
+     "take": "러시아의 교묘한 도발에 나토가 단일한 억제력을 발휘하지 못하고 분열된 모습을 보이고 있다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p15-09-2",
+   "hook": "고금리와 에너지 가격 부담으로 유로존 실업률이 3년 만에 최고치를 기록하며 경제 회복세가 꺾였습니다.",
+   "facts": [],
+   "title": "유로존 실업률 6.6%로 상승",
+   "topic": "유로존 실업률 6.6%로 상승",
+   "types": [],
+   "figure": "6.6%",
+   "rarity": "rare",
+   "bullets": [
+    "포드가 독일 공장 폐쇄로 2,300명을 감원하는 등 주요 기업들이 고비용 구조를 견디지 못하고 있습니다.",
+    "청년 실업률이 15.4%까지 치솟았으며 유럽위원회는 향후 실업률이 더 오를 것으로 전망했습니다."
+   ],
+   "country": {
+    "code": "EU",
+    "name": "유럽연합"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 50.8503,
+    "lng": 4.3517,
+    "name": "브뤼셀"
+   },
+   "attention": "B",
+   "storyline": "eurozone-unemployment-strain",
+   "figureLabel": "10월 실업률",
+   "perspectives": [
+    {
+     "take": "에너지 위기와 금리 압박이 실물 경제의 고용 지표를 본격적으로 갉아먹기 시작했다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  }
+ ]
+}
