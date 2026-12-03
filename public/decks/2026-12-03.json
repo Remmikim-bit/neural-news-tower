@@ -1,7 +1,7 @@
 {
  "date": "2026-12-03",
  "editionNote": "WaPo · FT · NYT",
- "generatedAt": "2026-12-03T21:07:51+09:00",
+ "generatedAt": "2026-12-03T21:22:51+09:00",
  "sources": [
   {
    "outlet": "WaPo",
@@ -540,6 +540,217 @@
      "take": "",
      "label": "",
      "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p14-01-1",
+   "hook": "미 연방 대법원이 반자동 소총 판매 금지 조치의 위헌 여부를 가리는 심리를 시작했습니다.",
+   "facts": [],
+   "title": "미 대법원 AR-15 금지 심리",
+   "topic": "미 대법원 AR-15 금지 심리",
+   "types": [],
+   "figure": "2½",
+   "rarity": "rare",
+   "bullets": [
+    "보수 성향 대법관들은 총기 소유권을 보장한 수정헌법 2조를 근거로 주 정부의 판매 금지 조치에 회의적인 반응을 보였습니다.",
+    "일리노이주 쿡 카운티와 커네티컷주의 총기 규제에 대한 이번 판결은 미국 내 가장 대중적인 소총의 운명을 결정할 전망입니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8897,
+    "lng": -77.0089,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-supreme-court-ar15-case",
+   "figureLabel": "시간 동안 진행된 구두 변론",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p14-01-4",
+   "hook": "마르코 루비오 국무장관이 우크라이나 전쟁이 인접국으로 번질 위험이 커지고 있다고 경고했습니다.",
+   "event": "2026-12-03-p12-02-1",
+   "facts": [],
+   "title": "루비오 장관 전쟁 확산 경고",
+   "topic": "루비오 장관 전쟁 확산 경고",
+   "types": [],
+   "figure": "3",
+   "rarity": "rare",
+   "bullets": [
+    "루비오 장관은 폴란드가 자국 영공으로 향하는 미사일을 우크라이나 상공에서 격추하겠다는 방침을 지지한다고 밝혔습니다.",
+    "최근 러시아 드론과 미사일이 나토 회원국인 폴란드 영공을 침범하거나 추락하는 사건이 잇따르며 긴장이 고조되고 있습니다."
+   ],
+   "country": {
+    "code": "BE",
+    "name": "벨기에"
+   },
+   "category": "security",
+   "location": {
+    "lat": 50.8503,
+    "lng": 4.3517,
+    "name": "브뤼셀"
+   },
+   "attention": "B",
+   "storyline": "russia-ukraine-hybrid-warfare",
+   "figureLabel": "발의 발사체가 추락한 폴란드",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p14-01-2",
+   "hook": "도널드 트럼프 대통령이 피트 헤그세스 국방장관의 후임 후보군을 물색하며 교체 가능성을 시사했습니다.",
+   "facts": [],
+   "title": "트럼프 국방장관 교체 검토",
+   "topic": "트럼프 국방장관 교체 검토",
+   "types": [],
+   "figure": "4",
+   "rarity": "rare",
+   "bullets": [
+    "트럼프 대통령은 추수감사절 휴가 기간 중 참모들에게 론 디샌티스 주지사와 존 래트클리프 CIA 국장 등을 언급하며 의견을 물었습니다.",
+    "의회 내 낮은 지지도가 국정 운영의 걸림돌이 될 수 있다는 판단에 따라 헤그세스의 중도 하차는 불가피하다는 관측이 나옵니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 26.6771,
+    "lng": -80.037,
+    "name": "마라라고"
+   },
+   "attention": "B",
+   "storyline": "trump-pentagon-leadership",
+   "figureLabel": "교체 논의를 전한 관계자 수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p14-01-5",
+   "hook": "미 상원이 제프리 엡스타인 성범죄 관련 수사 자료의 접근권을 확대하는 법안을 만장일치로 가결했습니다.",
+   "facts": [],
+   "title": "엡스타인 파일 공개 법안 통과",
+   "topic": "엡스타인 파일 공개 법안 통과",
+   "types": [],
+   "figure": "419-4",
+   "rarity": "rare",
+   "bullets": [
+    "이 법안은 주 법무장관과 의원, 피해자들이 법무부를 상대로 편집되지 않은 수사 기록 공개 소송을 제기할 수 있도록 허용합니다.",
+    "하원을 거쳐 상원까지 통과한 이 법안은 이제 도널드 트럼프 대통령의 서명만을 남겨두고 있으나 서명 여부는 불투명합니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8897,
+    "lng": -77.0089,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "epstein-files-access-bill",
+   "figureLabel": "하원 통과 당시 찬반 표수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p14-12-1",
+   "hook": "미국인 기자 오스틴 타이스를 살해했다고 자백한 전직 시리아 보안 관리가 레바논에서 체포되었습니다.",
+   "facts": [],
+   "title": "오스틴 타이스 살해 자백범 체포",
+   "topic": "오스틴 타이스 살해 자백범 체포",
+   "types": [],
+   "figure": "2012",
+   "rarity": "rare",
+   "bullets": [
+    "체포된 바삼 알하산은 아사드 대통령의 지시로 타이스를 살해했다고 FBI에 진술했으며 최근 프랑스로 인도되었습니다.",
+    "미국 당국은 그의 진술에 대한 신빙성을 아직 확인하지 못했으며 타이스의 가족 또한 해당 자백 내용을 믿지 않는다는 입장입니다."
+   ],
+   "country": {
+    "code": "LB",
+    "name": "레바논"
+   },
+   "category": "world",
+   "location": {
+    "lat": 33.8938,
+    "lng": 35.5018,
+    "name": "베이루트"
+   },
+   "attention": "B",
+   "storyline": "austin-tice-investigation",
+   "figureLabel": "타이스 기자가 실종된 연도",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-p14-01-3",
+   "hook": "미국 전역에서 911 응급 호출에 대한 구급차 도착 시간이 늦어지며 환자들의 생명이 위협받고 있습니다.",
+   "facts": [],
+   "title": "미국 911 구급차 출동 지연 심화",
+   "topic": "미국 911 구급차 출동 지연 심화",
+   "types": [],
+   "figure": "1억 7300만",
+   "rarity": "rare",
+   "bullets": [
+    "조사 결과 심장마비나 호흡 곤란 등 긴급 상황에서 환자가 30분 이상 대기하는 사례가 도시와 교외를 가리지 않고 급증했습니다.",
+    "인력 부족과 시스템 부실로 인해 응급 구조 체계가 한계에 도달하면서 골든타임을 놓치는 비극적인 사례가 반복되고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 32.1656,
+    "lng": -82.9001,
+    "name": "조지아주"
+   },
+   "attention": "B",
+   "storyline": "us-911-response-crisis",
+   "figureLabel": "분석 대상이 된 응급 호출 건수",
+   "perspectives": [
+    {
+     "take": "",
+     "label": "",
+     "outlet": "WaPo",
      "stance": "neutral"
     }
    ]
