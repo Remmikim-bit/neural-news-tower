@@ -1,0 +1,14 @@
+# What graphify leaves out of the code graph (gitignore syntax; .gitignore applies too)
+
+# data the bot rewrites on every paper and every desk run: not code, and it would churn the graph
+public/decks/
+public/breaking/
+
+# textures, photos and icons: nothing to extract
+*.png
+*.jpg
+*.svg
+
+# design-tool working folders
+.taste-skill/
+.hallmark/
