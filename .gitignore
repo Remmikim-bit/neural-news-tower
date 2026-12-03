@@ -31,3 +31,10 @@ dist-ssr
 
 # Hallmark working files
 .hallmark/
+
+# graphify: the graph is built locally (graphify update .); scope lives in .graphifyignore
+graphify-out/
+
+# machine-local tool state
+.taste-skill/
+.claude/
