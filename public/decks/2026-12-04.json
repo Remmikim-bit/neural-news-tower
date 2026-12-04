@@ -1,10 +1,15 @@
 {
  "date": "2026-12-04",
- "editionNote": "WSJ",
- "generatedAt": "2026-12-04T00:30:51+09:00",
+ "editionNote": "WSJ · FT",
+ "generatedAt": "2026-12-04T12:09:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
+   "pubDate": "2026-12-04",
+   "format": "cards"
+  },
+  {
+   "outlet": "FT",
    "pubDate": "2026-12-04",
    "format": "cards"
   }
@@ -203,6 +208,223 @@
      "label": "",
      "outlet": "WSJ",
      "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p16-03-1",
+   "hook": "우크라이나와 러시아가 분열된 리비아에서 비밀 공작과 군사력 증강으로 맞붙고 있습니다.",
+   "facts": [],
+   "title": "리비아서 펼쳐진 우크라·러의 비밀전",
+   "topic": "리비아서 펼쳐진 우크라·러의 비밀전",
+   "types": [],
+   "figure": "4",
+   "rarity": "holo",
+   "bullets": [
+    "러시아는 2018년부터 하프타르 장군 측 요청으로 리비아 동부에 주둔하며 기지 4곳과 군 인력을 보유하고 있습니다.",
+    "우크라이나는 전선에서 멀리 떨어진 리비아 내 러시아 군사 자산을 겨냥해 비공개 공격 작전을 전개해 온 것으로 의심받습니다."
+   ],
+   "country": {
+    "code": "LY",
+    "name": "리비아"
+   },
+   "category": "security",
+   "location": {
+    "lat": 32.1167,
+    "lng": 20.0667,
+    "name": "Benghazi"
+   },
+   "attention": "A",
+   "storyline": "ukraine-russia-libya-covert-war",
+   "figureLabel": "러시아 주요 공군기지 수",
+   "perspectives": [
+    {
+     "take": "이 언론은 양국의 전장이 본국을 넘어 제3국으로 확장되어 가고 있는 양상을 조명합니다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p16-02-1",
+   "hook": "러시아가 서방의 칼리닌그라드 불안화 음모론을 주장하며 정보전을 펼치고 있습니다.",
+   "facts": [],
+   "title": "러시아 칼리닌그라드 불안 유포 주장",
+   "topic": "러시아 칼리닌그라드 불안 유포 주장",
+   "types": [],
+   "figure": "1.8%",
+   "rarity": "holo",
+   "bullets": [
+    "러시아 국방부는 유럽 지도자들이 나토 차원에서 칼리닌그라드를 불안정하게 만들려 계획 중이라고 주장했습니다.",
+    "서방 정보당국은 이를 동유럽 내 나토의 의도를 왜곡하기 위해 잘 조직된 선동 공작으로 보고 경계하고 있습니다."
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "security",
+   "location": {
+    "lat": 54.7104,
+    "lng": 20.4522,
+    "name": "Kaliningrad"
+   },
+   "attention": "A",
+   "storyline": "russia-kaliningrad-rhetoric-escalation",
+   "figureLabel": "EU 부가가치 손실 비율",
+   "perspectives": [
+    {
+     "take": "이 매체는 정보전을 강화해 서방에 흠집을 내려는 러시아의 도발적 선전전을 비판적으로 봅니다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p16-01-2",
+   "hook": "인공지능 발전에 따른 보안 위협으로 금융권이 비상 암호화 체계 개편 비용을 안게 되었습니다.",
+   "facts": [],
+   "title": "은행권 AI 위협 대응에 $25bn 경비",
+   "topic": "은행권 AI 위협 대응에 $25bn 경비",
+   "types": [],
+   "figure": "250억 달러",
+   "rarity": "holo",
+   "bullets": [
+    "각국 규제당국은 인공지능이 기존 데이터 및 결제 암호 체계를 무력화하기 전에 전환을 서두르라고 요구하고 있습니다.",
+    "유럽중앙은행 등 당국 압박에 따라 세계 금융권이 감당해야 할 시스템 개편 비용이 최고 $25bn에 달할 전망입니다."
+   ],
+   "country": {
+    "code": "GB",
+    "name": "영국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "London"
+   },
+   "attention": "A",
+   "storyline": "banks-ai-cyber-security-overhaul",
+   "figureLabel": "최대 보안 전환 비용",
+   "perspectives": [
+    {
+     "take": "이 신문은 급격한 기술 발전이 기존 금융 인프라에 안기는 막대한 비용 부담과 보안 위험을 우려합니다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p16-02-2",
+   "hook": "미국이 국제해사기구의 해운 탄소세 도입안을 추진하는 주요 기국들을 향해 제재를 경고했습니다.",
+   "facts": [],
+   "title": "미 해운 탄소세 과세안에 보복 경고",
+   "topic": "미 해운 탄소세 과세안에 보복 경고",
+   "types": [],
+   "figure": "200,000달러",
+   "rarity": "rare",
+   "bullets": [
+    "미국 연방해사위원회는 국제해사기구 협상에서 부과금 안을 지지할 경우 수십억 달러 상당의 제재를 가하겠다고 통보했습니다.",
+    "2050년까지 온실가스 배출 제로를 목표로 논의 중인 글로벌 과세 체계는 이번 경고로 결론 없이 끝날 가능성이 커졌습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "London"
+   },
+   "attention": "B",
+   "storyline": "imo-shipping-carbon-tax-dispute",
+   "figureLabel": "스페인 선박당 보복 부과금",
+   "perspectives": [
+    {
+     "take": "이 언론은 기후 변화 대응을 위한 국제적 합의 시도를 무력화하는 미국의 자국 중심적 강경책을 가리킵니다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p16-06-1",
+   "hook": "BP가 원유 유출 사고 손해배상을 마무리하기 위해 $6bn 규모 신탁기금을 조성합니다.",
+   "facts": [],
+   "title": "BP 딥워터 배상 신탁에 $6bn 설정",
+   "topic": "BP 딥워터 배상 신탁에 $6bn 설정",
+   "types": [],
+   "figure": "60억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "11명이 숨진 2010년 멕시코만 원유 유출 사고의 잔여 환경 복구비 및 배상금을 지급하기 위해 분리 신탁을 설립합니다.",
+    "벌금과 배상액을 합친 BP의 총 지출 추정액은 약 $69bn에 달하며 이번 기금 설정으로 관련 재무적 불확실성을 없애려 합니다."
+   ],
+   "country": {
+    "code": "GB",
+    "name": "영국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "London"
+   },
+   "attention": "B",
+   "storyline": "bp-deepwater-horizon-settlement",
+   "figureLabel": "신탁 설정 자금",
+   "perspectives": [
+    {
+     "take": "이 신문은 역사상 최악의 해양 환경 재앙에 대한 기업의 사후 책임 정산 과정을 사실 그대로 전합니다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p16-04-3",
+   "hook": "중국이 러북 밀착에 대응해 북한과의 동맹 관계를 다지고 영향력을 유지하려 합니다.",
+   "facts": [],
+   "title": "중국 북한과 관계 강화에 공들여",
+   "topic": "중국 북한과 관계 강화에 공들여",
+   "types": [],
+   "figure": "30억 7000만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "북한 대외 무역의 대부분을 차지하는 중국은 정상외교와 경제적 지배력을 동원해 한반도 정세의 안정을 유도하려 합니다.",
+    "러시아와의 밀착으로 입지를 넓히는 북한을 외교적으로 조율하고 자국 국경 지역의 주도권을 지키려는 목적입니다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "name": "Beijing"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 2일 김정은 북한 국무위원장 중국 방문 예정",
+     "12월 4일 중국 북한과 관계 강화에 공들여"
+    ]
+   },
+   "storyline": "kim-jong-un-china-state-visit",
+   "figureLabel": "2025 대중 무역액",
+   "perspectives": [
+    {
+     "take": "이 언론은 동북아에서 러시아의 영향력 확대를 견제하며 북한을 통제하려는 중국의 세력 균형 전략을 조명합니다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
     }
    ]
   }
