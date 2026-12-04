@@ -1,7 +1,7 @@
 {
  "date": "2026-12-04",
  "editionNote": "WSJ · FT · NYT",
- "generatedAt": "2026-12-04T22:10:51+09:00",
+ "generatedAt": "2026-12-04T22:16:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
@@ -646,6 +646,195 @@
      "label": "",
      "outlet": "NYT",
      "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p18-01-3",
+   "hook": "젠슨 황 엔비디아 CEO가 상원 청문회에서 답변에 난항을 겪으며 기업 장악력 표상에 금이 갔다.",
+   "facts": [],
+   "title": "청문회서 허점 드러낸 젠슨 황",
+   "topic": "청문회서 허점 드러낸 젠슨 황",
+   "types": [],
+   "figure": "42,000",
+   "rarity": "rare",
+   "bullets": [
+    "모든 직원의 보상을 직접 검토하고 주간 보고를 받던 독보적 경영자 이미지가 상원 청문회에서 흔들렸다.",
+    "의원들은 중국 칩 불법 유입 문제와 보안 승인 관련 질의에 제대로 답하지 못하는 황 CEO를 거세게 비판했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 3일 중국 내 엔비디아 칩 우회 반입",
+     "12월 4일 청문회서 허점 드러낸 젠슨 황"
+    ]
+   },
+   "storyline": "nvidia-chips-china-smuggling",
+   "figureLabel": "엔비디아 전체 직원 수",
+   "perspectives": [
+    {
+     "take": "엔비디아 수장의 경영 방식이 미 의회의 전방위적 조사 앞에서 통제력의 한계를 드러냈다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p18-01-6",
+   "hook": "올해 초 이란 전역에서 일어난 반정부 시위가 정권 퇴진 위기를 불러왔던 당시 상황이 드러나고 있다.",
+   "facts": [],
+   "title": "이란 시위 전국적 격랑 재조명",
+   "topic": "이란 시위 전국적 격랑 재조명",
+   "types": [],
+   "figure": "26",
+   "rarity": "rare",
+   "bullets": [
+    "역사 도시 이스파한부터 외딴 키시섬까지 신정 체제가 무너질 수 있다는 기대 속에 시위가 확산했다.",
+    "소도시 주민들까지 거리로 나서면서 이란 당국이 진압군을 특파하는 등 정권 흔들림이 심화했다."
+   ],
+   "country": {
+    "code": "IR",
+    "name": "이란"
+   },
+   "category": "world",
+   "location": {
+    "lat": 32.6546,
+    "lng": 51.668,
+    "name": "Isfahan"
+   },
+   "attention": "B",
+   "storyline": "iran-protests-regime-crisis",
+   "figureLabel": "시위 참가자 사예 라자비의 나이",
+   "perspectives": [
+    {
+     "take": "이란 전역을 덮쳤던 반정부 시위가 이슬람 정권의 취약성을 극명히 보여준 역사적 순간임을 조명한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p18-01-1",
+   "hook": "인공지능의 암호 해독 가능성 경고로 가상화폐 시장에서 매도세가 확대되며 폭락을 기록했다.",
+   "facts": [],
+   "title": "AI 암호 해독 우려에 비트코인 급락",
+   "topic": "AI 암호 해독 우려에 비트코인 급락",
+   "types": [],
+   "figure": "15%",
+   "rarity": "rare",
+   "bullets": [
+    "미 국가안보국과 주요 빅테크 기업들이 AI 발전으로 인한 암호 강화 필요성을 제기한 직후 매도세가 이어졌다.",
+    "AI가 가상화폐 암호를 무력화할 수 있다는 파멸적 시나리오가 확산하며 자금이 AI 관련 주식으로 이동했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "New York"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 3일 AI 이용 암호화 이론적 허점 발견",
+     "12월 4일 AI 암호 해독 우려에 비트코인 급락"
+    ]
+   },
+   "storyline": "anthropic-post-quantum-encryption-research",
+   "figureLabel": "비트코인 최대 하락률",
+   "perspectives": [
+    {
+     "take": "AI 기술 발전이 가상화폐의 근간인 암호 보안을 위협하며 시장 자금 이탈을 가속하고 있다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p18-01-5",
+   "hook": "항공 통제 대란의 원인으로 지목된 방산업체 L3해리스가 연방 정부의 감찰 조사를 받게 됐다.",
+   "facts": [],
+   "title": "L3해리스, 운항 중단 조사 직면",
+   "topic": "L3해리스, 운항 중단 조사 직면",
+   "types": [],
+   "figure": "9/11",
+   "rarity": "rare",
+   "bullets": [
+    "교통부 장관은 통신망 관리 부실과 운항 중단 당일의 기록 제출 거부를 이유로 L3해리스를 강하게 비판했다.",
+    "감찰관 조사를 요청해 계약 위반과 허위 주장이 있었는지 검토를 지시했으며 L3해리스 측은 협조 의사를 밝혔다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-faa-l3harris-ground-stop-investigation",
+   "figureLabel": "최장 운항 중단 비교 기점",
+   "perspectives": [
+    {
+     "take": "노후 민간 통신 네트워크 의존이 불러온 대형 항공 대란에 대해 당국의 엄중한 책무 추궁이 시작됐다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p18-08-2",
+   "hook": "멕시코 특수부대가 미군의 독자적 군사 개입을 막기 위해 마약 카르텔 수뇌부 소탕에 집중하고 있다.",
+   "facts": [],
+   "title": "메시코 정예부대, 카르텔 소탕 작전",
+   "topic": "메시코 정예부대, 카르텔 소탕 작전",
+   "types": [],
+   "figure": "16",
+   "rarity": "rare",
+   "bullets": [
+    "박쥐로 불리는 특수전 부대가 미국과의 정보 공유를 바탕으로 카르텔 핵심 인물들을 은밀히 타격하고 있다.",
+    "시날로아주 거점에서 펼쳐진 최근 교전에서 거대 카르텔 두목을 처단했으나 군경과 무장대원 간 인명 피해가 발생했다."
+   ],
+   "country": {
+    "code": "MX",
+    "name": "멕시코"
+   },
+   "category": "security",
+   "location": {
+    "lat": 25.5744,
+    "lng": -108.4687,
+    "name": "Guasave"
+   },
+   "attention": "B",
+   "storyline": "mexico-cartel-special-forces-operation",
+   "figureLabel": "교전 중 사망한 무장대원 수",
+   "perspectives": [
+    {
+     "take": "미국의 군사 개입 압박을 피하려고 멕시코가 정예 부대를 동원해 마약 조직과의 혈전을 치르고 있다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
     }
    ]
   }
