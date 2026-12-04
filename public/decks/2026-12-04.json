@@ -1,7 +1,7 @@
 {
  "date": "2026-12-04",
- "editionNote": "WSJ · FT",
- "generatedAt": "2026-12-04T12:09:51+09:00",
+ "editionNote": "WSJ · FT · NYT",
+ "generatedAt": "2026-12-04T22:10:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "FT",
+   "pubDate": "2026-12-04",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-04",
    "format": "cards"
   }
@@ -425,6 +430,222 @@
      "label": "",
      "outlet": "FT",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p17-01-1",
+   "hook": "호르무즈 해협서 미국과 이란의 교전이 여름 이후 가장 치열한 수준으로 격화했다.",
+   "facts": [],
+   "title": "호르무즈 해협 미·이란 충돌 격화",
+   "topic": "호르무즈 해협 미·이란 충돌 격화",
+   "types": [],
+   "figure": "69",
+   "rarity": "rare",
+   "bullets": [
+    "미군은 일주일간 드론 3대를 잃었으며 개전 이래 총 69대를 손실했다."
+   ],
+   "country": {
+    "code": "IR",
+    "name": "Iran"
+   },
+   "category": "security",
+   "location": {
+    "lat": 26.5667,
+    "lng": 56.25,
+    "name": "Strait of Hormuz"
+   },
+   "attention": "B",
+   "storyline": "us-iran-hormuz-clashes",
+   "figureLabel": "미군 드론 손실 수",
+   "perspectives": [
+    {
+     "take": "미 국방부가 공식 발표를 삼가는 사이 호르무즈 해협의 미군 피해 규모가 예상보다 큼을 지적한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p17-01-2",
+   "hook": "부켈레 엘살바도르 대통령이 강력한 치안 대책을 바탕으로 영향력을 펼치고 있다.",
+   "facts": [],
+   "title": "부켈레 치안 정책 아이티까지 확대",
+   "topic": "부켈레 치안 정책 아이티까지 확대",
+   "types": [],
+   "figure": "2,000",
+   "rarity": "rare",
+   "bullets": [
+    "아이티에서 기술진이 실종되자 부켈레는 2,000명이 넘는 군대를 수색 명목으로 보냈다.",
+    "파병된 군대는 현재 아이티 수도 포르토프랭스의 90% 이상을 통제하고 있다."
+   ],
+   "country": {
+    "code": "SV",
+    "name": "El Salvador"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 18.5944,
+    "lng": -72.3074,
+    "name": "Port-au-Prince"
+   },
+   "attention": "B",
+   "storyline": "bukele-haiti-deployment",
+   "figureLabel": "파병 Salvadoran 장병 수",
+   "perspectives": [
+    {
+     "take": "권리 침해 논란에도 불구하고 강권적 치안 모델을 해외로 확장하는 부켈레의 정치적 행보를 조명한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p17-04-2",
+   "hook": "아이젠코트의 야권 연정 구성과 네타냐후 퇴진 여부가 초정통파 랍비들에게 달렸다.",
+   "facts": [],
+   "title": "이스라엘 정국 판가름 쥐어쥔 랍비들",
+   "topic": "이스라엘 정국 판가름 쥐어쥔 랍비들",
+   "types": [],
+   "figure": "48-46",
+   "rarity": "rare",
+   "bullets": [
+    "전 총참모장 아이젠코트가 표결 확보를 위해 초정통파 연합과 타협안을 모색 중이다.",
+    "90대 초정통파 랍비 두 명의 결정에 따라 야당 연립정부 구성의 성패가 갈리게 된다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "Israel"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 32.0833,
+    "lng": 34.8333,
+    "name": "Bnei Brak"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 3일 이스라엘 야권 연정 구성 추진",
+     "12월 4일 이스라엘 정국 판가름 쥐어쥔 랍비들"
+    ]
+   },
+   "storyline": "israel-opposition-coalition-talks",
+   "figureLabel": "유대계 정당 의석수",
+   "perspectives": [
+    {
+     "take": "이스라엘 정계 재편의 캐스팅보트를 쥐게 된 초정통파 지도자들의 영향력을 강조한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p17-06-1",
+   "hook": "미국 민주당 지도부가 급진적인 기후변화 대응 입법 추진에서 발을 빼고 있다.",
+   "facts": [],
+   "title": "미 민주당 기후 변화 공약 후퇴 움직임",
+   "topic": "미 민주당 기후 변화 공약 후퇴 움직임",
+   "types": [],
+   "figure": "100",
+   "rarity": "rare",
+   "bullets": [
+    "그린뉴딜과 같은 대규모 감축안 대신 현실적인 정책 전환을 모색하고 있다.",
+    "지방 정부 차원에서는 화석연료 규제 완화 법안의 폐지를 시도하는 움직임도 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 39.7392,
+    "lng": -104.9903,
+    "name": "Denver"
+   },
+   "attention": "B",
+   "storyline": "us-democrats-climate-policy",
+   "figureLabel": "SEEC 속한 의원 수",
+   "perspectives": [
+    {
+     "take": "선거 승리 후 기후 정책 목표를 축소하는 민주당의 후퇴와 타협적 자세를 신중하게 바라본다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p17-08-1",
+   "hook": "미국 수사 당국이 기밀 유출과 산업 스파이 행위에 대한 단속을 크게 강화했다.",
+   "facts": [],
+   "title": "빅테크 기업 노리는 산업 스파이 위협",
+   "topic": "빅테크 기업 노리는 산업 스파이 위협",
+   "types": [],
+   "figure": "42%",
+   "rarity": "rare",
+   "bullets": [
+    "OpenAI의 한 엔지니어는 회의실에 도청 장치를 숨긴 혐의로 FBI에 체포됐다.",
+    "합동 단속반은 기술 도용과 기밀 유출 사건을 수사해 25건의 형사 사건을 고발했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "New York"
+   },
+   "attention": "B",
+   "storyline": "us-tech-corporate-espionage",
+   "figureLabel": "방첩 체포 건수 증가율",
+   "perspectives": [
+    {
+     "take": "AI 인프라 경쟁이 치열해지며 주요 기술 기업을 향한 산업 도청 및 스파이 위협을 경고한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-p17-08-2",
+   "hook": "캐나다 정부가 공장 매각을 추진하는 스텔란티스를 상대로 법적 대응을 준비한다.",
+   "facts": [],
+   "title": "캐나다 자동차 공장 폐쇄 맞서 소송 경고",
+   "topic": "캐나다 자동차 공장 폐쇄 맞서 소송 경고",
+   "types": [],
+   "figure": "8억 3100만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "정부는 지급된 보조금을 돌려받기 위해 법원에 소송을 내겠다고 압박했다.",
+    "공장이 장갑차 제조업체로 넘어가면 부품 공급망에서 수많은 일자리가 사라진다."
+   ],
+   "country": {
+    "code": "CA",
+    "name": "Canada"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 43.6833,
+    "lng": -79.7667,
+    "name": "Brampton"
+   },
+   "attention": "B",
+   "storyline": "canada-stellantis-plant-dispute",
+   "figureLabel": "정부 요구 보조금 환수액",
+   "perspectives": [
+    {
+     "take": "글로벌 완성차 업체의 철수에 보조금 회수 카드로 강경하게 맞서는 캐나다 정부를 다룬다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
     }
    ]
   }
