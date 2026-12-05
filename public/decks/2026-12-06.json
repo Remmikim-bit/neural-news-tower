@@ -1,0 +1,168 @@
+{
+ "date": "2026-12-06",
+ "editionNote": "WaPo",
+ "generatedAt": "2026-12-06T01:12:51+09:00",
+ "sources": [
+  {
+   "outlet": "WaPo",
+   "pubDate": "2026-12-06",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-06-p22-11-1",
+   "hook": "미국이 주도하는 다국적 평화유지군이 가자지구 배치를 앞두고 있습니다.",
+   "facts": [],
+   "title": "미국 주도 다국적군 가자지구 배치 개시 예정",
+   "topic": "미국 주도 다국적군 가자지구 배치 개시 예정",
+   "types": [],
+   "figure": "60일",
+   "rarity": "legendary",
+   "bullets": [
+    "미국 주도 국제안정화군 수백 명이 60일 이내에 가자지구에 배치될 준비를 하고 있습니다.",
+    "이스라엘 임시 총리가 다국적군 진입을 승인함에 따라 재건 계획이 추진력을 얻었습니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "Israel"
+   },
+   "category": "world",
+   "location": {
+    "lat": 31.61,
+    "lng": 34.76,
+    "name": "Kiryat Gat"
+   },
+   "attention": "R",
+   "storyline": "israel-gaza-peace-plan",
+   "figureLabel": "배치 준비 기간",
+   "perspectives": [
+    {
+     "take": "미국 주도 평화유지군 배치가 가자지구 재건과 정세 안정의 실질적 시험대가 될 것으로 전망합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p22-12-1",
+   "hook": "러시아 핵심 핵 연구센터에서 폭발 사고가 발생해 5명이 목숨을 잃었습니다.",
+   "facts": [],
+   "title": "러시아 핵심 핵 연구시설 폭발로 5명 사망",
+   "topic": "러시아 핵심 핵 연구시설 폭발로 5명 사망",
+   "types": [],
+   "figure": "5명",
+   "rarity": "legendary",
+   "bullets": [
+    "사로프의 재래식 무기 생산 시설에서 격발 추진체가 폭발해 5명이 사망했습니다.",
+    "당국은 방사능 위험이나 환경적 위협은 없다고 밝히며 상황이 수습되었다고 설명했습니다."
+   ],
+   "country": {
+    "code": "RU",
+    "name": "Russia"
+   },
+   "category": "security",
+   "location": {
+    "lat": 54.93,
+    "lng": 43.32,
+    "name": "Sarov"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 5일 러시아 핵무기 연구센터 폭발로 5명 사망",
+     "12월 6일 러시아 핵심 핵 연구시설 폭발로 5명 사망"
+    ]
+   },
+   "storyline": "russia-nuclear-center-explosion",
+   "figureLabel": "사망자 수",
+   "perspectives": [
+    {
+     "take": "러시아 전략무기 핵심 연구 시설의 안전 관리 부실과 사고 여파에 우려를 제기합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p22-01-3",
+   "hook": "기밀문서 유출 혐의로 재판에 넘겨진 존 볼턴에게 징역형이 선고되었습니다.",
+   "facts": [],
+   "title": "존 볼턴 전 안보보좌관 징역 6개월 선고",
+   "topic": "존 볼턴 전 안보보좌관 징역 6개월 선고",
+   "types": [],
+   "figure": "225만 달러",
+   "rarity": "holo",
+   "bullets": [
+    "기밀 정부 정보 보관 혐의를 인정한 존 볼턴 전 보좌관에게 징역 6개월이 선고되었습니다.",
+    "검찰이 요구한 징역 5년보다 대폭 감형되었으며 벌금 $2.25 million이 함께 부과되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 39.04,
+    "lng": -76.64,
+    "name": "Maryland"
+   },
+   "attention": "A",
+   "storyline": "john-bolton-sentencing",
+   "figureLabel": "벌금 액수",
+   "perspectives": [
+    {
+     "take": "고위 공직자의 기밀 유출 행위에 대한 엄정한 법 집행과 형량 판단의 적절성을 다룹니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p22-02-4",
+   "hook": "호르무즈 해협 인근에서 미군 F-16 전투기가 추락하고 조종사는 구조되었습니다.",
+   "facts": [],
+   "title": "호르무즈 해협 인근 미 전투기 추락 및 조종사 구조",
+   "topic": "호르무즈 해협 인근 미 전투기 추락 및 조종사 구조",
+   "types": [],
+   "figure": "F-16",
+   "rarity": "holo",
+   "bullets": [
+    "호르무즈 해협 상공에서 이란의 지대공 미사일에 격추된 것으로 추정되는 F-16이 추락했습니다.",
+    "드론정과 항공기가 투입된 작전을 통해 추락한 미군 조종사는 무사히 구조되었습니다."
+   ],
+   "country": {
+    "code": "IR",
+    "name": "Iran"
+   },
+   "category": "security",
+   "location": {
+    "lat": 26.56,
+    "lng": 56.25,
+    "name": "Strait of Hormuz"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 4일 호르무즈 해협 미·이란 충돌 격화",
+     "12월 6일 호르무즈 해협 인근 미 전투기 추락 및 조종사 구조"
+    ]
+   },
+   "storyline": "us-iran-hormuz-clashes",
+   "figureLabel": "추락 기종",
+   "perspectives": [
+    {
+     "take": "평화 협정 가능성이 일축된 가운데 미국과 이란 간의 군사적 긴장이 통제 불능으로 치닫는 위험을 지적합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  }
+ ]
+}
