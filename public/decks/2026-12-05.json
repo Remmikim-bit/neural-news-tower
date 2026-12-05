@@ -1,10 +1,15 @@
 {
  "date": "2026-12-05",
- "editionNote": "FT",
- "generatedAt": "2026-12-05T12:15:51+09:00",
+ "editionNote": "FT · NYT",
+ "generatedAt": "2026-12-05T21:07:51+09:00",
  "sources": [
   {
    "outlet": "FT",
+   "pubDate": "2026-12-05",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-05",
    "format": "cards"
   }
@@ -196,6 +201,239 @@
      "label": "",
      "outlet": "FT",
      "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-p20-04-1",
+   "hook": "우크라이나가 본토 밖 군사 자산을 직접 공격하면서 국제법 논란이 커지고 있습니다.",
+   "facts": [],
+   "title": "우크라이나 원거리 타격 법적 논란",
+   "topic": "우크라이나 원거리 타격 법적 논란",
+   "types": [],
+   "figure": "2",
+   "rarity": "legendary",
+   "bullets": [
+    "우크라이나는 리비아 연안에서 무기를 수송하던 러시아 화물선과 군함을 해상 드론으로 공격했습니다.",
+    "이탈리아 등 서방 일각에서 반발이 나왔으나 우크라이나는 유엔 헌장에 따른 합법적 자위권이라고 주장했습니다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "security",
+   "location": {
+    "lat": 50.4501,
+    "lng": 30.5234,
+    "name": "키이우"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 4일 리비아서 펼쳐진 우크라·러의 비밀전",
+     "12월 5일 우크라이나 원거리 타격 법적 논란"
+    ]
+   },
+   "storyline": "ukraine-russia-libya-covert-war",
+   "figureLabel": "피격 러시아 선박 수",
+   "perspectives": [
+    {
+     "take": "우크라이나의 공격 범위 확장이 서방 연대와 국제법 해석 시험대로 비화함을 짚습니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-p20-07-1",
+   "hook": "예멘 후티 반군의 드론과 미사일 공격이 사우디아라비아의 에너지와 국부펀드를 흔들고 있습니다.",
+   "facts": [],
+   "title": "후티 반군 공격에 사우디 경제 타격",
+   "topic": "후티 반군 공격에 사우디 경제 타격",
+   "types": [],
+   "figure": "2.1%",
+   "rarity": "holo",
+   "bullets": [
+    "후티 반군의 지속적인 공습으로 사우디 국부펀드 본부가 타격받아 11명이 부상당했습니다.",
+    "사우디 재무부는 올해 경제가 2.1% 역성장하고 재정적자가 245 billion riyals에 달할 것으로 내다봤습니다."
+   ],
+   "country": {
+    "code": "SA",
+    "name": "사우디아라비아"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 24.7136,
+    "lng": 46.6753,
+    "name": "리야드"
+   },
+   "attention": "A",
+   "storyline": "houthi-saudi-arabia-attacks",
+   "figureLabel": "올해 경제 역성장률 전망",
+   "perspectives": [
+    {
+     "take": "후티 공습이 사우디의 경제 다각화 청사진과 재정 건전성에 미치는 타격을 강조합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-p20-01-2",
+   "hook": "젠슨 황 엔비디아 CEO의 의회 청문회 출석 이후에도 칩 밀반출 논란 조사가 계속될 전망입니다.",
+   "facts": [],
+   "title": "미 의회 엔비디아 조사 압박 확대",
+   "topic": "미 의회 엔비디아 조사 압박 확대",
+   "types": [],
+   "figure": "1993",
+   "rarity": "holo",
+   "bullets": [
+    "미 상원 은행위원회는 대중국 칩 밀반출 및 최고경영자의 개인적 통신 기록 조사를 요구했습니다.",
+    "상원 지도부는 엔비디아 이사진에 대한 소환장 발부와 고위 임원진 및 고객사 조사를 예고했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 3일 중국 내 엔비디아 칩 우회 반입",
+     "12월 4일 청문회서 허점 드러낸 젠슨 황",
+     "12월 5일 미 의회 엔비디아 조사 압박 확대"
+    ]
+   },
+   "storyline": "nvidia-chips-china-smuggling",
+   "figureLabel": "엔비디아 설립 연도",
+   "perspectives": [
+    {
+     "take": "복귀 직후 젠슨 황의 입지가 강화되기는커녕 의회의 전방위 사법 조사에 직면했다고 봅니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-p20-08-1",
+   "hook": "앤스로픽 등 최신 AI의 수학적 역량이 현행 디지털 암호 체계를 위협한다는 경고가 나왔습니다.",
+   "facts": [],
+   "title": "AI 발전이 부른 2048비트 암호 균열 우려",
+   "topic": "AI 발전이 부른 2048비트 암호 균열 우려",
+   "types": [],
+   "figure": "15%",
+   "rarity": "holo",
+   "bullets": [
+    "2048-bit RSA 암호 체계가 AI 기술에 의해 해독될 수 있다는 소문이 확산되며 보안 우려를 낳았습니다.",
+    "미 국가안보국 등 정보기관들은 최신 AI 모델의 수학 문제 해결력이 암호 체계에 실제 영향을 미친다고 밝혔습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "뉴욕"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 3일 AI 이용 암호화 이론적 허점 발견",
+     "12월 4일 AI 암호 해독 우려에 비트코인 급락",
+     "12월 5일 AI 발전이 부른 2048비트 암호 균열 우려"
+    ]
+   },
+   "storyline": "anthropic-post-quantum-encryption-research",
+   "figureLabel": "앤스로픽 주가 상승률",
+   "perspectives": [
+    {
+     "take": "AI 모델의 급격한 수학 역량 진화가 전 세계 금융 및 보안 체계의 붕괴 위험을 부름을 경고합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-p20-04-2",
+   "hook": "스페인 퇴임 내각이 극우 정당의 부상을 막기 위해 민주주의 파괴 시뮬레이션 게임을 내놨습니다.",
+   "facts": [],
+   "title": "스페인 사파테로 정부의 독재 방지 게임",
+   "topic": "스페인 사파테로 정부의 독재 방지 게임",
+   "types": [],
+   "figure": "30%",
+   "rarity": "rare",
+   "bullets": [
+    "스페인 정부는 프랑코 사후 50년을 맞아 독재 정권 수립 과정을 체험하는 경고성 게임을 제작했습니다.",
+    "극우 복스당이 청년 남성층 30% 이상의 지지를 얻자 우파는 정부가 공포 마케팅을 벌인다고 비판했습니다."
+   ],
+   "country": {
+    "code": "ES",
+    "name": "스페인"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 40.4168,
+    "lng": -3.7038,
+    "name": "마드리드"
+   },
+   "attention": "B",
+   "storyline": "spain-vox-far-right-rise",
+   "figureLabel": "복스 청년 남성 지지율",
+   "perspectives": [
+    {
+     "take": "총선 패배 직전 정부가 극우 부상을 막으려 내놓은 이색 조치가 실효성 논란에 부딪혔다고 지적합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-p20-10-2",
+   "hook": "미국의 대외 원조 예산이 전면 삭감된 가운데 글로벌 보건 비영리단체의 현장 활동이 주목받습니다.",
+   "facts": [],
+   "title": "미국 원조 중단 속 보건 NGO의 분투",
+   "topic": "미국 원조 중단 속 보건 NGO의 분투",
+   "types": [],
+   "figure": "500만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "U.S.A.I.D. 예산 중단으로 미국 지원 프로그램의 80%가 멈추며 아이티 등 취약 지역이 위기에 처했습니다.",
+    "파트너스 인 헬스는 자체 재원을 활용해 5,000여 명의 직원을 유지하며 진단 장비 구매를 늘렸습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 42.3601,
+    "lng": -71.0589,
+    "name": "보스턴"
+   },
+   "attention": "B",
+   "storyline": "us-usaid-shutdown-impact",
+   "figureLabel": "추가 배정 구호 예산",
+   "perspectives": [
+    {
+     "take": "정부 차원의 인도적 지원 급감 속에서 독립적 민간 구호 단체의 존재 가치를 조명합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "supportive"
     }
    ]
   }
