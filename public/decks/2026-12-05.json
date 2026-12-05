@@ -1,0 +1,203 @@
+{
+ "date": "2026-12-05",
+ "editionNote": "FT",
+ "generatedAt": "2026-12-05T12:15:51+09:00",
+ "sources": [
+  {
+   "outlet": "FT",
+   "pubDate": "2026-12-05",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-05-p19-06-1",
+   "hook": "전설적인 투자자 워런 버핏이 별세하며 가치투자 접근법의 지속 가능성에 관심이 쏠립니다.",
+   "facts": [],
+   "title": "워런 버핏 별세와 가치투자의 시험",
+   "topic": "워런 버핏 별세와 가치투자의 시험",
+   "types": [],
+   "figure": "1580억 달러",
+   "rarity": "legendary",
+   "bullets": [
+    "블룸버그 집계 기준 $158bn 자산을 보유했던 버핏의 별세로 기술주 열풍 속 전통 투자 철학의 생존 여부가 주목받고 있습니다.",
+    "버크셔 해서웨이는 $373bn의 현금을 확보한 상태에서 벤딩 스푼스에 $930mn을 투자하고 대규모 자사주 매입을 단행했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 41.2565,
+    "lng": -95.9345,
+    "name": "오마하"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 2일 투자의 전설 워런 버핏 96세로 별세",
+     "12월 3일 투자의 전설 워런 버핏 별세",
+     "12월 5일 워런 버핏 별세와 가치투자의 시험"
+    ]
+   },
+   "storyline": "warren-buffett-death",
+   "figureLabel": "버핏 순자산 추정액",
+   "perspectives": [
+    {
+     "take": "버핏 사후 버크셔의 기술주 투자와 자사주 매입 행보를 짚으며 가치투자 원칙의 변화 조짐을 조명한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-p19-02-4",
+   "hook": "러시아 연방 원자력 센터 재래식 탄약 시설에서 폭발이 일어나 직원 5명이 사망했습니다.",
+   "facts": [],
+   "title": "러시아 핵무기 연구센터 폭발로 5명 사망",
+   "topic": "러시아 핵무기 연구센터 폭발로 5명 사망",
+   "types": [],
+   "figure": "5명",
+   "rarity": "holo",
+   "bullets": [
+    "니즈니노브고로드주 사로프의 연방 원자력 센터 실험 조립 부서에서 추진제 장약 폭발로 화재가 발생해 5명이 목숨을 잃었습니다.",
+    "당국은 방사성 물질 누출이나 핵분열 물질 생산 시설 피해는 없었다고 밝혔으며 당일 인근 지역은 드론 공격을 받았습니다."
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "security",
+   "location": {
+    "lat": 54.9347,
+    "lng": 43.3242,
+    "name": "사로프"
+   },
+   "attention": "A",
+   "storyline": "russia-nuclear-center-explosion",
+   "figureLabel": "폭발 사고 사망자 수",
+   "perspectives": [
+    {
+     "take": "핵물질 유출은 없었다는 공식 발표 속에서도 비밀 핵 개발 거점의 안전 관리 문제를 객관적으로 짚는다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-p19-01-1",
+   "hook": "첨단 AI 모델을 개발하는 주요 연구소의 방어 체계가 국가 단위 해킹 공격에 취약한 것으로 평가됐습니다.",
+   "facts": [],
+   "title": "앤스로픽·오픈AI 국가 해킹 방어 취약 지적",
+   "topic": "앤스로픽·오픈AI 국가 해킹 방어 취약 지적",
+   "types": [],
+   "figure": "3등급",
+   "rarity": "rare",
+   "bullets": [
+    "앤스로픽과 오픈AI의 보안 수준이 랜드연구소 기준 5단계 중 3단계 안팎에 머물러 국가 주도 공격 차단에 부족하다고 나타났습니다.",
+    "미 정부는 해당 모델들이 암호 체계를 깰 수 있다고 확인했으며 AI의 자율적 개선 과정에서 보안 조치가 시급하다는 지적이 나옵니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "name": "샌프란시스코"
+   },
+   "attention": "B",
+   "storyline": "frontier-ai-security-vulnerability",
+   "figureLabel": "보안 체계 평가 등급",
+   "perspectives": [
+    {
+     "take": "빅테크 AI 모델이 글로벌 암호 체계를 위협할 수준에 도달했음에도 자체 보안은 낙제점에 가깝다고 꼬집는다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-p19-11-1",
+   "hook": "테슬라 이사회 의장이 머스크 제국을 통합하는 $3.6tn 규모 스페이스X 합병 논의가 진전을 보인다고 밝혔습니다.",
+   "facts": [],
+   "title": "테슬라-스페이스X $3.6tn 합병 논의 진전",
+   "topic": "테슬라-스페이스X $3.6tn 합병 논의 진전",
+   "types": [],
+   "figure": "3조 6000억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "머스크가 양사 지배력을 다지기 위해서는 테슬라 주주 전체 투표권의 50%를 넘겨야 해 기권표가 반대표로 작용하는 점이 변수입니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 30.2672,
+    "lng": -97.7431,
+    "name": "오스틴"
+   },
+   "attention": "B",
+   "storyline": "tesla-spacex-merger-talks",
+   "figureLabel": "합병 예상 기업가치",
+   "perspectives": [
+    {
+     "take": "거대 합병의 진전 상황을 알리면서도 주주 표 대결의 험로와 협상 결렬 위험성을 균형 있게 짚는다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-05-p19-04-4",
+   "hook": "레바논 정부가 무장 해제 절차에 착수하자 헤즈볼라 지지자들이 거리로 나와 격렬한 시위를 벌였습니다.",
+   "facts": [],
+   "title": "헤즈볼라, 레바논 무장 해제 추진에 분노의 날 선포",
+   "topic": "헤즈볼라, 레바논 무장 해제 추진에 분노의 날 선포",
+   "types": [],
+   "figure": "2024년",
+   "rarity": "rare",
+   "bullets": [
+    "레바논 내각이 헤즈볼라 무기 문제를 안보 법원으로 넘기자 전국 주요 도로에 바리케이드가 설치되고 충돌이 이어졌습니다.",
+    "헤즈볼라는 이스라엘의 점령이 계속되는 한 무장을 풀 수 없다고 맞서며 사법 조치에 대항하는 장기적 반발을 예고했습니다."
+   ],
+   "country": {
+    "code": "LB",
+    "name": "레바논"
+   },
+   "category": "security",
+   "location": {
+    "lat": 33.8938,
+    "lng": 35.5018,
+    "name": "베이루트"
+   },
+   "attention": "C",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 3일 레바논 헤즈볼라 재판 회부에 시위",
+     "12월 5일 헤즈볼라, 레바논 무장 해제 추진에 분노의 날 선포"
+    ]
+   },
+   "storyline": "lebanon-hezbollah-judicial-clash",
+   "figureLabel": "무장 해제 압박 시작 시점",
+   "perspectives": [
+    {
+     "take": "국가 주권 확립을 내건 내각의 강경 대응과 헤즈볼라의 격렬한 반발이 정면충돌하는 위기 국면을 조명한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  }
+ ]
+}
