@@ -1,0 +1,187 @@
+{
+ "date": "2026-05-12",
+ "editionNote": "WSJ",
+ "generatedAt": "2026-12-05T23:13:46+09:00",
+ "sources": [
+  {
+   "outlet": "WSJ",
+   "pubDate": "2026-05-12",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-05-12-p21-01-2",
+   "hook": "엔비디아 보고서 지연과 하원 청문회 여파에 인공지능 관련 기술주가 하락했다.",
+   "facts": [],
+   "title": "Nvidia와 OpenAI 실적 우려로 AI 주가 급락",
+   "topic": "Nvidia와 OpenAI 실적 우려로 AI 주가 급락",
+   "types": [],
+   "figure": "2.4%",
+   "rarity": "holo",
+   "bullets": [
+    "엔비디아 분기 보고서 제출 지연과 중국 연계 청문회 여파로 시장 불안이 커졌다.",
+    "OpenAI의 4분기 매출 목표 미달 소식이 더해지며 나스닥 지수가 2.4% 하락했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "뉴욕"
+   },
+   "attention": "A",
+   "storyline": "nvidia-ai-stock-slump",
+   "figureLabel": "나스닥 지수 하락률",
+   "perspectives": [
+    {
+     "take": "인프라 기업 과열 우려 속 대형 AI 기술주의 실적 및 규제 리스크 집중을 조명한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-05-12-p21-04-1",
+   "hook": "공화당 의원들이 주요 안건에서 트럼프 정부의 요구에 이견을 내고 있다.",
+   "facts": [],
+   "title": "공화당 내 트럼프 영향력 균열",
+   "topic": "공화당 내 트럼프 영향력 균열",
+   "types": [],
+   "figure": "3500억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "의회 청문회에서 트럼프 정책 및 엔비디아 관련 거래 내역에 대한 검증이 이어졌다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "trump-gop-friction",
+   "figureLabel": "국방비 증액 요청액",
+   "perspectives": [
+    {
+     "take": "당내 정책 자금 집행을 둘러싼 이견을 조명하며 당정 관계의 변화 가능성을 짚는다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-05-12-p21-08-1",
+   "hook": "러시아 주요 원자력 연구 시설에서 폭발이 발생해 5명이 사망했다.",
+   "facts": [],
+   "title": "러시아 원자력 연구소 폭발 사고",
+   "topic": "러시아 원자력 연구소 폭발 사고",
+   "types": [],
+   "figure": "5",
+   "rarity": "holo",
+   "bullets": [
+    "사로프의 연구소에서 무기 생산 중 화약 폭발로 5명이 목숨을 잃었다.",
+    "당국은 방사능 위험이나 대중 및 주변 환경에 대한 위협은 없다고 밝혔다."
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "world",
+   "location": {
+    "lat": 54.9333,
+    "lng": 43.3167,
+    "name": "Sarov"
+   },
+   "attention": "A",
+   "storyline": "russia-nuclear-lab-explosion",
+   "figureLabel": "폭발 사고 사망자 수",
+   "perspectives": [
+    {
+     "take": "과거 민감 시설 사고의 폐쇄적 처리 선례를 언급하며 정부 발표를 신중하게 바라본다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-05-12-p21-17-1",
+   "hook": "워런 버핏과의 개인적 만남과 벤저민 그레이엄 도서 편집에 관한 일화이다.",
+   "facts": [],
+   "title": "버핏과 벤저민 그레이엄의 유산",
+   "topic": "버핏과 벤저민 그레이엄의 유산",
+   "types": [],
+   "figure": "2003",
+   "rarity": "rare",
+   "bullets": [
+    "스승 벤저민 그레이엄의 책 편집 작업을 마친 직후 대화를 나누기 위해 방문했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 40.7831,
+    "lng": -73.9712,
+    "name": "Manhattan"
+   },
+   "attention": "B",
+   "storyline": "buffett-investment-legacy",
+   "figureLabel": "버핏을 만난 연도",
+   "perspectives": [
+    {
+     "take": "전설적 투자자와의 개인적 만남에 대한 회고를 객관적인 시각으로 잔잔하게 풀어낸다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-05-12-p21-26-2",
+   "hook": "미국 상장 공모주를 구매해주겠다고 속여 자금을 모은 금융사가 피소됐다.",
+   "facts": [],
+   "title": "공모주 사기 혐의로 피소된 프리덤",
+   "topic": "공모주 사기 혐의로 피소된 프리덤",
+   "types": [],
+   "figure": "40억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "증권거래위원회가 허위 공모주 참여를 이유로 프리덤 홀딩과 설립자를 고소했다.",
+    "피소 소식이 전해진 후 회사의 주가는 25% 급락하며 시가총액이 크게 감소했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "freedom-holding-sec-fraud",
+   "figureLabel": "고객에 빚진 미 주식가치",
+   "perspectives": [
+    {
+     "take": "해외 투자자를 상대로 벌어진 대규모 사기 행각과 감독 당국의 강경 대응을 강조한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  }
+ ]
+}
