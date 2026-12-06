@@ -1,7 +1,7 @@
 {
  "date": "2026-12-06",
  "editionNote": "WaPo · FT · NYT",
- "generatedAt": "2026-12-06T23:37:51+09:00",
+ "generatedAt": "2026-12-06T23:46:51+09:00",
  "sources": [
   {
    "outlet": "WaPo",
@@ -618,6 +618,188 @@
      "label": "",
      "outlet": "NYT",
      "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p25-01-4",
+   "hook": "연방 법원이 워싱턴 D.C. 인근에 계획된 거대 아치 건설 중단을 명령했습니다.",
+   "facts": [],
+   "title": "법원, 트럼프의 '승전 아치' 건설에 제동",
+   "topic": "법원, 트럼프의 '승전 아치' 건설에 제동",
+   "types": [],
+   "figure": "250-피트",
+   "rarity": "rare",
+   "bullets": [
+    "타냐 추트칸 판사는 의회 승인 없이 추진된 해당 구조물의 건설을 중단하라고 판결했습니다.",
+    "트럼프 행정부는 참전용사 예우를 위한 시설이라 주장하며 즉각 항소에 나섰습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "trump-triumphal-arch-dispute",
+   "figureLabel": "계획된 아치 높이",
+   "perspectives": [
+    {
+     "take": "대통령의 독단적인 기념물 건립 시도에 대해 사법부가 의회의 권한을 강조하며 제동을 걸었습니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p25-11-1",
+   "hook": "트럼프의 가자 재건 계획의 일환으로 국제 안정화군이 60일 내 배치를 시작합니다.",
+   "facts": [],
+   "title": "미국 주도 다국적군 가자지구 배치 개시",
+   "topic": "미국 주도 다국적군 가자지구 배치 개시",
+   "types": [],
+   "figure": "700억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "네타냐후 임시 총리는 극우 연합의 반대에도 불구하고 다국적군의 가자 진입을 승인했습니다.",
+    "이스라엘군의 점진적 철수와 하마스의 무장 해제를 교환하는 트럼프 평화안의 첫 단계입니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "world",
+   "location": {
+    "lat": 31.3547,
+    "lng": 34.3088,
+    "name": "가자지구"
+   },
+   "attention": "B",
+   "storyline": "israel-gaza-peace-plan",
+   "figureLabel": "예상 재건 비용",
+   "perspectives": [
+    {
+     "take": "이스라엘 내부의 정치적 갈등 속에서도 미국의 압박이 가자지구의 새로운 안보 질서를 강제하고 있습니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p25-01-3",
+   "hook": "트럼프의 측근에서 비판자로 돌아선 존 볼턴이 기밀 취급 부주의로 실형을 선고받았습니다.",
+   "facts": [],
+   "title": "존 볼턴 전 보좌관, 기밀 유출로 징역 6개월",
+   "topic": "존 볼턴 전 보좌관, 기밀 유출로 징역 6개월",
+   "types": [],
+   "figure": "225만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "볼턴은 기밀 정보 보유 혐의에 대해 유죄를 인정했으며 법정에서 자신의 실수를 사과했습니다.",
+    "검찰은 5년형을 구형했으나 재판부는 고령과 유죄 인정 등을 고려해 형량을 대폭 낮췄습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 39.0458,
+    "lng": -76.6413,
+    "name": "메릴랜드"
+   },
+   "attention": "B",
+   "storyline": "john-bolton-sentencing",
+   "figureLabel": "부과된 벌금액",
+   "perspectives": [
+    {
+     "take": "베테랑 정치인의 경력이 기밀 관리 실패라는 오점과 함께 감옥행으로 마무리되는 비극을 조명합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p25-01-5",
+   "hook": "피트 헤그세스 국방장관의 전직 최측근이 그의 행보를 비판하며 사퇴를 촉구했습니다.",
+   "facts": [],
+   "title": "헤그세스 국방장관 비서실장의 사퇴 권고",
+   "topic": "헤그세스 국방장관 비서실장의 사퇴 권고",
+   "types": [],
+   "figure": "46",
+   "rarity": "rare",
+   "bullets": [
+    "조 퍼 전 비서실장은 헤그세스가 군 장성들을 숙청하는 등 본연의 길을 잃었다고 비판했습니다.",
+    "그는 국가와 대통령의 의제를 위해 헤그세스가 스스로 물러나야 한다고 공개 인터뷰했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8719,
+    "lng": -77.0563,
+    "name": "펜타곤"
+   },
+   "attention": "B",
+   "storyline": "pete-hegseth-leadership-crisis",
+   "figureLabel": "조 퍼의 나이",
+   "perspectives": [
+    {
+     "take": "트럼프 행정부 내부 인사조차 국방 수장의 자질과 파격적인 인사 조치에 우려를 표하고 있습니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p25-12-1",
+   "hook": "러시아 중부 사로프의 핵심 핵 연구소에서 폭발 사고가 발생해 인명 피해가 났습니다.",
+   "facts": [],
+   "title": "러시아 핵 연구시설 폭발로 5명 사망",
+   "topic": "러시아 핵 연구시설 폭발로 5명 사망",
+   "types": [],
+   "figure": "5",
+   "rarity": "rare",
+   "bullets": [
+    "당국은 재래식 탄약 추진체 폭발이 원인이며 방사능 누출 등 환경 위협은 없다고 발표했습니다.",
+    "사고가 난 시설은 러시아의 전략 미사일 핵탄두를 설계하고 유지 관리하는 중요 거점입니다."
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "security",
+   "location": {
+    "lat": 54.9264,
+    "lng": 43.3235,
+    "name": "사로프"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 5일 러시아 핵무기 연구센터 폭발로 5명 사망",
+     "12월 6일 러시아 핵 연구시설 폭발로 5명 사망"
+    ]
+   },
+   "storyline": "russia-nuclear-center-explosion",
+   "figureLabel": "사망자 수",
+   "perspectives": [
+    {
+     "take": "러시아의 민감한 핵 관련 시설에서 발생한 사고의 원인과 투명성에 대한 국제적 의구심을 전달합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
     }
    ]
   }
