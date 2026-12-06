@@ -1,10 +1,15 @@
 {
  "date": "2026-12-06",
- "editionNote": "WaPo",
- "generatedAt": "2026-12-06T01:12:51+09:00",
+ "editionNote": "WaPo · FT",
+ "generatedAt": "2026-12-06T23:21:51+09:00",
  "sources": [
   {
    "outlet": "WaPo",
+   "pubDate": "2026-12-06",
+   "format": "cards"
+  },
+  {
+   "outlet": "FT",
    "pubDate": "2026-12-06",
    "format": "cards"
   }
@@ -161,6 +166,237 @@
      "label": "",
      "outlet": "WaPo",
      "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p23-01-3",
+   "hook": "영국 경제가 AI와 기술 부문의 활약에 힘입어 G7 국가 중 가장 가파른 성장 전망 수정을 기록했습니다.",
+   "facts": [],
+   "title": "영국 G7 중 성장률 상향폭 최대",
+   "topic": "영국 G7 중 성장률 상향폭 최대",
+   "types": [],
+   "figure": "1.6%",
+   "rarity": "holo",
+   "bullets": [
+    "OECD는 영국 기업 투자와 비즈니스 서비스 생산 호조를 반영해 2026년 성장률 전망치를 1.1%에서 1.6%로 상향했습니다.",
+    "AI 투자 사이클과 연계된 기술 부문 활동이 성장을 견인하며 미국에 이어 G7 내 두 번째로 높은 성장세를 보일 전망입니다."
+   ],
+   "country": {
+    "code": "GB",
+    "name": "영국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "런던"
+   },
+   "attention": "A",
+   "storyline": "uk-economy-growth-forecast",
+   "figureLabel": "2026년 성장률 전망",
+   "perspectives": [
+    {
+     "take": "브렉시트 이후 침체 우려를 딛고 AI 생태계 편입을 통한 경제 반등 가능성을 긍정적으로 평가함.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p23-08-1",
+   "hook": "OECD가 기술 붐에 따른 세계 경제 성장 전망을 상향하면서도 AI를 악용한 사이버 교란이 초래할 위험을 경고했습니다.",
+   "facts": [],
+   "title": "AI발 사이버 공격 경제 위협 경고",
+   "topic": "AI발 사이버 공격 경제 위협 경고",
+   "types": [],
+   "figure": "3.2%",
+   "rarity": "holo",
+   "bullets": [
+    "올해 세계 경제 성장률 전망치를 3.2%로 높였으나 AI 기반 사이버 공격이 경제 전반에 중대한 위협이 될 수 있다고 지적했습니다.",
+    "미국은 AI 주도로 2.5% 성장이 예상되는 반면 AI 활용도가 낮은 유로존과 프랑스 등은 상대적으로 저조한 성장에 머물 전망입니다."
+   ],
+   "country": {
+    "code": "FR",
+    "name": "프랑스"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "name": "파리"
+   },
+   "attention": "A",
+   "storyline": "global-economy-ai-risk",
+   "figureLabel": "올해 세계 성장률 전망",
+   "perspectives": [
+    {
+     "take": "기술 혁신이 가져올 경제적 이익과 보안 취약성이라는 양날의 검을 동시에 조명하며 균형 잡힌 시각을 제시함.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p23-01-1",
+   "hook": "미국 주요 AI 기업들의 보안 수준이 국가급 해커의 공격을 막기에는 여전히 취약하다는 내부 평가가 나왔습니다.",
+   "facts": [],
+   "title": "앤스로픽·오픈AI 해킹 노출 위험",
+   "topic": "앤스로픽·오픈AI 해킹 노출 위험",
+   "types": [],
+   "figure": "3",
+   "rarity": "holo",
+   "bullets": [
+    "앤스로픽과 오픈AI의 보안 수준이 5단계 중 3단계 이하로 평가되어 중국 등 국가 주도 해킹 세력에 취약한 상태로 드러났습니다.",
+    "AI 모델이 글로벌 경제와 안보의 근간인 암호 체계를 무력화하는 데 악용될 수 있다는 우려가 미국 정부 내에서 제기되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "name": "샌프란시스코"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 5일 앤스로픽·오픈AI 국가 해킹 방어 취약 지적",
+     "12월 6일 앤스로픽·오픈AI 해킹 노출 위험"
+    ]
+   },
+   "storyline": "frontier-ai-security-vulnerability",
+   "figureLabel": "보안 등급(5점 만점)",
+   "perspectives": [
+    {
+     "take": "빅테크의 기술 발전 속도에 비해 보안 체계 구축이 미흡함을 지적하며 국가 안보 차원의 대응을 촉구함.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p23-04-3",
+   "hook": "러시아의 폐쇄적인 핵무기 개발 중심지에서 폭발 사고가 발생해 직원 5명이 사망하고 시설 일부가 파손되었습니다.",
+   "event": "2026-12-06-p22-12-1",
+   "facts": [],
+   "title": "러시아 비밀 핵 연구소 폭발 사고",
+   "topic": "러시아 비밀 핵 연구소 폭발 사고",
+   "types": [],
+   "figure": "5",
+   "rarity": "rare",
+   "bullets": [
+    "니즈니노브고로드주 사로프의 핵 센터 내 재래식 탄약 생산 시설에서 추진제 폭발이 발생했으나 방사능 유출은 없다고 발표되었습니다.",
+    "사고 당시 인근 지역이 우크라이나 드론 80여 대의 공격을 받았으나 러시아 당국은 이번 폭발을 내부 돌발 사고로 규정했습니다."
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "security",
+   "location": {
+    "lat": 54.9264,
+    "lng": 43.3235,
+    "name": "사로프"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 5일 러시아 핵무기 연구센터 폭발로 5명 사망",
+     "12월 6일 러시아 비밀 핵 연구소 폭발 사고"
+    ]
+   },
+   "storyline": "russia-nuclear-center-explosion",
+   "figureLabel": "사망자 수",
+   "perspectives": [
+    {
+     "take": "전략적 요충지에서의 사고 원인을 단순 과실로 발표하며 우크라이나 공격과의 연관성 차단에 주력하는 모습임.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p23-06-3",
+   "hook": "미국 경제가 지난달 예상과 달리 일자리 감소를 기록하며 연준의 금리 결정을 앞두고 노동 시장 건강성에 경고등이 켜졌습니다.",
+   "facts": [],
+   "title": "미국 고용 시장 예상 밖 감소 쇼크",
+   "topic": "미국 고용 시장 예상 밖 감소 쇼크",
+   "types": [],
+   "figure": "-6,000",
+   "rarity": "rare",
+   "bullets": [
+    "고용 쇼크 여파로 국채 금리가 하락했으며 시장에서는 연준이 금리 인상 기조를 유지하기 어려울 것이라는 관측이 확산되고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴"
+   },
+   "attention": "B",
+   "storyline": "us-labor-market-slowdown",
+   "figureLabel": "지난달 일자리 증감",
+   "perspectives": [
+    {
+     "take": "견고해 보이던 미국 고용 지표의 급격한 반전을 전하며 경기 침체 우려와 통화 정책 변화 가능성을 강조함.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p23-19-1",
+   "hook": "워런 버핏의 타계로 1.2조 달러 규모의 거대 제국 버크셔 해서웨이가 후계자 그렉 아벨 체제에서 새로운 시대를 맞이했습니다.",
+   "facts": [],
+   "title": "버핏 없는 버크셔의 홀로서기 시험",
+   "topic": "버핏 없는 버크셔의 홀로서기 시험",
+   "types": [],
+   "figure": "1조 2000억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "그렉 아벨 CEO는 버핏의 투자 원칙을 계승하는 동시에 알파벳 투자 등 기술주 비중을 확대하며 포트폴리오 변화를 꾀하고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 41.2565,
+    "lng": -95.9345,
+    "name": "오마하"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 3일 투자의 전설 워런 버핏 별세",
+     "12월 5일 워런 버핏 별세와 가치투자의 시험",
+     "12월 6일 버핏 없는 버크셔의 홀로서기 시험"
+    ]
+   },
+   "storyline": "warren-buffett-death",
+   "figureLabel": "기업 가치",
+   "perspectives": [
+    {
+     "take": "전설적 투자자의 부재가 기업의 투자 규율과 시장 신뢰에 미칠 영향을 주시하며 경영권 승계의 연착륙 여부를 조명함.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
     }
    ]
   }
