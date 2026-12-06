@@ -1,7 +1,7 @@
 {
  "date": "2026-12-06",
- "editionNote": "WaPo · FT",
- "generatedAt": "2026-12-06T23:21:51+09:00",
+ "editionNote": "WaPo · FT · NYT",
+ "generatedAt": "2026-12-06T23:37:51+09:00",
  "sources": [
   {
    "outlet": "WaPo",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "FT",
+   "pubDate": "2026-12-06",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-06",
    "format": "cards"
   }
@@ -397,6 +402,222 @@
      "label": "",
      "outlet": "FT",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p24-21-1",
+   "hook": "민주당 척 슈머 의원이 6선 도전을 포기하고 정계 은퇴를 시사했습니다.",
+   "facts": [],
+   "title": "슈머 미 상원 원내대표 불출마 선언",
+   "topic": "슈머 미 상원 원내대표 불출마 선언",
+   "types": [],
+   "figure": "6",
+   "rarity": "rare",
+   "bullets": [
+    "차기 상원에서 개인적 정치 고려 없이 민주당 다수당 운영에 집중할 계획입니다.",
+    "미국 내 최고위직 유대인 정치인으로서 반유대주의 대응에 앞장서 왔습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "뉴욕"
+   },
+   "attention": "B",
+   "storyline": "chuck-schumer-retirement",
+   "figureLabel": "선 도전 포기",
+   "perspectives": [
+    {
+     "take": "민주당의 상징적 지도자가 물러나며 세대교체와 당내 권력 지형 변화를 예고합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p24-22-3",
+   "hook": "13명을 살해한 니달 하산에 대해 1961년 이후 첫 군사 사형이 집행되었습니다.",
+   "facts": [],
+   "title": "포트후드 총기 난사범 사형 집행",
+   "topic": "포트후드 총기 난사범 사형 집행",
+   "types": [],
+   "figure": "13",
+   "rarity": "rare",
+   "bullets": [
+    "2009년 텍사스 군 기지에서 이슬람 극단주의에 심취해 총기를 난사했습니다.",
+    "집행 과정의 생중계 계획은 공화당 반대와 트럼프의 결정으로 철회되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 31.1352,
+    "lng": -97.7836,
+    "name": "포트후드"
+   },
+   "attention": "B",
+   "storyline": "nidal-hasan-execution",
+   "figureLabel": "명 살해 혐의",
+   "perspectives": [
+    {
+     "take": "군 사법 체계의 엄중함을 강조하며 오랜 논란이 된 테러 사건의 마침표를 찍었습니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p24-11-1",
+   "hook": "러시아와 우크라이나의 흑해 항구 공격으로 곡물 수출이 급감하고 있습니다.",
+   "facts": [],
+   "title": "흑해 항로 공격에 세계 식량 공급 위기",
+   "topic": "흑해 항로 공격에 세계 식량 공급 위기",
+   "types": [],
+   "figure": "40%",
+   "rarity": "rare",
+   "bullets": [
+    "올해 양측의 선박 및 항구 공격이 600건에 달해 물류가 사실상 마비되었습니다.",
+    "세계식량계획은 운송비 상승으로 2027년까지 $730 million 추가 비용을 예상합니다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 44.1737,
+    "lng": 34.8678,
+    "name": "흑해"
+   },
+   "attention": "B",
+   "storyline": "black-sea-shipping-attacks",
+   "figureLabel": "전년 대비 수출량",
+   "perspectives": [
+    {
+     "take": "전쟁의 여파가 해상 물류를 마비시켜 전 세계적인 식량 안보와 물가 상승을 위협합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p24-19-5",
+   "hook": "트럼프 대통령이 마이클 왈츠 유엔 대사를 백악관 대변인으로 전격 발탁했습니다.",
+   "facts": [],
+   "title": "트럼프, 공석인 대변인에 마이클 왈츠 지명",
+   "topic": "트럼프, 공석인 대변인에 마이클 왈츠 지명",
+   "types": [],
+   "figure": "1",
+   "rarity": "rare",
+   "bullets": [
+    "그린베레 출신인 왈츠는 안보 보좌관을 거쳐 트럼프의 두터운 신임을 받고 있습니다.",
+    "유엔 대사에서 백악관 대변인으로 자리를 옮기는 것은 이례적인 인사로 평가됩니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8977,
+    "lng": -77.0365,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "trump-administration-appointments",
+   "figureLabel": "월 1일 임기 시작",
+   "perspectives": [
+    {
+     "take": "충성심이 검증된 인사를 핵심 소통 창구에 배치해 국정 장악력을 높이려는 포석입니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p24-14-1",
+   "hook": "미국 기술 기업을 노린 외국 세력의 기밀 탈취 시도가 급격히 늘고 있습니다.",
+   "facts": [],
+   "title": "실리콘밸리 겨냥한 외국 스파이 위협 증대",
+   "topic": "실리콘밸리 겨냥한 외국 스파이 위협 증대",
+   "types": [],
+   "figure": "50%",
+   "rarity": "rare",
+   "bullets": [
+    "중국뿐 아니라 러시아와 걸프 국가들도 첨단 칩과 AI 모델 탈취를 시도 중입니다.",
+    "법무부는 엔비디아 등 주요 기업 보호를 위해 초지능 태스크포스를 신설했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.4848,
+    "lng": -122.1484,
+    "name": "실리콘밸리"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 4일 빅테크 기업 노리는 산업 스파이 위협",
+     "12월 6일 실리콘밸리 겨냥한 외국 스파이 위협 증대"
+    ]
+   },
+   "storyline": "us-tech-corporate-espionage",
+   "figureLabel": "기소 건수 증가율",
+   "perspectives": [
+    {
+     "take": "기술 패권 경쟁이 심화되면서 민간 기업의 보안이 국가 안보의 핵심 과제로 부상했습니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-06-p24-13-2",
+   "hook": "유나이티드헬스케어 CEO를 살해한 루이지 망지오네 측이 선처를 호소했습니다.",
+   "facts": [],
+   "title": "보험사 CEO 살해범 망지오네 25년형 요청",
+   "topic": "보험사 CEO 살해범 망지오네 25년형 요청",
+   "types": [],
+   "figure": "25",
+   "rarity": "rare",
+   "bullets": [
+    "변호인은 만성 통증과 보험 시스템에 대한 좌절감이 범행의 원인이라고 주장했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 40.7589,
+    "lng": -73.9851,
+    "name": "뉴욕"
+   },
+   "attention": "B",
+   "storyline": "luigi-mangione-sentencing",
+   "figureLabel": "년형 선고 요청",
+   "perspectives": [
+    {
+     "take": "개인의 고통을 범죄의 정당화 수단으로 삼으려는 피고인 측의 전략을 조명합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
     }
    ]
   }
