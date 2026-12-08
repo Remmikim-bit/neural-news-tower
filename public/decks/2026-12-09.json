@@ -1,7 +1,7 @@
 {
  "date": "2026-12-09",
- "editionNote": "FT · NYT",
- "generatedAt": "2026-12-09T02:11:51+09:00",
+ "editionNote": "FT · NYT · WaPo",
+ "generatedAt": "2026-12-09T02:19:51+09:00",
  "sources": [
   {
    "outlet": "FT",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "NYT",
+   "pubDate": "2026-12-09",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-09",
    "format": "cards"
   }
@@ -445,6 +450,188 @@
      "label": "",
      "outlet": "NYT",
      "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p28-02-3",
+   "hook": "미 의회가 셧다운 방지 예산안 협상 시한을 두고 막판 진통을 겪는다.",
+   "facts": [],
+   "title": "예산안 시한 앞둔 미 의회",
+   "topic": "예산안 시한 앞둔 미 의회",
+   "types": [],
+   "figure": "2",
+   "rarity": "rare",
+   "bullets": [
+    "농업 법안 협상에서 SNAP 혜택 감축을 2년 유예하는 안이 합의안에 포함됐다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-government-shutdown-negotiations",
+   "figureLabel": "SNAP 감축 유예 연수",
+   "perspectives": [
+    {
+     "take": "정치적 악재와 입법 갈등이 겹치면서 셧다운 회피 조율이 한계에 다다랐다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p28-06-1",
+   "hook": "미 대법원이 유권자 등록 시 시민권 증명을 의무화하는 법안을 심리한다.",
+   "facts": [],
+   "title": "유권자 등록 증명서 법정 다툼",
+   "topic": "유권자 등록 증명서 법정 다툼",
+   "types": [],
+   "figure": "48,000",
+   "rarity": "rare",
+   "bullets": [
+    "애리조나주 법안은 비시민권자의 투표를 막는다는 명분이지만 참정권 침해 논란이 있다.",
+    "대법원 판결 결과에 따라 각 주의 투표 요건 강화 정책이 한층 탄력을 받을 수 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-supreme-court-voting-rights",
+   "figureLabel": "연방 전용 등록 유권자 수",
+   "perspectives": [
+    {
+     "take": "선거 공정성과 유권자 권리 간의 대립 속 대법원의 판단에 관심이 집중된다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p28-08-1",
+   "hook": "NASA의 차세대 우주망원경이 성공적으로 궤도에 안착해 첫 관측 데이터를 전송했다.",
+   "facts": [],
+   "title": "로만 망원경 첫 관측 데이터",
+   "topic": "로만 망원경 첫 관측 데이터",
+   "types": [],
+   "figure": "500",
+   "rarity": "rare",
+   "bullets": [
+    "라그랑주 2 지점에 배치된 망원경은 암흑 물질과 암흑 에너지를 탐사할 예정이다.",
+    "제시된 첫 데이터에는 수백만 개의 별과 은하단 모습이 상세히 담겼다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.9959,
+    "lng": -76.8483,
+    "name": "Greenbelt"
+   },
+   "attention": "B",
+   "storyline": "nasa-roman-telescope-images",
+   "figureLabel": "연간 데이터량(TB)",
+   "perspectives": [
+    {
+     "take": "우주의 근원적 수수께끼를 풀기 위한 관측 기술의 새로운 지평이 열렸다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p28-03-3",
+   "hook": "아칸소주를 덮친 강력한 토네이도로 30명 이상이 다치고 건물 다수가 파손됐다.",
+   "facts": [],
+   "title": "아칸소 강풍 토네이도 피해",
+   "topic": "아칸소 강풍 토네이도 피해",
+   "types": [],
+   "figure": "36",
+   "rarity": "rare",
+   "bullets": [
+    "실로암스프링스에서 주택과 사업체 200여 곳이 파손되거나 완파되는 피해가 발생했다.",
+    "아칸소주지사는 비상사태를 선포하고 피해 지역 복구 작업에 나섰다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 36.1881,
+    "lng": -94.5405,
+    "name": "Siloam Springs"
+   },
+   "attention": "B",
+   "storyline": "arkansas-tornado-damage",
+   "figureLabel": "병원 치료 인원",
+   "perspectives": [
+    {
+     "take": "강풍으로 인한 치명적인 피해 현황과 신속한 재난 대응 필요성을 조명한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p28-15-3",
+   "hook": "테슬라와 스페이스X가 기업 가치 산정을 둘러싼 이견으로 합병 논의를 중단했다.",
+   "event": "2026-12-09-p26-01-2",
+   "facts": [],
+   "title": "테슬라·스페이스X 합병 결렬",
+   "topic": "테슬라·스페이스X 합병 결렬",
+   "types": [],
+   "figure": "1",
+   "rarity": "rare",
+   "bullets": [
+    "테슬라 이사회 특별위원회가 합병 조건 협상을 진행했으나 최종 합의에 실패했다.",
+    "두 거대 기업의 결합 무산으로 경영진의 연계 구상도 차질을 빚게 됐다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 30.2672,
+    "lng": -97.7431,
+    "name": "Austin"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 5일 테슬라-스페이스X $3.6tn 합병 논의 진전",
+     "12월 9일 테슬라·스페이스X 합병 결렬"
+    ]
+   },
+   "storyline": "tesla-spacex-merger-talks",
+   "figureLabel": "기업가치(조 달러)",
+   "perspectives": [
+    {
+     "take": "몸값이 천문학적인 두 회사 간의 합병이 가치 평가의 벽을 넘지 못했다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
     }
    ]
   }
