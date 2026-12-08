@@ -1,10 +1,15 @@
 {
  "date": "2026-12-09",
- "editionNote": "FT",
- "generatedAt": "2026-12-09T02:08:51+09:00",
+ "editionNote": "FT · NYT",
+ "generatedAt": "2026-12-09T02:11:51+09:00",
  "sources": [
   {
    "outlet": "FT",
+   "pubDate": "2026-12-09",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-09",
    "format": "cards"
   }
@@ -232,6 +237,214 @@
      "label": "",
      "outlet": "FT",
      "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p27-01-1",
+   "hook": "엔비디아 관련 스캔들 대응 실패로 트럼프 대통령의 영향력이 크게 흔들리고 있습니다.",
+   "facts": [],
+   "title": "엔비디아 스캔들에 고립된 트럼프",
+   "topic": "엔비디아 스캔들에 고립된 트럼프",
+   "types": [],
+   "figure": "19%",
+   "rarity": "holo",
+   "bullets": [
+    "엔비디아 첩보 및 사기 의혹 사건 여파로 여당 내에서도 대통령 방침에 반발하는 움직임이 확산하고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington"
+   },
+   "attention": "A",
+   "storyline": "trump-nvidia-scandal-crisis",
+   "figureLabel": "황 사장 복귀 찬성",
+   "perspectives": [
+    {
+     "take": "중간선거 이후 통제력을 잃어가는 트럼프 행정부의 정치적 한계와 입지 약화를 조명합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p27-01-2",
+   "hook": "해외 민주 정부를 뒤흔든 과거 미 정보기관의 개입 역사가 영화를 통해 재조명받고 있습니다.",
+   "facts": [],
+   "title": "영화로 조명된 CIA 해외 공작사",
+   "topic": "영화로 조명된 CIA 해외 공작사",
+   "types": [],
+   "figure": "200,000",
+   "rarity": "holo",
+   "bullets": [
+    "과거 과테말라와 칠레 등에서 전개된 공작 정치가 민주주의를 훼손하고 수많은 희생을 낳았습니다.",
+    "해외 정권에 대한 공작 행태가 결국 자국 내 민주주의 질서까지 위협할 수 있다는 지적이 나옵니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington"
+   },
+   "attention": "A",
+   "storyline": "us-cia-coups-history-movie",
+   "figureLabel": "과테말라 희생자 수",
+   "perspectives": [
+    {
+     "take": "해외 정권 전복 공작의 불법성과 비윤리성이 자국 민주주의에 미치는 위험성을 경고합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p27-04-2",
+   "hook": "우크라이나 전선 근처에서 러시아 군인들의 사기를 꺾기 위한 라디오 방송이 송출되고 있습니다.",
+   "facts": [],
+   "title": "심리전 방송 펼치는 우크라이나",
+   "topic": "심리전 방송 펼치는 우크라이나",
+   "types": [],
+   "figure": "2024",
+   "rarity": "holo",
+   "bullets": [
+    "동부 전선 인근에서 서정적이고 반전 메시지가 담긴 과거 록 음악과 팝송을 러시아군에 들려주고 있습니다.",
+    "상대국의 선전 방송에 대응해 정서적 향수를 자극하는 방식으로 심리적 흔들기를 시도하는 전략입니다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "world",
+   "location": {
+    "lat": 49.2139,
+    "lng": 37.2742,
+    "name": "Izium"
+   },
+   "attention": "A",
+   "storyline": "ukraine-radio-propaganda-war",
+   "figureLabel": "프로젝트 시작 연도",
+   "perspectives": [
+    {
+     "take": "문화적 선전 매체를 활용해 적군의 사기를 저하시키는 우크라이나의 심리전을 다룹니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p27-05-2",
+   "hook": "역대 최악의 엘니뇨 여파로 육지와 바다의 탄소 흡수 기능이 크게 저하되었습니다.",
+   "facts": [],
+   "title": "엘니뇨로 약화된 지구 탄소 흡수",
+   "topic": "엘니뇨로 약화된 지구 탄소 흡수",
+   "types": [],
+   "figure": "2",
+   "rarity": "rare",
+   "bullets": [
+    "동남아시아 지역의 화재와 이산화탄소 농도 급증이 관측되며 감축 실패 시 가시화될 기후 위기를 예고합니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "world",
+   "location": {
+    "lat": 36.7783,
+    "lng": -119.4179,
+    "name": "California"
+   },
+   "attention": "B",
+   "storyline": "el-nino-carbon-absorption-drop",
+   "figureLabel": "산업화 전 대비 상승 기온(℃)",
+   "perspectives": [
+    {
+     "take": "엘니뇨 현상이 지구의 자연 탄소 순환체계를 파괴하고 온난화를 가속하는 위험을 알립니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p27-09-1",
+   "hook": "남수단 기아 현장에서 영양실조 피해를 대폭 줄여주는 보충제가 공급되고 있습니다.",
+   "facts": [],
+   "title": "기근 막는 8센트 영양 보충제",
+   "topic": "기근 막는 8센트 영양 보충제",
+   "types": [],
+   "figure": "27%",
+   "rarity": "rare",
+   "bullets": [
+    "SQ-LNS로 불리는 영양 보충제는 굶주리는 영유아의 사망률을 낮추고 빈혈을 대폭 줄이는 효과를 보였습니다.",
+    "구호 단체들이 대규모 보급 운동을 전개하며 극심한 식량 위기에 처한 아동을 돕고 있습니다."
+   ],
+   "country": {
+    "code": "SS",
+    "name": "남수단"
+   },
+   "category": "society",
+   "location": {
+    "lat": 8.7667,
+    "lng": 27.4,
+    "name": "Aweil"
+   },
+   "attention": "B",
+   "storyline": "south-sudan-malnutrition-supplement",
+   "figureLabel": "사망 감소율",
+   "perspectives": [
+    {
+     "take": "적은 비용으로 극심한 아동 기아 문제를 해결할 수 있는 효율적인 구호 방안을 조명합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p27-11-1",
+   "hook": "인공지능이 난제를 빠르게 해결하면서 물리학자들이 연구 주도권을 잃을까 우려하고 있습니다.",
+   "facts": [],
+   "title": "AI 발전이 가져온 물리학계 고뇌",
+   "topic": "AI 발전이 가져온 물리학계 고뇌",
+   "types": [],
+   "figure": "49",
+   "rarity": "rare",
+   "bullets": [
+    "연구진이 생성형 AI에 주제 선정부터 논문 작성까지 맡기는 등 학술 연구의 자동화 가능성이 확인되고 있습니다.",
+    "컴퓨터가 증명한 이론을 인간 연구자가 제대로 이해하지 못하는 상황이 올 수 있다는 경고도 나옵니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 40.3573,
+    "lng": -74.6672,
+    "name": "Princeton"
+   },
+   "attention": "B",
+   "storyline": "ai-physics-research-impact",
+   "figureLabel": "Astra 획득 점수",
+   "perspectives": [
+    {
+     "take": "인공지능의 가속화된 발전이 학문적 탐구의 본질과 인간의 역할을 위협할 수 있음을 짚습니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
     }
    ]
   }
