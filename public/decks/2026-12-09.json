@@ -1,0 +1,239 @@
+{
+ "date": "2026-12-09",
+ "editionNote": "FT",
+ "generatedAt": "2026-12-09T02:08:51+09:00",
+ "sources": [
+  {
+   "outlet": "FT",
+   "pubDate": "2026-12-09",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-09-p26-01-2",
+   "hook": "일론 머스크의 거대 제국 통합 시도가 가치 평가 이견으로 좌절되었습니다.",
+   "facts": [],
+   "title": "테슬라·스페이스X 합병 무산",
+   "topic": "테슬라·스페이스X 합병 무산",
+   "types": [],
+   "figure": "3조 6000억 달러",
+   "rarity": "legendary",
+   "bullets": [
+    "양사 간 기업 가치 산정 방식에 대한 합의 실패로 논의가 공식 종료되었습니다.",
+    "발표 직후 테슬라 주가는 10% 이상 급락했으며 스페이스X도 하락세를 보였습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "name": "샌프란시스코"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 5일 테슬라-스페이스X $3.6tn 합병 논의 진전",
+     "12월 9일 테슬라·스페이스X 합병 무산"
+    ]
+   },
+   "storyline": "tesla-spacex-merger-talks",
+   "figureLabel": "합병 시 예상 기업가치",
+   "perspectives": [
+    {
+     "take": "머스크의 지배력 강화 시도가 시장의 냉담한 평가와 가치 산정 벽에 부딪혔다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p26-04-2",
+   "hook": "중국 지도부가 내년 경제 성장을 위해 더 완화적인 통화 및 재정 정책을 예고했습니다.",
+   "facts": [],
+   "title": "중국 경기 부양 위해 재정 확대",
+   "topic": "중국 경기 부양 위해 재정 확대",
+   "types": [],
+   "figure": "4%",
+   "rarity": "legendary",
+   "bullets": [
+    "정치국은 내수 진작과 고용 안정을 최우선 과제로 삼고 거시 정책 강화를 지시했습니다.",
+    "부동산 침체와 내수 부진에 대응해 적자 폭을 늘리고 주식 시장 안정을 추진합니다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "name": "베이징"
+   },
+   "attention": "R",
+   "storyline": "china-economic-policy",
+   "figureLabel": "GDP 대비 예산 적자 목표",
+   "perspectives": [
+    {
+     "take": "성장 둔화와 무역 갈등 속에서 중국이 전통적인 부양책 카드를 다시 꺼내 들었다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p26-02-3",
+   "hook": "독일 극우 정당 AfD가 전후 처음으로 주 정부 수반 배출을 시도하며 정국이 요동칩니다.",
+   "facts": [],
+   "title": "독일 극우 정당 첫 주총리 도전",
+   "topic": "독일 극우 정당 첫 주총리 도전",
+   "types": [],
+   "figure": "44%",
+   "rarity": "holo",
+   "bullets": [
+    "작센안할트주 선거에서 승리한 울리히 지크문트가 오늘 주총리 선출 표결에 나섭니다.",
+    "보수당인 CDU 내부의 이탈표 여부가 극우 집권의 분수령이 될 것으로 전망됩니다."
+   ],
+   "country": {
+    "code": "DE",
+    "name": "독일"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 52.1205,
+    "lng": 11.6276,
+    "name": "작센안할트"
+   },
+   "attention": "A",
+   "storyline": "germany-afd-rise",
+   "figureLabel": "작센안할트주 AfD 득표율",
+   "perspectives": [
+    {
+     "take": "기성 정당의 협력 거부에도 불구하고 극우의 제도권 진입이 현실화되는 위기 상황이다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p26-03-1",
+   "hook": "야권 지도자 가디 아이젠코트가 과반 확보가 불확실한 상태에서 내각 구성을 발표했습니다.",
+   "facts": [],
+   "title": "아이젠코트 이스라엘 정부 구성 선언",
+   "topic": "아이젠코트 이스라엘 정부 구성 선언",
+   "types": [],
+   "figure": "47",
+   "rarity": "holo",
+   "bullets": [
+    "아이젠코트는 아랍계 정당의 기권표를 유도해 소수 정부를 출범시키려는 도박에 나섰습니다.",
+    "네타냐후 측은 아랍 정당과의 협력을 비난하며 연대 저지를 위한 총력전을 펼치고 있습니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 32.0853,
+    "lng": 34.7818,
+    "name": "텔아비브"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 3일 이스라엘 야권 연정 구성 추진",
+     "12월 4일 이스라엘 정국 판가름 쥐어쥔 랍비들",
+     "12월 9일 아이젠코트 이스라엘 정부 구성 선언"
+    ]
+   },
+   "storyline": "israel-opposition-coalition-talks",
+   "figureLabel": "아이젠코트 연합 확보 의석",
+   "perspectives": [
+    {
+     "take": "네타냐후 축출을 위해 수치적 열세를 무릅쓰고 강행하는 야권의 위험한 승부수다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p26-02-2",
+   "hook": "서아프리카 항만 사업 관련 뇌물 혐의로 재판에 출석한 뱅상 볼로레가 피습당했습니다.",
+   "facts": [],
+   "title": "프랑스 재벌 볼로레 부패 재판 회부",
+   "topic": "프랑스 재벌 볼로레 부패 재판 회부",
+   "types": [],
+   "figure": "1200만 유로",
+   "rarity": "rare",
+   "bullets": [
+    "토고 대통령 선거 캠페인을 돕는 대가로 항만 운영권을 따낸 혐의를 받고 있습니다.",
+    "법정 도착 직후 과거 사업 경쟁자로부터 도둑이라는 비난과 함께 폭행을 당했습니다."
+   ],
+   "country": {
+    "code": "FR",
+    "name": "프랑스"
+   },
+   "category": "society",
+   "location": {
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "name": "파리"
+   },
+   "attention": "B",
+   "storyline": "vincent-bollore-corruption-trial",
+   "figureLabel": "2021년 합의금 지불액",
+   "perspectives": [
+    {
+     "take": "정경유착 의혹과 미디어 장악으로 논란이 된 재벌의 도덕적 실추를 조명하고 있다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p26-03-3",
+   "hook": "앤디 버넘 영국 총리가 젤렌스키 대통령을 만나 스톰 섀도 미사일 추가 공급을 약속했습니다.",
+   "facts": [],
+   "title": "영국 우크라이나에 장거리 미사일 지원",
+   "topic": "영국 우크라이나에 장거리 미사일 지원",
+   "types": [],
+   "figure": "25%",
+   "rarity": "rare",
+   "bullets": [
+    "미국의 무기 지원이 불투명해진 상황에서 영국의 이번 결정은 나토의 지지를 상징합니다.",
+    "우크라이나는 전황이 비판적이지 않다며 전쟁 동결 없이 항전하겠다는 의지를 보였습니다."
+   ],
+   "country": {
+    "code": "GB",
+    "name": "영국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "런던"
+   },
+   "attention": "B",
+   "storyline": "uk-ukraine-military-aid",
+   "figureLabel": "최근 4개월간 우크라이나 사상자 감소율",
+   "perspectives": [
+    {
+     "take": "미국의 공백을 메우려는 영국의 적극적인 군사 지원 행보와 우크라이나의 항전 의지.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "supportive"
+    }
+   ]
+  }
+ ]
+}
