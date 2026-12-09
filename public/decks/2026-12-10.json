@@ -1,10 +1,15 @@
 {
  "date": "2026-12-10",
- "editionNote": "NYT",
- "generatedAt": "2026-12-10T00:12:51+09:00",
+ "editionNote": "NYT · WaPo",
+ "generatedAt": "2026-12-10T00:23:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
+   "pubDate": "2026-12-10",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-10",
    "format": "cards"
   }
@@ -155,6 +160,257 @@
      "label": "",
      "outlet": "NYT",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p31-01-5",
+   "hook": "유권자 등록 시 시민권 증명을 의무화한 애리조나주 법률의 위헌 여부를 놓고 대법관들이 치열한 법리 공방을 벌였다.",
+   "facts": [],
+   "title": "미 대법원, 애리조나 투표법 입법 여부 심리 개시",
+   "topic": "미 대법원, 애리조나 투표법 입법 여부 심리 개시",
+   "types": [],
+   "figure": "2028",
+   "rarity": "holo",
+   "bullets": [
+    "애리조나주는 유권자 등록 시 시민권 증명을 요구하고 비시민권 의심자를 명부에서 제외하는 법률의 합헌성을 주장했다.",
+    "이번 판결 결과는 다른 주의 유사한 입법으로 이어져 향후 선거 등록 과정에 큰 영향을 미칠 수 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 9일 유권자 등록 증명서 법정 다툼",
+     "12월 10일 미 대법원, 애리조나 투표법 입법 여부 심리 개시"
+    ]
+   },
+   "storyline": "us-supreme-court-voting-rights",
+   "figureLabel": "대선 연도",
+   "perspectives": [
+    {
+     "take": "유권자 검증 강화와 투표권 제한 사이에서 갈라진 미국 사법부의 고민을 다룬다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p31-02-4",
+   "hook": "연방정부 셧다운 시한이 다가오는 가운데 국방 예산과 이란 관련 사안을 둘러싼 여야 간 타협점 모색이 이어지고 있다.",
+   "facts": [],
+   "title": "미 상원, 셧다운 막기 위한 예산안 협상 난항",
+   "topic": "미 상원, 셧다운 막기 위한 예산안 협상 난항",
+   "types": [],
+   "figure": "19",
+   "rarity": "holo",
+   "bullets": [
+    "하원 공화당 지도부는 임시 예산안을 별도 발의하며 셧다운을 막기 위한 독자적 행보에 나섰다.",
+    "상원은 포괄적 예산안 타결을 추진하고 있으나 국방비 증액과 관련한 이견으로 난항을 겪고 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 9일 예산안 시한 앞둔 미 의회",
+     "12월 10일 미 상원, 셧다운 막기 위한 예산안 협상 난항"
+    ]
+   },
+   "storyline": "us-government-shutdown-negotiations",
+   "figureLabel": "3월 만료일",
+   "perspectives": [
+    {
+     "take": "정부 중단 위기 앞에서도 당파적 셈법으로 타결을 미루는 의회의 파행을 꼬집는다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p31-11-1",
+   "hook": "독일 작센안할트주 의회에서 극우 정당 소속 정치인이 주총리로 선출되며 정치권에 파장이 일고 있다.",
+   "facts": [],
+   "title": "독일 주총리에 전후 첫 극우 정당 정치인 당선",
+   "topic": "독일 주총리에 전후 첫 극우 정당 정치인 당선",
+   "types": [],
+   "figure": "44",
+   "rarity": "holo",
+   "bullets": [
+    "비밀 투표 과정에서 타 정당 의원들의 이탈표가 나오며 주류 정치권의 방어선이 깨졌다."
+   ],
+   "country": {
+    "code": "DE",
+    "name": "독일"
+   },
+   "category": "world",
+   "location": {
+    "lat": 52.1308,
+    "lng": 11.6289,
+    "name": "Magdeburg"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 9일 독일 극우 정당 첫 주총리 도전",
+     "12월 10일 독일 주총리에 전후 첫 극우 정당 정치인 당선"
+    ]
+   },
+   "storyline": "germany-afd-rise",
+   "figureLabel": "찬성 투표수",
+   "perspectives": [
+    {
+     "take": "기존 정치권의 봉쇄망을 뚫고 확산하는 독일 극우 세력의 부상을 경고한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p31-11-2",
+   "hook": "트럼프 대통령이 예산안 처리 차질 시 우크라이나 지원 중단과 해외 주둔 미군 철수 가능성을 언급하며 압박에 나섰다.",
+   "facts": [],
+   "title": "트럼프, 셧다운 시 해외 주둔 미군 철수 경고",
+   "topic": "트럼프, 셧다운 시 해외 주둔 미군 철수 경고",
+   "types": [],
+   "figure": "30",
+   "rarity": "holo",
+   "bullets": [
+    "예산안 합의 실패 시 유럽과 아시아 등지에 배치된 미군 정비와 안보 지원이 영향을 받을 수 있음을 지적했다.",
+    "우크라이나 측은 외교적 안보 공약이 정쟁의 도구로 쓰이는 상황에 대해 우려를 표명했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 9일 예산안 시한 앞둔 미 의회",
+     "12월 10일 트럼프, 셧다운 시 해외 주둔 미군 철수 경고"
+    ]
+   },
+   "storyline": "us-government-shutdown-negotiations",
+   "figureLabel": "징역 년수",
+   "perspectives": [
+    {
+     "take": "국내 정치적 입지를 위해 동맹 안보와 미군 배치를 인질로 잡는 무리수를 지적한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p31-01-2",
+   "hook": "미국 법무부가 고성능 AI 반도체를 중국으로 무단 반출한 혐의로 관련 기업 임원들을 기소했다.",
+   "facts": [],
+   "title": "미 법무부, 엔비디아 칩의 중국 우회 유출 기소",
+   "topic": "미 법무부, 엔비디아 칩의 중국 우회 유출 기소",
+   "types": [],
+   "figure": "3",
+   "rarity": "rare",
+   "bullets": [
+    "싱가포르 기업 메가스피드가 수출 통제 법안을 위반하고 엔비디아의 핵심 기술을 중국에 이전한 혐의가 드러났다.",
+    "해당 기업 전 최고경영자와 중국 정보기관과의 연계 가능성에 대한 수사도 함께 진행되고 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "New York"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 9일 엔비디아 스캔들에 고립된 트럼프",
+     "12월 10일 미 법무부, 엔비디아 칩의 중국 우회 유출 기소"
+    ]
+   },
+   "storyline": "trump-nvidia-scandal-crisis",
+   "figureLabel": "기소된 임원 수",
+   "perspectives": [
+    {
+     "take": "미국의 첨단 기술 통제망을 뚫으려는 우회 시도와 안보 위협의 심각성을 강조한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p31-13-1",
+   "hook": "노동부가 401(k) 퇴직연금 계좌를 통한 사모펀드와 가상자산 투자를 승인하는 규정 개정을 발표했다.",
+   "facts": [],
+   "title": "미 정부, 퇴직연금의 암호화폐·PE 투자 허용",
+   "topic": "미 정부, 퇴직연금의 암호화폐·PE 투자 허용",
+   "types": [],
+   "figure": "14.2",
+   "rarity": "rare",
+   "bullets": [
+    "수조 달러 규모의 근로자 자금이 기존에 제한되었던 고위험 비상장 시장에 노출될 수 있게 되었다.",
+    "의회 일부와 근로자단체는 변동성이 큰 자산 허용으로 노동자의 은퇴 자금 안전성이 위협받는다고 비판했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 6일 미국 고용 시장 예상 밖 감소 쇼크",
+     "12월 10일 미 정부, 퇴직연금의 암호화폐·PE 투자 허용"
+    ]
+   },
+   "storyline": "us-labor-market-slowdown",
+   "figureLabel": "조 달러 개방 자산",
+   "perspectives": [
+    {
+     "take": "월가 로비에 밀려 은퇴 근로자의 자산 안전망을 훼손하는 정책 변화를 비판한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
     }
    ]
   }
