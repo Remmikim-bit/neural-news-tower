@@ -1,0 +1,162 @@
+{
+ "date": "2026-12-10",
+ "editionNote": "NYT",
+ "generatedAt": "2026-12-10T00:12:51+09:00",
+ "sources": [
+  {
+   "outlet": "NYT",
+   "pubDate": "2026-12-10",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-10-p30-01-3",
+   "hook": "미국과 중국이 인공지능 기술 격차를 벌리며 세계 질서를 흔들고 있습니다.",
+   "facts": [],
+   "title": "미·중 주도 AI 개편에 요동치는 세계",
+   "topic": "미·중 주도 AI 개편에 요동치는 세계",
+   "types": [],
+   "figure": "74%",
+   "rarity": "legendary",
+   "bullets": [
+    "미국과 중국이 글로벌 인공지능 주도권을 쥐면서 전 세계의 불균형이 깊어집니다.",
+    "영국 런던에서는 위험성을 알리고 개발 일시 중단을 요구하는 시위가 열렸습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "London"
+   },
+   "attention": "R",
+   "storyline": "us-china-ai-dominance",
+   "figureLabel": "미국 글로벌 슈퍼컴 용량",
+   "perspectives": [
+    {
+     "take": "미·중의 AI 독점이 불러온 세계적 혼란과 반발의 양상을 다각도로 짚어냅니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p30-07-1",
+   "hook": "중국 연계 해커들이 AI 도구를 활용해 미정부 주요 기관을 해킹했습니다.",
+   "facts": [],
+   "title": "중국 연계 해커, 미 안보 기관 해킹",
+   "topic": "중국 연계 해커, 미 안보 기관 해킹",
+   "types": [],
+   "figure": "200",
+   "rarity": "legendary",
+   "bullets": [
+    "중국 연계 해커들이 AI 도구 Artex를 써 C.I.A.와 F.B.I. 전산망을 공격했습니다.",
+    "중국 측은 허위 사실 보도라 반박했으나 글로벌 피해 조직이 200곳을 넘었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "security",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "R",
+   "storyline": "china-ai-hacking-us-agencies",
+   "figureLabel": "피해 조직 수",
+   "perspectives": [
+    {
+     "take": "고도화된 AI 해킹 도구가 국가 안보망을 직접 위협하는 현실을 집중 조명합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p30-03-1",
+   "hook": "가디 아이젠코트 야당 대표가 총리 직을 걸고 막판 연립정부 구성에 박차를 가합니다.",
+   "facts": [],
+   "title": "아이젠코트, 연정 구성 고전 중",
+   "topic": "아이젠코트, 연정 구성 고전 중",
+   "types": [],
+   "figure": "47",
+   "rarity": "holo",
+   "bullets": [
+    "의회 120석 중 47석 확보에 그쳐 과반 달성을 위한 이탈표 방지 작업이 시급합니다.",
+    "네타냐후 표석이 붕괴된 가운데 아랍계 정당과의 연대 여부가 표결의 열쇠입니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "Israel"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 31.7683,
+    "lng": 35.2137,
+    "name": "Jerusalem"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 4일 이스라엘 정국 판가름 쥐어쥔 랍비들",
+     "12월 9일 아이젠코트 이스라엘 정부 구성 선언",
+     "12월 10일 아이젠코트, 연정 구성 고전 중"
+    ]
+   },
+   "storyline": "israel-opposition-coalition-talks",
+   "figureLabel": "아이젠코트 블록 의석수",
+   "perspectives": [
+    {
+     "take": "네타냐후를 축출하려는 야권 연합의 불안정한 불안 요소와 한계를 부각합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p30-05-1",
+   "hook": "정치적 갈등에 지친 미국 유권자들이 실용적 해결책과 협치를 요구하고 있습니다.",
+   "facts": [],
+   "title": "미 피로감 속에 당파 색채 옅어져",
+   "topic": "미 피로감 속에 당파 색채 옅어져",
+   "types": [],
+   "figure": "40%",
+   "rarity": "rare",
+   "bullets": [
+    "양극화 진영 논리 대신 당파를 넘어 지역 문제를 해결하려는 움직임이 뚜렷합니다.",
+    "일부 중립·보수 지역에서도 민주당 후보를 지지하는 소신 투표 현상이 나타났습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 44.5,
+    "lng": -89.5,
+    "name": "Wisconsin"
+   },
+   "attention": "B",
+   "storyline": "us-bipartisan-voter-fatigue",
+   "figureLabel": "신인 후보 득표율",
+   "perspectives": [
+    {
+     "take": "극단적 정치 대립에 지친 유권자들이 정당보다 실용을 택하는 양상을 포착합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  }
+ ]
+}
