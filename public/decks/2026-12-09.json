@@ -1,7 +1,7 @@
 {
  "date": "2026-12-09",
  "editionNote": "FT · NYT · WaPo",
- "generatedAt": "2026-12-09T02:19:51+09:00",
+ "generatedAt": "2026-12-09T11:08:51+09:00",
  "sources": [
   {
    "outlet": "FT",
@@ -632,6 +632,179 @@
      "label": "",
      "outlet": "WaPo",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p29-01-3",
+   "hook": "독일 작센안할트주에서 전후 처음으로 극우 정당 주총리가 선출됐다.",
+   "facts": [],
+   "title": "독일 전후 첫 극우 주총리 탄생",
+   "topic": "독일 전후 첫 극우 주총리 탄생",
+   "types": [],
+   "figure": "44표",
+   "rarity": "rare",
+   "bullets": [
+    "기민당 등 기존 정당들의 저지 시도가 무산되면서 전후 극우 집권을 막아온 헌정 금기가 깨졌다."
+   ],
+   "country": {
+    "code": "DE",
+    "name": "독일"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 52.1205,
+    "lng": 11.6276,
+    "name": "마그데부르크"
+   },
+   "attention": "B",
+   "storyline": "germany-afd-rise",
+   "figureLabel": "의회 2차 투표 득표수",
+   "perspectives": [
+    {
+     "take": "전후 독일 민주주의의 상징적 방어선이 무너지며 정치적 혼란이 심화하는 현실을 경고한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p29-04-1",
+   "hook": "중국의 연간 무역흑자가 역대 최대 기록을 넘어설 전망이다.",
+   "facts": [],
+   "title": "중국 무역흑자 사상 최고치 향해",
+   "topic": "중국 무역흑자 사상 최고치 향해",
+   "types": [],
+   "figure": "1조 1600억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "미국의 관세 인상과 유럽의 수입 다변화 정책 추진 속에서도 견조한 수출 성장세를 유지했다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "name": "베이징"
+   },
+   "attention": "B",
+   "storyline": "china-trade-surplus-record",
+   "figureLabel": "11월 누적 무역흑자",
+   "perspectives": [
+    {
+     "take": "무역 장벽 강화에도 불구하고 막대한 흑자를 이어가는 중국 제조업의 독주를 조명한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p29-01-1",
+   "hook": "마이크로소프트 사장이 치명적 AI 사고를 막기 위한 긴급 입법을 요구했다.",
+   "facts": [],
+   "title": "MS 사장 AI 재앙 입법 촉구",
+   "topic": "MS 사장 AI 재앙 입법 촉구",
+   "types": [],
+   "figure": "1937년",
+   "rarity": "rare",
+   "bullets": [
+    "브래드 스미스 사장은 핵심 인프라와 금융 시스템을 위협하는 AI 위험이 현실화하고 있다고 경고했다.",
+    "의회가 대형 참사를 겪기 전에 안전성 검증을 의무화하는 규제 법안을 통과시켜야 한다고 지적했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴"
+   },
+   "attention": "B",
+   "storyline": "us-ai-safety-legislation",
+   "figureLabel": "미 엘릭서 참사 발생 연도",
+   "perspectives": [
+    {
+     "take": "워싱턴 정계의 무기력함을 질타하며 정부 차원의 선제적 규제 도입을 강하게 압박한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p29-01-2",
+   "hook": "민주당 진보 간판 오카시오코르테스 의원이 2028년 상원 도전을 선언했다.",
+   "facts": [],
+   "title": "오카시오코르테스 미 상원 출마",
+   "topic": "오카시오코르테스 미 상원 출마",
+   "types": [],
+   "figure": "29세",
+   "rarity": "rare",
+   "bullets": [
+    "은퇴를 발표한 척 슈머 원내대표의 뉴욕주 상원 의석 승계를 목표로 공식 출마 의사를 밝혔다.",
+    "이번 선언으로 차기 대선 출마 가능성은 배제됐으며 당내 실용적 선택이라는 평가를 받았다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴"
+   },
+   "attention": "B",
+   "storyline": "aoc-senate-run",
+   "figureLabel": "하원의원 첫 당선 나이",
+   "perspectives": [
+    {
+     "take": "무리한 대권 도전 대신 당내 입지를 다지는 현실적 권력 승계 전략을 선택했다고 본다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-p29-02-4",
+   "hook": "에마뉘엘 마크롱 프랑스 대통령이 원자로 8기를 추가 건설하겠다고 발표했다.",
+   "facts": [],
+   "title": "마크롱 원자로 8기 추가 건설 추진",
+   "topic": "마크롱 원자로 8기 추가 건설 추진",
+   "types": [],
+   "figure": "8기",
+   "rarity": "rare",
+   "bullets": [
+    "기존에 추진 중이던 6기에 더해 유럽 최대 규모의 원자력 발전 부흥 계획을 임기 말에 내놓았다.",
+    "재정 적자가 심각한 상황에서 대규모 국비 지원이 필요해 향후 투자 결정이 관건으로 남았다."
+   ],
+   "country": {
+    "code": "FR",
+    "name": "프랑스"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "name": "파리"
+   },
+   "attention": "B",
+   "storyline": "france-nuclear-reactors-expansion",
+   "figureLabel": "추가 건설 계획 원자로",
+   "perspectives": [
+    {
+     "take": "재정 압박과 정권 교체기라는 제약 속에서 막대한 비용이 드는 에너지 공약을 밀어붙였다고 본다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
     }
    ]
   }
