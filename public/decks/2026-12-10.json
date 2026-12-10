@@ -1,7 +1,7 @@
 {
  "date": "2026-12-10",
  "editionNote": "NYT · WaPo · FT",
- "generatedAt": "2026-12-10T23:43:51+09:00",
+ "generatedAt": "2026-12-11T03:00:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
@@ -817,6 +817,153 @@
      "label": "",
      "outlet": "NYT",
      "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p34-01-2",
+   "hook": "하원의 연장안 통과에도 불구하고 상원에서 막히며 연방정부 셧다운 우려가 지속됩니다.",
+   "facts": [],
+   "title": "상원 반대로 예산안 처리 차질",
+   "topic": "상원 반대로 예산안 처리 차질",
+   "types": [],
+   "figure": "344-74",
+   "rarity": "rare",
+   "bullets": [
+    "상원 민주당이 세부 조문 미확정을 이유로 자체 패키지 법안 논의 절차를 저지했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8899,
+    "lng": -77.0091,
+    "name": "미 국회의사당"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 9일 예산안 시한 앞둔 미 의회",
+     "12월 10일 상원 반대로 예산안 처리 차질"
+    ]
+   },
+   "storyline": "us-government-shutdown-negotiations",
+   "figureLabel": "하원 예산안 표결 결과",
+   "perspectives": [
+    {
+     "take": "정부 처리 시한이 시급한 상황에서 양원 간 갈등과 당파적 협상 지연을 집중조명하고 있습니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p34-18-3",
+   "hook": "연고 없는 제3국으로 이민자를 추방하는 행정부 정책에 대법관들의 질의가 집중됐습니다.",
+   "facts": [],
+   "title": "미 대법원 제3국 추방 정책 심리",
+   "topic": "미 대법원 제3국 추방 정책 심리",
+   "types": [],
+   "figure": "25,000",
+   "rarity": "rare",
+   "bullets": [
+    "행정부가 라틴아메리카와 아프리카 등의 제3국으로 이민자를 송환한 정책의 합법성을 심리했습니다.",
+    "인권 침해 우려가 있는 국가로의 이송과 관련해 안전성 검증 조치가 집중 조명됐습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 38.8906,
+    "lng": -77.0044,
+    "name": "미 연방 대법원"
+   },
+   "attention": "B",
+   "storyline": "us-third-country-deportations",
+   "figureLabel": "제3국 추방 이민자 수",
+   "perspectives": [
+    {
+     "take": "인권 우려가 있는 제3국으로 이민자를 강제 이송하는 행정부 정책의 문제점과 법적 정당성을 다룹니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p34-07-1",
+   "hook": "여성 최초 의장 출신 펠로시 의원이 퇴임 연설을 통해 의정 활동을 끝맺었습니다.",
+   "facts": [],
+   "title": "펠로시 의원 40년 의정 활동 마무리",
+   "topic": "펠로시 의원 40년 의정 활동 마무리",
+   "types": [],
+   "figure": "3200만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "퇴임 연설에서 여성 의원 증가를 축하하며 노동자 가구 지원 및 기술 대응을 당부했습니다.",
+    "정계 은퇴 이후에는 대학 연구소를 통해 대표 민주주의 발전에 전념할 계획입니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8899,
+    "lng": -77.0091,
+    "name": "미 국회의사당"
+   },
+   "attention": "B",
+   "storyline": "nancy-pelosi-retirement-house",
+   "figureLabel": "민주주의 연구소 기부 약정액",
+   "perspectives": [
+    {
+     "take": "미국 의회사에 획을 그은 여성 정치인의 상징적 유산과 그 업적에 경의를 표하고 있습니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p34-12-1",
+   "hook": "사우디 수도의 킹덤 타워가 후티 공습을 받아 다수의 부상자가 발생했습니다.",
+   "event": "2026-12-10-p32-01-1",
+   "facts": [],
+   "title": "후티 피격에 리야드 타워 손상",
+   "topic": "후티 피격에 리야드 타워 손상",
+   "types": [],
+   "figure": "13",
+   "rarity": "rare",
+   "bullets": [
+    "수도 중심부에 위치한 99층 마천루가 미사일 타격으로 일부 훼손되었습니다.",
+    "예멘 반군은 사우디의 발전소 공격에 대한 보복 조치라고 성명을 발표했습니다."
+   ],
+   "country": {
+    "code": "SA",
+    "name": "사우디아라비아"
+   },
+   "category": "world",
+   "location": {
+    "lat": 24.7136,
+    "lng": 46.6753,
+    "name": "리야드"
+   },
+   "attention": "B",
+   "storyline": "saudi-houthi-riyadh-attack",
+   "figureLabel": "공습 부상자 수",
+   "perspectives": [
+    {
+     "take": "휴전이 무너진 후 사우디의 상징적 경제 시설을 노린 후티의 공습 격화를 우려 섞인 시각으로 바라봅니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
     }
    ]
   }
