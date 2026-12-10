@@ -1,7 +1,7 @@
 {
  "date": "2026-12-10",
  "editionNote": "NYT · WaPo · FT",
- "generatedAt": "2026-12-10T17:06:51+09:00",
+ "generatedAt": "2026-12-10T23:43:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
@@ -642,6 +642,181 @@
      "label": "",
      "outlet": "FT",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p33-06-1",
+   "hook": "우크라이나가 전선 전반에 드론 망을 배치해 러시아군의 진격을 저지하고 있습니다.",
+   "facts": [],
+   "title": "드론 전술로 러시아 저지",
+   "topic": "드론 전술로 러시아 저지",
+   "types": [],
+   "figure": "",
+   "rarity": "rare",
+   "bullets": [
+    "우크라이나 지휘관들이 1,200-kilometer 전선 전반에 드론을 배치하는 전략을 수립해 러시아 장비를 타격했습니다.",
+    "독일 정부는 드론과 장비 구매를 지원하기 위해 $430 million 지원금을 제공했습니다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "security",
+   "location": {
+    "lat": 48.5947,
+    "lng": 38.0008,
+    "name": "Bakhmut"
+   },
+   "attention": "B",
+   "storyline": "ukraine-drone-warfare-strategy",
+   "figureLabel": "드론 배치 전선 길",
+   "perspectives": [
+    {
+     "take": "드론 기술 발전에 따른 전선 양상의 변화와 서방 군사 지원의 효과를 조명합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p33-13-1",
+   "hook": "아사드 정권 붕괴 이후 시리아 난민 귀환과 경제 제재 해제가 추진되고 있습니다.",
+   "facts": [],
+   "title": "아사드 몰락 후 시리아 변화",
+   "topic": "아사드 몰락 후 시리아 변화",
+   "types": [],
+   "figure": "80%",
+   "rarity": "rare",
+   "bullets": [
+    "아사드 독재 정권 붕괴 이후 유럽연합과 미국은 시리아에 대한 포괄적 경제 제재를 해제하기로 합의했습니다.",
+    "독일 총리는 재건 움직임 속에 자국 내 시리아 난민의 80 percent가 3년 안에 귀환할 것으로 예상했습니다."
+   ],
+   "country": {
+    "code": "SY",
+    "name": "시리아"
+   },
+   "category": "world",
+   "location": {
+    "lat": 33.5138,
+    "lng": 36.2765,
+    "name": "Damascus"
+   },
+   "attention": "B",
+   "storyline": "syria-post-assad-reconstruction",
+   "figureLabel": "독일 내 시리아 난",
+   "perspectives": [
+    {
+     "take": "독재 정권 붕괴 후 시리아의 안정을 위한 국제사회의 제재 완화와 난민 귀환 계획을 전달합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p33-06-2",
+   "hook": "러시아가 도쿄로 돌아가려던 일본 신문 특파원을 억류하며 언론 탄압을 이어가고 있습니다.",
+   "facts": [],
+   "title": "러시아, 일본 기자 구금",
+   "topic": "러시아, 일본 기자 구금",
+   "types": [],
+   "figure": "37",
+   "rarity": "rare",
+   "bullets": [
+    "홋카이도 신문 소속 34세 일본인 특파원이 귀국을 앞두고 러시아 당국에 구금되었습니다.",
+    "전문가들은 일본의 대러 제재에 대한 보복 조치이자 언론인을 압박하려는 시도로 보고 있습니다."
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "world",
+   "location": {
+    "lat": 55.7558,
+    "lng": 37.6173,
+    "name": "Moscow"
+   },
+   "attention": "B",
+   "storyline": "russia-detains-japanese-journalist",
+   "figureLabel": "러시아 내 수감 기자",
+   "perspectives": [
+    {
+     "take": "외교적 갈등 속에서 언론인을 부당하게 억류하는 러시아의 보복적 보도 탄압을 비판합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p33-11-3",
+   "hook": "중국 기업들이 미국 자본으로 설립된 동남아 데이터센터를 통해 AI 연산 능력을 확보하고 있습니다.",
+   "facts": [],
+   "title": "동남아 AI 데이터센터 활용",
+   "topic": "동남아 AI 데이터센터 활용",
+   "types": [],
+   "figure": "3조 3000억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "미국의 첨단 반도체 수출 규제 이후 말레이시아 등 동남아 지역에 데이터센터가 급격히 늘어났습니다.",
+    "싱가포르 소재 AI 데이터센터 기업 등이 중국 고객을 대상으로 자금과 인프라를 공급하고 있습니다."
+   ],
+   "country": {
+    "code": "MY",
+    "name": "말레이시아"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 3.139,
+    "lng": 101.6869,
+    "name": "Kuala Lumpur"
+   },
+   "attention": "B",
+   "storyline": "china-southeast-asia-data-centers",
+   "figureLabel": "엔비디아 시가총액",
+   "perspectives": [
+    {
+     "take": "미국의 대중 수출 규제를 우회하는 중국의 우회적 반도체 인프라 활용 실태를 지적합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p33-07-2",
+   "hook": "중간선거 패배 이후 공화당 내부에서 전 대통령의 당 지배력에 도전하는 움직임이 나타나고 있습니다.",
+   "facts": [],
+   "title": "공화당 지도부 주도권 다툼",
+   "topic": "공화당 지도부 주도권 다툼",
+   "types": [],
+   "figure": "",
+   "rarity": "rare",
+   "bullets": [
+    "공화당 전국위원회 위원장 선거를 두고 독자적 운영을 요구하는 세력이 도전장을 냈습니다.",
+    "선거 진단 보고서에서는 유권자 지지층 이탈을 경고하며 기존 선거 전략의 한계를 지적했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-republican-party-leadership-battle",
+   "figureLabel": "남성 지지율 감소 폭",
+   "perspectives": [
+    {
+     "take": "선거 패배 후 당내 지도권 분열과 이전 지도자의 영향력 유지 시도 사이의 갈등을 다룹니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
     }
    ]
   }
