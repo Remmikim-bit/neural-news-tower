@@ -1,7 +1,7 @@
 {
  "date": "2026-12-10",
- "editionNote": "NYT · WaPo",
- "generatedAt": "2026-12-10T00:23:51+09:00",
+ "editionNote": "NYT · WaPo · FT",
+ "generatedAt": "2026-12-10T17:06:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "WaPo",
+   "pubDate": "2026-12-10",
+   "format": "cards"
+  },
+  {
+   "outlet": "FT",
    "pubDate": "2026-12-10",
    "format": "cards"
   }
@@ -411,6 +416,232 @@
      "label": "",
      "outlet": "WaPo",
      "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p32-01-1",
+   "hook": "사우디 리야드의 대표 마천루가 후티 반군의 미사일 공격을 받아 13명이 다쳤다.",
+   "facts": [],
+   "title": "후티, 리야드 빌딩 공격",
+   "topic": "후티, 리야드 빌딩 공격",
+   "types": [],
+   "figure": "13",
+   "rarity": "rare",
+   "bullets": [
+    "리야드 킹덤 타워가 후티 반군의 공격을 받아 최소 13명의 부상자가 발생했다.",
+    "사우디 주도 연합군은 공중 보건 방어망을 통해 탄도미사일 2발을 요격했다고 밝혔다."
+   ],
+   "country": {
+    "code": "SA",
+    "name": "Saudi Arabia"
+   },
+   "category": "security",
+   "location": {
+    "lat": 24.7136,
+    "lng": 46.6753,
+    "name": "Riyadh"
+   },
+   "attention": "B",
+   "storyline": "saudi-houthi-riyadh-attack",
+   "figureLabel": "부상자 수",
+   "perspectives": [
+    {
+     "take": "예멘 반군의 사우디 수도 핵심 시설 타격 능력이 다시 한번 드러났다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p32-01-2",
+   "hook": "미국 연준이 인플레이션 압력에 대응해 올해 두 번째 기준금리 인상을 단행했다.",
+   "facts": [],
+   "title": "연준, 금리 0.25%p 인상",
+   "topic": "연준, 금리 0.25%p 인상",
+   "types": [],
+   "figure": "4-4.25%",
+   "rarity": "rare",
+   "bullets": [
+    "연준은 인플레이션 억제를 위해 기준금리 범위를 4-4.25%로 0.25%포인트 인상했다.",
+    "고용 시장이 견조한 상태를 유지하면서 연준이 금리 인상을 결정하는 배경이 되었다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington"
+   },
+   "attention": "B",
+   "storyline": "fed-interest-rate-hike",
+   "figureLabel": "기준금리 목표 범위",
+   "perspectives": [
+    {
+     "take": "정치적 압박 속에서도 연준이 물가 안정을 위한 독립적 통화정책을 유지했다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p32-01-3",
+   "hook": "아이젠코트가 초정통파 정당과 연정 타결에 성공하며 정권 교체에 다가섰다.",
+   "event": "2026-12-10-p30-03-1",
+   "facts": [],
+   "title": "아이젠코트 연정 합의 성공",
+   "topic": "아이젠코트 연정 합의 성공",
+   "types": [],
+   "figure": "54",
+   "rarity": "rare",
+   "bullets": [
+    "야샤르당 중심 블록이 토라유대주의연합과 합의해 전체 120석 중 54석을 확보했다.",
+    "초정통파 신학교 학생들의 병역 면제 연장이 연정 합의 조건에 포함되었다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "Israel"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 31.7683,
+    "lng": 35.2137,
+    "name": "Jerusalem"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 4일 이스라엘 정국 판가름 쥐어쥔 랍비들",
+     "12월 9일 아이젠코트 이스라엘 정부 구성 선언",
+     "12월 10일 아이젠코트 연정 합의 성공"
+    ]
+   },
+   "storyline": "israel-opposition-coalition-talks",
+   "figureLabel": "확보 의석수",
+   "perspectives": [
+    {
+     "take": "기존 선거 공약을 번복하면서까지 집권을 우선시한 정치적 타협이다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p32-02-2",
+   "hook": "광산 습격 사건을 둘러싸고 파키스탄과 아프가니스탄이 보복 공습을 주고받았다.",
+   "facts": [],
+   "title": "파키스탄·아프간 교전 격화",
+   "topic": "파키스탄·아프간 교전 격화",
+   "types": [],
+   "figure": "24",
+   "rarity": "rare",
+   "bullets": [
+    "파키스탄이 아프간 내 테러 시설을 공격하자 아프간도 파키스탄 군을 공습했다.",
+    "발루치스탄 광산 공격으로 외국인 3명을 포함해 인질 8명이 사망했다."
+   ],
+   "country": {
+    "code": "PK",
+    "name": "Pakistan"
+   },
+   "category": "security",
+   "location": {
+    "lat": 33.6844,
+    "lng": 73.0479,
+    "name": "Islamabad"
+   },
+   "attention": "B",
+   "storyline": "pakistan-afghanistan-border-clashes",
+   "figureLabel": "아프간 주장 사상자 수",
+   "perspectives": [
+    {
+     "take": "국경 지대의 무장 단체 활동으로 두 이웃 국가 간 국경 분쟁이 격화되고 있다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p32-02-4",
+   "hook": "유럽연합이 급증하는 중국산 수입품을 차단하기 위한 강경 법안 제정에 나섰다.",
+   "facts": [],
+   "title": "EU, 대중 무역 규제 강화",
+   "topic": "EU, 대중 무역 규제 강화",
+   "types": [],
+   "figure": "10억 유로",
+   "rarity": "rare",
+   "bullets": [
+    "EU는 특정 국가 의존도를 낮추기 위해 신속 대응 조치를 포함한 법안을 준비 중이다.",
+    "독일의 대중 무역 적자가 늘어나면서 강경한 무역 정책으로 입장이 선회했다."
+   ],
+   "country": {
+    "code": "BE",
+    "name": "Belgium"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 50.8503,
+    "lng": 4.3517,
+    "name": "Brussels"
+   },
+   "attention": "B",
+   "storyline": "eu-china-trade-conflict",
+   "figureLabel": "일일 대중 무역 적자",
+   "perspectives": [
+    {
+     "take": "수입 불균형과 산업 보호를 이유로 EU가 대중 압박을 본격화하고 있다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-10-p32-04-3",
+   "hook": "오카시오코르테스 의원이 2028년 미 대선 대신 상원 출마로 방향을 틀었다.",
+   "facts": [],
+   "title": "AOC, 대선 불출마 선언",
+   "topic": "AOC, 대선 불출마 선언",
+   "types": [],
+   "figure": "64%",
+   "rarity": "rare",
+   "bullets": [
+    "진보 진영의 핵심 인물인 오카시오코르테스가 백악관 도전 구상에서 물러났다.",
+    "뉴욕주 상원의원 선거에 출마해 당내 진보 진영의 리더십을 승계할 전망이다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "New York"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 9일 오카시오코르테스 미 상원 출마",
+     "12월 10일 AOC, 대선 불출마 선언"
+    ]
+   },
+   "storyline": "aoc-senate-run",
+   "figureLabel": "주 내 호감도 비율",
+   "perspectives": [
+    {
+     "take": "성급한 대선 도전 대신 상원 진출을 통해 정치적 기반을 다지려는 현실적 선택이다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
     }
    ]
   }
