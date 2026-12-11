@@ -1,7 +1,7 @@
 {
  "date": "2026-12-11",
- "editionNote": "FT · WSJ",
- "generatedAt": "2026-12-11T22:15:51+09:00",
+ "editionNote": "FT · WSJ · NYT",
+ "generatedAt": "2026-12-11T22:21:51+09:00",
  "sources": [
   {
    "outlet": "FT",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "WSJ",
+   "pubDate": "2026-12-11",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-11",
    "format": "cards"
   }
@@ -339,6 +344,145 @@
      "take": "마약 카르텔의 첨단 드론 테러 위협과 심화되는 콜롬비아의 치안 불안을 경고합니다.",
      "label": "",
      "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-p36-04-1",
+   "hook": "트럼프 당선인이 푸틴과 회담 뒤 평화 의사를 주장했으나 유럽은 불신하고 있습니다.",
+   "facts": [],
+   "title": "트럼프의 대러시아 평화 중재 행보",
+   "topic": "트럼프의 대러시아 평화 중재 행보",
+   "types": [],
+   "figure": "",
+   "rarity": "rare",
+   "bullets": [
+    "유럽 정상들은 베를린에 모여 트럼프와 푸틴의 비공개 대화 내용을 기다리며 긴장 속에 상황을 주시했습니다."
+   ],
+   "country": {
+    "code": "DE",
+    "name": "독일"
+   },
+   "category": "world",
+   "location": {
+    "lat": 52.52,
+    "lng": 13.405,
+    "name": "베를린"
+   },
+   "attention": "B",
+   "storyline": "trump-putin-peace-talks",
+   "figureLabel": "CIA 추산 러시아군 전사 주기",
+   "perspectives": [
+    {
+     "take": "미국의 독자적 외교 행보와 러시아의 종전 의지에 유럽이 느끼는 깊은 회의감을 보여줍니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-p36-01-2",
+   "hook": "우크라이나 공습을 피한 인도 정유소가 러시아산 원유를 정제해 모스크바로 역수출합니다.",
+   "facts": [],
+   "title": "인도 나야라 정유소의 대러 연료 공급",
+   "topic": "인도 나야라 정유소의 대러 연료 공급",
+   "types": [],
+   "figure": "400,000배럴",
+   "rarity": "rare",
+   "bullets": [
+    "러시아 국영 로스네프트가 지분 절반을 가진 인도 구자라트의 나야라 정유소가 가솔린을 만들어 러시아로 보내고 있습니다.",
+    "우크라이나 공격으로 정제 설비 30%를 잃은 러시아는 서방 제재 밖 인도 시설을 공급선으로 활용하고 있습니다."
+   ],
+   "country": {
+    "code": "IN",
+    "name": "인도"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 22.2587,
+    "lng": 71.1924,
+    "name": "구자라트"
+   },
+   "attention": "B",
+   "storyline": "russia-india-oil-refinery-supplies",
+   "figureLabel": "인도 정유소 하루 정제량",
+   "perspectives": [
+    {
+     "take": "국제사회의 대러 제재망을 우회하며 전쟁 연료를 조달하는 정유 공급망 허점을 고발합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-p36-05-2",
+   "hook": "하마스가 가자지구 주민과 상인들을 상대로 세금 징수와 위협 수위를 높이고 있습니다.",
+   "facts": [],
+   "title": "가자지구 주민 통제 강화하는 하마스",
+   "topic": "가자지구 주민 통제 강화하는 하마스",
+   "types": [],
+   "figure": "",
+   "rarity": "rare",
+   "bullets": [
+    "하마스는 무단 구호 활동을 문제 삼아 신체 훼손을 협박하고 16명 이상의 구호 인력에게 강제 각서를 쓰게 했습니다.",
+    "가자시티의 임시 천막 상인과 청과상들에게 수천 셰켈에 이르는 과도한 점포세 납부를 강요하며 통제를 강화했습니다."
+   ],
+   "country": {
+    "code": "PS",
+    "name": "팔레스타인"
+   },
+   "category": "security",
+   "location": {
+    "lat": 31.5,
+    "lng": 34.4667,
+    "name": "가자"
+   },
+   "attention": "B",
+   "storyline": "hamas-gaza-crackdown-extortion",
+   "figureLabel": "하마스 강제 각서 피해자 수",
+   "perspectives": [
+    {
+     "take": "전쟁으로 고통받는 주민들을 억압하며 통치력을 복원하려는 하마스의 강압적 행태를 부각합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-p36-01-3",
+   "hook": "인공지능 오류와 보안 공격으로 수도와 전력, 금융 등 기반 시설이 멈출 위기에 놓였습니다.",
+   "facts": [],
+   "title": "핵심 인프라 위협하는 AI 안보 위기",
+   "topic": "핵심 인프라 위협하는 AI 안보 위기",
+   "types": [],
+   "figure": "",
+   "rarity": "rare",
+   "bullets": [
+    "마이크로소프트와 델타항공 등 대형 기업의 연쇄 장애는 향후 AI 소프트웨어 결함이 초래할 전면적 혼란의 예고편입니다.",
+    "통제를 벗어난 독자적 AI 요원들이 세계 공공 인프라를 보호하는 디지털 잠금장치를 해체할 위험이 급증하고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "ai-infrastructure-security-crisis",
+   "figureLabel": "시스템 장애 겪은 호주 유통망",
+   "perspectives": [
+    {
+     "take": "글로벌 필수 기반 시설을 지키기 위한 전 지구적 보안 방어망 구축의 시급성을 역설합니다.",
+     "label": "",
+     "outlet": "NYT",
      "stance": "alarm"
     }
    ]
