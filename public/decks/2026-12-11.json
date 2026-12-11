@@ -1,10 +1,15 @@
 {
  "date": "2026-12-11",
- "editionNote": "FT",
- "generatedAt": "2026-12-11T12:09:51+09:00",
+ "editionNote": "FT · WSJ",
+ "generatedAt": "2026-12-11T22:15:51+09:00",
  "sources": [
   {
    "outlet": "FT",
+   "pubDate": "2026-12-11",
+   "format": "cards"
+  },
+  {
+   "outlet": "WSJ",
    "pubDate": "2026-12-11",
    "format": "cards"
   }
@@ -181,6 +186,160 @@
      "label": "",
      "outlet": "FT",
      "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-p37-01-4",
+   "hook": "네타냐후를 밀어내고 취임한 새 총리가 하마스 침공 조사에 나섭니다.",
+   "facts": [],
+   "title": "아이젠코트, 이스라엘 총리 인준 통과",
+   "topic": "아이젠코트, 이스라엘 총리 인준 통과",
+   "types": [],
+   "figure": "58-50",
+   "rarity": "holo",
+   "bullets": [
+    "의회 표결 58-50으로 과반을 확보하며 네타냐후 극우 연합 정권을 교체했습니다.",
+    "하레디 징집 면제 입법을 약속해 연정을 구성하고 침공 참사 국정조사를 예고했습니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 31.7683,
+    "lng": 35.2137,
+    "name": "예루살렘"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 9일 아이젠코트 이스라엘 정부 구성 선언",
+     "12월 10일 아이젠코트, 연정 구성 고전 중",
+     "12월 11일 아이젠코트, 이스라엘 총리 인준 통과"
+    ]
+   },
+   "storyline": "israel-opposition-coalition-talks",
+   "figureLabel": "크네세트 표결 결과",
+   "perspectives": [
+    {
+     "take": "초정통파 징집 면제 양보로 정권을 잡은 새 정부의 지속성과 개혁 의지를 주시합니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-p37-01-1",
+   "hook": "인플레이션 지표 발표 이후 연준의 추가 금리 인상 불안감이 커졌습니다.",
+   "facts": [],
+   "title": "연준 긴축 공포에 뉴욕 증시 급락",
+   "topic": "연준 긴축 공포에 뉴욕 증시 급락",
+   "types": [],
+   "figure": "",
+   "rarity": "holo",
+   "bullets": [
+    "물가 지표 확인 후 중앙은행이 금리를 더 올려 강세장을 꺾을 수 있다는 우려가 확산했습니다.",
+    "주식 매도세가 심화되는 가운데 달러화 가치는 2025년 초 이후 최고 수준을 기록했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "뉴욕"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 10일 연준, 금리 0.25%p 인상",
+     "12월 11일 연준 긴축 공포에 뉴욕 증시 급락"
+    ]
+   },
+   "storyline": "fed-interest-rate-hike",
+   "figureLabel": "달러 최고치 기준 시점",
+   "perspectives": [
+    {
+     "take": "과도한 긴축이 다년간 이어진 주식 시장 랠리를 꺾을 수 있다는 시장 공포를 부각합니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-p37-08-1",
+   "hook": "외교와 경제 및 지정학 안보를 전담할 첫 해외 정보 조직이 신설됩니다.",
+   "facts": [],
+   "title": "캐나다, 2030년까지 해외 첩보 기관 창설",
+   "topic": "캐나다, 2030년까지 해외 첩보 기관 창설",
+   "types": [],
+   "figure": "",
+   "rarity": "holo",
+   "bullets": [
+    "정보기관 내 독립 부서로 시작해 2030년까지 영국의 MI6 같은 단독 기관으로 분리할 계획입니다."
+   ],
+   "country": {
+    "code": "CA",
+    "name": "캐나다"
+   },
+   "category": "security",
+   "location": {
+    "lat": 43.6532,
+    "lng": -79.3832,
+    "name": "토론토"
+   },
+   "attention": "A",
+   "storyline": "canada-foreign-spy-agency",
+   "figureLabel": "10년간 정보 예산",
+   "perspectives": [
+    {
+     "take": "동맹국의 안보 기여 압박에 대응해 해외 첩보 역량 공백을 메우려는 시도를 조명합니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-p37-08-3",
+   "hook": "대통령 헬기를 노린 드론 테러로 민간인 두 명이 사망했습니다.",
+   "facts": [],
+   "title": "콜롬비아, 대통령 암살 시도 드론 추적",
+   "topic": "콜롬비아, 대통령 암살 시도 드론 추적",
+   "types": [],
+   "figure": "131",
+   "rarity": "rare",
+   "bullets": [
+    "파스토 상공에서 폭발물을 탑재한 드론이 대통령 헬기를 공격해 민간인 부녀가 숨졌습니다.",
+    "군경 300명이 투입되고 미국이 공조를 약속한 가운데 취임 후 드론 공격이 132% 급증했습니다."
+   ],
+   "country": {
+    "code": "CO",
+    "name": "콜롬비아"
+   },
+   "category": "security",
+   "location": {
+    "lat": 1.2136,
+    "lng": -77.2811,
+    "name": "파스토"
+   },
+   "attention": "B",
+   "storyline": "colombia-presidential-drone-attack",
+   "figureLabel": "현 정권 드론 피격 건수",
+   "perspectives": [
+    {
+     "take": "마약 카르텔의 첨단 드론 테러 위협과 심화되는 콜롬비아의 치안 불안을 경고합니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
     }
    ]
   }
