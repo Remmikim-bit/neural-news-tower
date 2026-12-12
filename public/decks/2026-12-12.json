@@ -1,0 +1,247 @@
+{
+ "date": "2026-12-12",
+ "editionNote": "FT",
+ "generatedAt": "2026-12-12T11:14:51+09:00",
+ "sources": [
+  {
+   "outlet": "FT",
+   "pubDate": "2026-12-12",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-12-p38-05-1",
+   "hook": "트럼프는 푸틴과 연휴 휴전 및 포로 교환에 합의했다고 발표했다.",
+   "facts": [],
+   "title": "트럼프 러 연휴 휴전 합의 발표",
+   "topic": "트럼프 러 연휴 휴전 합의 발표",
+   "types": [],
+   "figure": "3,404",
+   "rarity": "legendary",
+   "bullets": [
+    "러시아와 우크라이나가 각각 1,702명씩 총 3,404명의 포로를 교환하기로 합의했다고 전했다.",
+    "발표 직전 키이우 시내에서 차량 폭탄 테러가 발생해 군 고위 간부 등 4명이 사망했다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "security",
+   "location": {
+    "lat": 50.4501,
+    "lng": 30.5234,
+    "name": "키이우"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 11일 트럼프의 대러시아 평화 중재 행보",
+     "12월 12일 트럼프 러 연휴 휴전 합의 발표"
+    ]
+   },
+   "storyline": "trump-putin-peace-talks",
+   "figureLabel": "송환 예정 포로 수",
+   "perspectives": [
+    {
+     "take": "불안정한 전황 속에서 외교적 합의 발표와 현지 테러 위협의 괴리를 부각한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-12-p38-02-3",
+   "hook": "안보 실패 책임론에 직면한 네타냐후가 의회 내 생존 방안을 모색하고 있다.",
+   "facts": [],
+   "title": "네타냐후 실각 위기 속 반격 모색",
+   "topic": "네타냐후 실각 위기 속 반격 모색",
+   "types": [],
+   "figure": "61",
+   "rarity": "legendary",
+   "bullets": [
+    "October 7 2023 안보 실패를 둘러싼 국가 진상조사가 의회 내 총리 입지를 위협하고 있다.",
+    "선거 없이 총리를 교체하기 위해선 크네세트 120석 중 61석의 찬성이 필요하다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 31.7683,
+    "lng": 35.2137,
+    "name": "예루살렘"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 10일 아이젠코트, 연정 구성 고전 중",
+     "12월 11일 아이젠코트, 이스라엘 총리 인준 통과",
+     "12월 12일 네타냐후 실각 위기 속 반격 모색"
+    ]
+   },
+   "storyline": "israel-opposition-coalition-talks",
+   "figureLabel": "축출 필요 의석수",
+   "perspectives": [
+    {
+     "take": "과거 위기를 돌파해 온 베테랑 정치인이 다시 맞닥뜨린 정치적 생존 시험대를 분석한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-12-p38-05-2",
+   "hook": "독일은 러시아 미사일에 대응해 폴란드와 루마니아 레이더 배치를 논의 중이다.",
+   "facts": [],
+   "title": "독일 나토 동부에 조기경보 레이더 배치 추진",
+   "topic": "독일 나토 동부에 조기경보 레이더 배치 추진",
+   "types": [],
+   "figure": "4",
+   "rarity": "holo",
+   "bullets": [
+    "미국 독립적 방어를 위해 장거리 감시 및 요격용 TRL-4D LR 레이더 배치를 협의 중이다.",
+    "해당 시스템은 독일 헨솔트와 이스라엘 엘타 시스템스가 공동 개발한 탄도미사일 방어 장비다."
+   ],
+   "country": {
+    "code": "DE",
+    "name": "독일"
+   },
+   "category": "security",
+   "location": {
+    "lat": 52.52,
+    "lng": 13.405,
+    "name": "베를린"
+   },
+   "attention": "A",
+   "storyline": "nato-eastern-flank-missile-radar",
+   "figureLabel": "최소 배치 레이더 수",
+   "perspectives": [
+    {
+     "take": "유럽 국가들이 미국의 정보 지원 불확실성에 대응해 독자 방위망을 구축하려는 움직임을 다룬다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-12-p38-05-3",
+   "hook": "유럽 국가들은 자국 반도체 장비 업체를 겨냥한 미국의 수출통제 확대를 막고 있다.",
+   "facts": [],
+   "title": "유럽 미 수출통제 확장 법안 저지 총력",
+   "topic": "유럽 미 수출통제 확장 법안 저지 총력",
+   "types": [],
+   "figure": "20%",
+   "rarity": "rare",
+   "bullets": [
+    "미 의회가 외국 기업에도 대중 수출 규제를 강제하려 하자 네덜란드 통상장관이 방미해 설득에 나섰다.",
+    "ASML은 올해 매출의 약 20 per cent를 중국에서 거둘 예정이어서 추가 제재 시 큰 타격이 예상된다."
+   ],
+   "country": {
+    "code": "NL",
+    "name": "네덜란드"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 9일 엔비디아 스캔들에 고립된 트럼프",
+     "12월 10일 미 법무부, 엔비디아 칩의 중국 우회 유출 기소",
+     "12월 12일 유럽 미 수출통제 확장 법안 저지 총력"
+    ]
+   },
+   "storyline": "trump-nvidia-scandal-crisis",
+   "figureLabel": "ASML 대중국 매출 비중",
+   "perspectives": [
+    {
+     "take": "동맹국 기업의 희생을 강요하는 미국의 일방적인 대중 반도체 통제 압박을 비판한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-12-p38-10-2",
+   "hook": "스위스 하원이 규제 수위를 둘러싼 이견으로 UBS 자본 요건 표결을 연기했다.",
+   "facts": [],
+   "title": "스위스 UBS 자본 규제 표결 연기",
+   "topic": "스위스 UBS 자본 규제 표결 연기",
+   "types": [],
+   "figure": "13",
+   "rarity": "rare",
+   "bullets": [
+    "하원 경제위원회는 찬성 13표 대 반대 12표로 강화안을 통과시켰으나 본회의 논의는 미뤄졌다.",
+    "UBS는 규제가 과도할 경우 해외 본사 이전이나 국제 사업 축소를 검토할 수 있다고 밝혔다."
+   ],
+   "country": {
+    "code": "CH",
+    "name": "스위스"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 46.948,
+    "lng": 7.4474,
+    "name": "베른"
+   },
+   "attention": "B",
+   "storyline": "switzerland-ubs-capital-rules",
+   "figureLabel": "위원회 찬성 표수",
+   "perspectives": [
+    {
+     "take": "금융 위기 재발 방지와 대표 은행의 경쟁력 약화 사이에서 갈팡질팡하는 정치권을 짚는다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-12-p38-04-2",
+   "hook": "브라질 의회가 글로벌 기술 대기업을 겨냥한 디지털 서비스세 도입 법안을 가결했다.",
+   "facts": [],
+   "title": "브라질 빅테크 대상 5% 디지털세 도입",
+   "topic": "브라질 빅테크 대상 5% 디지털세 도입",
+   "types": [],
+   "figure": "5%",
+   "rarity": "rare",
+   "bullets": [
+    "글로벌 매출 €750mn 이상 기업의 현지 디지털 서비스 수익에 5 per cent 세율을 부과한다.",
+    "미국 무역 단체는 미국 기업 차별이라 반발하고 있어 양국 통상 갈등이 심화할 가능성이 있다."
+   ],
+   "country": {
+    "code": "BR",
+    "name": "브라질"
+   },
+   "category": "economy",
+   "location": {
+    "lat": -15.7975,
+    "lng": -47.8919,
+    "name": "브라질리아"
+   },
+   "attention": "C",
+   "storyline": "brazil-big-tech-tax-tensions",
+   "figureLabel": "도입 예정 세율",
+   "perspectives": [
+    {
+     "take": "재정 확충을 위한 빅테크 과세가 미국과의 통상 및 외교적 마찰을 자극할 위험을 경고한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  }
+ ]
+}
