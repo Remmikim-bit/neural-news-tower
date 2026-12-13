@@ -1,0 +1,195 @@
+{
+ "date": "2026-12-14",
+ "editionNote": "WaPo",
+ "generatedAt": "2026-12-14T00:16:51+09:00",
+ "sources": [
+  {
+   "outlet": "WaPo",
+   "pubDate": "2026-12-14",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-14-p40-01-2",
+   "hook": "미 의회가 연휴 직전 예산안을 처리해 연방정부 셧다운을 피했다.",
+   "facts": [],
+   "title": "미 의회 셧다운 막판 모면",
+   "topic": "미 의회 셧다운 막판 모면",
+   "types": [],
+   "figure": "9 p.m.",
+   "rarity": "legendary",
+   "bullets": [
+    "미 의회는 금요일 밤 셧다운 시한을 몇 시간 남겨두고 임시 예산안을 통과시켰다.",
+    "도널드 트럼프 대통령은 다음 날 해당 법안에 서명하며 즉각적인 충돌을 미뤘다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 9일 예산안 시한 앞둔 미 의회",
+     "12월 10일 미 상원, 셧다운 막기 위한 예산안 협상 난항",
+     "12월 14일 미 의회 셧다운 막판 모면"
+    ]
+   },
+   "storyline": "us-government-shutdown-negotiations",
+   "figureLabel": "예산안 가결 시각",
+   "perspectives": [
+    {
+     "take": "단기적 셧다운은 피했으나 분점 정부 아래 다가올 예산 대충돌을 예고한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-p40-11-2",
+   "hook": "우크라이나 키이우 시내에서 차량 폭탄 테러가 발생해 군 장성 등이 사망했다.",
+   "facts": [],
+   "title": "키이우 차량 폭발로 장성 사망",
+   "topic": "키이우 차량 폭발로 장성 사망",
+   "types": [],
+   "figure": "152",
+   "rarity": "legendary",
+   "bullets": [
+    "우크라이나 당국은 러시아와 연계된 용의자를 특정하고 24세 여성을 체포했다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "security",
+   "location": {
+    "lat": 50.4501,
+    "lng": 30.5234,
+    "name": "키이우"
+   },
+   "attention": "R",
+   "storyline": "kyiv-car-bombing-general",
+   "figureLabel": "올해 저지된 테러 건수",
+   "perspectives": [
+    {
+     "take": "수도 중심부 테러를 러시아의 사보타주 공세와 연계해 안보 위협을 부각한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-p40-11-3",
+   "hook": "세르비아의 한 폭발물 공장에서 연쇄 폭발이 일어나 최소 11명이 숨졌다.",
+   "facts": [],
+   "title": "세르비아 화약공장 대규모 폭발",
+   "topic": "세르비아 화약공장 대규모 폭발",
+   "types": [],
+   "figure": "1,600",
+   "rarity": "holo",
+   "bullets": [
+    "바리치의 프르바 이스 kra 공장에서 폭발이 발생해 최소 11명이 사망했다.",
+    "1,600명 이상이 다쳤으며 당국은 사보타주를 포함한 모든 원인을 조사 중이다."
+   ],
+   "country": {
+    "code": "RS",
+    "name": "세르비아"
+   },
+   "category": "society",
+   "location": {
+    "lat": 44.65,
+    "lng": 20.25,
+    "name": "바리치"
+   },
+   "attention": "A",
+   "storyline": "serbia-explosives-factory-blast",
+   "figureLabel": "부상자 수",
+   "perspectives": [
+    {
+     "take": "방대한 인명 피해를 전하며 단순 사고를 넘어선 사보타주 가능성에 주목한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-p40-09-1",
+   "hook": "미국 연방 검찰이 헬스케어 CEO를 살해한 피고인에게 종신형을 구형했다.",
+   "facts": [],
+   "title": "검찰, 만조네에 종신형 구형",
+   "topic": "검찰, 만조네에 종신형 구형",
+   "types": [],
+   "figure": "2024",
+   "rarity": "rare",
+   "bullets": [
+    "검찰은 유나이티드헬스케어 최고경영자를 살해한 루이지 만조네를 테러범으로 규정했다.",
+    "만조네가 범행을 반성하지 않고 모방 범죄를 유발했다며 종신형 선고를 요청했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "뉴욕"
+   },
+   "attention": "B",
+   "storyline": "luigi-mangione-trial-sentencing",
+   "figureLabel": "사건 발생 연도",
+   "perspectives": [
+    {
+     "take": "계획적 살인을 사회적 운동으로 포장하려는 시도와 모방 범죄 위험을 경고한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-p40-01-3",
+   "hook": "보수적인 미 상원에 80년 만에 최대 규모의 신임 의원단이 대거 진입한다.",
+   "facts": [],
+   "title": "미 상원 새내기 대거 입성",
+   "topic": "미 상원 새내기 대거 입성",
+   "types": [],
+   "figure": "21",
+   "rarity": "rare",
+   "bullets": [
+    "수작업 표결 등 구태를 유지하던 상원에 다음 해 신임 의원 21명이 합류한다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-senate-freshman-class",
+   "figureLabel": "신임 상원의원 수",
+   "perspectives": [
+    {
+     "take": "노령화되고 보수적인 상원 관행이 대규모 세대교체로 흔들릴지 주목한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  }
+ ]
+}
