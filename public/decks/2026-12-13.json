@@ -1,0 +1,210 @@
+{
+ "date": "2026-12-13",
+ "editionNote": "NYT",
+ "generatedAt": "2026-12-13T22:28:51+09:00",
+ "sources": [
+  {
+   "outlet": "NYT",
+   "pubDate": "2026-12-13",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-13-p39-01-1",
+   "hook": "중간선거 승리를 거둔 민주당이 주별로 낙태권 보호 입법에 박차를 가합니다.",
+   "facts": [],
+   "title": "미 중간선거 민주 승리로 낙태권 복원 탄력",
+   "topic": "미 중간선거 민주 승리로 낙태권 복원 탄력",
+   "types": [],
+   "figure": "50년",
+   "rarity": "legendary",
+   "bullets": [
+    "조지아 주지사 당선인은 6주 금지법을 무력화해 50년 전 판결 기준을 되찾겠다고 약속했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "R",
+   "storyline": "us-abortion-rights-midterm",
+   "figureLabel": "복원 목표 기간",
+   "perspectives": [
+    {
+     "take": "민주당의 중간선거 약진이 각 주의 낙태권 회복에 실질적 전환점을 열었다고 평가합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-13-p39-01-2",
+   "hook": "휴전 이후 가자지구에서 하마스가 상인 갈취와 주민 통제를 확대하고 있습니다.",
+   "facts": [],
+   "title": "휴전 뒤 권력 회복 나선 하마스의 갈취 행태",
+   "topic": "휴전 뒤 권력 회복 나선 하마스의 갈취 행태",
+   "types": [],
+   "figure": "3년",
+   "rarity": "legendary",
+   "bullets": [
+    "이스라엘과의 휴전 이후 하마스 당국은 사업가들을 상대로 노골적인 자금 갈취를 일삼고 있습니다.",
+    "무기 반납과 권력 이양 합의에도 불구하고 하마스는 지배력을 과시하며 실권을 쥐고 있습니다."
+   ],
+   "country": {
+    "code": "PS",
+    "name": "팔레스타인"
+   },
+   "category": "security",
+   "location": {
+    "lat": 31.5,
+    "lng": 34.4667,
+    "name": "가자"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 11일 가자지구 주민 통제 강화하는 하마스",
+     "12월 13일 휴전 뒤 권력 회복 나선 하마스의 갈취 행태"
+    ]
+   },
+   "storyline": "hamas-gaza-crackdown-extortion",
+   "figureLabel": "전쟁 지속 기간",
+   "perspectives": [
+    {
+     "take": "정치적 이양 합의에도 하마스가 주민 갈취로 가자지구 통제권을 되찾고 있음을 고발합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-13-p39-08-3",
+   "hook": "미국이 억류된 러시아 기자를 석방하고 대규모 포로 교환과 연휴 휴전에 합의했습니다.",
+   "facts": [],
+   "title": "러 기자 석방과 트럼프 중재 연휴 휴전 합의",
+   "topic": "러 기자 석방과 트럼프 중재 연휴 휴전 합의",
+   "types": [],
+   "figure": "1,702",
+   "rarity": "holo",
+   "bullets": [
+    "미국에 억류됐던 러시아 국영 매체 기자가 양국 관계 개선 의지의 신호로 석방되었습니다.",
+    "푸틴과 트럼프의 통화 이후 새해와 정교회 크리스마스 기간 휴전 및 대규모 포로 교환이 발표됐습니다."
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "security",
+   "location": {
+    "lat": 55.7558,
+    "lng": 37.6173,
+    "name": "모스크바"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 11일 트럼프의 대러시아 평화 중재 행보",
+     "12월 12일 트럼프 러 연휴 휴전 합의 발표",
+     "12월 13일 러 기자 석방과 트럼프 중재 연휴 휴전 합의"
+    ]
+   },
+   "storyline": "trump-putin-peace-talks",
+   "figureLabel": "양국 교환 포로 수",
+   "perspectives": [
+    {
+     "take": "기자 석방과 포로 교환, 연휴 휴전으로 미·러 간 외교적 긴장 완화 조짐이 드러납니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-13-p39-01-3",
+   "hook": "엡스타인이 형사처벌을 피하기 위해 18~25세 젊은 여성을 표적으로 삼았습니다.",
+   "facts": [],
+   "title": "젊은 성인 여성 겨냥한 엡스타인의 착취망",
+   "topic": "젊은 성인 여성 겨냥한 엡스타인의 착취망",
+   "types": [],
+   "figure": "18~25",
+   "rarity": "rare",
+   "bullets": [
+    "엡스타인은 사업가와의 점심 식사에 여성 동행을 요구하며 재계 인사들과의 만남을 주선했습니다.",
+    "미성년자 대신 사회 경험이 적고 조종하기 쉬운 18세부터 25세 사이의 여성을 집중 공략했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "뉴욕"
+   },
+   "attention": "B",
+   "storyline": "epstein-network-investigation",
+   "figureLabel": "범행 표적 연령대",
+   "perspectives": [
+    {
+     "take": "법적 처벌을 피하고자 성인 연령대의 취약성을 파고든 교묘한 범죄 수법을 폭로합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-13-p39-07-1",
+   "hook": "실각한 네타냐후 전 총리가 야당 당수로 첫날을 맞으며 재집권 투쟁을 공언했습니다.",
+   "facts": [],
+   "title": "야당 대표로 밀려난 네타냐후의 권력 재창출 선언",
+   "topic": "야당 대표로 밀려난 네타냐후의 권력 재창출 선언",
+   "types": [],
+   "figure": "61",
+   "rarity": "rare",
+   "bullets": [
+    "17년 중 16년간 집권했던 네타냐후는 지지자들에게 정계를 떠나지 않겠다고 밝혔습니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 31.7683,
+    "lng": 35.2137,
+    "name": "예루살렘"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 11일 아이젠코트, 이스라엘 총리 인준 통과",
+     "12월 12일 네타냐후 실각 위기 속 반격 모색",
+     "12월 13일 야당 대표로 밀려난 네타냐후의 권력 재창출 선언"
+    ]
+   },
+   "storyline": "israel-opposition-coalition-talks",
+   "figureLabel": "원내 과반 의석수",
+   "perspectives": [
+    {
+     "take": "총리직에서 물러난 네타냐후가 안보 책임 규명 압박 속에서도 집권 집착을 이어간다고 지적합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  }
+ ]
+}
