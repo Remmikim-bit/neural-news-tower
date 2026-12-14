@@ -1,0 +1,196 @@
+{
+ "date": "2026-12-15",
+ "editionNote": "WaPo",
+ "generatedAt": "2026-12-15T00:16:51+09:00",
+ "sources": [
+  {
+   "outlet": "WaPo",
+   "pubDate": "2026-12-15",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-15-p43-05-1",
+   "hook": "미국 정계의 거물 낸시 펠로시가 후배들에게 투쟁의 이유를 강조하며 퇴임했습니다.",
+   "facts": [],
+   "title": "의회 떠나는 펠로시의 마지막 메시지",
+   "topic": "의회 떠나는 펠로시의 마지막 메시지",
+   "types": [],
+   "figure": "1987",
+   "rarity": "legendary",
+   "bullets": [
+    "트럼프 전 대통령의 강력한 대항마로 활동하며 은퇴 계획을 미루고 민주당을 이끌어옴",
+    "하킴 제프리스 의원이 후계자로 부상한 가운데 의회의 헌법적 권한 강화를 당부함"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8897,
+    "lng": -77.0089,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 10일 펠로시 의원 40년 의정 활동 마무리",
+     "12월 15일 의회 떠나는 펠로시의 마지막 메시지"
+    ]
+   },
+   "storyline": "nancy-pelosi-retirement-house",
+   "figureLabel": "의회 입성 연도",
+   "perspectives": [
+    {
+     "take": "펠로시의 퇴장은 한 시대의 종언이자 트럼프 2기를 맞는 민주당의 세대교체를 의미함",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-15-p43-04-2",
+   "hook": "미 대법원이 상원 승인을 건너뛰고 검사장을 임명하려 한 트럼프의 행보를 심리합니다.",
+   "facts": [],
+   "title": "트럼프의 검사장 임명 우회 전략 심리",
+   "topic": "트럼프의 검사장 임명 우회 전략 심리",
+   "types": [],
+   "figure": "10%",
+   "rarity": "legendary",
+   "bullets": [
+    "네바다와 뉴욕 등지에서 임시직을 이용해 상원 인준 절차를 회피하려 한 사례를 검토",
+    "하급심은 이미 위법 판결을 내렸으며 확정 시 전국 검찰 지휘 체계에 혼란 가능성"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8906,
+    "lng": -77.0044,
+    "name": "미 연방 대법원"
+   },
+   "attention": "R",
+   "storyline": "us-attorney-appointment-dispute",
+   "figureLabel": "영향 받는 검찰청",
+   "perspectives": [
+    {
+     "take": "행정부의 인사권 남용과 의회의 견제 권한 사이의 헌법적 균형을 다루는 중대 사안임",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-15-p43-06-1",
+   "hook": "미 의회가 1.15 trillion 규모의 국방 예산안 처리를 두고 교착 상태에 빠졌습니다.",
+   "facts": [],
+   "title": "미 국방수권법 처리 지연에 안보 공백 우려",
+   "topic": "미 국방수권법 처리 지연에 안보 공백 우려",
+   "types": [],
+   "figure": "1조 1500억 달러",
+   "rarity": "holo",
+   "bullets": [
+    "65년 만에 처음으로 국방수권법 통과가 무산될 위기에 처하며 군 급여 및 무기 구매 차질",
+    "해외 정보 수집을 위한 해외정보감시법 702조 갱신도 시급하나 여야 합의가 불투명함"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 38.8899,
+    "lng": -77.0091,
+    "name": "미 의회 의사당"
+   },
+   "attention": "A",
+   "storyline": "us-ndaa-budget-logjam",
+   "figureLabel": "국방수권법 예산",
+   "perspectives": [
+    {
+     "take": "정치적 갈등이 국가 안보의 핵심인 국방 예산과 정보 수집 역량까지 마비시키고 있음",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-15-p43-15-1",
+   "hook": "미 질병통제예방센터가 새로운 기준을 도입해 홍역 사망자 수를 공식 수정했습니다.",
+   "facts": [],
+   "title": "CDC 홍역 사망자 공식 집계 17명으로 상향",
+   "topic": "CDC 홍역 사망자 공식 집계 17명으로 상향",
+   "types": [],
+   "figure": "17",
+   "rarity": "holo",
+   "bullets": [
+    "기존 13명에서 17명으로 늘리며 주 정부 보고치와의 격차를 줄이고 데이터 논란 종식",
+    "전국적으로 7,828건의 사례가 보고된 가운데 백신의 97% 예방 효과와 안전성을 재확인"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 33.7995,
+    "lng": -84.3281,
+    "name": "애틀랜타"
+   },
+   "attention": "A",
+   "storyline": "us-measles-outbreak-data",
+   "figureLabel": "수정된 사망자 수",
+   "perspectives": [
+    {
+     "take": "보건 당국이 통계 기준을 정비하며 감염병 확산의 심각성을 뒤늦게나마 공식화함",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-15-p43-12-1",
+   "hook": "러시아에 구금된 브라질 비치사커 선수와 브라질 내 러시아 스파이의 교환이 검토됩니다.",
+   "facts": [],
+   "title": "브라질 축구 선수와 러시아 스파이 맞교환 추진",
+   "topic": "브라질 축구 선수와 러시아 스파이 맞교환 추진",
+   "types": [],
+   "figure": "",
+   "rarity": "rare",
+   "bullets": [
+    "마약 밀반입 혐의로 5년형을 받은 레티시아 비야르 파이스를 구하기 위해 룰라 대통령이 개입",
+    "과거 미국 농구 선수 브리트니 그라이너 사례와 유사한 인질 외교 양상이 반복되는 상황"
+   ],
+   "country": {
+    "code": "BR",
+    "name": "브라질"
+   },
+   "category": "world",
+   "location": {
+    "lat": -15.7975,
+    "lng": -47.8919,
+    "name": "브라질리아"
+   },
+   "attention": "B",
+   "storyline": "brazil-russia-prisoner-swap",
+   "figureLabel": "해시시 소지량",
+   "perspectives": [
+    {
+     "take": "러시아가 외국인을 협상 카드로 활용하는 행태가 국제적인 외교 관례로 굳어질 위험성",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  }
+ ]
+}
