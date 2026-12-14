@@ -1,7 +1,7 @@
 {
  "date": "2026-12-14",
- "editionNote": "WaPo · FT",
- "generatedAt": "2026-12-14T13:08:51+09:00",
+ "editionNote": "WaPo · FT · NYT",
+ "generatedAt": "2026-12-14T21:11:51+09:00",
  "sources": [
   {
    "outlet": "WaPo",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "FT",
+   "pubDate": "2026-12-14",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-14",
    "format": "cards"
   }
@@ -340,6 +345,230 @@
      "label": "",
      "outlet": "FT",
      "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-p42-04-2",
+   "hook": "네타냐후가 다수 의석을 잃고 실각하며 권력 장악에 제동이 걸렸습니다.",
+   "facts": [],
+   "title": "연정 잃은 네타냐후 퇴출 위기",
+   "topic": "연정 잃은 네타냐후 퇴출 위기",
+   "types": [],
+   "figure": "61석",
+   "rarity": "holo",
+   "bullets": [
+    "야당의 아이젠코트 의원은 좌우 정당과 정통 유대교 정파를 아우르는 소수정부를 출범시켰습니다.",
+    "네타냐후는 아랍계 유권자의 부정선거를 주장했으나 정부 구성을 막을 과반 의석 확보에 실패했습니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 31.7683,
+    "lng": 35.2137,
+    "name": "예루살렘"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 12일 네타냐후 실각 위기 속 반격 모색",
+     "12월 13일 야당 대표로 밀려난 네타냐후의 권력 재창출 선언",
+     "12월 14일 연정 잃은 네타냐후 퇴출 위기"
+    ]
+   },
+   "storyline": "israel-opposition-coalition-talks",
+   "figureLabel": "의회 과반 의석수",
+   "perspectives": [
+    {
+     "take": "실각한 네타냐후의 반발에도 소수정부가 출범했으나 불안정한 연정 구조 탓에 순탄치 않을 정국을 지적합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-p42-03-2",
+   "hook": "나토 회원국 사이에 갇힌 러시아 영토 칼리닌그라드가 신냉전의 격전지로 떠오릅니다.",
+   "facts": [],
+   "title": "러 역외 영토 칼리닌그라드 긴장 고조",
+   "topic": "러 역외 영토 칼리닌그라드 긴장 고조",
+   "types": [],
+   "figure": "",
+   "rarity": "rare",
+   "bullets": [
+    "러시아는 유럽의 역외 영토 단절 음모를 주장하며 칼리닌그라드에 병력을 추가 증강하기로 결정했습니다.",
+    "우크라이나 드론이 발트해 수송선을 공격하는 등 본토 밖 해역까지 군사 충돌 위험이 빠르게 번지고 있습니다."
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "security",
+   "location": {
+    "lat": 54.7104,
+    "lng": 20.4522,
+    "name": "칼리닌그라드"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 11일 영토 확장과 핵 위협 나선 푸틴",
+     "12월 14일 러 역외 영토 칼리닌그라드 긴장 고조"
+    ]
+   },
+   "storyline": "putin-crimea-kaliningrad-threat",
+   "figureLabel": "수바우키 간선 회랑 길이",
+   "perspectives": [
+    {
+     "take": "고립된 지리적 특성을 지닌 역외 영토가 우크라이나 전쟁 확전과 나토-러시아 정면충돌의 뇌관이 됨을 경고합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-p42-03-1",
+   "hook": "행정 규제 철폐를 내세운 칸 시장이 프랑스 대선 가상 양자 대결에서 르펜을 꺾었습니다.",
+   "facts": [],
+   "title": "칸 시장 리스나르 프랑스 대선 돌풍",
+   "topic": "칸 시장 리스나르 프랑스 대선 돌풍",
+   "types": [],
+   "figure": "53%",
+   "rarity": "rare",
+   "bullets": [
+    "여론조사 기관 오독사의 결선 가상 대결에서 극우 성향 르펜 후보를 앞서는 유일한 후보로 나타났습니다."
+   ],
+   "country": {
+    "code": "FR",
+    "name": "프랑스"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 43.5528,
+    "lng": 7.0174,
+    "name": "칸"
+   },
+   "attention": "B",
+   "storyline": "france-david-lisnard-presidential-bid",
+   "figureLabel": "결선 가상 지지율",
+   "perspectives": [
+    {
+     "take": "과감한 관료제 축소와 지출 삭감을 무기로 극우를 제칠 대안으로 급부상한 우파 주자의 돌풍에 주목합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-p42-07-2",
+   "hook": "의회를 탈환한 민주당이 트럼프의 전방위 보복 관세를 폐지하는 법안 추진에 나섭니다.",
+   "facts": [],
+   "title": "미 민주당, 트럼프 관세 무효화 추진",
+   "topic": "미 민주당, 트럼프 관세 무효화 추진",
+   "types": [],
+   "figure": "1,100달러",
+   "rarity": "rare",
+   "bullets": [
+    "민주당 지도부는 의회 승인 없는 보편적 수입 관세 부과 권한을 제한하는 법적 장치를 마련하고 있습니다.",
+    "무역법 301조에 기반한 징벌적 관세와 캐나다산 자동차에 예고된 50% 관세 위협을 무력화할 계획입니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴"
+   },
+   "attention": "B",
+   "storyline": "us-democrats-tariff-repeal",
+   "figureLabel": "가구당 추가 세부담",
+   "perspectives": [
+    {
+     "take": "행정권 남용으로 가계 부담을 가중시키는 무차별 관세 전쟁에 의회 주도로 제동을 걸겠다는 점을 강조합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-p42-02-1",
+   "hook": "평생 지속된 임금 차별과 연금 격차 탓에 일본 고령 여성들이 최소 생계비 이하로 몰립니다.",
+   "facts": [],
+   "title": "노후 빈곤에 직면한 일본 여성 은퇴자",
+   "topic": "노후 빈곤에 직면한 일본 여성 은퇴자",
+   "types": [],
+   "figure": "715달러",
+   "rarity": "rare",
+   "bullets": [
+    "과거 사무직에 편중 배치되며 남성 급여의 60% 관행을 강요받았던 여성들의 노령연금이 최저 생계비를 밑돕니다.",
+    "정부는 재정 건전성과 청년층 부담을 이유로 연금 지급액 확대를 거부하며 소송전이 이어지고 있습니다."
+   ],
+   "country": {
+    "code": "JP",
+    "name": "일본"
+   },
+   "category": "society",
+   "location": {
+    "lat": 35.6762,
+    "lng": 139.6503,
+    "name": "도쿄"
+   },
+   "attention": "B",
+   "storyline": "japan-elderly-women-pension-poverty",
+   "figureLabel": "여성 월평균 연금 수령액",
+   "perspectives": [
+    {
+     "take": "과거 고착화된 성차별 고용 관행의 대가가 은퇴 후 심각한 노인 빈곤으로 고스란히 전가되는 현실을 고발합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-p42-06-1",
+   "hook": "진보 거두들의 불출마 속에 2028년 미 대선 구도가 중도 주류 중심으로 재편되고 있습니다.",
+   "facts": [],
+   "title": "미 민주당 차기 대선 중도파 결집",
+   "topic": "미 민주당 차기 대선 중도파 결집",
+   "types": [],
+   "figure": "18명",
+   "rarity": "rare",
+   "bullets": [
+    "중간선거 승리를 주도한 중도파 인사들이 당내 확고한 입지를 다지며 대선 레이스의 주도권을 잡았습니다.",
+    "경합주 가상 대결에서 진보계 후보들의 본선 경쟁력이 취약한 것으로 나타나면서 온건 성향 후보군이 부상했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴"
+   },
+   "attention": "C",
+   "storyline": "us-democrats-primary-centrists",
+   "figureLabel": "경선 적합도 검증 주자수",
+   "perspectives": [
+    {
+     "take": "급진적 좌경화 경쟁에서 벗어나 본선 승리를 노리는 민주당의 실용주의적 중심 이동을 강조합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
     }
    ]
   }
