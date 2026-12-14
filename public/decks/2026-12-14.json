@@ -1,10 +1,15 @@
 {
  "date": "2026-12-14",
- "editionNote": "WaPo",
- "generatedAt": "2026-12-14T00:16:51+09:00",
+ "editionNote": "WaPo · FT",
+ "generatedAt": "2026-12-14T13:08:51+09:00",
  "sources": [
   {
    "outlet": "WaPo",
+   "pubDate": "2026-12-14",
+   "format": "cards"
+  },
+  {
+   "outlet": "FT",
    "pubDate": "2026-12-14",
    "format": "cards"
   }
@@ -188,6 +193,153 @@
      "label": "",
      "outlet": "WaPo",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-p41-04-1",
+   "hook": "이란이 호르무즈 해협 너머로 선박 공격 범위를 넓히며 유조선 환적망을 위협하고 있습니다.",
+   "facts": [],
+   "title": "이란, 호르무즈 밖 해역 선박 공격",
+   "topic": "이란, 호르무즈 밖 해역 선박 공격",
+   "types": [],
+   "figure": "37%",
+   "rarity": "holo",
+   "bullets": [
+    "이란이 오만만 푸자이라 정박지 인근 선박들을 연달아 타격해 원유 시장을 지탱하던 환적 체계를 흔들었습니다.",
+    "선사 대표들은 미 해군에 위협을 호소했으며 위험이 커진 푸자이라 해역을 대체할 안전한 대안이 없는 상황입니다."
+   ],
+   "country": {
+    "code": "AE",
+    "name": "아랍에미리트"
+   },
+   "category": "security",
+   "location": {
+    "lat": 25.1288,
+    "lng": 56.3265,
+    "name": "Fujairah"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 11일 호르무즈 해협 운항 요청하는 미국",
+     "12월 14일 이란, 호르무즈 밖 해역 선박 공격"
+    ]
+   },
+   "storyline": "us-iran-hormuz-shipping",
+   "figureLabel": "전쟁 전 대비 수송량",
+   "perspectives": [
+    {
+     "take": "안전지대로 여겨지던 외해 환적 거점까지 타격받아 글로벌 원유 공급망이 심각한 마비 위기에 직면했음을 지적합니다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-p41-04-3",
+   "hook": "헤즈볼라가 베이루트 도심을 봉쇄하며 무장 해제를 추진하는 레바논 정부와 대립하고 있습니다.",
+   "facts": [],
+   "title": "헤즈볼라, 레바논 정부와 정면충돌",
+   "topic": "헤즈볼라, 레바논 정부와 정면충돌",
+   "types": [],
+   "figure": "2024",
+   "rarity": "holo",
+   "bullets": [
+    "복면을 쓴 지지자들이 수도 주요 도로에 바리케이드를 세우고 폭죽을 던졌으며 군경은 최루탄으로 맞섰습니다.",
+    "이스라엘과의 합의로 무장 해제 압박을 받는 헤즈볼라는 생존을 내세우며 내부 권력 축소에 반발하고 있습니다."
+   ],
+   "country": {
+    "code": "LB",
+    "name": "레바논"
+   },
+   "category": "security",
+   "location": {
+    "lat": 33.8938,
+    "lng": 35.5018,
+    "name": "Beirut"
+   },
+   "attention": "A",
+   "storyline": "lebanon-hizbollah-standoff",
+   "figureLabel": "대이스라엘 종전 연도",
+   "perspectives": [
+    {
+     "take": "국제사회의 압박에 따른 헤즈볼라 무장 해제 시도가 레바논 내부의 심각한 종파 갈등으로 번질 위험을 조명합니다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-p41-02-3",
+   "hook": "트럼프 전 대통령 주최로 마이애미 도럴 골프장에서 G20 정상회의 일정이 시작되었습니다.",
+   "facts": [],
+   "title": "트럼프 골프장서 마이애미 G20 개막",
+   "topic": "트럼프 골프장서 마이애미 G20 개막",
+   "types": [],
+   "figure": "140억 달러",
+   "rarity": "holo",
+   "bullets": [
+    "성장과 규제 완화를 의제로 내세웠으나 실질적 성과보다는 주최자의 외교적 과시에 머물 것이라는 관측이 지배적입니다.",
+    "블라디미르 푸틴 러시아 대통령은 불참하며 대만에 대한 미국의 대규모 무기 판매 건 등이 주요 논의로 꼽힙니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 25.7617,
+    "lng": -80.1918,
+    "name": "Miami"
+   },
+   "attention": "A",
+   "storyline": "trump-miami-g20-summit",
+   "figureLabel": "대만 무기 판매액",
+   "perspectives": [
+    {
+     "take": "실질적 합의 도출보다는 주최자의 정치적 목적과 화려한 의전에 치우친 행사로 전락할 한계를 비판합니다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-14-p41-04-2",
+   "hook": "AI 데이터센터 수요로 메모리 가격이 폭등하면서 완제품 컴퓨터 가격이 역대 최고치로 상승하고 있습니다.",
+   "facts": [],
+   "title": "AI 메모리 수요로 PC 가격 급등",
+   "topic": "AI 메모리 수요로 PC 가격 급등",
+   "types": [],
+   "figure": "13%",
+   "rarity": "rare",
+   "bullets": [
+    "미국과 유로존 등에서 PC 가격이 두 자릿수로 뛰며 저렴한 소비자 IT 기기 시대가 흔들리고 있습니다.",
+    "부품 가격 상승이 근원 인플레이션을 자극해 금리 인하를 앞둔 주요국 중앙은행들의 통화정책 셈법을 흔듭니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "London"
+   },
+   "attention": "B",
+   "storyline": "ai-memory-chipflation-inflation",
+   "figureLabel": "유로존 PC 가격 상승률",
+   "perspectives": [
+    {
+     "take": "AI 인프라 경쟁에 따른 반도체 수급 불균형이 소비자 물가 상승을 유발하며 긴축 부담을 가중함을 설명합니다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
     }
    ]
   }
