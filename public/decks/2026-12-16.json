@@ -1,10 +1,15 @@
 {
  "date": "2026-12-16",
- "editionNote": "NYT",
- "generatedAt": "2026-12-16T04:10:51+09:00",
+ "editionNote": "NYT · WSJ",
+ "generatedAt": "2026-12-16T04:16:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
+   "pubDate": "2026-12-16",
+   "format": "cards"
+  },
+  {
+   "outlet": "WSJ",
    "pubDate": "2026-12-16",
    "format": "cards"
   }
@@ -241,6 +246,231 @@
      "label": "",
      "outlet": "NYT",
      "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p46-01-1",
+   "hook": "미국 65세 도달 인구가 역대 최고를 기록한 가운데 주식 비중을 높인 은퇴자들의 자산 위험이 커졌다.",
+   "facts": [],
+   "title": "주식 비중 늘린 은퇴자들, 시장 변동성에 노후 자금 흔들",
+   "topic": "주식 비중 늘린 은퇴자들, 시장 변동성에 노후 자금 흔들",
+   "types": [],
+   "figure": "60%",
+   "rarity": "holo",
+   "bullets": [
+    "미국에서 65세에 진입하는 베이비붐 세대 은퇴자가 급증하는 상황이다.",
+    "60세 이상 투자자 포트폴리오의 주식 비중이 과거보다 높아져 증시 급락 시 타격이 커졌다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 37.0902,
+    "lng": -95.7129,
+    "name": "미국"
+   },
+   "attention": "A",
+   "storyline": "us-retirees-stock-portfolio-risk",
+   "figureLabel": "60-64세 자산 내 주식 비율",
+   "perspectives": [
+    {
+     "take": "노후 자산의 주식 의존도가 커진 상태에서 최근의 시장 변동성이 은퇴 예정자들의 소비와 투자 계획을 불안하게 만들고 있다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p46-06-5",
+   "hook": "트럼프 골프 리조트에서 개최된 G20 정상회의 첫날 세계 지도자들이 트럼프의 관세 정책을 집중 비판했다.",
+   "facts": [],
+   "title": "마이애미 G20 정상회의, 트럼프 무역 관세에 세계 정상 반발",
+   "topic": "마이애미 G20 정상회의, 트럼프 무역 관세에 세계 정상 반발",
+   "types": [],
+   "figure": "30",
+   "rarity": "holo",
+   "bullets": [
+    "트럼프 대통령 소유 골프 리조트에서 G20 정상회의 개막 세션이 공개로 개최됐다.",
+    "캐나다와 브라질 등 주요국 정상들은 무역 장벽이 세계 경제 성장을 저해한다고 지적했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 25.7617,
+    "lng": -80.1918,
+    "name": "마이애미"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 14일 트럼프 골프장서 마이애미 G20 개막",
+     "12월 15일 푸틴 불참 속 마이애미 G20 개막",
+     "12월 16일 마이애미 G20 정상회의, 트럼프 무역 관세에 세계 정상 반발"
+    ]
+   },
+   "storyline": "trump-miami-g20-summit",
+   "figureLabel": "참석한 세계 정상 수",
+   "perspectives": [
+    {
+     "take": "자신 소유의 리조트에서 정상회의를 연 트럼프의 주도권 행사 시도가 일관된 관세 정책 반대라는 역풍을 맞았다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p46-04-3",
+   "hook": "연방법원이 제임스 코미 전 FBI 국장에 대한 법무부의 기밀 유출 기소를 시효 만료를 이유로 기각했다.",
+   "facts": [],
+   "title": "법원, 전 FBI 국장 코미 정보 유출 혐의 기소 기각",
+   "topic": "법원, 전 FBI 국장 코미 정보 유출 혐의 기소 기각",
+   "types": [],
+   "figure": "10",
+   "rarity": "holo",
+   "bullets": [
+    "연방법원 판사는 정부가 코미 전 국장을 기소할 수 있는 시한을 놓쳤다고 판결했다.",
+    "이번 판결로 코미 전 국장을 기소하려던 법무부의 세 번째 시도가 무산됐다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "A",
+   "storyline": "us-justice-dept-comey-prosecution",
+   "figureLabel": "검찰이 주장한 공소시효 연수",
+   "perspectives": [
+    {
+     "take": "무리한 기소를 거듭해온 법무부가 무리한 공소시효 주장 끝에 판결에서 패배하며 사법 불신의 민낯을 드러냈다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p46-06-4",
+   "hook": "호르무즈 해협 인근에서 이란의 상선 공격이 잇따르며 민간 선원의 사망과 인명 피해가 커지고 있다.",
+   "facts": [],
+   "title": "호르무즈 해협 상선 공격 심화, 민간 선원 피해 누적",
+   "topic": "호르무즈 해협 상선 공격 심화, 민간 선원 피해 누적",
+   "types": [],
+   "figure": "27",
+   "rarity": "rare",
+   "bullets": [
+    "올해 중동 해역에서 공격받은 상선이 160척을 넘어서며 40년 만에 가장 위험한 상황이 이어지고 있다."
+   ],
+   "country": {
+    "code": "OM",
+    "name": "오만"
+   },
+   "category": "security",
+   "location": {
+    "lat": 26.5667,
+    "lng": 56.25,
+    "name": "호르무즈 해협"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 11일 호르무즈 해협 운항 요청하는 미국",
+     "12월 14일 이란, 호르무즈 밖 해역 선박 공격",
+     "12월 16일 호르무즈 해협 상선 공격 심화, 민간 선원 피해 누적"
+    ]
+   },
+   "storyline": "us-iran-hormuz-shipping",
+   "figureLabel": "사망한 민간 선원 수",
+   "perspectives": [
+    {
+     "take": "강대국 간의 교전과 해상 봉쇄 시도가 세계 에너지 수송선에 직접적인 위험을 가하며 무고한 선원들의 희생을 강요하고 있다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p46-03-2",
+   "hook": "스타트업 안타레스가 미군 기지 공급 및 우주 활용을 목표로 한 트럭 수송형 초소형 원자로 실증에 나섰다.",
+   "facts": [],
+   "title": "미군 기지 배치를 위한 초소형 원자로 개발 가속",
+   "topic": "미군 기지 배치를 위한 초소형 원자로 개발 가속",
+   "types": [],
+   "figure": "4억 6500만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "안타레스는 에너지부 시험 프로그램에서 최초로 핵연쇄반응의 자생적 유지 상태를 달성했다.",
+    "2028년 육군 포트 브래그 기지 배치를 목표로 현장 적용이 가능한 소형 원자로를 제조 중이다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 33.8358,
+    "lng": -118.3406,
+    "name": "토런스"
+   },
+   "attention": "B",
+   "storyline": "us-military-micro-reactor-antares",
+   "figureLabel": "최근 투자 유치 금액",
+   "perspectives": [
+    {
+     "take": "전력 확보와 차세대 국방 지원을 이유로 추진되는 미군의 소형 원자로 도입 프로젝트가 실용화 단계에 진입하고 있다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p46-17-2",
+   "hook": "골드만삭스가 제약사 인수 거래 자문으로 사상 최대 수수료를 챙긴다.",
+   "facts": [],
+   "title": "골드만삭스, 역대 최대 규모 인수합병 자문료 수수",
+   "topic": "골드만삭스, 역대 최대 규모 인수합병 자문료 수수",
+   "types": [],
+   "figure": "1억 3380만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "골드만삭스는 인스메드의 사노피 매각 건을 자문하며 사상 최대인 $133.8 million 수수료를 확보한다.",
+    "기존 단일 은행 기록인 뱅크오브아메리카의 $130 million 및 제이피모건의 $123 million 기록을 넘었다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "뉴욕"
+   },
+   "attention": "B",
+   "storyline": "goldman-sachs-record-ma-fee",
+   "figureLabel": "예상 수수료",
+   "perspectives": [
+    {
+     "take": "글로벌 M&A 시장의 호황 속에 대형 투자은행들의 자문료 수임 경쟁과 수익 극대화를 보여준다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
     }
    ]
   }
