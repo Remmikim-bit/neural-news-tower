@@ -1,0 +1,248 @@
+{
+ "date": "2026-12-16",
+ "editionNote": "NYT",
+ "generatedAt": "2026-12-16T04:10:51+09:00",
+ "sources": [
+  {
+   "outlet": "NYT",
+   "pubDate": "2026-12-16",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-16-p45-01-1",
+   "hook": "19년 이상 이스라엘을 이끈 네타냐후 총리의 시대가 마침내 막을 내렸습니다.",
+   "facts": [],
+   "title": "네타냐후 장기 집권 종식과 정치적 유산",
+   "topic": "네타냐후 장기 집권 종식과 정치적 유산",
+   "types": [],
+   "figure": "19",
+   "rarity": "legendary",
+   "bullets": [
+    "네타냐후 총리가 19년이 넘는 최장수 재임을 마치고 총리직에서 물러났습니다.",
+    "중동 및 북아프리카계 유대인 표심을 바탕으로 집권을 장기간 이어왔습니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "Israel"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "London"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 13일 야당 대표로 밀려난 네타냐후의 권력 재창출 선언",
+     "12월 14일 연정 잃은 네타냐후 퇴출 위기",
+     "12월 16일 네타냐후 장기 집권 종식과 정치적 유산"
+    ]
+   },
+   "storyline": "israel-opposition-coalition-talks",
+   "figureLabel": "집권 년수",
+   "perspectives": [
+    {
+     "take": "네타냐후의 장기 집권이 끝났지만 그가 남긴 정치적 분열과 유산은 극복 과제로 남아있습니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p45-08-2",
+   "hook": "중국이 희토류 수출 통제를 강화하면서 해외 시장 내 가격이 폭등하고 있습니다.",
+   "facts": [],
+   "title": "중국 희토류 통제로 세계 공급망 비상",
+   "topic": "중국 희토류 통제로 세계 공급망 비상",
+   "types": [],
+   "figure": "98%",
+   "rarity": "legendary",
+   "bullets": [
+    "중국 외 지역에서 산화이트륨 가격이 킬로그램당 최대 $1,400까지 치솟았습니다.",
+    "중국은 디스프로슘과 테르븀 등 핵심 희토류의 세계 공급을 독점하고 있습니다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "China"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "name": "Beijing"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 11일 미국과 중국 무역 휴전 기한 연장",
+     "12월 15일 미중 AI 대화 난항과 무역 긴장",
+     "12월 16일 중국 희토류 통제로 세계 공급망 비상"
+    ]
+   },
+   "storyline": "us-china-trade-truce",
+   "figureLabel": "세계 생산 비중",
+   "perspectives": [
+    {
+     "take": "미중 정상회담을 앞두고 중국이 무기화한 희토류 공급망 통제가 글로벌 자원 안보를 흔듭니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p45-02-3",
+   "hook": "미국의 강도 높은 제재와 군사 공격으로 이란의 의료 및 경제 체계가 마비됐습니다.",
+   "facts": [],
+   "title": "미국 경제 제재와 공습에 무너진 이란 보건",
+   "topic": "미국 경제 제재와 공습에 무너진 이란 보건",
+   "types": [],
+   "figure": "50%",
+   "rarity": "holo",
+   "bullets": [
+    "미국과 이스라엘의 공습으로 이란 내 44개 제약 시설이 파괴되었습니다.",
+    "이란 리알화 가치가 절반 가까이 폭락하고 인플레이션이 100% 수준에 도달했습니다."
+   ],
+   "country": {
+    "code": "IR",
+    "name": "Iran"
+   },
+   "category": "world",
+   "location": {
+    "lat": 35.6892,
+    "lng": 51.389,
+    "name": "Tehran"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 11일 호르무즈 해협 운항 요청하는 미국",
+     "12월 14일 이란, 호르무즈 밖 해역 선박 공격",
+     "12월 16일 미국 경제 제재와 공습에 무너진 이란 보건"
+    ]
+   },
+   "storyline": "us-iran-hormuz-shipping",
+   "figureLabel": "통화 가치 하락",
+   "perspectives": [
+    {
+     "take": "미국의 전방위 경제 봉쇄와 군사적 타격이 민간인의 생존과 보건 체계에 치명상을 입혔습니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p45-04-1",
+   "hook": "실용주의 노선을 취하던 멜로니 총리가 유럽 극우 세력과의 연대를 다시 확대합니다.",
+   "facts": [],
+   "title": "이탈리아 멜로니, 다시 극우 연대 강화",
+   "topic": "이탈리아 멜로니, 다시 극우 연대 강화",
+   "types": [],
+   "figure": "4",
+   "rarity": "holo",
+   "bullets": [
+    "멜로니 총리가 프랑스 극우 리더 르펜과의 대화와 협력을 공식 재개했습니다.",
+    "유럽 내 극우 정당들의 지지율 상승에 맞춰 정치적 입지를 다지려는 의도입니다."
+   ],
+   "country": {
+    "code": "IT",
+    "name": "Italy"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 41.9028,
+    "lng": 12.4964,
+    "name": "Rome"
+   },
+   "attention": "A",
+   "storyline": "italy-giorgia-meloni-far-right",
+   "figureLabel": "집권 년수",
+   "perspectives": [
+    {
+     "take": "중도적 실용 노선을 걷던 멜로니가 유럽 정치 지형 변화에 맞춰 극우 본색을 다시 드러냅니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p45-05-3",
+   "hook": "인도네시아에서 정부에 비판적인 게시물과 계정이 대거 삭제되며 논란이 일고 있습니다.",
+   "facts": [],
+   "title": "인도네시아 정부의 비판 여론 검열 논란",
+   "topic": "인도네시아 정부의 비판 여론 검열 논란",
+   "types": [],
+   "figure": "19,000",
+   "rarity": "rare",
+   "bullets": [
+    "소셜 미디어 플랫폼들이 인도네시아 정부 요청으로 다수의 게시물을 삭제했습니다.",
+    "구글은 비판 세력을 공격하고 정부를 옹호하던 여론 조작 채널들을 폐쇄했습니다."
+   ],
+   "country": {
+    "code": "ID",
+    "name": "Indonesia"
+   },
+   "category": "society",
+   "location": {
+    "lat": -6.2088,
+    "lng": 106.8456,
+    "name": "Jakarta"
+   },
+   "attention": "B",
+   "storyline": "indonesia-online-censorship",
+   "figureLabel": "삭제된 채널 수",
+   "perspectives": [
+    {
+     "take": "표현의 자유를 억압하는 인도네시아 정부의 온라인 검열과 여론 조작 공작이 심각한 수위에 도달했습니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p45-06-1",
+   "hook": "트럼프 행정부가 의회 청문회를 거치지 않는 정치적 임용을 역대 최대 규모로 늘렸습니다.",
+   "facts": [],
+   "title": "트럼프, 의회 승인 없는 정무직 임명 확대",
+   "topic": "트럼프, 의회 승인 없는 정무직 임명 확대",
+   "types": [],
+   "figure": "500,000",
+   "rarity": "rare",
+   "bullets": [
+    "상원 승인이 필요 없는 정무직 인사들을 행정부 핵심 요직에 대거 배치했습니다.",
+    "기존 전문 직업 공무원을 대량 해임하면서 전체 연방 인력이 13% 줄었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington D.C."
+   },
+   "attention": "B",
+   "storyline": "trump-attorney-appointment-dispute",
+   "figureLabel": "감축된 공무원 수",
+   "perspectives": [
+    {
+     "take": "전문성을 갖춘 관료 집단을 해체하고 측근 중심의 낙하산 인사를 확대해 관료제를 우회하려 합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  }
+ ]
+}
