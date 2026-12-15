@@ -1,7 +1,7 @@
 {
  "date": "2026-12-16",
- "editionNote": "NYT · WSJ",
- "generatedAt": "2026-12-16T04:16:51+09:00",
+ "editionNote": "NYT · WSJ · WaPo",
+ "generatedAt": "2026-12-16T04:24:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "WSJ",
+   "pubDate": "2026-12-16",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-16",
    "format": "cards"
   }
@@ -471,6 +476,226 @@
      "label": "",
      "outlet": "WSJ",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p47-01-1",
+   "hook": "마이애미 G20 회의에서 유럽 정상들이 트럼프와 달리 푸틴의 책임을 강하게 지적했다.",
+   "event": "2026-12-16-p46-06-5",
+   "facts": [],
+   "title": "G20 정상들, 트럼프 주재 회의서 러시아 비판 강행",
+   "topic": "G20 정상들, 트럼프 주재 회의서 러시아 비판 강행",
+   "types": [],
+   "figure": "G20",
+   "rarity": "rare",
+   "bullets": [
+    "트럼프의 골프 리조트에서 열린 G20 개막 세션에서 참가국 정상들이 푸틴을 직접 비판했다.",
+    "트럼프는 양측 지도자 모두에게 책임이 있다는 입장을 재확인하며 유럽 정상들과 시각차를 보였다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "world",
+   "location": {
+    "lat": 25.8195,
+    "lng": -80.3553,
+    "name": "Doral"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 14일 트럼프 골프장서 마이애미 G20 개막",
+     "12월 15일 푸틴 불참 속 마이애미 G20 개막",
+     "12월 16일 G20 정상들, 트럼프 주재 회의서 러시아 비판 강행"
+    ]
+   },
+   "storyline": "trump-miami-g20-summit",
+   "figureLabel": "회의 참석 그룹",
+   "perspectives": [
+    {
+     "take": "미국 대통령이 연 회의에서 우크라이나 침공 책임을 두고 정상 간 분열이 노출됐다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p47-01-2",
+   "hook": "연방 대법원이 십계명 게시를 의무화한 텍사스와 루이지애나 주법에 대한 상고를 기각했다.",
+   "facts": [],
+   "title": "미 대법원, 십계명 교실 게시 법안 상고 기각",
+   "topic": "미 대법원, 십계명 교실 게시 법안 상고 기각",
+   "types": [],
+   "figure": "9-8",
+   "rarity": "rare",
+   "bullets": [
+    "대법원은 하급심 합헌 판결에 대한 학부모들의 상고를 이유 설명 없이 기각 처리했다.",
+    "이번 결정은 제5순회항소법원 관할 지역 외에는 직접 영향을 미치지 않는다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-supreme-court-ten-commandments",
+   "figureLabel": "하급심 표결 수",
+   "perspectives": [
+    {
+     "take": "대법원이 공공 교육 내 종교 표명에 개방적인 태도를 이어가고 있음을 보여준다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p47-01-3",
+   "hook": "크리스토퍼 라니브 장군의 육군참모총장 인준이 상원 공화당원들의 반대로 무산될 전망이다.",
+   "facts": [],
+   "title": "미 상원, 트럼프의 육군참모총장 지명자 인선 거부",
+   "topic": "미 상원, 트럼프의 육군참모총장 지명자 인선 거부",
+   "types": [],
+   "figure": "36년",
+   "rarity": "rare",
+   "bullets": [
+    "상원 의원들은 청문회를 열지 않은 채 연내 일정을 마무리하며 지명안을 폐기할 예정이다.",
+    "전임 총장의 갑작스러운 해임과 국방장관과의 친분이 인준 거부의 원인으로 지적됐다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-army-chief-nomination-dispute",
+   "figureLabel": "지명자 군 복무 기간",
+   "perspectives": [
+    {
+     "take": "여당 상원의원들이 국방부 인사 결정에 제동을 걸며 행정부와 대립하고 있다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p47-01-7",
+   "hook": "인공지능 발전으로 부를 축적한 인사들이 기부처와 방식에 관해 서로 다른 시각을 보인다.",
+   "facts": [],
+   "title": "AI 분야 신흥 부호들의 기부 방식 이견",
+   "topic": "AI 분야 신흥 부호들의 기부 방식 이견",
+   "types": [],
+   "figure": "B1",
+   "rarity": "rare",
+   "bullets": [
+    "AI 완구의 급증 속에 부적절하거나 위험한 콘텐츠에 대한 전문가들의 경고가 나왔다.",
+    "정부의 공공 시설 운용 및 연방 공무원들의 근무 환경에 대한 조치도 주목받고 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "ai-wealthy-philanthropy-dispute",
+   "figureLabel": "스포츠 섹션 면수",
+   "perspectives": [
+    {
+     "take": "기술 발전으로 탄생한 거액 자산가들의 사회 환원 방식에 관한 논의가 시작됐다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p47-06-2",
+   "hook": "연방 법원이 제임스 코미 전 국장에 대한 정부의 기밀 유출 혐의 기소를 기각했다.",
+   "event": "2026-12-16-p46-04-3",
+   "facts": [],
+   "title": "법원, 코미 전 FBI 국장 정보 유출 기소 기각",
+   "topic": "법원, 코미 전 FBI 국장 정보 유출 기소 기각",
+   "types": [],
+   "figure": "10년",
+   "rarity": "rare",
+   "bullets": [
+    "법원은 공소시효 제도를 근거로 수사 당국의 세 번째 형사 기소를 무효로 판단했다.",
+    "상원 민주당 의원은 백악관 볼룸 프로젝트 기부자들에 대한 혜택 여부 조사를 착수했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-justice-dept-comey-prosecution",
+   "figureLabel": "공소시효 기간",
+   "perspectives": [
+    {
+     "take": "전직 당국자에 대한 법무부의 잇따른 형사 처벌 시도가 법원에서 다시 막혔다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p47-11-3",
+   "hook": "중국 북서부 간쑤성에서 지진이 발생해 수십 명이 숨지고 대규모 피해가 발생했다.",
+   "facts": [],
+   "title": "중국 간쑤성 규모 5.4 지진, 최소 61명 사망",
+   "topic": "중국 간쑤성 규모 5.4 지진, 최소 61명 사망",
+   "types": [],
+   "figure": "5.4",
+   "rarity": "rare",
+   "bullets": [
+    "최소 61명이 숨지고 120명 이상이 다쳤으며 영하의 날씨 속에서 수색 작업이 진행됐다.",
+    "건물 6,380여 채가 손상된 가운데 구호 자금 투입과 이재민 지원책이 발표됐다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 35.6927,
+    "lng": 105.0529,
+    "name": "Huining County"
+   },
+   "attention": "B",
+   "storyline": "china-gansu-earthquake",
+   "figureLabel": "지진 규모",
+   "perspectives": [
+    {
+     "take": "추위와 파손된 인프라 속에서 신속한 재해 구호 및 수색 조치가 이뤄지고 있다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
     }
    ]
   }
