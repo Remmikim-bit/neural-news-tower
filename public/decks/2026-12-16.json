@@ -1,7 +1,7 @@
 {
  "date": "2026-12-16",
  "editionNote": "NYT · WSJ · WaPo · FT",
- "generatedAt": "2026-12-16T23:18:51+09:00",
+ "generatedAt": "2026-12-16T23:46:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
@@ -996,6 +996,190 @@
      "take": "러시아의 국제재판소 탈퇴에도 불구하고 전시 성폭력 범죄를 처벌하기 위한 민간의 집념 어린 노력을 전달한다.",
      "label": "",
      "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p51-01-4",
+   "hook": "이민 단속 반대 시위 중 발생한 시민 사망 사건으로 국경경비대원이 2급 살인 혐의로 기소됐다.",
+   "facts": [],
+   "title": "시위대 사망 사건 국경경비대원 2급 살인 기소",
+   "topic": "시위대 사망 사건 국경경비대원 2급 살인 기소",
+   "types": [],
+   "figure": "10",
+   "rarity": "rare",
+   "bullets": [
+    "검찰은 미니애폴리스 이민 단속 시위 현장에서 시민을 살해한 국경경비대원을 2급 살인 혐의로 기소했다.",
+    "피의자는 제압당한 피해자에게 8발의 총탄을 발사했으며 법원은 영장을 발부해 신병 확보에 나섰다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "world",
+   "location": {
+    "lat": 44.9778,
+    "lng": -93.265,
+    "name": "미니애폴리스"
+   },
+   "attention": "B",
+   "storyline": "us-immigration-agent-shooting-protester",
+   "figureLabel": "발사 총탄 수",
+   "perspectives": [
+    {
+     "take": "과도한 이민 단속 과정에서 발생한 공권력 남용과 무고한 시민 희생 문제를 심각하게 조명한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p51-11-1",
+   "hook": "개인 소유 리조트 간 이동을 위해 주요 고속도로를 통제하면서 심각한 교통 혼란이 발생했다.",
+   "facts": [],
+   "title": "개인 리조트 G20 만찬 강행으로 교통 마비 논란",
+   "topic": "개인 리조트 G20 만찬 강행으로 교통 마비 논란",
+   "types": [],
+   "figure": "70",
+   "rarity": "rare",
+   "bullets": [
+    "정상회의 일정을 잠시 중단하고 고속도로 70마일을 전면 차단한 채 개인 리조트 간 이동을 진행했다.",
+    "주요 기업인들이 참석한 만찬 행사를 두고 공적 행사를 사적 자산 홍보에 이용한다는 비판이 제기됐다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 26.663,
+    "lng": -80.0365,
+    "name": "플로리다"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 14일 트럼프 골프장서 마이애미 G20 개막",
+     "12월 15일 푸틴 불참 속 마이애미 G20 개막",
+     "12월 16일 개인 리조트 G20 만찬 강행으로 교통 마비 논란"
+    ]
+   },
+   "storyline": "trump-miami-g20-summit",
+   "figureLabel": "폐쇄 고속도로(마일)",
+   "perspectives": [
+    {
+     "take": "국가적 정상회의를 사적 이익과 연계해 대중에게 불편을 유발한 대통령의 행태를 비판적으로 바라본다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p51-01-5",
+   "hook": "사생활 침해와 허위 진술 논란을 겪은 차번 인식 카메라인 AI 번호판 수집 장치가 지자체에서 전면 금지됐다.",
+   "facts": [],
+   "title": "허위 설명 논란 속 번호판 인식기 퇴출 확산",
+   "topic": "허위 설명 논란 속 번호판 인식기 퇴출 확산",
+   "types": [],
+   "figure": "300",
+   "rarity": "rare",
+   "bullets": [
+    "운전자 추적 기능에 대한 거짓 해명이 드러나자 지자체가 AI 번호판 인식 장치 계약을 전면 폐기했다.",
+    "수백 곳의 지방정부가 프라이버시 침해 우려와 시민 반발을 이유로 기술 도입을 철회하고 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 44.0247,
+    "lng": -88.5426,
+    "name": "오시코시"
+   },
+   "attention": "B",
+   "storyline": "us-flock-license-plate-reader-ban",
+   "figureLabel": "계약 해지 지자체 수",
+   "perspectives": [
+    {
+     "take": "감시 기술 업체의 거짓 해명과 사생활 침해 위험성에 맞서는 지방정부들의 기술 규제 움직임을 강조한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p51-08-1",
+   "hook": "검찰이 대배심의 기소 기각 사실을 재판부에 제대로 보고하지 않아 판사의 강력한 질책을 받았다.",
+   "event": "2026-12-16-p46-04-3",
+   "facts": [],
+   "title": "대배심의 전 FBI 국장 기소 거부 은폐 판사 경고",
+   "topic": "대배심의 전 FBI 국장 기소 거부 은폐 판사 경고",
+   "types": [],
+   "figure": "10",
+   "rarity": "rare",
+   "bullets": [
+    "대배심이 전 FBI 국장에 대한 기소안을 기각했음에도 법원에 이를 고지하지 않은 검사가 경고를 받았다.",
+    "법원은 이미 10년의 공소시효가 만료되었다고 판결했으나 법무부는 추가 수사를 이어나가겠다는 방침이다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-justice-dept-comey-prosecution",
+   "figureLabel": "공소시효(년)",
+   "perspectives": [
+    {
+     "take": "정적을 표적으로 삼은 법무부의 무리한 기소 시도와 절차적 무리수를 부각하며 사법권 남용을 문제 삼는다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p51-10-1",
+   "hook": "정치적 안정과 화해를 도모하기 위해 1000여 명에 달하는 수감자 및 구금자에 대한 대규모 사면이 발표됐다.",
+   "facts": [],
+   "title": "베네수엘라 대규모 사면으로 1000명 조치",
+   "topic": "베네수엘라 대규모 사면으로 1000명 조치",
+   "types": [],
+   "figure": "1,000",
+   "rarity": "rare",
+   "bullets": [
+    "정치적 소요 사태로 체포되거나 구금 중이던 300여 명을 포함해 총 1000여 명에게 사면 조치가 내려졌다.",
+    "야권 주요 인사들의 구금 해제가 진행되었으며 국제사회는 정치범 석방 방침에 긍정적 반응을 보였다."
+   ],
+   "country": {
+    "code": "VE",
+    "name": "베네수엘라"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 10.4806,
+    "lng": -66.9036,
+    "name": "카라카스"
+   },
+   "attention": "B",
+   "storyline": "venezuela-presidential-pardon-political-prisoners",
+   "figureLabel": "대통령 사면 대상자 수",
+   "perspectives": [
+    {
+     "take": "정치적 갈등 해소를 위한 대규모 사면 조치를 조명하면서도 완전한 사면 이행 여부를 유심히 살펴본다.",
+     "label": "",
+     "outlet": "WaPo",
      "stance": "neutral"
     }
    ]
