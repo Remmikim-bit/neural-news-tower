@@ -1,7 +1,7 @@
 {
  "date": "2026-12-16",
  "editionNote": "NYT · WSJ · WaPo · FT",
- "generatedAt": "2026-12-16T23:46:51+09:00",
+ "generatedAt": "2026-12-17T00:07:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
@@ -1181,6 +1181,181 @@
      "label": "",
      "outlet": "WaPo",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p50-30-2",
+   "hook": "예상을 상회한 근원 인플레이션 수치로 인해 주요 주가 지수가 연간 상승 폭을 모두 잃었다.",
+   "facts": [],
+   "title": "인플레이션 우려에 미 증시 금년 상승분 반납",
+   "topic": "인플레이션 우려에 미 증시 금년 상승분 반납",
+   "types": [],
+   "figure": "3,716.10달러",
+   "rarity": "rare",
+   "bullets": [
+    "뉴욕연준 총재의 추가 금리 인상 가능성 발언에 은행주와 주요 지수가 큰 폭으로 하락했다.",
+    "특허 만료 영향으로 비관적 전망을 내놓은 제약사 주가와 가상자산 관련 주가도 약세를 보였다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "New York"
+   },
+   "attention": "B",
+   "storyline": "us-inflation-market-drop",
+   "figureLabel": "금 온스당 가격",
+   "perspectives": [
+    {
+     "take": "고물가 고착화 우려와 중앙은행의 매파적 기조가 금융 시장 전반을 위축시키고 있다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p50-06-3",
+   "hook": "미중 기술 경쟁 심화 속에 중국 국가안전부가 민간 통로와 첩보망을 적극 활용하고 있다.",
+   "facts": [],
+   "title": "중국 정보기관, 기술 우위 확보 위해 첩보 강화",
+   "topic": "중국 정보기관, 기술 우위 확보 위해 첩보 강화",
+   "types": [],
+   "figure": "18",
+   "rarity": "rare",
+   "bullets": [
+    "미국 사법당국은 반도체 등 첨단 기술 유출 조사로 다수의 인물을 기소하며 단속을 강화했다.",
+    "중국 군사 연구 기관들은 보안 강화를 위해 민감 시스템에 자국산 칩 활용을 병행하고 있다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "China"
+   },
+   "category": "world",
+   "location": {
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "name": "Beijing"
+   },
+   "attention": "B",
+   "storyline": "china-espionage-us-tech",
+   "figureLabel": "밀수 혐의 기소 인원",
+   "perspectives": [
+    {
+     "take": "기술 패권을 둘러싼 중국의 비공식 첩보 활동과 미국의 규제 집행이 첨예하게 맞서고 있다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p50-01-1",
+   "hook": "기업들이 인공지능을 활용해 업무 효율을 높이면서 해고 대신 신규 채용을 중단하고 있다.",
+   "facts": [],
+   "title": "AI 도입 확산 속 소리 없는 채용 동결",
+   "topic": "AI 도입 확산 속 소리 없는 채용 동결",
+   "types": [],
+   "figure": "29,000",
+   "rarity": "rare",
+   "bullets": [
+    "기존 인력의 AI 활용성을 확대해 조직 규모를 유지하면서 장기 실직자 수가 급증했다.",
+    "일부 IT 기업은 연간 대규모 인력 증원 관행을 깨고 정원을 동결하는 방식을 취하고 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "ai-hiring-freeze-impact",
+   "figureLabel": "총 직원 수",
+   "perspectives": [
+    {
+     "take": "직접적인 대규모 감원보다 채용 자체를 줄이는 방식이 고용 시장을 은밀하게 압박하고 있다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p50-03-1",
+   "hook": "초기 단계 암을 한번에 판별하는 혈액 검사법이 생명 연장 효과 논란 속에 당국의 승인을 받았다.",
+   "facts": [],
+   "title": "다중 암 진단 혈액 검사 기술 FDA 승인",
+   "topic": "다중 암 진단 혈액 검사 기술 FDA 승인",
+   "types": [],
+   "figure": "799달러",
+   "rarity": "rare",
+   "bullets": [
+    "미국 식품의약국 승인으로 50세 이상 성인을 대상으로 한 다중 암 진단 검사 보급이 확대된다.",
+    "제조사는 검사 비용을 인하했으나 민간 보험 적용 여부가 상용화의 핵심 변수로 남아있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "society",
+   "location": {
+    "lat": 39.0007,
+    "lng": -77.0261,
+    "name": "Silver Spring"
+   },
+   "attention": "B",
+   "storyline": "fda-galleri-cancer-blood-test",
+   "figureLabel": "검사 자가 부담 가격",
+   "perspectives": [
+    {
+     "take": "초기 암 진단의 획기적 전환점이 마련됐으나 보험 보장 여부가 상용화의 걸림돌로 지목된다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p50-16-1",
+   "hook": "러시아의 국방 예산 증액에 맞서 동결된 러시아 자산을 조속히 몰수해야 한다는 주장이 나온다.",
+   "facts": [],
+   "title": "동결된 러시아 자산의 우크라이나 지원 몰수 요구",
+   "topic": "동결된 러시아 자산의 우크라이나 지원 몰수 요구",
+   "types": [],
+   "figure": "2260억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "러시아가 침공 장기화를 위해 군사비 지출을 대폭 늘린 가운데 우크라이나는 재정 난항을 겪고 있다.",
+    "유럽 내 동결 자산 활용안이 벨기에의 반대로 차질을 빚으면서 결단력 있는 조치가 요구된다."
+   ],
+   "country": {
+    "code": "BE",
+    "name": "Belgium"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 50.8503,
+    "lng": 4.3517,
+    "name": "Brussels"
+   },
+   "attention": "B",
+   "storyline": "ukraine-seize-russian-ship-arctic",
+   "figureLabel": "동결된 러시아 자산",
+   "perspectives": [
+    {
+     "take": "서방 정상들이 미온적인 태도를 버리고 동결된 러시아 자산을 즉시 몰수해야 한다고 촉구한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
     }
    ]
   }
