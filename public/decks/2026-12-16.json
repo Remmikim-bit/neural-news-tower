@@ -1,7 +1,7 @@
 {
  "date": "2026-12-16",
- "editionNote": "NYT · WSJ · WaPo",
- "generatedAt": "2026-12-16T04:24:51+09:00",
+ "editionNote": "NYT · WSJ · WaPo · FT",
+ "generatedAt": "2026-12-16T12:11:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
@@ -15,6 +15,11 @@
   },
   {
    "outlet": "WaPo",
+   "pubDate": "2026-12-16",
+   "format": "cards"
+  },
+  {
+   "outlet": "FT",
    "pubDate": "2026-12-16",
    "format": "cards"
   }
@@ -696,6 +701,120 @@
      "label": "",
      "outlet": "WaPo",
      "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p48-03-1",
+   "hook": "러시아 대통령이 G20 정상회의에서 우크라이나 침공을 자위권 행사라고 주장했다.",
+   "event": "2026-12-16-p46-06-5",
+   "facts": [],
+   "title": "푸틴, G20 연설서 침공 정당화로 반발 집단 집행",
+   "topic": "푸틴, G20 연설서 침공 정당화로 반발 집단 집행",
+   "types": [],
+   "figure": "70-마일",
+   "rarity": "rare",
+   "bullets": [
+    "화상으로 참석한 푸틴 대통령이 점령지 영토 합병과 전쟁 명분을 정당화하는 발언을 했다.",
+    "행사를 주재한 트럼프 대통령은 경제 성장을 강조했으나 전쟁 책임 논쟁으로 빛이 바랬다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "world",
+   "location": {
+    "lat": 25.7617,
+    "lng": -80.1918,
+    "name": "마이애미"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 14일 트럼프 골프장서 마이애미 G20 개막",
+     "12월 15일 푸틴 불참 속 마이애미 G20 개막",
+     "12월 16일 푸틴, G20 연설서 침공 정당화로 반발 집단 집행"
+    ]
+   },
+   "storyline": "trump-miami-g20-summit",
+   "figureLabel": "통제 도로 길이",
+   "perspectives": [
+    {
+     "take": "평화와 무역을 논하려던 G20 정상회의가 러시아의 침공 정당화 발언으로 충돌의 장이 되었다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p48-04-4",
+   "hook": "중국 국가주석이 무역 과잉을 인정하면서도 디리스킹이 무역 차단이 되어선 안 된다고 밝혔다.",
+   "facts": [],
+   "title": "시진핑, EU 디리스킹 조치 무역 단절 말라 경고",
+   "topic": "시진핑, EU 디리스킹 조치 무역 단절 말라 경고",
+   "types": [],
+   "figure": "10억 유로",
+   "rarity": "rare",
+   "bullets": [
+    "중국 정상은 무역 불균형 문제를 해소하고 내수 소비 확대로 협력 기회를 늘리겠다고 약속했다.",
+    "EU 지도부는 수입 규제안 입법을 추진하며 시장 접근성 개선과 공정한 경쟁 환경을 촉구했다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "name": "베이징"
+   },
+   "attention": "B",
+   "storyline": "eu-china-trade-talks",
+   "figureLabel": "일일 무역 적자",
+   "perspectives": [
+    {
+     "take": "중국의 내수 확대 약속에도 불구하고 대중 무역 적자와 안보 위협을 둘러싼 갈등은 이어지고 있다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p48-08-1",
+   "hook": "테슬라가 유럽연합 전역에서 주행 보조 기술을 운행할 수 있는 규제 승인을 받았다.",
+   "facts": [],
+   "title": "테슬라, 유럽서 자율주행 기술 승인 획득",
+   "topic": "테슬라, 유럽서 자율주행 기술 승인 획득",
+   "types": [],
+   "figure": "2.1%",
+   "rarity": "rare",
+   "bullets": [
+    "유럽연합 회원국들의 투표를 거쳐 테슬라의 반자율주행 기술 통과 요건이 충족됐다.",
+    "전기차 판매량 증가에도 불구하고 테슬라의 점유율은 중국 경쟁업체에 뒤처져 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 50.8503,
+    "lng": 4.3517,
+    "name": "브뤼셀"
+   },
+   "attention": "B",
+   "storyline": "tesla-eu-autonomous-approval",
+   "figureLabel": "유럽 시장 점유율",
+   "perspectives": [
+    {
+     "take": "유럽 내 자율주행 규제 문턱을 넘었으나 경쟁사들의 추격 속에서 점유율 회복이 과제로 남았다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
     }
    ]
   }
