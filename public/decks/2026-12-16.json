@@ -1,7 +1,7 @@
 {
  "date": "2026-12-16",
  "editionNote": "NYT · WSJ · WaPo · FT",
- "generatedAt": "2026-12-16T12:11:51+09:00",
+ "generatedAt": "2026-12-16T23:18:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
@@ -814,6 +814,188 @@
      "take": "유럽 내 자율주행 규제 문턱을 넘었으나 경쟁사들의 추격 속에서 점유율 회복이 과제로 남았다.",
      "label": "",
      "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p49-01-1",
+   "hook": "우크라이나 무기 공급선인 세르비아 화약공장 폭발과 러시아의 칼리닌그라드 도발로 유럽 내 전쟁 위기감이 높아지고 있다.",
+   "facts": [],
+   "title": "유럽, 화약고 폭발과 칼리닌그라드 위기속 전쟁 우려 고조",
+   "topic": "유럽, 화약고 폭발과 칼리닌그라드 위기속 전쟁 우려 고조",
+   "types": [],
+   "figure": "14",
+   "rarity": "rare",
+   "bullets": [
+    "우크라이나군 주요 TNT 공급선인 세르비아 폭약공장에서 폭발이 발생해 최소 14명이 숨지고 1,700여 명이 다쳤다.",
+    "러시아는 무기 공장에 대한 공격 가능성을 경고한 데 이어 칼리닌그라드 봉쇄설을 주장하며 핵 대응까지 위협하고 있다."
+   ],
+   "country": {
+    "code": "RS",
+    "name": "Serbia"
+   },
+   "category": "world",
+   "location": {
+    "lat": 44.654,
+    "lng": 20.201,
+    "name": "Prva Iskra"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 14일 세르비아 화약공장 대규모 폭발",
+     "12월 16일 유럽, 화약고 폭발과 칼리닌그라드 위기속 전쟁 우려 고조"
+    ]
+   },
+   "storyline": "serbia-explosives-factory-blast",
+   "figureLabel": "사망자 수",
+   "perspectives": [
+    {
+     "take": "유럽 방산 시설 폭발과 러시아의 도발 속에서 전면전 가능성을 외면하려는 유럽의 태도를 경고한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p49-01-2",
+   "hook": "가디 아이젠코트 신임 이스라엘 총리가 이전 정권의 강경책에서 벗어나 이란 핵 문제의 외교적 해결을 모색할 가능성을 보였다.",
+   "facts": [],
+   "title": "이스라엘 새 총리 아이젠코트, 이란 외교적 해결 선호 시사",
+   "topic": "이스라엘 새 총리 아이젠코트, 이란 외교적 해결 선호 시사",
+   "types": [],
+   "figure": "2018",
+   "rarity": "rare",
+   "bullets": [
+    "아이젠코트 신임 총리는 이란의 정권 교체가 현실적이지 않다며 이전 총리의 전면전 구상을 비판했다.",
+    "과거 미국의 이란 핵협정 탈퇴를 전략적 실수로 지적하며 무력 충돌보다 외교적 타결이 우선이라는 입장을 밝혔다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "Israel"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 31.7683,
+    "lng": 35.2137,
+    "name": "Jerusalem"
+   },
+   "attention": "B",
+   "storyline": "israel-iran-diplomacy-shift",
+   "figureLabel": "미국 핵협정 탈퇴 연도",
+   "perspectives": [
+    {
+     "take": "강경 일변도였던 이스라엘의 대이란 정책이 신임 총리 취임으로 외교 노선으로 전환될지 주목한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p49-01-4",
+   "hook": "우크라이나 에너지 기업 변호인단이 배상금 회수를 위해 북극 인근을 운항 중인 러시아 선박 압류를 추진하고 있다.",
+   "facts": [],
+   "title": "우크라이나 변호인단, 손해배상 위해 북극 해상 러시아 선박 추적",
+   "topic": "우크라이나 변호인단, 손해배상 위해 북극 해상 러시아 선박 추적",
+   "types": [],
+   "figure": "2014",
+   "rarity": "rare",
+   "bullets": [
+    "국제 변호사 팀이 우크라이나 기업이 받아야 할 배상금을 추징하고자 해외에 위치한 러시아 자산 추적에 나섰다.",
+    "북극해 인근을 지나는 러시아 상선을 추적해 법적 절차와 무력을 동원한 압류 방안을 검토 중이다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "Ukraine"
+   },
+   "category": "world",
+   "location": {
+    "lat": 44.9572,
+    "lng": 34.1108,
+    "name": "Simferopol"
+   },
+   "attention": "B",
+   "storyline": "ukraine-seize-russian-ship-arctic",
+   "figureLabel": "크림반도 침공 연도",
+   "perspectives": [
+    {
+     "take": "러시아 자산 압류를 향한 우크라이나 측의 추적 노력이 극지방 해상까지 확대되고 있음을 조명한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p49-03-1",
+   "hook": "트럼프 측근으로 꼽히던 남미 정치 컨설턴트 체리메도가 폭력 및 사기 이력과 함께 볼리비아 총격 사건에 얽혔다.",
+   "facts": [],
+   "title": "트럼프 우파 우군 체리메도, 사기·폭력 논란 속 피격 사건 연루",
+   "topic": "트럼프 우파 우군 체리메도, 사기·폭력 논란 속 피격 사건 연루",
+   "types": [],
+   "figure": "30,000달러",
+   "rarity": "rare",
+   "bullets": [
+    "볼리비아 한 고급 호텔 앞에서 음식 배달원으로 위장한 인물들이 여성에게 총격을 가하는 사건이 발생했다.",
+    "해당 여성은 체리메도에게 폭행당했다고 밝혔으며 체리메도는 과거 사기 혐의 인정과 허위 정보 유포 논란을 일으켜 왔다."
+   ],
+   "country": {
+    "code": "BO",
+    "name": "Bolivia"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 26.677,
+    "lng": -80.037,
+    "name": "Mar-a-Lago"
+   },
+   "attention": "B",
+   "storyline": "cerimedo-bolivia-political-scandal",
+   "figureLabel": "과거 사기 착복 금액",
+   "perspectives": [
+    {
+     "take": "보수 진영에서 승승장구하던 정치 컨설턴트의 범죄 이력과 폭력 스캔들이 남미 정계에 파장을 일으키고 있다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-16-p49-03-2",
+   "hook": "러시아군에 사로잡혀 성폭력을 겪은 우크라이나 인권 활동가가 피해자 증언을 모아 국제 재판소 조사를 이끌어내고 있다.",
+   "facts": [],
+   "title": "우크라이나 전시 성폭력 피해자, 범죄 규명 위해 활동 전개",
+   "topic": "우크라이나 전시 성폭력 피해자, 범죄 규명 위해 활동 전개",
+   "types": [],
+   "figure": "1,004",
+   "rarity": "rare",
+   "bullets": [
+    "2014년 동부 지역에서 러시아군에 붙잡혔던 도우간은 수집된 전시 성폭력 사례의 89%가 러시아군 소행이라고 지적했다.",
+    "검찰 및 국제형사재판소와 협력하여 생존자들의 증언을 확보하고 사법 당국의 공식 수사를 이끌어냈다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "Ukraine"
+   },
+   "category": "society",
+   "location": {
+    "lat": 48.0159,
+    "lng": 37.8028,
+    "name": "Donetsk"
+   },
+   "attention": "B",
+   "storyline": "ukraine-wartime-sexual-violence-justice",
+   "figureLabel": "전시 성폭력 기록 건수",
+   "perspectives": [
+    {
+     "take": "러시아의 국제재판소 탈퇴에도 불구하고 전시 성폭력 범죄를 처벌하기 위한 민간의 집념 어린 노력을 전달한다.",
+     "label": "",
+     "outlet": "NYT",
      "stance": "neutral"
     }
    ]
