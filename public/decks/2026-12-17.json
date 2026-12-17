@@ -1,7 +1,7 @@
 {
  "date": "2026-12-17",
- "editionNote": "FT · WSJ · NYT",
- "generatedAt": "2026-12-17T19:20:51+09:00",
+ "editionNote": "FT · WSJ · NYT · WaPo",
+ "generatedAt": "2026-12-17T19:23:51+09:00",
  "sources": [
   {
    "outlet": "FT",
@@ -15,6 +15,11 @@
   },
   {
    "outlet": "NYT",
+   "pubDate": "2026-12-17",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-17",
    "format": "cards"
   }
@@ -671,6 +676,162 @@
      "label": "",
      "outlet": "NYT",
      "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p55-10-1",
+   "hook": "트럼프 행정부 출범 이후 아동 이민자에 대한 추방 명령이 역대급 규모로 쏟아지고 있습니다.",
+   "facts": [],
+   "title": "트럼프 재집권 후 아동 이민자 추방 속도 가속",
+   "topic": "트럼프 재집권 후 아동 이민자 추방 속도 가속",
+   "types": [],
+   "figure": "220,000",
+   "rarity": "rare",
+   "bullets": [
+    "올해 판결이 내려진 아동 이민자 사건 중 약 90%가 추방 명령을 받아 과거 정부 기록을 경신함",
+    "인도적 비자 승인을 받은 아동들조차 법원에서 추방 위기에 처하는 등 심사 기준이 대폭 강화됨"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 32.7767,
+    "lng": -96.797,
+    "name": "미국 텍사스 댈러스"
+   },
+   "attention": "B",
+   "storyline": "us-child-migrant-deportation",
+   "figureLabel": "추방 명령 아동 수",
+   "perspectives": [
+    {
+     "take": "법적 보호 장치보다 행정적 효율과 강제 송환을 우선시하는 트럼프의 강경 이민 정책을 조명한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p55-01-5",
+   "hook": "트럼프 대통령이 G20 정상회의에서 푸틴에게 발언권을 준 반면 젤렌스키에게는 전쟁 책임을 돌렸습니다.",
+   "event": "2026-12-17-p52-04-3",
+   "facts": [],
+   "title": "G20서 푸틴은 환대, 젤렌스키는 트럼프의 비난 대상",
+   "topic": "G20서 푸틴은 환대, 젤렌스키는 트럼프의 비난 대상",
+   "types": [],
+   "figure": "28%",
+   "rarity": "rare",
+   "bullets": [
+    "푸틴은 영상으로 침공 정당성을 강변했으나 우크라이나 측에는 반박 기회조차 주어지지 않음",
+    "트럼프는 젤렌스키가 유럽의 지원금 때문에 종전을 거부한다며 협상 의지가 없다고 비난함"
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "world",
+   "location": {
+    "lat": 25.813,
+    "lng": -80.3311,
+    "name": "미국 플로리다"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 15일 푸틴 불참 속 마이애미 G20 개막",
+     "12월 16일 마이애미 G20 정상회의, 트럼프 무역 관세에 세계 정상 반발",
+     "12월 17일 G20서 푸틴은 환대, 젤렌스키는 트럼프의 비난 대상"
+    ]
+   },
+   "storyline": "trump-miami-g20-summit",
+   "figureLabel": "트럼프 주장 점령지 비율",
+   "perspectives": [
+    {
+     "take": "전통적 동맹인 우크라이나를 외면하고 침략국 러시아의 입장을 대변하는 트럼프의 외교 편향을 비판한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p55-09-2",
+   "hook": "OpenAI가 안전 테스트를 축소하고 위험한 AI 제품을 출시했다는 내부 폭로와 함께 소송을 당했습니다.",
+   "facts": [],
+   "title": "미국 4개 주, 위험한 기술 출시로 OpenAI 등 제소",
+   "topic": "미국 4개 주, 위험한 기술 출시로 OpenAI 등 제소",
+   "types": [],
+   "figure": "1000억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "전직 연구원들은 경영진이 사업적 이익을 위해 안전 점검 시간을 강제로 단축했다고 증언함",
+    "로드아일랜드 등 4개 주는 AI 기업들이 안전이 검증되지 않은 제품으로 공공을 위험에 빠뜨렸다고 주장함"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 41.824,
+    "lng": -71.4128,
+    "name": "미국 로드아일랜드"
+   },
+   "attention": "B",
+   "storyline": "ai-safety-lawsuit",
+   "figureLabel": "스타게이트 프로젝트 비용",
+   "perspectives": [
+    {
+     "take": "빅테크의 속도 경쟁이 윤리와 안전을 뒷전으로 밀어내고 있다는 내부 고발과 법적 대응을 강조한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p55-11-1",
+   "hook": "중국군이 미국의 수출 규제를 뚫고 비밀 공군 기지에서 사용할 고성능 AI 칩 확보를 시도했습니다.",
+   "facts": [],
+   "title": "중국군, 금지된 엔비디아 칩 비밀 기지 조달 시도",
+   "topic": "중국군, 금지된 엔비디아 칩 비밀 기지 조달 시도",
+   "types": [],
+   "figure": "H100",
+   "rarity": "rare",
+   "bullets": [
+    "중국의 에어리어 51로 불리는 말란 기지 소속 부대가 엔비디아 H100 칩 구매를 요청한 기록이 포착됨",
+    "해당 기지는 실험용 군용 드론 테스트장으로 추정되며 미국의 첨단 기술 통제망에 구멍이 뚫린 것으로 보임"
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 41.815,
+    "lng": 87.215,
+    "name": "중국 신장 말란 기지"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 16일 중국 정보기관, 기술 우위 확보 위해 첩보 강화",
+     "12월 17일 중국군, 금지된 엔비디아 칩 비밀 기지 조달 시도"
+    ]
+   },
+   "storyline": "china-espionage-us-tech",
+   "figureLabel": "조달 시도된 칩 모델",
+   "perspectives": [
+    {
+     "take": "미국의 강력한 수출 통제에도 불구하고 중국이 군사적 목적으로 핵심 기술을 탈취하려는 집요함을 보여준다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
     }
    ]
   }
