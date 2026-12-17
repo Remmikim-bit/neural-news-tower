@@ -1,10 +1,15 @@
 {
  "date": "2026-12-17",
- "editionNote": "FT",
- "generatedAt": "2026-12-17T13:07:51+09:00",
+ "editionNote": "FT · WSJ",
+ "generatedAt": "2026-12-17T19:17:51+09:00",
  "sources": [
   {
    "outlet": "FT",
+   "pubDate": "2026-12-17",
+   "format": "cards"
+  },
+  {
+   "outlet": "WSJ",
    "pubDate": "2026-12-17",
    "format": "cards"
   }
@@ -260,6 +265,189 @@
      "label": "",
      "outlet": "FT",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p54-01-5",
+   "hook": "에너지 가격 하락에 직면한 이란이 해상 물류 차단 수위를 높이고 있습니다.",
+   "event": "2026-12-17-p52-04-1",
+   "facts": [],
+   "title": "이란, 호르무즈 해협 공격 범위 확대",
+   "topic": "이란, 호르무즈 해협 공격 범위 확대",
+   "types": [],
+   "figure": "4",
+   "rarity": "holo",
+   "bullets": [
+    "오만만과 페르시아만 끝단까지 공격 범위를 넓히며 유조선 압박",
+    "가축 운반선과 예인선 등 민간 선박까지 무차별 타격 대상으로 포함"
+   ],
+   "country": {
+    "code": "IR",
+    "name": "이란"
+   },
+   "category": "security",
+   "location": {
+    "lat": 26.5667,
+    "lng": 56.25,
+    "name": "호르무즈 해협"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 14일 이란, 호르무즈 밖 해역 선박 공격",
+     "12월 16일 미국 경제 제재와 공습에 무너진 이란 보건",
+     "12월 17일 이란, 호르무즈 해협 공격 범위 확대"
+    ]
+   },
+   "storyline": "us-iran-hormuz-shipping",
+   "figureLabel": "월요일 하루 피격 선박",
+   "perspectives": [
+    {
+     "take": "에너지 가격 하락에 따른 협상력 약화를 무력 도발로 만회하려는 시도.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p54-05-1",
+   "hook": "고령화와 인건비 상승으로 미국의 의료비 부담이 경제의 18.5%를 차지했습니다.",
+   "facts": [],
+   "title": "미국 의료비 지출 역대 최고치 근접",
+   "topic": "미국 의료비 지출 역대 최고치 근접",
+   "types": [],
+   "figure": "5조 7000억 달러",
+   "rarity": "holo",
+   "bullets": [
+    "방사선 전문의 등 고액 연봉 인력의 보상 확대가 병원 비용 상승 견인"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 37.0902,
+    "lng": -95.7129,
+    "name": "미국"
+   },
+   "attention": "A",
+   "storyline": "us-healthcare-spending-surge",
+   "figureLabel": "2025년 총 의료 지출",
+   "perspectives": [
+    {
+     "take": "비효율적 지출이 30%에 달하는 상황에서 고령화가 재정 압박을 가속함.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p54-01-1",
+   "hook": "AI 기술 변화로 기존 소프트웨어 기업들의 가치가 하락하며 사모 대출 시장이 흔들립니다.",
+   "facts": [],
+   "title": "AI 열풍에 직격탄 맞은 소프트웨어 대출",
+   "topic": "AI 열풍에 직격탄 맞은 소프트웨어 대출",
+   "types": [],
+   "figure": "200억 달러",
+   "rarity": "holo",
+   "bullets": [
+    "사모 소프트웨어 대출의 14%가 20% 이상 감액되며 수익률 악화",
+    "고위험 사모 대출 수익률이 안전 자산인 투자등급 채권 수준으로 하락"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 37.0902,
+    "lng": -95.7129,
+    "name": "미국"
+   },
+   "attention": "A",
+   "storyline": "ai-impact-software-debt",
+   "figureLabel": "사모 대출 평가 손실",
+   "perspectives": [
+    {
+     "take": "AI 혁신이 기존 소프트웨어 기업의 부채 상환 능력을 위협하는 역설적 상황.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p54-01-4",
+   "hook": "학생 수 감소와 예산 부족으로 철밥통으로 불리던 종신교수권이 위협받고 있습니다.",
+   "facts": [],
+   "title": "미국 대학가 종신교수직 사라지는 추세",
+   "topic": "미국 대학가 종신교수직 사라지는 추세",
+   "types": [],
+   "figure": "49",
+   "rarity": "rare",
+   "bullets": [
+    "대학들이 재정난 타개를 위해 종신 교수들에게 자발적 퇴직 압박",
+    "전후 호황기에 정착된 교수 고용 보장 제도가 민간 부문처럼 붕괴"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 37.0902,
+    "lng": -95.7129,
+    "name": "미국"
+   },
+   "attention": "B",
+   "storyline": "us-university-tenure-decline",
+   "figureLabel": "위기에 처한 교수 나이",
+   "perspectives": [
+    {
+     "take": "학문의 자유를 보장하던 종신직이 대학의 경제적 논리에 밀려 퇴출되는 현실.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p54-06-1",
+   "hook": "트럼프 특사들이 참관한 가운데 양측 포로 1,000여 명이 집으로 돌아갔습니다.",
+   "facts": [],
+   "title": "러-우 역대 최대 규모 포로 교환 성사",
+   "topic": "러-우 역대 최대 규모 포로 교환 성사",
+   "types": [],
+   "figure": "18,000",
+   "rarity": "rare",
+   "bullets": [
+    "트럼프 측은 이번 교환을 자신들의 대러시아 유화 외교가 거둔 성과로 강조",
+    "개전 이후 총 78차례의 교환을 통해 양측 군인들이 가족의 품으로 귀환"
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "world",
+   "location": {
+    "lat": 50.4501,
+    "lng": 30.5234,
+    "name": "우크라이나 국경"
+   },
+   "attention": "B",
+   "storyline": "russia-ukraine-prisoner-swap",
+   "figureLabel": "개전 후 총 석방 인원",
+   "perspectives": [
+    {
+     "take": "트럼프 행정부가 실무적 성과를 내세워 비판적인 외교 여론을 반전시키려 함.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "supportive"
     }
    ]
   }
