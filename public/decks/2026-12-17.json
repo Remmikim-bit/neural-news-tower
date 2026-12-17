@@ -1,7 +1,7 @@
 {
  "date": "2026-12-17",
- "editionNote": "FT · WSJ",
- "generatedAt": "2026-12-17T19:17:51+09:00",
+ "editionNote": "FT · WSJ · NYT",
+ "generatedAt": "2026-12-17T19:20:51+09:00",
  "sources": [
   {
    "outlet": "FT",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "WSJ",
+   "pubDate": "2026-12-17",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-17",
    "format": "cards"
   }
@@ -448,6 +453,224 @@
      "label": "",
      "outlet": "WSJ",
      "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p53-01-1",
+   "hook": "트럼프 행정부의 일방적인 휴전 제안에 우크라이나 내부의 의구심이 깊어지고 있습니다.",
+   "event": "2026-12-17-p52-04-3",
+   "facts": [],
+   "title": "우크라이나, 미국의 평화 협상 압박에 불신 고조",
+   "topic": "우크라이나, 미국의 평화 협상 압박에 불신 고조",
+   "types": [],
+   "figure": "25",
+   "rarity": "rare",
+   "bullets": [
+    "미국이 우크라이나를 배제한 채 푸틴과 직접 소통하며 러시아에 유리한 조건으로 종전을 압박한다는 비판이 나옵니다.",
+    "방공 미사일 인도 지연과 위성 인터넷 차단 등 미국의 실질적인 압박 속에 젤렌스키의 G20 참석은 거부되었습니다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "security",
+   "location": {
+    "lat": 50.4501,
+    "lng": 30.5234,
+    "name": "키이우"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 15일 푸틴 불참 속 마이애미 G20 개막",
+     "12월 16일 마이애미 G20 정상회의, 트럼프 무역 관세에 세계 정상 반발",
+     "12월 17일 우크라이나, 미국의 평화 협상 압박에 불신 고조"
+    ]
+   },
+   "storyline": "trump-miami-g20-summit",
+   "figureLabel": "일 휴전 제안일",
+   "perspectives": [
+    {
+     "take": "미국 우선주의 외교가 동맹국인 우크라이나의 주권과 안보를 위협하고 있음을 비판적으로 조명합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p53-01-2",
+   "hook": "이스라엘 새 정부가 하마스 축출을 공언했으나 가자지구 내 하마스의 영향력은 여전합니다.",
+   "facts": [],
+   "title": "가자지구 내 하마스 통치 종식의 험난한 여정",
+   "topic": "가자지구 내 하마스 통치 종식의 험난한 여정",
+   "types": [],
+   "figure": "18",
+   "rarity": "rare",
+   "bullets": [
+    "하마스는 구호 활동가를 위협하고 UN 시설을 점거하는 등 민간 통제력을 유지하며 인도적 지원을 방해하고 있습니다.",
+    "과거 모술 탈환전처럼 도시가 완전히 파괴된 후에야 통제권 확보가 가능할 것이라는 비관적 전망이 나옵니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "security",
+   "location": {
+    "lat": 31.3547,
+    "lng": 34.3088,
+    "name": "가자지구"
+   },
+   "attention": "B",
+   "storyline": "israel-gaza-hamas-rule",
+   "figureLabel": "개월 내 축출 공약",
+   "perspectives": [
+    {
+     "take": "군사적 타격에도 불구하고 민간 영역에 뿌리 깊은 하마스의 통제력을 근절하기 어렵다는 점을 강조합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p53-01-3",
+   "hook": "미국의 석유 봉쇄 조치로 연료와 전기가 끊기며 쿠바의 식량 생산 체계가 붕괴하고 있습니다.",
+   "facts": [],
+   "title": "미국 봉쇄와 연료난에 무너지는 쿠바 농업",
+   "topic": "미국 봉쇄와 연료난에 무너지는 쿠바 농업",
+   "types": [],
+   "figure": "95%",
+   "rarity": "rare",
+   "bullets": [
+    "연료 부족으로 농기계 가동이 멈추고 가공 공장이 폐쇄되면서 수확한 과일이 썩고 가축들이 폐사하고 있습니다.",
+    "트럼프 행정부의 제재 강화 이후 식량 생산량이 급감하며 전쟁 시기에나 볼 법한 심각한 경제 위기를 겪고 있습니다."
+   ],
+   "country": {
+    "code": "CU",
+    "name": "쿠바"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 23.1136,
+    "lng": -82.3666,
+    "name": "아바나"
+   },
+   "attention": "B",
+   "storyline": "cuba-food-crisis-blockade",
+   "figureLabel": "우유 배달 감소폭",
+   "perspectives": [
+    {
+     "take": "미국의 경제 제재가 쿠바 민중의 생존권인 식량 안보를 직접적으로 타격하고 있음을 고발합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p53-09-1",
+   "hook": "엘살바도르 파병군이 아이티 갱단과의 전쟁에서 승기를 잡으며 현지에서 환영받고 있습니다.",
+   "facts": [],
+   "title": "아이티 갱단 소탕에 영웅 된 엘살바도르 군대",
+   "topic": "아이티 갱단 소탕에 영웅 된 엘살바도르 군대",
+   "types": [],
+   "figure": "2,500",
+   "rarity": "rare",
+   "bullets": [
+    "부켈레 대통령이 보낸 군대가 갱단 거점을 폭격하고 주요 시설을 탈환하자 아이티 시민들이 거리로 나와 환호했습니다.",
+    "치안은 개선되고 있으나 독재자로 평가받는 외부 세력에 의존하는 상황과 향후 정치적 공백에 대한 우려도 공존합니다."
+   ],
+   "country": {
+    "code": "HT",
+    "name": "아이티"
+   },
+   "category": "security",
+   "location": {
+    "lat": 18.5392,
+    "lng": -72.335,
+    "name": "포르토프랭스"
+   },
+   "attention": "B",
+   "storyline": "haiti-gang-violence-intervention",
+   "figureLabel": "명 파병 규모",
+   "perspectives": [
+    {
+     "take": "자국 정부가 무너진 상황에서 외부 독재자의 군사력에 기댈 수밖에 없는 아이티의 비극적 현실을 짚습니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p53-07-2",
+   "hook": "한국 정부가 미국과 중국의 기술 패권에 맞서 자체 개발한 AI 행정 서비스를 무료로 공개했습니다.",
+   "facts": [],
+   "title": "한국, 전국민 대상 무료 정부 주도 AI 서비스 출시",
+   "topic": "한국, 전국민 대상 무료 정부 주도 AI 서비스 출시",
+   "types": [],
+   "figure": "1억 9000만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "외산 기술에 대한 규제를 유지하며 독자적인 AI 생태계를 구축해 글로벌 경쟁력을 확보하려는 전략의 일환입니다."
+   ],
+   "country": {
+    "code": "KR",
+    "name": "대한민국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.5665,
+    "lng": 126.978,
+    "name": "서울"
+   },
+   "attention": "B",
+   "storyline": "south-korea-ai-powerhouse",
+   "figureLabel": "내년 투자 예정액",
+   "perspectives": [
+    {
+     "take": "국가 주도의 AI 인프라 구축을 통해 기술 주권을 지키려는 한국의 공격적인 행보를 조명합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p53-06-3",
+   "hook": "종교 박해를 피해 미국으로 도피했던 에리트레아 청년이 제3국으로 추방된 후 위기에 처했습니다.",
+   "facts": [],
+   "title": "미국서 쫓겨난 에리트레아 난민의 강제 송환 위기",
+   "topic": "미국서 쫓겨난 에리트레아 난민의 강제 송환 위기",
+   "types": [],
+   "figure": "26",
+   "rarity": "rare",
+   "bullets": [
+    "미국 법원이 박해 위험을 인정했음에도 불구하고 연고가 없는 적도기니로 강제 추방되어 구금 상태에 놓였습니다.",
+    "미국 정부는 뒤늦게 제3국 추방 절차를 중단했으나 이미 송환된 이들의 안전은 보장받지 못하고 있습니다."
+   ],
+   "country": {
+    "code": "ER",
+    "name": "에리트레아"
+   },
+   "category": "society",
+   "location": {
+    "lat": 1.6508,
+    "lng": 10.2679,
+    "name": "적도기니"
+   },
+   "attention": "B",
+   "storyline": "eritrea-refugee-deportation",
+   "figureLabel": "세 청년의 나이",
+   "perspectives": [
+    {
+     "take": "미국 이민 당국의 행정적 오류와 비인도적인 추방 절차가 난민의 생명을 위협하고 있음을 비판합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
     }
    ]
   }
