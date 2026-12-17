@@ -1,0 +1,267 @@
+{
+ "date": "2026-12-17",
+ "editionNote": "FT",
+ "generatedAt": "2026-12-17T13:07:51+09:00",
+ "sources": [
+  {
+   "outlet": "FT",
+   "pubDate": "2026-12-17",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-17-p52-04-3",
+   "hook": "플로리다 도랄 리조트에서 열린 G20 정상회의가 트럼프의 독무대로 마무리되었습니다.",
+   "facts": [],
+   "title": "트럼프의 색깔로 물든 G20 정상회의",
+   "topic": "트럼프의 색깔로 물든 G20 정상회의",
+   "types": [],
+   "figure": "28%",
+   "rarity": "legendary",
+   "bullets": [
+    "트럼프는 우크라이나 젤렌스키 대통령이 영토의 28%를 잃었다며 평화 협상 실패를 비난함",
+    "푸틴은 화상으로 참석했으며 유럽 정상들은 러시아의 전쟁 지속에 대해 강력히 경고함"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 25.8195,
+    "lng": -80.3553,
+    "name": "Doral, Florida"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 15일 푸틴 불참 속 마이애미 G20 개막",
+     "12월 16일 마이애미 G20 정상회의, 트럼프 무역 관세에 세계 정상 반발",
+     "12월 17일 트럼프의 색깔로 물든 G20 정상회의"
+    ]
+   },
+   "storyline": "trump-miami-g20-summit",
+   "figureLabel": "우크라이나 영토 손실",
+   "perspectives": [
+    {
+     "take": "트럼프가 국제 외교 무대를 자신의 사유지에서 개인적 성과를 과시하는 장으로 변모시킴",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p52-04-1",
+   "hook": "이란이 호르무즈 해협을 통과하는 유조선에 대해 개전 이후 가장 강력한 공격을 퍼부었습니다.",
+   "facts": [],
+   "title": "이란의 호르무즈 해협 유조선 공격 격화",
+   "topic": "이란의 호르무즈 해협 유조선 공격 격화",
+   "types": [],
+   "figure": "100만 달러",
+   "rarity": "legendary",
+   "bullets": [
+    "호르무즈 해협과 푸자이라 인근에서 유조선 두 척이 잇따라 피격되어 파편이 갑판에 떨어짐",
+    "이란 국가안보회의는 이번 공격이 봉쇄 타파를 위한 단계적 조치의 시작임을 시사함"
+   ],
+   "country": {
+    "code": "IR",
+    "name": "이란"
+   },
+   "category": "security",
+   "location": {
+    "lat": 26.5667,
+    "lng": 56.25,
+    "name": "Strait of Hormuz"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 14일 이란, 호르무즈 밖 해역 선박 공격",
+     "12월 16일 미국 경제 제재와 공습에 무너진 이란 보건",
+     "12월 17일 이란의 호르무즈 해협 유조선 공격 격화"
+    ]
+   },
+   "storyline": "us-iran-hormuz-shipping",
+   "figureLabel": "일일 유조선 용선료",
+   "perspectives": [
+    {
+     "take": "G20의 안전 항행 촉구에도 불구하고 이란이 에너지 공급망을 직접 타격하며 위협을 고조시킴",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p52-04-4",
+   "hook": "트럼프와 시진핑이 G20 정상회의에서 만나 반도체 분야의 협력 방안을 논의했습니다.",
+   "facts": [],
+   "title": "미중 정상 반도체 협력 가능성 시사",
+   "topic": "미중 정상 반도체 협력 가능성 시사",
+   "types": [],
+   "figure": "4",
+   "rarity": "holo",
+   "bullets": [
+    "트럼프는 시진핑과의 만찬에서 중국에 더 많은 반도체를 수출하겠다는 의사를 밝힘",
+    "대만 문제와 관련해 트럼프는 현행 정책 유지와 함께 대만 지도자에 대한 부정적 견해를 피력함"
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 25.7617,
+    "lng": -80.1918,
+    "name": "Miami, Florida"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 16일 시진핑, EU 디리스킹 조치 무역 단절 말라 경고",
+     "12월 17일 미중 정상 반도체 협력 가능성 시사"
+    ]
+   },
+   "storyline": "eu-china-trade-talks",
+   "figureLabel": "올해 정상회담 횟수",
+   "perspectives": [
+    {
+     "take": "수출 통제 국면 속에서도 트럼프가 실용적 거래를 위해 반도체 카드를 협상 테이블에 올림",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p52-10-1",
+   "hook": "AI 대장주 엔비디아가 국가 안보 스캔들과 지출 우려 속에 시가총액 2.9조 달러를 잃었습니다.",
+   "facts": [],
+   "title": "엔비디아 주가 고점 대비 반토막",
+   "topic": "엔비디아 주가 고점 대비 반토막",
+   "types": [],
+   "figure": "119.22달러",
+   "rarity": "holo",
+   "bullets": [
+    "투자자들이 엔비디아 대신 앤스로픽 등 새로운 AI 모델 기업으로 자금을 이동시키는 추세"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 37.3541,
+    "lng": -121.9552,
+    "name": "Santa Clara, California"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 16일 인플레이션 우려에 미 증시 금년 상승분 반납",
+     "12월 17일 엔비디아 주가 고점 대비 반토막"
+    ]
+   },
+   "storyline": "us-inflation-market-drop",
+   "figureLabel": "화요일 종가",
+   "perspectives": [
+    {
+     "take": "AI 거품론과 안보 이슈가 결합하며 시장을 주도하던 반도체 거인의 위상이 급격히 흔들림",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p52-08-1",
+   "hook": "미국 주요 기업들이 내년에도 높은 수준의 가격 인상을 계획하며 인플레이션 장기화를 예고했습니다.",
+   "facts": [],
+   "title": "미국 기업들 내년 대대적 가격 인상 예고",
+   "topic": "미국 기업들 내년 대대적 가격 인상 예고",
+   "types": [],
+   "figure": "4.4%",
+   "rarity": "rare",
+   "bullets": [
+    "CFO들은 물류비와 연료비 상승을 이유로 당초 예상보다 높은 가격 인상을 준비 중임",
+    "연준의 금리 인상에도 불구하고 물가 상승률이 목표치인 2%를 5년 넘게 상회하는 상황"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 16일 인플레이션 우려에 미 증시 금년 상승분 반납",
+     "12월 17일 미국 기업들 내년 대대적 가격 인상 예고"
+    ]
+   },
+   "storyline": "us-inflation-market-drop",
+   "figureLabel": "내년 예상 가격 인상률",
+   "perspectives": [
+    {
+     "take": "연준의 긴축 정책에도 불구하고 기업 현장의 물가 전망은 여전히 비관적이며 인플레이션 고착화 우려",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-17-p52-02-1",
+   "hook": "프랑스가 이탈리아의 바이오 연료 예외 적용 요구를 거부하며 EU의 강력한 기후 정책 고수를 촉구했습니다.",
+   "facts": [],
+   "title": "프랑스, 내연기관 퇴출 완화 압박 거부",
+   "topic": "프랑스, 내연기관 퇴출 완화 압박 거부",
+   "types": [],
+   "figure": "2035",
+   "rarity": "rare",
+   "bullets": [
+    "이탈리아와 독일은 바이오 연료를 통한 내연기관 존치를 주장하나 프랑스는 이를 반대함",
+    "프랑스는 탄소 비용 적용 시점 유예 등 동유럽 국가들의 요구를 수용해 이탈리아를 고립시키려 함"
+   ],
+   "country": {
+    "code": "FR",
+    "name": "프랑스"
+   },
+   "category": "world",
+   "location": {
+    "lat": 50.8503,
+    "lng": 4.3517,
+    "name": "Brussels, Belgium"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 15일 유럽 국가들의 이민·시민권 요건 강화",
+     "12월 17일 프랑스, 내연기관 퇴출 완화 압박 거부"
+    ]
+   },
+   "storyline": "europe-migration-policy-tightening",
+   "figureLabel": "내연기관 판매 금지 연도",
+   "perspectives": [
+    {
+     "take": "EU 내 주도권을 놓고 프랑스와 이탈리아가 친환경 자동차 규제를 둘러싼 치열한 외교전을 전개",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  }
+ ]
+}
