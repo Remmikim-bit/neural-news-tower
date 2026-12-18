@@ -1,0 +1,162 @@
+{
+ "date": "2026-12-19",
+ "editionNote": "WSJ",
+ "generatedAt": "2026-12-19T01:22:51+09:00",
+ "sources": [
+  {
+   "outlet": "WSJ",
+   "pubDate": "2026-12-19",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-19-p58-01-1",
+   "hook": "미 의회가 엡스타인 사건 자료 공개 법안에 행사된 트럼프의 거부권을 무효화했다.",
+   "facts": [],
+   "title": "의회, 엡스타인 문서 재거부권 무력화",
+   "topic": "의회, 엡스타인 문서 재거부권 무력화",
+   "types": [],
+   "figure": "415대 5",
+   "rarity": "legendary",
+   "bullets": [
+    "하원에서 415대 5, 상원에서 98대 1의 압도적 표차로 대통령 거부권 무력화를 의결했다.",
+    "새 법안은 피해자와 검찰이 비공개 조치된 엡스타인 관련 수사 기록을 청구할 권리를 보장한다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington"
+   },
+   "attention": "R",
+   "storyline": "us-epstein-files-transparency-act",
+   "figureLabel": "하원 재의결 표결",
+   "perspectives": [
+    {
+     "take": "트럼프의 행정권 행사에 맞서 여야가 합심해 행정부의 은폐 시도를 강하게 저지했다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p58-01-3",
+   "hook": "상원 청문회에 출석한 러트닉 상무장관이 엔비디아 칩의 중국 유출 책임을 타인에게 돌렸다.",
+   "facts": [],
+   "title": "러트닉 장관, 반도체 중국 유출 책임 회피 논란",
+   "topic": "러트닉 장관, 반도체 중국 유출 책임 회피 논란",
+   "types": [],
+   "figure": "11일",
+   "rarity": "holo",
+   "bullets": [
+    "러트닉 장관은 대중국 무역 관계 관리를 위해 수출 규제를 완화했을 뿐이라며 부처 책임을 부정했다.",
+    "여야 의원들은 국가안보 위협을 지적하며 사퇴 요구와 함께 수사의 필요성을 지적했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 17일 중국군, 금지된 엔비디아 칩 비밀 기지 조달 시도",
+     "12월 18일 엔비디아 젠슨 황, 중국 연루 의혹으로 압박",
+     "12월 19일 러트닉 장관, 반도체 중국 유출 책임 회피 논란"
+    ]
+   },
+   "storyline": "china-espionage-us-tech",
+   "figureLabel": "황 사임 후 복귀 기간",
+   "perspectives": [
+    {
+     "take": "핵심 기술의 유출 범죄 의혹을 두고 정권 핵심 인사가 무책임한 정쟁으로 일관한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p58-06-2",
+   "hook": "앤디 번햄 영국 총리가 700년 역사의 세습·비선출직 상원을 전면 폐지하겠다고 밝혔다.",
+   "facts": [],
+   "title": "영국 총리, 상원 폐지안 추진 선언",
+   "topic": "영국 총리, 상원 폐지안 추진 선언",
+   "types": [],
+   "figure": "800",
+   "rarity": "rare",
+   "bullets": [
+    "정부는 상원을 없애고 간선제로 선출되는 새로운 상원을 설치하는 10개년 국정 계획을 발표했다.",
+    "왕실과 상원의원들의 거센 반발 속에 상원 스스로 폐지안을 의결해야 하는 난관이 남아있다."
+   ],
+   "country": {
+    "code": "GB",
+    "name": "영국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "London"
+   },
+   "attention": "B",
+   "storyline": "uk-abolish-house-of-lords",
+   "figureLabel": "상원의원 수",
+   "perspectives": [
+    {
+     "take": "구시대적 정치 구성을 개혁하려는 시도이나 헌정 체제의 극심한 마찰과 진통이 예상된다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p58-07-3",
+   "hook": "국제형사재판소가 마두로 정권 시절 비밀 수용소에서 성폭행과 고문을 지휘한 인사들의 체포영장을 공개했다.",
+   "facts": [],
+   "title": "ICC, 베네수엘라 고문 주도 인사 수배",
+   "topic": "ICC, 베네수엘라 고문 주도 인사 수배",
+   "types": [],
+   "figure": "2",
+   "rarity": "rare",
+   "bullets": [
+    "비밀 봉인 해제된 영장에는 군情报 기구 핵심 인사 2명에 대한 인권 침해 혐의가 명시됐다.",
+    "수배 대상자들은 마두로의 체포 이후에도 현 정부에서 고위직을 유지하며 영향력을 행사 중이다."
+   ],
+   "country": {
+    "code": "NL",
+    "name": "네덜란드"
+   },
+   "category": "world",
+   "location": {
+    "lat": 52.0705,
+    "lng": 4.3007,
+    "name": "The Hague"
+   },
+   "attention": "C",
+   "storyline": "venezuela-icc-arrest-warrants",
+   "figureLabel": "체포영장 발부 대상자 수",
+   "perspectives": [
+    {
+     "take": "정권 교체 후에도 잔존하는 독재 정권 인사들의 반인륜적 범죄에 대한 처벌 의지를 보여준다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "supportive"
+    }
+   ]
+  }
+ ]
+}
