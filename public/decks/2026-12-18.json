@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-18",
+ "editionNote": "FT",
+ "generatedAt": "2026-12-18T12:06:51+09:00",
+ "sources": [
+  {
+   "outlet": "FT",
+   "pubDate": "2026-12-18",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-18-p56-02-2",
+   "hook": "유럽중앙은행이 에너지 가격 하락세에도 기준금리를 올리고 물가 전망치를 높였습니다.",
+   "facts": [],
+   "title": "ECB, 기준금리 2.75%로 인상",
+   "topic": "ECB, 기준금리 2.75%로 인상",
+   "types": [],
+   "figure": "2.75%",
+   "rarity": "legendary",
+   "bullets": [
+    "유럽중앙은행은 기준금리를 0.25%포인트 인상해 2.75%로 책정하며 올해 들어 세 번째 차입 비용 인상을 단행했습니다.",
+    "내년 유로존 평균 인플레이션 전망치를 기존 2.5%에서 3.1%로 상향 조정하고 목표치 도달 시점을 2028년으로 내다봤습니다."
+   ],
+   "country": {
+    "code": "DE",
+    "name": "독일"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 50.1109,
+    "lng": 8.6821,
+    "name": "프랑크푸르트"
+   },
+   "attention": "R",
+   "storyline": "ecb-interest-rate-hike",
+   "figureLabel": "유럽 기준금리",
+   "perspectives": [
+    {
+     "take": "에너지 하락에도 물가 불안이 장기화될 것으로 보고 긴축 기조를 지속하는 경계감을 드러냅니다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-p56-04-4",
+   "hook": "필리핀 상원이 사라 두테르테 부통령에 대한 유죄를 선고하며 정계 진출 자격을 박탈했습니다.",
+   "facts": [],
+   "title": "필리핀 부통령, 탄핵으로 직위 박탈",
+   "topic": "필리핀 부통령, 탄핵으로 직위 박탈",
+   "types": [],
+   "figure": "2028",
+   "rarity": "rare",
+   "bullets": [
+    "필리핀 상원은 재산 허위 신고와 금지된 사업 관여 등 헌법 위반을 이유로 사라 두테르테의 파면과 공직 출마 금지를 확정했습니다.",
+    "유력 대권 주자의 퇴진과 부친의 국제형사재판소 회부에 더해 현 대통령과의 갈등이 겹쳐 정국 혼란이 심화되고 있습니다."
+   ],
+   "country": {
+    "code": "PH",
+    "name": "필리핀"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 14.5995,
+    "lng": 120.9842,
+    "name": "마닐라"
+   },
+   "attention": "B",
+   "storyline": "philippines-sara-duterte-impeachment",
+   "figureLabel": "대선 예정 연도",
+   "perspectives": [
+    {
+     "take": "권력 연합 해체로 인한 정적 제거와 가문 간 권력 투쟁이 낳은 정국 불안정을 심각하게 다룹니다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  }
+ ]
+}
