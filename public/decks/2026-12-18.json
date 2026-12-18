@@ -1,10 +1,15 @@
 {
  "date": "2026-12-18",
- "editionNote": "FT",
- "generatedAt": "2026-12-18T12:06:51+09:00",
+ "editionNote": "FT · NYT",
+ "generatedAt": "2026-12-18T18:11:51+09:00",
  "sources": [
   {
    "outlet": "FT",
+   "pubDate": "2026-12-18",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-18",
    "format": "cards"
   }
@@ -76,6 +81,246 @@
      "take": "권력 연합 해체로 인한 정적 제거와 가문 간 권력 투쟁이 낳은 정국 불안정을 심각하게 다룹니다.",
      "label": "",
      "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-p57-01-3",
+   "hook": "우크라이나 전쟁이 흑해 전역으로 확산하며 민간 선박 피해가 급증하고 있습니다.",
+   "facts": [],
+   "title": "흑해 민간 선박 드론 공격에 NATO 고심",
+   "topic": "흑해 민간 선박 드론 공격에 NATO 고심",
+   "types": [],
+   "figure": "452",
+   "rarity": "legendary",
+   "bullets": [
+    "루마니아 영해 인근서 상선 와인 트레이더호가 세 차례 드론 공격을 받아 선원 6명이 사망했습니다.",
+    "터키가 1936년 조약을 근거로 군함 진입을 막고 있어 NATO는 직접적인 호송 지원에 난항을 겪고 있습니다."
+   ],
+   "country": {
+    "code": "RO",
+    "name": "루마니아"
+   },
+   "category": "security",
+   "location": {
+    "lat": 44.17,
+    "lng": 28.65,
+    "name": "Black Sea"
+   },
+   "attention": "R",
+   "storyline": "black-sea-drone-attacks",
+   "figureLabel": "2026년 상선 공격 횟수",
+   "perspectives": [
+    {
+     "take": "NATO의 억제력 한계와 터키의 중립적 봉쇄가 흑해 상선의 안전 공백을 야기하고 있다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-p57-03-2",
+   "hook": "가디 아이젠코트가 네타냐후의 방해 공작을 극복하고 연정 구성에 성공했습니다.",
+   "facts": [],
+   "title": "아이젠코트, 난관 뚫고 이스라엘 새 정부 구성",
+   "topic": "아이젠코트, 난관 뚫고 이스라엘 새 정부 구성",
+   "types": [],
+   "figure": "",
+   "rarity": "holo",
+   "bullets": [
+    "초정통파 유대교 지도자가 비공부 청년들의 군 입대 합의안을 승인하며 연정 구성의 결정적 물꼬를 텄습니다.",
+    "네타냐후 측은 아랍계 정당을 비난하고 선거 부정 의혹을 제기하며 정권 교체 저지에 총력을 기울였습니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 31.7683,
+    "lng": 35.2137,
+    "name": "Jerusalem"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 16일 이스라엘 새 총리 아이젠코트, 이란 외교적 해결 선호 시사",
+     "12월 18일 아이젠코트, 난관 뚫고 이스라엘 새 정부 구성"
+    ]
+   },
+   "storyline": "israel-iran-diplomacy-shift",
+   "figureLabel": "의회 표결 예정일",
+   "perspectives": [
+    {
+     "take": "초정통파 병역 합의라는 역사적 돌파구를 통해 네타냐후 시대의 종언이 가시화되고 있다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-p57-08-1",
+   "hook": "주요국 정상들이 중국의 과잉 생산과 저가 수출에 경고를 보냈으나 확답을 얻지 못했습니다.",
+   "facts": [],
+   "title": "G20, 중국의 저가 수출 공세 저지 실패",
+   "topic": "G20, 중국의 저가 수출 공세 저지 실패",
+   "types": [],
+   "figure": "1조 달러",
+   "rarity": "holo",
+   "bullets": [
+    "마이애미 G20 정상회의에서 중국의 수출 주도형 경제 모델에 대한 비판이 쏟아졌으나 중국은 요지부동입니다.",
+    "미국은 중국산 제품의 덤핑 창구가 될 수 없다고 강조하며 최대 20%의 추가 관세 도입을 시사했습니다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 25.813,
+    "lng": -80.328,
+    "name": "Miami"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 16일 마이애미 G20 정상회의, 트럼프 무역 관세에 세계 정상 반발",
+     "12월 17일 트럼프의 색깔로 물든 G20 정상회의",
+     "12월 18일 G20, 중국의 저가 수출 공세 저지 실패"
+    ]
+   },
+   "storyline": "trump-miami-g20-summit",
+   "figureLabel": "10개월간 무역 흑자",
+   "perspectives": [
+    {
+     "take": "중국의 수출 공세에 맞선 서방의 단일대오 형성이 경제적 이해관계 차이로 난항을 겪고 있다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-p57-03-3",
+   "hook": "이스라엘의 공습으로 가스 생산 시설이 타격을 입으며 이란 전역이 멈춰 서고 있습니다.",
+   "facts": [],
+   "title": "에너지 위기 직면한 이란, 경제 마비 위기",
+   "topic": "에너지 위기 직면한 이란, 경제 마비 위기",
+   "types": [],
+   "figure": "7.6%",
+   "rarity": "rare",
+   "bullets": [
+    "이스라엘의 가스전 공격으로 하루 230 million cubic meters 규모의 생산 차질이 발생해 수요의 30%가 부족합니다.",
+    "정부는 학교와 공장을 폐쇄하고 상업 시설의 에너지 사용을 단속하며 시민들에게 등유 난로 준비를 권고했습니다."
+   ],
+   "country": {
+    "code": "IR",
+    "name": "이란"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 35.6892,
+    "lng": 51.389,
+    "name": "Tehran"
+   },
+   "attention": "B",
+   "storyline": "iran-energy-crisis",
+   "figureLabel": "올해 GDP 예상 감소폭",
+   "perspectives": [
+    {
+     "take": "전쟁으로 인한 기반 시설 파괴가 이란 내부의 경제적 생존을 위협하는 재앙적 수준에 이르렀다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-p57-05-1",
+   "hook": "미국 민주당이 국경경비대원의 총격 사건 기소를 기점으로 강경 이민 정책에 대한 조사를 예고했습니다.",
+   "facts": [],
+   "title": "민주당, 트럼프 이민 정책에 법적 반격 개시",
+   "topic": "민주당, 트럼프 이민 정책에 법적 반격 개시",
+   "types": [],
+   "figure": "",
+   "rarity": "rare",
+   "bullets": [
+    "민주당은 하원 이민소위원회를 통해 트럼프 행정부의 대규모 추방 작전과 공권력 남용에 대한 소환권을 행사할 방침입니다.",
+    "미네소타와 메인주 등에서 발생한 이민자 대상 총격 사건들을 중심으로 국경 집행 기관의 책임을 묻고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 44.9778,
+    "lng": -93.265,
+    "name": "Minneapolis"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 16일 시위대 사망 사건 국경경비대원 2급 살인 기소",
+     "12월 18일 민주당, 트럼프 이민 정책에 법적 반격 개시"
+    ]
+   },
+   "storyline": "us-immigration-agent-shooting-protester",
+   "figureLabel": "베네수엘라 이민자 피격일",
+   "perspectives": [
+    {
+     "take": "민주당이 의회 조사권과 사법 절차를 동원해 트럼프의 이민 압박 정책에 대한 전면적인 견제에 나섰다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-p57-07-1",
+   "hook": "비디오 게임용 칩으로 AI 시대를 연 젠슨 황 CEO가 정치적 풍파의 중심에 섰습니다.",
+   "facts": [],
+   "title": "엔비디아 젠슨 황, 중국 연루 의혹으로 압박",
+   "topic": "엔비디아 젠슨 황, 중국 연루 의혹으로 압박",
+   "types": [],
+   "figure": "450억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "미 의회는 젠슨 황의 사적 관계와 중국의 엔비디아 칩 우회 확보 시도에 대해 며칠간 강도 높은 조사를 벌였습니다.",
+    "게임용 GPU가 AI 개발의 핵심 도구로 부상하면서 엔비디아는 단순한 기술 기업을 넘어 국가 안보의 핵심이 되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.3875,
+    "lng": -122.0575,
+    "name": "Silicon Valley"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 16일 중국 정보기관, 기술 우위 확보 위해 첩보 강화",
+     "12월 17일 중국군, 금지된 엔비디아 칩 비밀 기지 조달 시도",
+     "12월 18일 엔비디아 젠슨 황, 중국 연루 의혹으로 압박"
+    ]
+   },
+   "storyline": "china-espionage-us-tech",
+   "figureLabel": "앤스로픽-Nscale 계약 규모",
+   "perspectives": [
+    {
+     "take": "기술 패권 경쟁 속에서 엔비디아의 시장 지배력이 오히려 기업 독자 경영을 위협하는 부메랑이 되었다.",
+     "label": "",
+     "outlet": "NYT",
      "stance": "critical"
     }
    ]
