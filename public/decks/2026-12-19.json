@@ -1,7 +1,7 @@
 {
  "date": "2026-12-19",
- "editionNote": "WSJ · WaPo",
- "generatedAt": "2026-12-19T01:29:51+09:00",
+ "editionNote": "WSJ · WaPo · FT",
+ "generatedAt": "2026-12-19T12:17:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "WaPo",
+   "pubDate": "2026-12-19",
+   "format": "cards"
+  },
+  {
+   "outlet": "FT",
    "pubDate": "2026-12-19",
    "format": "cards"
   }
@@ -388,6 +393,187 @@
      "label": "",
      "outlet": "WaPo",
      "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p60-02-3",
+   "hook": "성장률 전망치가 하향 조정되는 가운데 기업들의 투자 철회와 실업률 상승 우려가 커지고 있습니다.",
+   "facts": [],
+   "title": "프랑스 대선 앞두고 경제 침체 늪 깊어져",
+   "topic": "프랑스 대선 앞두고 경제 침체 늪 깊어져",
+   "types": [],
+   "figure": "0.1%",
+   "rarity": "holo",
+   "bullets": [
+    "ING는 프랑스 성장률을 0.1%로 전망했으며 내년 실업률은 유로존 평균보다 높은 9%대 예상",
+    "중소기업 70%가 투자 연기나 취소를 검토 중이며 르펜은 부채 제한 등 책임 경영 이미지를 강조함"
+   ],
+   "country": {
+    "code": "FR",
+    "name": "프랑스"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "name": "파리"
+   },
+   "attention": "A",
+   "storyline": "france-economic-malaise-election",
+   "figureLabel": "올해 GDP 성장 전망",
+   "perspectives": [
+    {
+     "take": "정치적 불확실성과 경제 지표 악화가 맞물린 프랑스의 위기 상황을 비판적으로 조명한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p60-04-2",
+   "hook": "다카이치 총리가 세계 질서 붕괴에 대응해 역대 최대 규모의 방위 예산과 안보 문서 개정을 단행했습니다.",
+   "facts": [],
+   "title": "일본, 위기감 속 안보 전략 대대적 개편",
+   "topic": "일본, 위기감 속 안보 전략 대대적 개편",
+   "types": [],
+   "figure": "66조 3000억 엔",
+   "rarity": "rare",
+   "bullets": [
+    "사이버전과 드론 등 신규 전력 강화를 위해 5년간 66.3조 엔의 기록적인 방위비를 투입하기로 함"
+   ],
+   "country": {
+    "code": "JP",
+    "name": "일본"
+   },
+   "category": "security",
+   "location": {
+    "lat": 35.6895,
+    "lng": 139.6917,
+    "name": "도쿄"
+   },
+   "attention": "B",
+   "storyline": "japan-security-strategy-overhaul",
+   "figureLabel": "5개년 방위 예산",
+   "perspectives": [
+    {
+     "take": "급변하는 안보 환경에 대응해 일본이 평화 헌법의 틀을 넘어 군사력을 확장함을 전달한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p60-04-3",
+   "hook": "G20 정상회의에서 이례적인 친분을 과시했으나 반도체와 광물 규제를 둘러싼 실질적 갈등은 계속됩니다.",
+   "facts": [],
+   "title": "트럼프-시진핑 밀착에도 무역 긴장은 여전",
+   "topic": "트럼프-시진핑 밀착에도 무역 긴장은 여전",
+   "types": [],
+   "figure": "4",
+   "rarity": "rare",
+   "bullets": [
+    "미국의 첨단 칩 수출 제한과 중국의 핵심 광물 통제 등 핵심 현안에서는 여전히 평행선을 달리는 중"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 26.6771,
+    "lng": -80.037,
+    "name": "플로리다"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 17일 트럼프의 색깔로 물든 G20 정상회의",
+     "12월 18일 G20, 중국의 저가 수출 공세 저지 실패",
+     "12월 19일 트럼프-시진핑 밀착에도 무역 긴장은 여전"
+    ]
+   },
+   "storyline": "trump-miami-g20-summit",
+   "figureLabel": "연간 정상회담 횟수",
+   "perspectives": [
+    {
+     "take": "정상 간의 개인적 친분이 미중 간의 구조적인 통상 갈등을 해결하지 못함을 지적한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p60-06-2",
+   "hook": "안전과 성장의 갈림길에서 정부와 대립하며 인류 문명 수준의 위험을 경고하는 남매가 주목받고 있습니다.",
+   "facts": [],
+   "title": "AI 궤도 결정하는 앤스로픽 남매의 행보",
+   "topic": "AI 궤도 결정하는 앤스로픽 남매의 행보",
+   "types": [],
+   "figure": "10-25%",
+   "rarity": "holo",
+   "bullets": [
+    "다리오 아모데이 등은 AI 안전을 위해 신모델 출시를 6주 연기하며 수익 타격에도 원칙을 고수함",
+    "사이버 보안 위기를 촉발한 책임과 1조 달러 규모의 인프라 투자 관리라는 거대 과제에 직면함"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "name": "샌프란시스코"
+   },
+   "attention": "A",
+   "storyline": "anthropic-amodei-siblings-ai-safety",
+   "figureLabel": "AI 재앙 발생 확률",
+   "perspectives": [
+    {
+     "take": "AI 기술의 폭주를 막으려는 개발자들의 윤리적 고뇌와 상업적 압박 사이의 충돌을 다룬다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p60-12-1",
+   "hook": "인공지능을 악용한 고도화된 공격이 급증하면서 미국 기업들의 보험 청구 건수가 역대 최고치를 기록했습니다.",
+   "facts": [],
+   "title": "AI 무장한 해킹에 사이버 보험 청구 폭주",
+   "topic": "AI 무장한 해킹에 사이버 보험 청구 폭주",
+   "types": [],
+   "figure": "141",
+   "rarity": "rare",
+   "bullets": [
+    "세계 최대 중개사 마쉬의 주간 청구 건수가 작년 평균보다 10배 이상 폭증하며 업계에 비상이 걸림",
+    "랜섬웨어와 피싱 등 공격이 전방위로 확산되자 보험사들은 보험료 인상 등 대응책 마련에 나섬"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "뉴욕"
+   },
+   "attention": "B",
+   "storyline": "ai-driven-cyber-attacks-insurance",
+   "figureLabel": "주간 보험 청구 건수",
+   "perspectives": [
+    {
+     "take": "AI가 사이버 범죄의 도구가 되면서 기업 보안과 보험 시장이 감당하기 힘든 수준에 도달했음을 경고한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
     }
    ]
   }
