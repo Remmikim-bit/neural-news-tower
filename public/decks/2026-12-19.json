@@ -1,7 +1,7 @@
 {
  "date": "2026-12-19",
- "editionNote": "WSJ · WaPo · FT",
- "generatedAt": "2026-12-19T12:17:51+09:00",
+ "editionNote": "WSJ · WaPo · FT · NYT",
+ "generatedAt": "2026-12-19T20:08:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
@@ -15,6 +15,11 @@
   },
   {
    "outlet": "FT",
+   "pubDate": "2026-12-19",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-19",
    "format": "cards"
   }
@@ -573,6 +578,180 @@
      "take": "AI가 사이버 범죄의 도구가 되면서 기업 보안과 보험 시장이 감당하기 힘든 수준에 도달했음을 경고한다.",
      "label": "",
      "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p61-01-1",
+   "hook": "미국의 AI 기술 발전으로 자국 핵전력이 무력화될 수 있다는 우려가 중국 군부 내에서 번지고 있습니다.",
+   "facts": [],
+   "title": "미 AI 우위에 흔들리는 중국의 핵 억제력",
+   "topic": "미 AI 우위에 흔들리는 중국의 핵 억제력",
+   "types": [],
+   "figure": "100",
+   "rarity": "rare",
+   "bullets": [
+    "미국과 중국 정상이 AI 가이드라인을 논의했으나 군비 경쟁을 통제할 핵 군축 합의는 다뤄지지 않았습니다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "name": "베이징"
+   },
+   "attention": "B",
+   "storyline": "us-china-ai-nuclear-edge",
+   "figureLabel": "분석된 연구 문헌 수",
+   "perspectives": [
+    {
+     "take": "첨단 AI 기술이 기존 핵 균형을 깨뜨리고 미중 간의 새로운 군비 경쟁을 촉발할 위험을 짚는다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p61-04-2",
+   "hook": "러시아가 우크라이나 지원을 차단하기 위해 유럽 전역의 무기 제조시설을 직접 노리는 파괴 공작을 확대하고 있습니다.",
+   "facts": [],
+   "title": "유럽 무기공장 겨냥한 러시아의 사보타주",
+   "topic": "유럽 무기공장 겨냥한 러시아의 사보타주",
+   "types": [],
+   "figure": "114",
+   "rarity": "rare",
+   "bullets": [
+    "올해 유럽 내 사보타주 사건의 절반가량이 우크라이나 지원 공급망을 교란하려는 목적으로 파악됐습니다.",
+    "세르비아 무기공장 폭발을 비롯해 독일과 폴란드 등지에서 러시아 배후로 의심되는 공격이 잇따르고 있습니다."
+   ],
+   "country": {
+    "code": "BE",
+    "name": "벨기에"
+   },
+   "category": "security",
+   "location": {
+    "lat": 50.8503,
+    "lng": 4.3517,
+    "name": "브뤼셀"
+   },
+   "attention": "B",
+   "storyline": "russia-europe-sabotage-campaign",
+   "figureLabel": "분석된 공작 및 공격 건수",
+   "perspectives": [
+    {
+     "take": "전황이 여의치 않은 러시아가 유럽 본토로 은밀한 파괴 공작을 확산시키고 있음을 엄중히 고발한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p61-05-1",
+   "hook": "동부 지역 반군의 무차별적인 방화와 공격으로 콩고민주공화국의 에볼라 방역 체계가 심각한 위기에 봉착했습니다.",
+   "facts": [],
+   "title": "반군 폭력에 마비된 콩고의 에볼라 방역",
+   "topic": "반군 폭력에 마비된 콩고의 에볼라 방역",
+   "types": [],
+   "figure": "2800만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "이슬람국가 연계 반군이 진료소를 불태우고 의료진을 살해하면서 환자 치료와 확산 차단이 불가능해졌습니다.",
+    "당국은 수도 킨샤사 보호를 위해 긴급 자금을 투입했으나 일선 보건 인력에 대한 사전 훈련은 2% 미만에 불과합니다."
+   ],
+   "country": {
+    "code": "CD",
+    "name": "콩고민주공화국"
+   },
+   "category": "world",
+   "location": {
+    "lat": -4.4419,
+    "lng": 15.2663,
+    "name": "킨샤사"
+   },
+   "attention": "B",
+   "storyline": "congo-ebola-outbreak-violence",
+   "figureLabel": "수도 보호 계획 예산",
+   "perspectives": [
+    {
+     "take": "치안 붕괴가 치명적인 감염병 통제 실패로 이어져 대재앙이 닥칠 수 있다는 현실을 경고한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p61-13-2",
+   "hook": "독일 극우 정당 AfD의 대외 노선이 나치 부활이나 단순 친러를 넘어 미국식 포퓰리즘과 얕은 현실주의의 혼합물로 분석됩니다.",
+   "facts": [],
+   "title": "모순적 현실주의에 기댄 독일 AfD의 외교",
+   "topic": "모순적 현실주의에 기댄 독일 AfD의 외교",
+   "types": [],
+   "figure": "1",
+   "rarity": "rare",
+   "bullets": [
+    "동부 지역 강경파를 중심으로 반미 정서와 함께 러시아와의 협력을 선호하는 주장이 강하게 대두되고 있습니다.",
+    "나토 확장 반대론을 차용하는 동시에 독일 주도 군사력 확대를 지지하는 등 모순된 외교 기조를 드러내고 있습니다."
+   ],
+   "country": {
+    "code": "DE",
+    "name": "독일"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 52.52,
+    "lng": 13.405,
+    "name": "베를린"
+   },
+   "attention": "B",
+   "storyline": "germany-afd-foreign-policy",
+   "figureLabel": "외교 노선 심층 분석 보고",
+   "perspectives": [
+    {
+     "take": "극우 정당의 외교 정책이 일관된 철학 없이 기회주의적 현실주의와 친러 선전에 얽혀 있음을 비판한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p61-12-2",
+   "hook": "저출생과 이민 억제 정책의 여파로 미국 인구 성장이 사실상 정체되며 장기적인 인구 감소 가능성이 제기되었습니다.",
+   "facts": [],
+   "title": "인구 절벽에 직면한 미국과 흔들리는 꿈",
+   "topic": "인구 절벽에 직면한 미국과 흔들리는 꿈",
+   "types": [],
+   "figure": "250",
+   "rarity": "rare",
+   "bullets": [
+    "통계국 조사 결과 연간 인구 증가율이 역대 최저 수준을 기록하며 인구 유지가 중대한 시험대에 올랐습니다.",
+    "금융위기 이후 이어진 출산율 하락세에 더해 행정부의 강력한 이민 통제가 인구 정체의 핵심 요인으로 꼽힙니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-population-growth-stagnation",
+   "figureLabel": "미국 건국 주년",
+   "perspectives": [
+    {
+     "take": "과도한 이민 제한과 저출생이 결합해 미국 특유의 경제적 활력과 성장 공식이 흔들리고 있음을 우려한다.",
+     "label": "",
+     "outlet": "NYT",
      "stance": "alarm"
     }
    ]
