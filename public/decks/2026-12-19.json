@@ -1,7 +1,7 @@
 {
  "date": "2026-12-19",
  "editionNote": "WSJ · WaPo · FT · NYT",
- "generatedAt": "2026-12-19T20:17:51+09:00",
+ "generatedAt": "2026-12-19T20:26:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
@@ -858,6 +858,181 @@
      "label": "",
      "outlet": "WSJ",
      "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p63-06-2",
+   "hook": "미국 의회가 제프리 엡스타인 관련 기록 공개 법안에 대한 대통령 거부권을 다시 무력화했습니다.",
+   "event": "2026-12-19-p58-01-1",
+   "facts": [],
+   "title": "미 의회, 트럼프 거부권 무력화",
+   "topic": "미 의회, 트럼프 거부권 무력화",
+   "types": [],
+   "figure": "7",
+   "rarity": "rare",
+   "bullets": [
+    "하원은 415-5, 상원은 98-1의 압도적인 표차로 대통령의 거부권을 최종 무력화했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-epstein-files-transparency-act",
+   "figureLabel": "2000년대 거부권 무효화 건수",
+   "perspectives": [
+    {
+     "take": "의회 내 당파 갈등 속에서도 엡스타인 기록 공개를 둘러싼 여야의 균열과 충돌을 강조합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p63-01-2",
+   "hook": "미국 최대 의료보험사 대표를 살해한 혐의로 기소된 범인에게 징역 35년형이 선고되었습니다.",
+   "facts": [],
+   "title": "보험사 CEO 살해범에 징역 35년 선고",
+   "topic": "보험사 CEO 살해범에 징역 35년 선고",
+   "types": [],
+   "figure": "35년",
+   "rarity": "rare",
+   "bullets": [
+    "피고인은 연방 스토킹 혐의 등을 인정했으며 종신형을 구형한 검찰의 요구와 달리 징역형이 확정되었습니다.",
+    "그는 과거 보험업계 관행에 대한 항의라는 범행 이유를 내세웠으나 법정에서 이를 잘못된 판단이었다고 진술했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "뉴욕"
+   },
+   "attention": "B",
+   "storyline": "unitedhealthcare-ceo-killing",
+   "figureLabel": "선고된 징역형",
+   "perspectives": [
+    {
+     "take": "사회적 반향을 일으킨 총격 살해범에 대한 사법적 단죄와 피고인의 참회를 비중 있게 조명합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p63-03-2",
+   "hook": "미국 의회가 관세 장벽과 전쟁 여파로 어려움을 겪던 농가를 지원하기 위한 5개년 농업법안을 통과시켰습니다.",
+   "facts": [],
+   "title": "미 의회, 8년 만에 새 농업법안 가결",
+   "topic": "미 의회, 8년 만에 새 농업법안 가결",
+   "types": [],
+   "figure": "8년",
+   "rarity": "rare",
+   "bullets": [
+    "상원은 88-9로 법안을 가결해 백악관 서명 절차로 넘겼으며 하원도 앞서 합의안을 통과시켰습니다.",
+    "법안에는 농가 대출 한도 확대와 수출 지원, 친환경 농업 지원금 지급 등 포괄적 대책이 포함되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-farm-bill-passed",
+   "figureLabel": "새 농업법 승인 주기",
+   "perspectives": [
+    {
+     "take": "무역 마찰과 지정학적 리스크 속에서 수년간 미뤄졌던 대규모 농업 지원책의 제도적 확정을 조명합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p63-14-1",
+   "hook": "시리아 내 유엔 평화유지군 주둔 시설이 이스라엘군의 포격을 받아 네팔 국적 대원 4명이 목숨을 잃었습니다.",
+   "facts": [],
+   "title": "시리아 내 유엔 기지 포격에 4명 사망",
+   "topic": "시리아 내 유엔 기지 포격에 4명 사망",
+   "types": [],
+   "figure": "4명",
+   "rarity": "rare",
+   "bullets": [
+    "헤르몬산 인근 유엔 병력철수감시군 기지가 포격을 받았으며 약 10명의 부상자가 발생했습니다.",
+    "이스라엘군은 오폭 사고였다며 부상자 후송을 지원하고 철저한 진상 조사를 진행하겠다고 밝혔습니다."
+   ],
+   "country": {
+    "code": "SY",
+    "name": "시리아"
+   },
+   "category": "security",
+   "location": {
+    "lat": 33.4167,
+    "lng": 35.85,
+    "name": "헤르몬산"
+   },
+   "attention": "B",
+   "storyline": "israel-syria-un-strike",
+   "figureLabel": "사망한 평화유지군",
+   "perspectives": [
+    {
+     "take": "이스라엘군의 시리아 영내 군사 활동으로 발생한 유엔군 인명 피해와 사고 경위 조사를 전달합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p63-04-1",
+   "hook": "미국 국방부 태스크포스가 군사대학의 민간 교수진을 비판하고 정적 연구를 권고하는 보고서를 발표했습니다.",
+   "facts": [],
+   "title": "미 국방부, 군사대학 개편 보고서 공개",
+   "topic": "미 국방부, 군사대학 개편 보고서 공개",
+   "types": [],
+   "figure": "33개",
+   "rarity": "rare",
+   "bullets": [
+    "국방장관의 주도로 육군 및 해군대학 등 군 지휘관 양성 기관에 대한 33개 개편 방안이 제시되었습니다.",
+    "보고서는 기존 기후변화 연구를 불신하고 행정부와 대립각을 세운 전직 군 지휘관들에 대한 연구를 권고했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "pentagon-war-college-reform",
+   "figureLabel": "발표된 개편 항목 수",
+   "perspectives": [
+    {
+     "take": "군 교육 기관을 개편하는 과정에서 드러난 정치적 편향과 정적 겨냥 시도를 비판적으로 짚습니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
     }
    ]
   }
