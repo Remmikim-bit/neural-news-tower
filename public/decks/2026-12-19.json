@@ -1,7 +1,7 @@
 {
  "date": "2026-12-19",
  "editionNote": "WSJ · WaPo · FT · NYT",
- "generatedAt": "2026-12-19T20:08:51+09:00",
+ "generatedAt": "2026-12-19T20:17:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
@@ -752,6 +752,111 @@
      "take": "과도한 이민 제한과 저출생이 결합해 미국 특유의 경제적 활력과 성장 공식이 흔들리고 있음을 우려한다.",
      "label": "",
      "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p62-02-1",
+   "hook": "트럼프 대통령이 연방준비제도 리사 쿡 이사의 모기지 사기 의혹을 비판하며 해임을 추진하겠다는 의사를 거듭 밝혔습니다.",
+   "facts": [],
+   "title": "트럼프, 연준 쿡 이사 해임 의사 재확인",
+   "topic": "트럼프, 연준 쿡 이사 해임 의사 재확인",
+   "types": [],
+   "figure": "5-4",
+   "rarity": "rare",
+   "bullets": [
+    "백악관 위원회가 쿡 이사의 주택 담보 대출 서류 조작 의혹을 비공개로 조사한 가운데, 대통령은 그를 무능하고 명예롭지 못하다고 규탄했습니다.",
+    "대법원이 앞서 직위 유지를 허용했으나 백악관은 해임 사유 보고서를 준비 중이며 관련 소송은 1월 12일까지 법원 보고를 앞뒀습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 26.7056,
+    "lng": -80.0364,
+    "name": "팜비치"
+   },
+   "attention": "B",
+   "storyline": "trump-fed-lisa-cook-firing",
+   "figureLabel": "대법원 결정",
+   "perspectives": [
+    {
+     "take": "중앙은행의 독립성을 흔들며 금리 인하를 유도하려는 행정부의 거센 인사 압박을 조명합니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p62-08-4",
+   "hook": "일본은행이 인플레이션 장기화 우려와 엔화 약세에 대응해 기준금리를 31년 만의 최고 수준인 1.5%로 전격 인상했습니다.",
+   "facts": [],
+   "title": "일본은행, 기준금리 1.5%로 인상",
+   "topic": "일본은행, 기준금리 1.5%로 인상",
+   "types": [],
+   "figure": "1.5%",
+   "rarity": "rare",
+   "bullets": [
+    "일본은행은 정책금리를 1.25%에서 1.5%로 올리며 1989년 이후 처음으로 한 해 동안 금리를 세 차례 인상하는 행보를 보였습니다.",
+    "지난달 근원 물가 상승률이 2.6%로 1년 만에 최고치를 기록한 가운데 중앙은행 총재는 2027년에도 추가 인상을 시사했습니다."
+   ],
+   "country": {
+    "code": "JP",
+    "name": "일본"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 35.6762,
+    "lng": 139.6503,
+    "name": "도쿄"
+   },
+   "attention": "B",
+   "storyline": "boj-rate-hike-inflation",
+   "figureLabel": "인상된 기준금리",
+   "perspectives": [
+    {
+     "take": "수십 년간의 디플레이션 터널을 벗어나 통화정책을 본격적인 긴축 기조로 전환하고 있습니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-p62-01-1",
+   "hook": "빅테크 기업들이 AI 데이터센터 구축을 위해 막대한 채권을 쏟아내면서 미국 회사채 시장의 수익률이 크게 떨어지고 있습니다.",
+   "facts": [],
+   "title": "AI 기업들의 회사채 발행 폭증에 채권시장 흔들",
+   "topic": "AI 기업들의 회사채 발행 폭증에 채권시장 흔들",
+   "types": [],
+   "figure": "3250억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "투자등급 회사채 지수가 1.9% 하락하며 정크본드와 국채보다 저조한 성과를 보였고, 이는 빅테크들의 $325 billion 채권 공급 때문입니다.",
+    "칩 구매와 데이터센터 증설 자금을 조달하려는 하이퍼스케일러 기업들의 채권 발행은 2027년 $410 billion에 달할 전망입니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "뉴욕"
+   },
+   "attention": "B",
+   "storyline": "ai-hyperscaler-corporate-bond-glut",
+   "figureLabel": "하이퍼스케일러 발행액",
+   "perspectives": [
+    {
+     "take": "인공지능 설비투자 열풍이 채권 시장의 수급 불균형을 야기하며 금융 구조를 흔드는 위험을 경고합니다.",
+     "label": "",
+     "outlet": "WSJ",
      "stance": "alarm"
     }
    ]
