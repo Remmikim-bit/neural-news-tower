@@ -1,10 +1,15 @@
 {
  "date": "2026-12-20",
- "editionNote": "NYT",
- "generatedAt": "2026-12-20T21:25:51+09:00",
+ "editionNote": "NYT · WaPo",
+ "generatedAt": "2026-12-20T21:43:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
+   "pubDate": "2026-12-20",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-20",
    "format": "cards"
   }
@@ -195,6 +200,117 @@
      "label": "",
      "outlet": "NYT",
      "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-20-p65-14-2",
+   "hook": "미국의 봉쇄에 맞서 이란이 페르시아만과 이라크 인근까지 선박 공격 대상을 넒히고 있다.",
+   "facts": [],
+   "title": "이란, 호르무즈 공습 범위 500마일 확대",
+   "topic": "이란, 호르무즈 공습 범위 500마일 확대",
+   "types": [],
+   "figure": "14",
+   "rarity": "holo",
+   "bullets": [
+    "원유 수출길이 막힌 이란이 호르무즈 해협 일대와 이라크 수송선 등을 겨냥해 지리적 공격 범위를 넓히고 있다."
+   ],
+   "country": {
+    "code": "IR",
+    "name": "이란"
+   },
+   "category": "security",
+   "location": {
+    "lat": 26.5667,
+    "lng": 56.25,
+    "name": "호르무즈 해협"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 16일 미국 경제 제재와 공습에 무너진 이란 보건",
+     "12월 17일 이란의 호르무즈 해협 유조선 공격 격화",
+     "12월 20일 이란, 호르무즈 공습 범위 500마일 확대"
+    ]
+   },
+   "storyline": "us-iran-hormuz-shipping",
+   "figureLabel": "일주일간 공격받은 선박 수",
+   "perspectives": [
+    {
+     "take": "승전을 주장하는 미 행정부의 장담과 달리 이란의 무력 도발로 해상 물류 불안이 해소되지 않음을 조명한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-20-p65-01-3",
+   "hook": "AI 차량 번호판 인식 기업 플록이 감시 기록 삭제 계획을 발표하자 인권 단체들이 반발하고 나섰다.",
+   "facts": [],
+   "title": "플록, 번호판 검색 기록 2년 뒤 삭제 방침",
+   "topic": "플록, 번호판 검색 기록 2년 뒤 삭제 방침",
+   "types": [],
+   "figure": "2년",
+   "rarity": "holo",
+   "bullets": [
+    "플록은 플랫폼 내 검색 및 비디오 감사 로그를 2년으로 제한하고 2025년 이전 기록은 영구 삭제하겠다고 밝혔다.",
+    "시민자유연맹 등 시민단체들은 기술 남용을 감시하고 추적할 기간을 축소한다며 방침 철회를 요구했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "미국 워싱턴 D.C."
+   },
+   "attention": "A",
+   "storyline": "flock-alpr-data-retention-dispute",
+   "figureLabel": "최대 보관 기간",
+   "perspectives": [
+    {
+     "take": "기업의 데이터 정비 조치가 공공 기술 오남용에 대한 감시 체계를 약화시킬 수 있음을 우려한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-20-p65-01-5",
+   "hook": "오리건주 백인 밀집 지역에서 흑인 하원의원이 배출되는 등 미국 정치 지형에 새로운 변화가 일고 있다.",
+   "facts": [],
+   "title": "백인 다수 지역서 선전하는 미 흑인 정치인",
+   "topic": "백인 다수 지역서 선전하는 미 흑인 정치인",
+   "types": [],
+   "figure": "40퍼센트",
+   "rarity": "rare",
+   "bullets": [
+    "자신의 선거구에서 수상하다는 신고를 당하기도 했던 자넬 바이넘이 오리건주 최초의 흑인 연방 하원의원에 당선됐다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 43.8041,
+    "lng": -120.5542,
+    "name": "미국 오리건주"
+   },
+   "attention": "B",
+   "storyline": "us-black-politicians-white-districts",
+   "figureLabel": "백인 다수구 출신 흑인 의원 비율",
+   "perspectives": [
+    {
+     "take": "인종적 선입견을 극복하고 백인 거주지에서 흑인 정치 권력이 확장되는 민주주의의 구조적 변화를 주목한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "supportive"
     }
    ]
   }
