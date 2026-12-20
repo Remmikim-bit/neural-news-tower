@@ -1,0 +1,202 @@
+{
+ "date": "2026-12-20",
+ "editionNote": "NYT",
+ "generatedAt": "2026-12-20T21:25:51+09:00",
+ "sources": [
+  {
+   "outlet": "NYT",
+   "pubDate": "2026-12-20",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-20-p64-01-1",
+   "hook": "엔비디아가 대중 규제 완화를 위해 전방위 압박을 가했습니다.",
+   "facts": [],
+   "title": "엔비디아의 미 반도체 규제 완화 로비",
+   "topic": "엔비디아의 미 반도체 규제 완화 로비",
+   "types": [],
+   "figure": "3조 달러",
+   "rarity": "legendary",
+   "bullets": [
+    "엔비디아 반도체 수출을 제한하려던 상무부 계약직 연구원이 갑작스럽게 해고되며 건물 밖으로 퇴거 조치됐습니다.",
+    "이 과정에서 통상적인 로비 수준을 뛰어넘는 비공식 압박과 정부 관계자 공격이 병행된 것으로 드러났습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "R",
+   "storyline": "nvidia-chip-export-lobbying",
+   "figureLabel": "엔비디아 기업가치",
+   "perspectives": [
+    {
+     "take": "엔비디아가 상무부 인사를 겨냥해 규제를 무력화하려 한 부적절한 로비 공세를 집중 고발합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-20-p64-01-2",
+   "hook": "미 연방대법원이 낙태 판결문 유출 수사를 막아섰습니다.",
+   "facts": [],
+   "title": "미 대법원 낙태 판결 유출 수사 거부 파문",
+   "topic": "미 대법원 낙태 판결 유출 수사 거부 파문",
+   "types": [],
+   "figure": "2022",
+   "rarity": "legendary",
+   "bullets": [
+    "대법원은 법무부 수사팀에 공문을 보내 돕스 사건 심리와 결과에 대한 대법관 및 직원 조사가 불법이라고 주장했습니다.",
+    "대법관들은 검찰의 직접 조사에 대응하기 위해 유명 변호사를 선임하는 등 전례 없는 비밀 대치를 이어가고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "R",
+   "storyline": "us-supreme-court-dobbs-leak",
+   "figureLabel": "판결 초안 유출 연도",
+   "perspectives": [
+    {
+     "take": "사법부의 독립성을 내세워 내부 수사를 차단하려는 대법원의 이례적인 방어 행태를 비판적으로 짚습니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-20-p64-08-1",
+   "hook": "에볼라가 콩고강을 타고 인구 1,700만 대도시로 다가옵니다.",
+   "facts": [],
+   "title": "에볼라 바이러스 콩고 수도 킨샤사 위협",
+   "topic": "에볼라 바이러스 콩고 수도 킨샤사 위협",
+   "types": [],
+   "figure": "1700만",
+   "rarity": "holo",
+   "bullets": [
+    "이번 유행으로 7개월 만에 7,000명에 육박하는 사망자가 발생하며 보건 체계가 한계에 다다랐습니다."
+   ],
+   "country": {
+    "code": "CD",
+    "name": "콩고민주공화국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 0.5167,
+    "lng": 25.2,
+    "name": "키상가니"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 19일 반군 폭력에 마비된 콩고의 에볼라 방역",
+     "12월 20일 에볼라 바이러스 콩고 수도 킨샤사 위협"
+    ]
+   },
+   "storyline": "congo-ebola-outbreak-violence",
+   "figureLabel": "킨샤사 인구",
+   "perspectives": [
+    {
+     "take": "방역 통제가 무너지면서 거대 인구 밀집 지역으로 치명적 전염병이 번지는 파국적 위기를 경고합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-20-p64-07-1",
+   "hook": "프랑스가 가두 시위와 국채 금리 급등 속에서 예산안을 처리했습니다.",
+   "facts": [],
+   "title": "프랑스 시위와 재정 위기 딛고 새 예산안 통과",
+   "topic": "프랑스 시위와 재정 위기 딛고 새 예산안 통과",
+   "types": [],
+   "figure": "5%",
+   "rarity": "rare",
+   "bullets": [
+    "정부 지출 증가로 올해 재정 적자가 국내총생산의 5.4 percent에 달할 것으로 보이나 2027년 감축 목표를 유지했습니다.",
+    "금융 불안 우려 속에서 5 percent를 넘어섰던 국채 금리는 예산안 진전 이후 4.5 percent 아래로 하락했습니다."
+   ],
+   "country": {
+    "code": "FR",
+    "name": "프랑스"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "name": "파리"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 19일 프랑스 대선 앞두고 경제 침체 늪 깊어져",
+     "12월 20일 프랑스 시위와 재정 위기 딛고 새 예산안 통과"
+    ]
+   },
+   "storyline": "france-economic-malaise-election",
+   "figureLabel": "2027년 목표 적자율",
+   "perspectives": [
+    {
+     "take": "심각한 혼란에도 불구하고 시장 신뢰를 지키기 위해 최소한의 재정 통제력을 보여줬음을 평가합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-20-p64-01-3",
+   "hook": "미 연방항공청이 인간 항공 관제사를 AI로 대체하려 합니다.",
+   "facts": [],
+   "title": "미 항공청 관제 업무에 AI 도입 추진",
+   "topic": "미 항공청 관제 업무에 AI 도입 추진",
+   "types": [],
+   "figure": "2",
+   "rarity": "rare",
+   "bullets": [
+    "연방항공청장이 항공 안전 핵심 영역인 관제 업무 일부를 인공지능에 넘기는 방안을 강력하게 밀어붙이고 있습니다.",
+    "성급한 기술 도입이 승객 생명을 위협할 수 있다는 내부 반발로 고위직 2명이 해임되고 공익신고가 접수되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "faa-ai-air-traffic-control",
+   "figureLabel": "반발로 해임된 고위직 수",
+   "perspectives": [
+    {
+     "take": "안전성이 검증되지 않은 인공지능을 필수 안전 통제 업무에 무리하게 도입하려는 위험성을 경고합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  }
+ ]
+}
