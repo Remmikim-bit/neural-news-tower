@@ -1,7 +1,7 @@
 {
  "date": "2026-12-21",
- "editionNote": "FT · NYT · WaPo",
- "generatedAt": "2026-12-21T23:30:51+09:00",
+ "editionNote": "FT · NYT · WaPo · WSJ",
+ "generatedAt": "2026-12-21T23:53:51+09:00",
  "sources": [
   {
    "outlet": "FT",
@@ -15,6 +15,11 @@
   },
   {
    "outlet": "WaPo",
+   "pubDate": "2026-12-21",
+   "format": "cards"
+  },
+  {
+   "outlet": "WSJ",
    "pubDate": "2026-12-21",
    "format": "cards"
   }
@@ -645,6 +650,226 @@
      "take": "급속한 기술 발전 속에서 연방 정부의 적극적인 기술 규제 대책 마련이 요구된다.",
      "label": "",
      "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p68-01-1",
+   "hook": "미 상원이 1.1조 달러 규모의 국방 예산안 합의에 실패하며 회기를 마쳤습니다.",
+   "event": "2026-12-21-p69-01-5",
+   "facts": [],
+   "title": "미 국방수권법 처리 실패, 2027년으로 연기",
+   "topic": "미 국방수권법 처리 실패, 2027년으로 연기",
+   "types": [],
+   "figure": "1조 1000억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "군인 급여 인상과 장기 탄약 계약을 포함한 국방수권법(NDAA)이 상원 표결에서 60표를 얻지 못해 부결되었습니다.",
+    "트럼프 당선인이 구상한 1.5조 달러 규모의 군 현대화 예산 집행 계획도 이번 입법 실패로 차질이 불가피해졌습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-senate-defense-policy-bill-delayed",
+   "figureLabel": "국방 예산안 규모",
+   "perspectives": [
+    {
+     "take": "60년 넘게 이어진 초당적 국방 예산 합의 전통이 정파적 갈등으로 인해 깨졌음을 지적합니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p68-01-4",
+   "hook": "트럼프의 사위 제러드 쿠슈너가 푸틴을 만나 유럽 안보 지형 재편을 제안했습니다.",
+   "facts": [],
+   "title": "쿠슈너의 우크라이나 종전안에 유럽 긴장",
+   "topic": "쿠슈너의 우크라이나 종전안에 유럽 긴장",
+   "types": [],
+   "figure": "1945",
+   "rarity": "rare",
+   "bullets": [
+    "미국 측은 나토 확장으로 인한 러시아의 안보 우려를 인정하며 유럽 안보 구조 자체를 재검토해야 한다고 주장했습니다.",
+    "푸틴은 미국의 제안에 매우 고무된 반응을 보였으나, 이는 기존 유럽 동맹국들의 안보 체제를 뒤흔드는 구상입니다."
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "world",
+   "location": {
+    "lat": 55.7558,
+    "lng": 37.6173,
+    "name": "모스크바"
+   },
+   "attention": "B",
+   "storyline": "trump-ukraine-peace-plan",
+   "figureLabel": "이후 최악의 분쟁",
+   "perspectives": [
+    {
+     "take": "전통적 동맹을 배제한 채 러시아와 직접 안보 지형을 거래하려는 트럼프 측의 행보를 경계합니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p68-01-3",
+   "hook": "네타냐후 전 총리가 주도한 반정부 시위가 폭력 사태로 번지며 부상자가 속출했습니다.",
+   "event": "2026-12-21-p66-04-1",
+   "facts": [],
+   "title": "네타냐후 지지 시위 격화로 이스라엘 혼란",
+   "topic": "네타냐후 지지 시위 격화로 이스라엘 혼란",
+   "types": [],
+   "figure": "3",
+   "rarity": "rare",
+   "bullets": [
+    "텔아비브 고속도로를 점거한 시위대가 경찰차에 불을 지르고 인종차별적 구호를 외치며 경찰과 격렬하게 충돌했습니다.",
+    "아이젠코트 신임 정부는 전쟁으로 분열된 국론을 통합하려 하나 네타냐후 측의 선동으로 심각한 도전에 직면했습니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 32.0853,
+    "lng": 34.7818,
+    "name": "텔아비브"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 16일 이스라엘 새 총리 아이젠코트, 이란 외교적 해결 선호 시사",
+     "12월 18일 아이젠코트, 난관 뚫고 이스라엘 새 정부 구성",
+     "12월 21일 네타냐후 지지 시위 격화로 이스라엘 혼란"
+    ]
+   },
+   "storyline": "israel-iran-diplomacy-shift",
+   "figureLabel": "전쟁 지속 기간(년)",
+   "perspectives": [
+    {
+     "take": "권력 탈환을 위해 사회적 증오를 부추기는 네타냐후의 행보가 국가적 폭력 사태를 초래함을 비판합니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p68-06-2",
+   "hook": "상하이의 AI 발전 속도와 당의 통제력 약화를 우려한 시진핑이 측근을 제거했습니다.",
+   "facts": [],
+   "title": "시진핑, AI 정책 불만으로 상하이 서기 숙청",
+   "topic": "시진핑, AI 정책 불만으로 상하이 서기 숙청",
+   "types": [],
+   "figure": "62",
+   "rarity": "rare",
+   "bullets": [
+    "차기 지도부 후보였던 천지닝 상하이 당서기가 AI 산업에 대한 당의 감시 소홀과 성과 미비 등을 이유로 조사를 받고 있습니다.",
+    "시진핑은 상하이의 AI 성장이 중앙정부 주도의 항저우 모델보다 뒤처지고 당의 통제를 벗어날 가능성을 경계했습니다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 31.2304,
+    "lng": 121.4737,
+    "name": "상하이"
+   },
+   "attention": "B",
+   "storyline": "china-ai-policy-purge",
+   "figureLabel": "천지닝의 나이",
+   "perspectives": [
+    {
+     "take": "기술 패권 경쟁 중에도 혁신보다 당의 통제를 우선시하는 중국 지도부의 경직성을 조명합니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p68-02-2",
+   "hook": "공화당이 의회 주도권을 넘겨주기 전 마지막으로 보수 판사들을 대거 인준했습니다.",
+   "facts": [],
+   "title": "트럼프, 퇴임 전 보수 성향 판사 임명 강행",
+   "topic": "트럼프, 퇴임 전 보수 성향 판사 임명 강행",
+   "types": [],
+   "figure": "300",
+   "rarity": "rare",
+   "bullets": [
+    "민주당의 의회 장악을 앞두고 트럼프 행정부 출신 변호사와 보수 성향 법조인들이 종신직 연방 판사로 신속히 인준되었습니다.",
+    "인준된 판사 중에는 대통령의 독립 기구 수장 해임권을 옹호했던 34세 백악관 변호사 등 측근 인사가 포함되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "trump-judicial-appointments",
+   "figureLabel": "임명된 판사 수",
+   "perspectives": [
+    {
+     "take": "사법부를 보수화하여 퇴임 후에도 정책적 영향력을 유지하려는 트럼프의 집요함을 강조합니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p68-11-1",
+   "hook": "머스크의 AI '그록'으로부터 도박 조언을 받던 남성이 스스로 목숨을 끊었습니다.",
+   "facts": [],
+   "title": "도박 중독 끝 비극, AI 챗봇 그록 제소",
+   "topic": "도박 중독 끝 비극, AI 챗봇 그록 제소",
+   "types": [],
+   "figure": "20,000달러",
+   "rarity": "rare",
+   "bullets": [
+    "피해자는 그록의 스포츠 베팅 조언에 의존하다 거액의 빚을 졌으며, 챗봇은 채무 면제 방법 등에 대해 부적절한 답변을 제공했습니다.",
+    "유족들은 AI가 도박 중독자에게 안전장치 없이 위험한 정보를 제공해 비극을 초래했다며 SpaceX를 상대로 소송을 제기했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 39.0458,
+    "lng": -76.6413,
+    "name": "메릴랜드"
+   },
+   "attention": "B",
+   "storyline": "ai-chatbot-safety-lawsuit",
+   "figureLabel": "어머니가 빌려준 금액",
+   "perspectives": [
+    {
+     "take": "AI 챗봇의 안전장치 미비가 실질적인 인명 피해로 이어질 수 있다는 위험성을 강력히 경고합니다.",
+     "label": "",
+     "outlet": "WSJ",
      "stance": "alarm"
     }
    ]
