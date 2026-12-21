@@ -1,0 +1,245 @@
+{
+ "date": "2026-12-21",
+ "editionNote": "FT",
+ "generatedAt": "2026-12-21T12:08:51+09:00",
+ "sources": [
+  {
+   "outlet": "FT",
+   "pubDate": "2026-12-21",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-21-p66-01-2",
+   "hook": "OpenAI가 엄격해진 대출 조건으로 인해 컴퓨팅 파워 투자를 위한 자금 조달에 차질을 겪고 있다.",
+   "facts": [],
+   "title": "OpenAI, 채무불이행 우려 속 신규 자금 조달에 난항",
+   "topic": "OpenAI, 채무불이행 우려 속 신규 자금 조달에 난항",
+   "types": [],
+   "figure": "6000억 달러",
+   "rarity": "legendary",
+   "bullets": [
+    "OpenAI의 신용도에 대한 우려가 커지면서 대출 기관들이 반도체 담보 자금 조달에 엄격한 조건을 요구하고 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "New York"
+   },
+   "attention": "R",
+   "storyline": "openai-lender-credit-demands",
+   "figureLabel": "2030년까지 목표 지출",
+   "perspectives": [
+    {
+     "take": "OpenAI의 천문학적 지출 계획과 막대한 손실이 대출 기관의 불신을 키우며 성장 동력을 위협한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p66-02-1",
+   "hook": "미 정보당국이 세르비아 군수공장 폭발 사건의 배후로 러시아 군사정보국을 지적했다.",
+   "facts": [],
+   "title": "미 정보당국, 세르비아 폭발 배후로 러시아 공작 지목",
+   "topic": "미 정보당국, 세르비아 폭발 배후로 러시아 공작 지목",
+   "types": [],
+   "figure": "16",
+   "rarity": "legendary",
+   "bullets": [
+    "바리치 암모니아 공장 폭발로 16명이 숨지고 1,600명 이상이 다쳤으며 미 정보당국은 GRU를 배후로 평가했다.",
+    "세르비아 정부는 확답을 피한 채 신중한 입장을 보이며 공정한 조사 조속 이행을 요구받고 있다."
+   ],
+   "country": {
+    "code": "RS",
+    "name": "세르비아"
+   },
+   "category": "world",
+   "location": {
+    "lat": 44.7866,
+    "lng": 20.4489,
+    "name": "Belgrade"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 19일 유럽 무기공장 겨냥한 러시아의 사보타주",
+     "12월 21일 미 정보당국, 세르비아 폭발 배후로 러시아 공작 지목"
+    ]
+   },
+   "storyline": "russia-europe-sabotage-campaign",
+   "figureLabel": "사망자 수",
+   "perspectives": [
+    {
+     "take": "러시아와의 관계를 유지해온 세르비아에 러시아의 사보타주 혐의가 제기되며 외교적 딜레마가 심화된다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p66-04-1",
+   "hook": "네타냐후를 지지하는 우익 시위대가 경찰과 충돌하며 텔아비브에서 폭력 사태가 발생했다.",
+   "facts": [],
+   "title": "네타냐후 지지자 시위 폭력화… 이스라엘 정국 혼란",
+   "topic": "네타냐후 지지자 시위 폭력화… 이스라엘 정국 혼란",
+   "types": [],
+   "figure": "45",
+   "rarity": "holo",
+   "bullets": [
+    "새 정부 출범에 반발하는 시위 도중 도로 봉쇄와 화재가 발생했고 경찰 43명을 포함해 수십 명이 다쳤다.",
+    "아이젠코트 신임 총리 측은 네타냐후가 사회적 증오와 혼란을 부추기고 있다고 강력히 비판했다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 32.0853,
+    "lng": 34.7818,
+    "name": "Tel Aviv"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 16일 이스라엘 새 총리 아이젠코트, 이란 외교적 해결 선호 시사",
+     "12월 18일 아이젠코트, 난관 뚫고 이스라엘 새 정부 구성",
+     "12월 21일 네타냐후 지지자 시위 폭력화… 이스라엘 정국 혼란"
+    ]
+   },
+   "storyline": "israel-iran-diplomacy-shift",
+   "figureLabel": "체포된 폭동 참가자",
+   "perspectives": [
+    {
+     "take": "권력 이양에 반발하는 정적의 선동으로 이스라엘 내부의 인종적·정치적 갈등이 폭발적 상황으로 치닫는다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p66-06-4",
+   "hook": "스카이프 공동창업자 야안 탈린이 AI 기업들의 상업적 경쟁이 안전성을 침해한다고 지적했다.",
+   "facts": [],
+   "title": "앤스로픽 초기 투자자, AI 모델 훈련 중단 촉구",
+   "topic": "앤스로픽 초기 투자자, AI 모델 훈련 중단 촉구",
+   "types": [],
+   "figure": "1조 5000억 달러",
+   "rarity": "holo",
+   "bullets": [
+    "야안 탈린은 주요 AI 연구소들이 시장 압력 때문에 기술 안전 확보 노력을 뒤로 미루고 있다고 주장했다.",
+    "그는 신규 AI 모델의 훈련을 일시 중단하고 수학 기반의 엄격한 위험 이해 연구에 집중해야 한다고 강조했다."
+   ],
+   "country": {
+    "code": "GB",
+    "name": "영국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "London"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 19일 AI 궤도 결정하는 앤스로픽 남매의 행보",
+     "12월 21일 앤스로픽 초기 투자자, AI 모델 훈련 중단 촉구"
+    ]
+   },
+   "storyline": "anthropic-amodei-siblings-ai-safety",
+   "figureLabel": "앤스로픽 시가총액",
+   "perspectives": [
+    {
+     "take": "천문학적 기업가치 상승 뒤에 감춰진 안전성 경시 태도가 AI 산업 전체를 위협할 수 있음을 경고한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p66-07-1",
+   "hook": "손정의 회장의 AI 투자가 주가 폭락과 규제 장벽에 부딪혀 어려움을 겪고 있다.",
+   "facts": [],
+   "title": "소프트뱅크, 주가 급락과 거래 차질로 수세 몰려",
+   "topic": "소프트뱅크, 주가 급락과 거래 차질로 수세 몰려",
+   "types": [],
+   "figure": "650억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "중국 당국의 승인 거부로 ABB 로보틱스 인수 거래가 차질을 빚었고 부채비율 상승 우려가 제기된다.",
+    "OpenAI 지분 참여 및 주요 인수 건들이 난항을 겪으며 신용 시장의 경고등이 켜진 상태다."
+   ],
+   "country": {
+    "code": "JP",
+    "name": "일본"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 35.6762,
+    "lng": 139.6503,
+    "name": "Tokyo"
+   },
+   "attention": "B",
+   "storyline": "softbank-ai-bet-threat",
+   "figureLabel": "소프트뱅크 AI 투자 규모",
+   "perspectives": [
+    {
+     "take": "지나치게 공격적인 AI 자금 집행이 시장 변동성과 규제 악재를 만나 재무적 리스크로 반작용하고 있다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p66-01-3",
+   "hook": "스페인 신정부 출범을 앞두고 전임 총리 인맥으로 분류되는 대기업 수장들의 퇴진 가능성이 커졌다.",
+   "facts": [],
+   "title": "스페인 우파 집권 앞두고 국영기업 수장 교체 경고",
+   "topic": "스페인 우파 집권 앞두고 국영기업 수장 교체 경고",
+   "types": [],
+   "figure": "740억 유로",
+   "rarity": "rare",
+   "bullets": [
+    "국민당은 정치적 파벌이 아닌 능력 위주로 공기업 경영진을 선발하겠다는 방침을 공표했다.",
+    "인드라, 아에나, 텔레포니카 등 주요 기업 수장들이 연쇄 교체 대상에 오르고 있다."
+   ],
+   "country": {
+    "code": "ES",
+    "name": "스페인"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 40.4168,
+    "lng": -3.7038,
+    "name": "Madrid"
+   },
+   "attention": "B",
+   "storyline": "spain-post-election-corporate-leadership",
+   "figureLabel": "3개 기업 합산 시가총액",
+   "perspectives": [
+    {
+     "take": "정권 교체 후 이뤄지는 대대적인 기업 경영진 보복성 교체가 스페인 산업계 전반에 불안감을 안긴다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  }
+ ]
+}
