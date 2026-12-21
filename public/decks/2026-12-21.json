@@ -1,7 +1,7 @@
 {
  "date": "2026-12-21",
- "editionNote": "FT · NYT",
- "generatedAt": "2026-12-21T23:12:51+09:00",
+ "editionNote": "FT · NYT · WaPo",
+ "generatedAt": "2026-12-21T23:30:51+09:00",
  "sources": [
   {
    "outlet": "FT",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "NYT",
+   "pubDate": "2026-12-21",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-21",
    "format": "cards"
   }
@@ -432,6 +437,214 @@
      "take": "경제 파탄과 내부 분열로 인해 헤즈볼라의 전통적인 동원력과 정치적 장악력이 약화되고 있다.",
      "label": "",
      "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p69-01-2",
+   "hook": "미국 경제를 이끌던 AI 투자 열풍에 경고 신호가 켜지며 불확실성이 커지고 있습니다.",
+   "facts": [],
+   "title": "미국 AI 투자의 경제 리스크와 경고음 증대",
+   "topic": "미국 AI 투자의 경제 리스크와 경고음 증대",
+   "types": [],
+   "figure": "",
+   "rarity": "rare",
+   "bullets": [
+    "자금 부족과 규제 반발로 데이터 센터 건설 프로젝트가 지연되는 현상이 발생했습니다.",
+    "엔비디아의 자금 지원 축소 및 기술 기업 매출 부진으로 투자 위험성이 고조되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-ai-boom-financial-risks",
+   "figureLabel": "AI 개발 투입 자금",
+   "perspectives": [
+    {
+     "take": "천문학적인 AI 투자금이 기업 실적과 생산성 향상으로 연결될지 의문이 커지고 있다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p69-01-5",
+   "hook": "미국 상원이 주요 패키지 법안들을 가결했으나 국방권한법 처리는 내년으로 미루어졌습니다.",
+   "facts": [],
+   "title": "미 상원, 주요 법안 처리 후 국방권한법 연내 타결 무산",
+   "topic": "미 상원, 주요 법안 처리 후 국방권한법 연내 타결 무산",
+   "types": [],
+   "figure": "71-27",
+   "rarity": "rare",
+   "bullets": [
+    "대학 선수 보수 규정과 의료 가격 투명화 및 FISA 702조 재승인안이 가결되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8899,
+    "lng": -77.0091,
+    "name": "미국 의회 의사당"
+   },
+   "attention": "B",
+   "storyline": "us-senate-defense-policy-bill-delayed",
+   "figureLabel": "대학 스포츠 법안 표결 결과",
+   "perspectives": [
+    {
+     "take": "공화당 주도 상원이 주요 성과를 거두었으나 핵심 안보 법안 처리는 차기 회기로 넘어갔다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p69-01-7",
+   "hook": "미국 유색인종 지휘 조직이 재정비를 거쳐 주요 선거에서 결과를 이끌어냈습니다.",
+   "facts": [],
+   "title": "NAACP의 풀뿌리 조직 재정비와 중간선거 성과",
+   "topic": "NAACP의 풀뿌리 조직 재정비와 중간선거 성과",
+   "types": [],
+   "figure": "22-21",
+   "rarity": "rare",
+   "bullets": [
+    "지역 단위 정치 지형 변화와 역풍에 대응해 현장 중심 조직 활동을 강화했습니다.",
+    "흑인 투표율 증가를 이끌어내며 남부 지역 내 예상을 깨는 선거 승리에 기여했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 41.8781,
+    "lng": -87.6298,
+    "name": "시카고"
+   },
+   "attention": "B",
+   "storyline": "naacp-midterm-organizing-victories",
+   "figureLabel": "경기 스코어",
+   "perspectives": [
+    {
+     "take": "위기에 직면했던 권익 단체가 기본 조직 체계로 돌아가 유의미한 결과를 만들어냈다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p69-09-2",
+   "hook": "공화당 강경파 내부에서 극단적 인물들과의 경계 설정을 두고 논란이 일고 있습니다.",
+   "facts": [],
+   "title": "미 공화당 극우 진영의 세력 확장과 내부 갈등",
+   "topic": "미 공화당 극우 진영의 세력 확장과 내부 갈등",
+   "types": [],
+   "figure": "130만",
+   "rarity": "rare",
+   "bullets": [
+    "논란의 극우 인사들이 유권자 층을 대변한다는 주장과 이에 대한 반발이 충돌했습니다.",
+    "온라인 영향력이 실제 정치적 세력화로 이어지는 현상에 대한 당내 경계감이 커졌습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 33.4484,
+    "lng": -112.074,
+    "name": "피닉스"
+   },
+   "attention": "B",
+   "storyline": "us-gop-far-right-ideological-conflict",
+   "figureLabel": "소셜미디어 팔로워 수",
+   "perspectives": [
+    {
+     "take": "선거를 앞두고 극단주의 수용 범위에 대한 보수 진영 내부의 노선 갈등이 노출되었다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p69-12-1",
+   "hook": "베네수엘라 자원 투자 유치 계획이 현지 무장 세력의 통제로 난관에 부딪혔습니다.",
+   "facts": [],
+   "title": "베네수엘라 금광 개발 구상과 무장단체 장악 위험",
+   "topic": "베네수엘라 금광 개발 구상과 무장단체 장악 위험",
+   "types": [],
+   "figure": "26",
+   "rarity": "rare",
+   "bullets": [
+    "자원이 풍부한 남부 지역 대부분을 갱단과 게릴라 등 무장 세력이 실질 지배 중입니다.",
+    "환경 파괴와 무단 채굴이 급증하는 가운데 치안 부재로 투자 환경 조성이 어렵습니다."
+   ],
+   "country": {
+    "code": "VE",
+    "name": "베네수엘라"
+   },
+   "category": "world",
+   "location": {
+    "lat": 7.3503,
+    "lng": -61.8153,
+    "name": "엘 카야오"
+   },
+   "attention": "B",
+   "storyline": "venezuela-gold-mining-armed-groups",
+   "figureLabel": "확인된 무장단체 수",
+   "perspectives": [
+    {
+     "take": "치안이 파괴되고 무장단체가 횡행하는 지역에 대한 투자 유치는 현실성이 떨어진다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p69-17-1",
+   "hook": "여론조사 결과 미국 시민 절반 이상이 인공지능이 불러올 위기를 경계하고 있습니다.",
+   "facts": [],
+   "title": "미국인 대다수, AI로 인한 대형 위기 발생 우려",
+   "topic": "미국인 대다수, AI로 인한 대형 위기 발생 우려",
+   "types": [],
+   "figure": "68%",
+   "rarity": "rare",
+   "bullets": [
+    "정부의 규제 노력이 부족하다는 의견이 우세하며 사회적 부작용 우려가 높았습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-ai-boom-financial-risks",
+   "figureLabel": "정부 규제 미흡 응답 비율",
+   "perspectives": [
+    {
+     "take": "급속한 기술 발전 속에서 연방 정부의 적극적인 기술 규제 대책 마련이 요구된다.",
+     "label": "",
+     "outlet": "WaPo",
      "stance": "alarm"
     }
    ]
