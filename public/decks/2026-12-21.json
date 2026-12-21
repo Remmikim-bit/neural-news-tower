@@ -1,10 +1,15 @@
 {
  "date": "2026-12-21",
- "editionNote": "FT",
- "generatedAt": "2026-12-21T12:08:51+09:00",
+ "editionNote": "FT · NYT",
+ "generatedAt": "2026-12-21T23:12:51+09:00",
  "sources": [
   {
    "outlet": "FT",
+   "pubDate": "2026-12-21",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-21",
    "format": "cards"
   }
@@ -238,6 +243,196 @@
      "label": "",
      "outlet": "FT",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p67-01-1",
+   "hook": "영국 에너지망 해킹부터 폴란드 가짜뉴스까지 러시아의 그림자 전쟁이 거세지고 있습니다.",
+   "event": "2026-12-21-p66-02-1",
+   "facts": [],
+   "title": "러시아, 유럽 전역서 하이브리드 공격 강화",
+   "topic": "러시아, 유럽 전역서 하이브리드 공격 강화",
+   "types": [],
+   "figure": "5,000",
+   "rarity": "holo",
+   "bullets": [
+    "영국 에너지 시설 해킹과 에스토니아 드론 공장 방화 시도 등 배후로 러시아 정보기관이 지목됨",
+    "우크라이나 지원국을 겨냥한 무기 제조 시설 파괴와 AI를 활용한 정교한 여론 조작이 급증함"
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "security",
+   "location": {
+    "lat": 54.526,
+    "lng": 15.2551,
+    "name": "유럽"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 19일 유럽 무기공장 겨냥한 러시아의 사보타주",
+     "12월 21일 러시아, 유럽 전역서 하이브리드 공격 강화"
+    ]
+   },
+   "storyline": "russia-europe-sabotage-campaign",
+   "figureLabel": "폴란드 일일 사이버 공격 횟수",
+   "perspectives": [
+    {
+     "take": "러시아가 물리적 충돌 대신 기반 시설 파괴와 심리전으로 서방의 결속력을 흔들고 있다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p67-05-1",
+   "hook": "중간선거 이후 정치적 영향력 약화 우려에도 불구하고 법무부에 대한 통제권은 여전히 공고합니다.",
+   "facts": [],
+   "title": "트럼프, 법무부 장악력 유지하며 정적 압박",
+   "topic": "트럼프, 법무부 장악력 유지하며 정적 압박",
+   "types": [],
+   "figure": "47",
+   "rarity": "holo",
+   "bullets": [
+    "법무부 장관은 대통령의 정책 기조를 충실히 반영하며 연방 법 집행 기관에 대한 직접 통제를 강화함",
+    "전직 FBI 국장의 SNS 게시물을 살해 협박 혐의로 기소하는 등 정적을 향한 법적 공세를 지속함"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "A",
+   "storyline": "trump-justice-department-control",
+   "figureLabel": "트럼프 대통령 지칭 번호",
+   "perspectives": [
+    {
+     "take": "민주당의 견제 예고에도 법무부를 개인적 정치 도구로 활용하려는 행보가 거침없다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p67-07-1",
+   "hook": "쿠바의 경제 위기 속에 미국산 연료와 생필품 수입이 급증하며 과거의 영향력을 회복하고 있습니다.",
+   "facts": [],
+   "title": "미국, 경제 봉쇄로 쿠바 시장 지배력 확대",
+   "topic": "미국, 경제 봉쇄로 쿠바 시장 지배력 확대",
+   "types": [],
+   "figure": "80%",
+   "rarity": "holo",
+   "bullets": [
+    "중국과 유럽의 대쿠바 수출이 급감한 사이 미국산 수입액은 중국의 두 배 수준인 $627 million 기록",
+    "외국 호텔 체인들이 잇따라 철수하는 가운데 쿠바 민간 기업들은 미국 면허를 통해 연료를 직수입함"
+   ],
+   "country": {
+    "code": "CU",
+    "name": "쿠바"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 23.1136,
+    "lng": -82.3666,
+    "name": "아바나"
+   },
+   "attention": "A",
+   "storyline": "us-cuba-economic-influence",
+   "figureLabel": "미국산 수입 비중",
+   "perspectives": [
+    {
+     "take": "정치적 적대 관계와 별개로 쿠바 경제가 생존을 위해 미국 자본에 급격히 종속되고 있다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p67-04-3",
+   "hook": "중국과 북한의 위협에 직면한 일본이 국방비를 54% 증액하는 파격적인 안보 전략을 승인했습니다.",
+   "facts": [],
+   "title": "일본, 안보 위기 대응해 군비 증강 가속화",
+   "topic": "일본, 안보 위기 대응해 군비 증강 가속화",
+   "types": [],
+   "figure": "4100억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "다카이치 사나에 총리는 향후 5년간 군사 지출을 기존 $266 billion에서 대폭 늘리기로 결정함",
+    "2031년까지 국방비를 GDP의 3% 수준으로 끌어올려 아베 전 총리 시절부터 이어진 군사 대국화 계승"
+   ],
+   "country": {
+    "code": "JP",
+    "name": "일본"
+   },
+   "category": "security",
+   "location": {
+    "lat": 35.6895,
+    "lng": 139.6917,
+    "name": "도쿄"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 19일 일본, 위기감 속 안보 전략 대대적 개편",
+     "12월 21일 일본, 안보 위기 대응해 군비 증강 가속화"
+    ]
+   },
+   "storyline": "japan-security-strategy-overhaul",
+   "figureLabel": "5년간 국방 예산 총액",
+   "perspectives": [
+    {
+     "take": "전후 평화주의 노선에서 완전히 탈피해 지역 패권 경쟁에 대응하려는 일본의 의지가 뚜렷하다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-p67-03-1",
+   "hook": "베이루트에서 정부에 맞선 격렬한 시위가 벌어지는 가운데 헤즈볼라의 입지가 흔들리고 있습니다.",
+   "facts": [],
+   "title": "레바논 시위 격화로 헤즈볼라 영향력 시험대",
+   "topic": "레바논 시위 격화로 헤즈볼라 영향력 시험대",
+   "types": [],
+   "figure": "33%",
+   "rarity": "rare",
+   "bullets": [
+    "헤즈볼라 지지자들이 정부 청사를 공격하며 시위를 벌였으나 주요 우군인 아말 운동은 동참을 거부함",
+    "나와프 살람 총리는 시위대의 압박에 굴복하지 않고 국가 주권과 법치주의를 수호하겠다고 선언함"
+   ],
+   "country": {
+    "code": "LB",
+    "name": "레바논"
+   },
+   "category": "world",
+   "location": {
+    "lat": 33.8938,
+    "lng": 35.5018,
+    "name": "베이루트"
+   },
+   "attention": "B",
+   "storyline": "lebanon-protests-hezbollah",
+   "figureLabel": "레바논 실업률",
+   "perspectives": [
+    {
+     "take": "경제 파탄과 내부 분열로 인해 헤즈볼라의 전통적인 동원력과 정치적 장악력이 약화되고 있다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
     }
    ]
   }
