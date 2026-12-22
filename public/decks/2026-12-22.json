@@ -1,0 +1,230 @@
+{
+ "date": "2026-12-22",
+ "editionNote": "FT",
+ "generatedAt": "2026-12-22T12:06:51+09:00",
+ "sources": [
+  {
+   "outlet": "FT",
+   "pubDate": "2026-12-22",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-22-p70-01-1",
+   "hook": "러시아 올리가르히가 제재 우회 결제망 구축을 지원했다.",
+   "facts": [],
+   "title": "아브라모비치, 러시아 결제망 구축 배후 지목",
+   "topic": "아브라모비치, 러시아 결제망 구축 배후 지목",
+   "types": [],
+   "figure": "4억 4000만 달러",
+   "rarity": "legendary",
+   "bullets": [
+    "아브라모비치는 푸틴과 접촉하며 결제망 A7 설립을 막후에서 지원했다.",
+    "몰도바 출신 쇼르가 지분 51%를 갖고 국영은행 PSB가 49%를 보유했다."
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "world",
+   "location": {
+    "lat": 55.7558,
+    "lng": 37.6173,
+    "name": "모스크바"
+   },
+   "attention": "R",
+   "storyline": "russia-abramovich-sanctions-evasion",
+   "figureLabel": "제공된 신용 한도",
+   "perspectives": [
+    {
+     "take": "올리가르히와 크렘린의 유착이 서방 제재 회피망을 키웠음을 비판적으로 폭로한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-22-p70-04-4",
+   "hook": "미 연준 의장이 금융시장 불안 속에서도 금리 인상 기조를 이어간다.",
+   "facts": [],
+   "title": "물가 안정 고수하는 미 연준, 증시·트럼프와 갈등",
+   "topic": "물가 안정 고수하는 미 연준, 증시·트럼프와 갈등",
+   "types": [],
+   "figure": "3.8%",
+   "rarity": "legendary",
+   "bullets": [
+    "워시 의장은 월가의 금융 완화 요구보다 실물 물가 안정이 우선이라고 밝혔다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "R",
+   "storyline": "us-fed-inflation-rate-hikes",
+   "figureLabel": "미국 인플레이션율",
+   "perspectives": [
+    {
+     "take": "증시 조정 압박에도 금리 인상을 밀어붙이는 연준의 물가 통제 의지를 부각한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-22-p70-04-1",
+   "hook": "베이루트 항구 폭발 참사 조사 판사가 전직 안보 수뇌부 체포영장을 발부했다.",
+   "facts": [],
+   "title": "레바논 법원, 베이루트 항구 폭발 관련 전직 고위직 체포",
+   "topic": "레바논 법원, 베이루트 항구 폭발 관련 전직 고위직 체포",
+   "types": [],
+   "figure": "200명",
+   "rarity": "holo",
+   "bullets": [
+    "조사 판사는 전직 육군 참모총장을 포함한 전직 안보 관리 9명을 기소했다.",
+    "살람 총리는 기소 사실을 확인하고 고위직에 대한 비호는 없다고 공언했다."
+   ],
+   "country": {
+    "code": "LB",
+    "name": "레바논"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 33.8938,
+    "lng": 35.5018,
+    "name": "베이루트"
+   },
+   "attention": "A",
+   "storyline": "lebanon-beirut-port-blast-indictment",
+   "figureLabel": "폭발 참사 사망자",
+   "perspectives": [
+    {
+     "take": "기득권 성역이던 군·안보 수뇌부에 대한 사법 단죄 시도를 주목한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-22-p70-06-4",
+   "hook": "미국의 칩 제재로 중국 인공지능 업계가 기술 격차 위기에 직면했다.",
+   "facts": [],
+   "title": "미국 반도체 규제에 흔들리는 중국 AI 산업",
+   "topic": "미국 반도체 규제에 흔들리는 중국 AI 산업",
+   "types": [],
+   "figure": "80%",
+   "rarity": "holo",
+   "bullets": [
+    "미국의 엔비디아 칩 접근 차단으로 중국 기업의 모델 고도화가 난항을 겪는다.",
+    "상하이 당서기 천지닝 실각 이후 주요 AI 스타트업 주가가 폭락했다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "name": "베이징"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 21일 시진핑, AI 정책 불만으로 상하이 서기 숙청",
+     "12월 22일 미국 반도체 규제에 흔들리는 중국 AI 산업"
+    ]
+   },
+   "storyline": "china-ai-policy-purge",
+   "figureLabel": "스타트업 주가 하락 폭",
+   "perspectives": [
+    {
+     "take": "미국의 하드웨어 통제와 내부 숙청으로 중국 AI가 벼랑 끝에 몰렸다고 경고한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-22-p70-07-1",
+   "hook": "우크라이나 전쟁 이후 실적이 급증한 방산 기업들이 인수합병에 집중한다.",
+   "facts": [],
+   "title": "현금 쌓인 글로벌 방산업계, 기업 인수합병 사상 최대",
+   "topic": "현금 쌓인 글로벌 방산업계, 기업 인수합병 사상 최대",
+   "types": [],
+   "figure": "744억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "사프란이 야간투시경 업체를 €3.7bn에 사들이며 기술 확보에 나섰다.",
+    "탈레스는 레이저 기술 업체 뤼미비르드 지분 인수를 추진 중이다."
+   ],
+   "country": {
+    "code": "FR",
+    "name": "프랑스"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "name": "파리"
+   },
+   "attention": "B",
+   "storyline": "global-defense-industry-ma",
+   "figureLabel": "연간 방산 M&A 규모",
+   "perspectives": [
+    {
+     "take": "전쟁 특수로 현금을 확보한 대형 방산업체들의 기술 기업 독식 흐름을 전달한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-22-p70-02-2",
+   "hook": "유럽연합 회원국들이 자동차 보조금과 내연기관 퇴출 기준을 두고 충돌했다.",
+   "facts": [],
+   "title": "EU '유럽산 우선' 자동차 규정 합의 결렬",
+   "topic": "EU '유럽산 우선' 자동차 규정 합의 결렬",
+   "types": [],
+   "figure": "2027년",
+   "rarity": "rare",
+   "bullets": [
+    "프랑스는 역내 생산을 주장했고 독일은 내연기관 퇴출 유예를 요구했다.",
+    "이탈리아가 바이오연료 혜택을 요구하면서 합의는 주요국 선거 뒤로 밀렸다."
+   ],
+   "country": {
+    "code": "BE",
+    "name": "벨기에"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 50.8503,
+    "lng": 4.3517,
+    "name": "브뤼셀"
+   },
+   "attention": "B",
+   "storyline": "eu-auto-rules-stalemate",
+   "figureLabel": "협상 연기 시점",
+   "perspectives": [
+    {
+     "take": "중국 전기차 공세 속에서도 국가별 이해관계 탓에 표류하는 EU 산업 정책을 지적한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  }
+ ]
+}
