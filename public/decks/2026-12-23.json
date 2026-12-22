@@ -1,7 +1,7 @@
 {
  "date": "2026-12-23",
- "editionNote": "WSJ · NYT",
- "generatedAt": "2026-12-23T00:20:51+09:00",
+ "editionNote": "WSJ · NYT · WaPo",
+ "generatedAt": "2026-12-23T00:23:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "NYT",
+   "pubDate": "2026-12-23",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-23",
    "format": "cards"
   }
@@ -327,6 +332,181 @@
      "label": "",
      "outlet": "NYT",
      "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p73-01-1",
+   "hook": "국방부가 군수물자 채굴 기업의 지분을 사들이며 민간 투자를 확대합니다.",
+   "facts": [],
+   "title": "미 정부, 플로리다 유령 민간기업 지분 매입",
+   "topic": "미 정부, 플로리다 유령 민간기업 지분 매입",
+   "types": [],
+   "figure": "8500만 달러",
+   "rarity": "holo",
+   "bullets": [
+    "미국 국방부는 세금을 사용해 민간 채굴 기업 지분을 매입하는 계약을 맺었습니다.",
+    "해당 업체는 웹사이트나 공개된 소유주 정보가 없는 설립 9개월 된 신생 기업입니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 26.142,
+    "lng": -81.7948,
+    "name": "Naples"
+   },
+   "attention": "A",
+   "storyline": "us-pentagon-equity-investment",
+   "figureLabel": "지분 매입 액수",
+   "perspectives": [
+    {
+     "take": "국방 목적을 명목으로 검증되지 않은 민간기업에 공공 자금을 투입하는 방식을 다룹니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p73-01-5",
+   "hook": "서사하라 주변 전선에서 러시아군을 타격하기 위해 반군 지원에 나섰습니다.",
+   "facts": [],
+   "title": "우크라이나, 아프리카서 러시아군 상대 공작",
+   "topic": "우크라이나, 아프리카서 러시아군 상대 공작",
+   "types": [],
+   "figure": "2",
+   "rarity": "rare",
+   "bullets": [
+    "우크라이나 군 당국은 말리 지역 반군에게 드론과 군사 훈련을 제공하고 있습니다.",
+    "러시아의 영토 침략에 맞서 리비아 해안에 정박한 러시아 함선을 타격하기도 했습니다."
+   ],
+   "country": {
+    "code": "ML",
+    "name": "말리"
+   },
+   "category": "security",
+   "location": {
+    "lat": 12.6392,
+    "lng": -8.0029,
+    "name": "Bamako"
+   },
+   "attention": "B",
+   "storyline": "ukraine-mali-covert-operations",
+   "figureLabel": "격침·침몰 함선 수",
+   "perspectives": [
+    {
+     "take": "본국 전선을 넘어 해외 영역까지 러시아를 공격하는 우크라이나의 비밀 작전을 다룹니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p73-01-6",
+   "hook": "공화당 주도 하원이 무더기 결석 속에 주요 국방 법안을 넘긴 채 마감했습니다.",
+   "facts": [],
+   "title": "미 119대 하원, 안건 미결 처리 속 회기 종료",
+   "topic": "미 119대 하원, 안건 미결 처리 속 회기 종료",
+   "types": [],
+   "figure": "100",
+   "rarity": "rare",
+   "bullets": [
+    "공화당이 다수당을 차지했던 하원이 마지막 예정 표결을 실시하고 활동을 마쳤습니다.",
+    "국방권한법 등 핵심 법안 처리가 완료되지 않은 상태에서 대량 결석이 발생했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-house-lame-duck-session",
+   "figureLabel": "최종 표결 불참 의원",
+   "perspectives": [
+    {
+     "take": "회기 마무리를 앞두고 어수선한 분위기 속에 주요 입법을 방치한 의회의 난맥상을 꼬집습니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p73-02-3",
+   "hook": "대마 유래 음료 시장 확대를 막으려는 주류 업계를 상대로 당국 조사를 요구합니다.",
+   "facts": [],
+   "title": "대마초 업체, 대형 맥주사의 시장 방해 고발",
+   "topic": "대마초 업체, 대형 맥주사의 시장 방해 고발",
+   "types": [],
+   "figure": "36%",
+   "rarity": "rare",
+   "bullets": [
+    "대마 성분이 들어간 음료 제조사들이 대형 맥주업체의 시장 진입 방해 행위를 고발했습니다.",
+    "소비자의 주류 소비 변화 속에서 주류 대기업들의 대마 제품 차단 시도가 문제시되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-cannabis-beer-industry-dispute",
+   "figureLabel": "맥주 선호 비율",
+   "perspectives": [
+    {
+     "take": "음료 시장 흐름이 변하면서 신흥 대마 업체와 기존 주류 공룡 간 갈등이 표면화되었습니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p73-04-3",
+   "hook": "수억 에이커의 공공 부지를 관리하는 하위 기관들의 지역 조직을 축소합니다.",
+   "facts": [],
+   "title": "미 내무부, 국립공원관리청 조직 개편 착수",
+   "topic": "미 내무부, 국립공원관리청 조직 개편 착수",
+   "types": [],
+   "figure": "2억 4500만",
+   "rarity": "rare",
+   "bullets": [
+    "내무부는 국립공원관리청과 토지관리국 등 주요 공공 토지 관리 기관을 개편하기로 했습니다.",
+    "지방 사무소의 기술 인력 업무를 본부로 통합하고 지역 구분을 축소 조정합니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-interior-department-reorganization",
+   "figureLabel": "BLM 관리 토지 에이커",
+   "perspectives": [
+    {
+     "take": "공공 부지 관리 기관의 권한을 본부로 집중시키는 행정 구조 개편을 강조합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
     }
    ]
   }
