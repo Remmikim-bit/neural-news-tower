@@ -1,0 +1,223 @@
+{
+ "date": "2026-12-23",
+ "editionNote": "WSJ",
+ "generatedAt": "2026-12-23T00:11:51+09:00",
+ "sources": [
+  {
+   "outlet": "WSJ",
+   "pubDate": "2026-12-23",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-23-p72-01-1",
+   "hook": "챗GPT 제조사가 1조 달러 가치 목표로 IPO 준비에 착수했습니다.",
+   "facts": [],
+   "title": "오픈AI 2027년 상장 추진",
+   "topic": "오픈AI 2027년 상장 추진",
+   "types": [],
+   "figure": "1조 달러",
+   "rarity": "legendary",
+   "bullets": [
+    "2027년 상반기 상장을 목표로 하며 수백억 달러 조달을 기대합니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "name": "샌프란시스코"
+   },
+   "attention": "R",
+   "storyline": "openai-ipo-plans",
+   "figureLabel": "예상 기업 가치",
+   "perspectives": [
+    {
+     "take": "막대한 투자금 확보가 절실한 상황에서 시장의 AI 회의론을 극복해야 합니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p72-06-1",
+   "hook": "중국으로의 칩 밀반입 적발 이후 수출 통제 강화 법안이 통과되었습니다.",
+   "facts": [],
+   "title": "미 하원 반도체 수출 규제 강화",
+   "topic": "미 하원 반도체 수출 규제 강화",
+   "types": [],
+   "figure": "331-0",
+   "rarity": "legendary",
+   "bullets": [
+    "첨단 마이크로칩과 제조 장비의 적대국 수출을 엄격히 제한합니다.",
+    "엔비디아 CEO의 스캔들과 연계된 칩 유출 사건이 법안의 도화선입니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "R",
+   "storyline": "us-china-chip-war",
+   "figureLabel": "하원 표결 결과",
+   "perspectives": [
+    {
+     "take": "안보 위협에 대응해 초당적 합의로 대중국 기술 봉쇄 수위를 높이고 있습니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p72-03-3",
+   "hook": "DEA 행정법 판사가 트럼프 행정부의 대마초 등급 하향 제안을 거부했습니다.",
+   "facts": [],
+   "title": "대마초 규제 완화에 제동 건 판사",
+   "topic": "대마초 규제 완화에 제동 건 판사",
+   "types": [],
+   "figure": "",
+   "rarity": "holo",
+   "bullets": [
+    "기분 전환용 대마초의 의학적 효능에 대한 증거 부족을 지적했습니다.",
+    "의료용과 일반용을 분리해 규제하려던 정부의 논리가 부정되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "A",
+   "storyline": "us-marijuana-rescheduling",
+   "figureLabel": "현행 규제 등급",
+   "perspectives": [
+    {
+     "take": "행정부의 정치적 완화 시도가 사법적 근거 부족으로 난관에 봉착했습니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p72-07-1",
+   "hook": "기독민주연합 내부에서 극우 정당과의 협력 금지 원칙이 흔들리고 있습니다.",
+   "facts": [],
+   "title": "독일 보수당 극우 협력 가능성",
+   "topic": "독일 보수당 극우 협력 가능성",
+   "types": [],
+   "figure": "29%",
+   "rarity": "holo",
+   "bullets": [
+    "극우 AfD의 지지율 급등으로 기존 방화벽 전략의 실효성 논란이 일었습니다.",
+    "일부 당원들은 유권자의 목소리를 외면하는 것이 전략적 막다른 길이라 주장합니다."
+   ],
+   "country": {
+    "code": "DE",
+    "name": "독일"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 52.52,
+    "lng": 13.405,
+    "name": "베를린"
+   },
+   "attention": "A",
+   "storyline": "germany-cdu-afd-firewall",
+   "figureLabel": "AfD 지지율",
+   "perspectives": [
+    {
+     "take": "전후 독일 정치를 지탱한 극우 배제 원칙이 무너지며 정치 지형 격변을 예고합니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p72-01-5",
+   "hook": "엔비디아가 허술한 감시를 틈타 중국에 칩을 우회 공급했다는 의혹이 제기되었습니다.",
+   "facts": [],
+   "title": "엔비디아의 중국 규제 우회 의혹",
+   "topic": "엔비디아의 중국 규제 우회 의혹",
+   "types": [],
+   "figure": "63",
+   "rarity": "rare",
+   "bullets": [
+    "동남아 시장을 통해 중국 기업에 컴퓨팅 파워를 제공한 정황이 포착되었습니다.",
+    "내부 통제 미비와 규제 우회로 국가 안보 스캔들에 휘말렸습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 1.3521,
+    "lng": 103.8198,
+    "name": "싱가포르"
+   },
+   "attention": "B",
+   "storyline": "nvidia-china-compliance-scandal",
+   "figureLabel": "CEO 연령",
+   "perspectives": [
+    {
+     "take": "기업의 이익 추구가 국가 안보 규제를 무력화했다는 비판적 시각을 견지합니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p72-01-7",
+   "hook": "중국과 러시아가 남극 기지를 확장하며 미국의 영향력에 도전하고 있습니다.",
+   "facts": [],
+   "title": "남극으로 번진 미·중·러 패권 경쟁",
+   "topic": "남극으로 번진 미·중·러 패권 경쟁",
+   "types": [],
+   "figure": "6",
+   "rarity": "rare",
+   "bullets": [
+    "중국은 2028년까지 6번째 기지를 완공해 상시 운영 기지 수를 늘릴 계획입니다.",
+    "러시아도 노후 시설을 보수하며 중국과의 남극 협력을 강화하고 있습니다."
+   ],
+   "country": {
+    "code": "AQ",
+    "name": "남극"
+   },
+   "category": "world",
+   "location": {
+    "lat": -82.8628,
+    "lng": 135.0,
+    "name": "남극 대륙"
+   },
+   "attention": "B",
+   "storyline": "antarctica-geopolitical-rivalry",
+   "figureLabel": "중국 기지 수",
+   "perspectives": [
+    {
+     "take": "평화적 연구 지대였던 남극이 강대국들의 새로운 전략적 요충지로 변질되고 있습니다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  }
+ ]
+}
