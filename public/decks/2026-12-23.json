@@ -1,10 +1,15 @@
 {
  "date": "2026-12-23",
- "editionNote": "WSJ",
- "generatedAt": "2026-12-23T00:11:51+09:00",
+ "editionNote": "WSJ · NYT",
+ "generatedAt": "2026-12-23T00:20:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
+   "pubDate": "2026-12-23",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-23",
    "format": "cards"
   }
@@ -216,6 +221,112 @@
      "label": "",
      "outlet": "WSJ",
      "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p71-07-1",
+   "hook": "엔비디아 첨단 반도체의 대중국 우회 유출 의혹을 두고 미국 청문회가 열렸습니다.",
+   "event": "2026-12-23-p72-01-5",
+   "facts": [],
+   "title": "엔비디아 칩 유출과 수출 통제 논란",
+   "topic": "엔비디아 칩 유출과 수출 통제 논란",
+   "types": [],
+   "figure": "1949",
+   "rarity": "holo",
+   "bullets": [
+    "상원 청문회에서 하워드 러트닉 상무장관이 첨단 칩의 밀수 단속을 지연시켰다는 지적을 받았습니다.",
+    "중국 정보 자산 관련 싱가포르 기업에 엔비디아의 핵심 프로세서가 공급되었다는 의혹이 제기됐습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington, D.C."
+   },
+   "attention": "A",
+   "storyline": "nvidia-china-compliance-scandal",
+   "figureLabel": "대응 기구 설립 연도",
+   "perspectives": [
+    {
+     "take": "미국의 첨단 반도체 수출 통제 시스템이 허술하게 관리되어 안보 위협을 키운다고 비판합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p71-01-2",
+   "hook": "2028년 미국 대선을 앞두고 여야 모두 뚜렷한 선두 주자가 나타나지 않고 있습니다.",
+   "facts": [],
+   "title": "안개 속으로 들어간 2028 미 대선",
+   "topic": "안개 속으로 들어간 2028 미 대선",
+   "types": [],
+   "figure": "2029-2033",
+   "rarity": "holo",
+   "bullets": [
+    "백악관이 차기 대통령을 조명하는 장식을 공개하며 조기 경선 구도에 불을 붙였습니다.",
+    "의회 거물 정치인들의 은퇴와 함께 정계 전반에서 세대교체 흐름이 거세지고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington, D.C."
+   },
+   "attention": "A",
+   "storyline": "us-presidential-race",
+   "figureLabel": "차기 대통령 임기",
+   "perspectives": [
+    {
+     "take": "압도적 선두 주자가 부재한 상황에서 미국 정계의 과도기적 불안정성과 세대교체를 조명합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p71-06-1",
+   "hook": "미국 정부가 소말리아 난민 대규모 추방령을 내리면서 한인 사회가 패닉에 빠졌습니다.",
+   "facts": [],
+   "title": "소말리아 난민 추방 조치에 혼란",
+   "topic": "소말리아 난민 추방 조치에 혼란",
+   "types": [],
+   "figure": "4,400",
+   "rarity": "rare",
+   "bullets": [
+    "합법 입국했으나 영주권을 얻지 못한 소말리아 난민 약 4,400명이 추방 대상에 포함됐습니다.",
+    "소말리아계 이민자 공동체는 이번 조치가 정부의 위기를 돌리기 위한 정치적 수단이라고 주장합니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "society",
+   "location": {
+    "lat": 39.9612,
+    "lng": -82.9988,
+    "name": "Columbus"
+   },
+   "attention": "B",
+   "storyline": "us-somali-refugee-deportation",
+   "figureLabel": "추방 대상 난민 수",
+   "perspectives": [
+    {
+     "take": "정식 검증을 거쳐 들어온 난민까지 추방하려는 행정부의 가혹한 이민 정책을 지적합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
     }
    ]
   }
