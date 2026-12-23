@@ -1,7 +1,7 @@
 {
  "date": "2026-12-23",
  "editionNote": "WSJ · NYT · WaPo · FT",
- "generatedAt": "2026-12-23T23:14:51+09:00",
+ "generatedAt": "2026-12-23T23:29:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
@@ -1114,6 +1114,225 @@
      "label": "",
      "outlet": "WSJ",
      "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p77-01-1",
+   "hook": "미국의 대중 기술 통제 법안 강행에 동맹국과 중국이 강력히 반발하고 있다.",
+   "event": "2026-12-23-p72-06-1",
+   "facts": [],
+   "title": "미 기술 통제법에 우방국 반발",
+   "topic": "미 기술 통제법에 우방국 반발",
+   "types": [],
+   "figure": "331-0",
+   "rarity": "rare",
+   "bullets": [
+    "미 의회가 우방국에 수출 통제 동참을 강제하는 법안을 가결해 동맹국 주권 침해 논란이 불거졌다.",
+    "중국 상무부는 국제 무역 질서를 훼손하는 조치라며 단호한 대응 조치를 예고했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-china-chip-war",
+   "figureLabel": "하원 찬반 투표 결과",
+   "perspectives": [
+    {
+     "take": "미국의 일방적 대중 기술 규제 강행이 동맹과의 갈등 및 글로벌 공급망 불확실성을 키우고 있음을 지적한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p77-03-1",
+   "hook": "미 질병통제예방센터가 확산하는 홍역을 잡기 위한 5단계 대응책을 공개했다.",
+   "facts": [],
+   "title": "미 질병청, 홍역 퇴치 계획 발표",
+   "topic": "미 질병청, 홍역 퇴치 계획 발표",
+   "types": [],
+   "figure": "97%",
+   "rarity": "rare",
+   "bullets": [
+    "미국이 과거 자격을 되찾는 데 최장 7년이 걸릴 수 있다는 진단 속에 종합 대응책이 발표됐다.",
+    "당국은 방역 예산 $100 million을 지원하고 97% 예방 효과가 있는 백신 접종을 당부했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 33.749,
+    "lng": -84.388,
+    "name": "애틀랜타"
+   },
+   "attention": "B",
+   "storyline": "us-cdc-measles-response",
+   "figureLabel": "백신 2회 접종 예방 효과",
+   "perspectives": [
+    {
+     "take": "공공보건 성과가 후퇴한 상황에서 보건 당국의 방역 역량과 장기 과제의 실현 가능성을 점검한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p77-01-3",
+   "hook": "트럼프 대통령이 적십자 본부 건물 매입안 철회 가능성을 비쳤다.",
+   "facts": [],
+   "title": "적십자 건물 매입 철회 가능성 시적",
+   "topic": "적십자 건물 매입 철회 가능성 시적",
+   "types": [],
+   "figure": "2500만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "시세보다 현저히 낮은 매각가와 불투명한 거래 절차를 둘러싸고 의회의 조사 요구가 거세졌다.",
+    "적십자의 반발과 여당 내부 검증 우려 속에 대통령은 거래 철회 가능성을 언급했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 26.677,
+    "lng": -80.037,
+    "name": "마라라고"
+   },
+   "attention": "B",
+   "storyline": "trump-red-cross-headquarters-deal",
+   "figureLabel": "합의된 매매 대금",
+   "perspectives": [
+    {
+     "take": "대통령 개인 및 행정부의 공적 자산 거래 과정에서 발생한 특혜 의혹과 정당성을 비판적으로 본다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p77-01-6",
+   "hook": "해체했던 대관 조직을 재건하며 머스크가 정치적 영향력 회복에 나섰다.",
+   "facts": [],
+   "title": "머스크, 워싱턴 대관 조직 재정비",
+   "topic": "머스크, 워싱턴 대관 조직 재정비",
+   "types": [],
+   "figure": "4억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "선거 자금 투입에도 원하는 결과를 얻지 못하자 기업 차원의 정관계 네트워크 재정비에 들어갔다.",
+    "과거 로비 조직 축소 기조에서 벗어나 정계 내 입지를 다지기 위한 움직임을 확대하고 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "musk-political-lobbying-expansion",
+   "figureLabel": "중간선거 지출 규모",
+   "perspectives": [
+    {
+     "take": "거대 자본과 기업가가 정치적 입지 변화에 따라 자선 및 로비 전략을 수정하는 민낯을 조명한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p77-05-3",
+   "hook": "유엔 수장 부재 상황에서 주유엔 미국 대사관마저 리더십 부재에 직면했다.",
+   "facts": [],
+   "title": "유엔 주재 미국 대사관 수장 공백",
+   "topic": "유엔 주재 미국 대사관 수장 공백",
+   "types": [],
+   "figure": "",
+   "rarity": "rare",
+   "bullets": [
+    "현 대사가 백악관 공보비서관으로 자리를 옮기면서 외교 현장의 공백 우려가 커졌다.",
+    "안보리의 새 사무총장 선출이 거부권 행사로 막히면서 임시 대행체제가 결정됐다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "world",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "뉴욕"
+   },
+   "attention": "B",
+   "storyline": "un-leadership-vacuum-us-mission",
+   "figureLabel": "사무총장 임기 종료일",
+   "perspectives": [
+    {
+     "take": "국제 외교 무대에서 미국의 리더십 공백과 유엔 안보리의 기능 마비 상황을 경고한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p77-13-1",
+   "hook": "트럼프가 이스라엘의 시리아 점령지 철수 가능성을 언급했다.",
+   "facts": [],
+   "title": "트럼프, 이스라엘 시리아 철수 예상",
+   "topic": "트럼프, 이스라엘 시리아 철수 예상",
+   "types": [],
+   "figure": "18개월",
+   "rarity": "rare",
+   "bullets": [
+    "이스라엘 군 출신 정치인과의 회동에서 정세 안정화 방안과 영토 철수 문제가 논의됐다.",
+    "하마스의 완전 무장해제가 이루어지지 않을 경우 작전 재개 가능성도 함께 제시됐다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "world",
+   "location": {
+    "lat": 26.677,
+    "lng": -80.037,
+    "name": "마라라고"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 18일 아이젠코트, 난관 뚫고 이스라엘 새 정부 구성",
+     "12월 21일 네타냐후 지지자 시위 폭력화… 이스라엘 정국 혼란",
+     "12월 23일 트럼프, 이스라엘 시리아 철수 예상"
+    ]
+   },
+   "storyline": "israel-iran-diplomacy-shift",
+   "figureLabel": "군사작전 재개 가능 시한",
+   "perspectives": [
+    {
+     "take": "중동 정세의 복잡한 이해관계 속에서 미국의 영향력 행사와 중동 안정화 조건의 불확실성을 짚는다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
     }
    ]
   }
