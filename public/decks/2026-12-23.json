@@ -1,7 +1,7 @@
 {
  "date": "2026-12-23",
  "editionNote": "WSJ · NYT · WaPo · FT",
- "generatedAt": "2026-12-23T23:05:51+09:00",
+ "generatedAt": "2026-12-23T23:14:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
@@ -937,6 +937,182 @@
      "take": "사이버 공격과 하이브리드 위협으로 일상 인프라가 손쉽게 흔들리는 현실과 이에 반응하는 사회적 불안감을 집중 조명한다.",
      "label": "",
      "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p76-01-1",
+   "hook": "미 상무부가 수출 규제 위반 의심 기업 블랙리스트 등재 권고를 이행하지 않았다.",
+   "facts": [],
+   "title": "미 상무부 AI 칩 제재 권고 무시 논란",
+   "topic": "미 상무부 AI 칩 제재 권고 무시 논란",
+   "types": [],
+   "figure": "20~30",
+   "rarity": "rare",
+   "bullets": [
+    "범부처 자문단이 고급 AI 칩 구매 금지 목록에 20개에서 30개 기업 추가를 추천했다.",
+    "명단에는 엔비디아 관련 스캔들 주체인 메가스피드와 아올라니 클라우드가 포함되었다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-chip-export-controls-enforcement",
+   "figureLabel": "제재 권고 기업 수",
+   "perspectives": [
+    {
+     "take": "수출 규제 집행 기관이 기술 유출 경고를 묵살하며 안보 통제 구멍을 방치했음을 비판한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p76-01-4",
+   "hook": "미국의 금융 제재 수단이 대항 세력 간 협력 강화로 무력화되고 있다.",
+   "facts": [],
+   "title": "미 금융 제재 무력화하는 상대국 연대",
+   "topic": "미 금융 제재 무력화하는 상대국 연대",
+   "types": [],
+   "figure": "2500만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "20여 년 전 미국은 마카오 소재 은행을 통해 북한 자금을 성공적으로 차단했었다.",
+    "과거와 달리 중국 등 상대국들이 금융 제재를 우회하며 미국 통제권에 도전하고 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-financial-sanctions-effectiveness",
+   "figureLabel": "동결되었던 자금",
+   "perspectives": [
+    {
+     "take": "과거 핵심 안보 수단이었던 미국의 금융 제재가 지배력을 잃어가고 있음을 지적한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p76-06-2",
+   "hook": "이라크 드론 공격과 이란의 미사일 발사로 페르시아만 정세가 급격히 악화했다.",
+   "event": "2026-12-23-p74-04-1",
+   "facts": [],
+   "title": "페르시아만 일대 군사적 충돌 확산",
+   "topic": "페르시아만 일대 군사적 충돌 확산",
+   "types": [],
+   "figure": "4",
+   "rarity": "rare",
+   "bullets": [
+    "이라크 남부에서 드론 공격으로 친이란 민병대 지휘관을 포함해 4명이 사망했다.",
+    "이란은 테헤란 인근 폭발을 보고하며 쿠웨이트를 향해 미사일을 발사하는 등 반격했다."
+   ],
+   "country": {
+    "code": "IQ",
+    "name": "이라크"
+   },
+   "category": "security",
+   "location": {
+    "lat": 31.0544,
+    "lng": 46.2575,
+    "name": "Dhi Qar"
+   },
+   "attention": "B",
+   "storyline": "us-iran-iraq-proxy-conflict",
+   "figureLabel": "드론 공격 사망자 수",
+   "perspectives": [
+    {
+     "take": "호르무즈 해협과 인접국을 무대로 미국과 이란 간의 분쟁이 전면화되는 상황을 경고한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p76-02-3",
+   "hook": "미국 주택 착공 건수가 급감하며 주택 시장의 경제 견인력이 크게 위축되었다.",
+   "facts": [],
+   "title": "미 주택시장 악화와 경제 성장 약화",
+   "topic": "미 주택시장 악화와 경제 성장 약화",
+   "types": [],
+   "figure": "7%",
+   "rarity": "rare",
+   "bullets": [
+    "11월 주택 착공 건수가 전월 대비 7% 감소하며 연율 1.1 million 단위를 기록했다.",
+    "저출생에 따라 향후 10년 동안 미국 어린이 인구가 8% 감소할 것으로 전망된다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-housing-market-decline",
+   "figureLabel": "11월 주택 착공 감소율",
+   "perspectives": [
+    {
+     "take": "인구 구조 변화와 침체된 주택 시장이 장기적인 경제 성장에 부담으로 작용함을 조명한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p76-01-5",
+   "hook": "미국이 박탈당한 홍역 퇴치 국가 지위를 되찾기까지 최대 7년이 걸릴 수 있다.",
+   "facts": [],
+   "title": "미국 홍역 퇴치 지위 회복에 7년 소요 전망",
+   "topic": "미국 홍역 퇴치 지위 회복에 7년 소요 전망",
+   "types": [],
+   "figure": "7년",
+   "rarity": "rare",
+   "bullets": [
+    "질병통제예방센터는 잃어버린 홍역 공식 퇴치 상태의 회복에 장기간이 필요하다고 밝혔다.",
+    "미국은 올해 상반기 홍역 감염 확산으로 인해 퇴치 국가 지위를 상실했었다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 33.749,
+    "lng": -84.388,
+    "name": "Atlanta"
+   },
+   "attention": "C",
+   "storyline": "us-measles-elimination-status",
+   "figureLabel": "퇴치 지위 회복 기간",
+   "perspectives": [
+    {
+     "take": "보건 당국의 방역망 누수로 인해 감염병 퇴치 지위 회복이 장기 과제가 되었음을 경고한다.",
+     "label": "",
+     "outlet": "WSJ",
      "stance": "alarm"
     }
    ]
