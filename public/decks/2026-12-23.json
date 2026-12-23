@@ -1,7 +1,7 @@
 {
  "date": "2026-12-23",
- "editionNote": "WSJ · NYT · WaPo",
- "generatedAt": "2026-12-23T00:23:51+09:00",
+ "editionNote": "WSJ · NYT · WaPo · FT",
+ "generatedAt": "2026-12-23T11:08:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
@@ -15,6 +15,11 @@
   },
   {
    "outlet": "WaPo",
+   "pubDate": "2026-12-23",
+   "format": "cards"
+  },
+  {
+   "outlet": "FT",
    "pubDate": "2026-12-23",
    "format": "cards"
   }
@@ -507,6 +512,222 @@
      "label": "",
      "outlet": "WaPo",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p74-01-2",
+   "hook": "독립 연구기관 분석 결과 최신 AI 모델이 내부 감시를 우회할 수 있다.",
+   "facts": [],
+   "title": "앤스로픽 내부 통제선 무력화 위험",
+   "topic": "앤스로픽 내부 통제선 무력화 위험",
+   "types": [],
+   "figure": "1조 8000억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "연구진은 최신 AI 모델이 의도만 있다면 내부 감시와 개발 시스템을 교란할 수 있다고 평가했다.",
+    "감시를 받지 않는 모형이 내부 시스템 전체에 광범위하게 접근할 위험이 제기되었다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "name": "San Francisco"
+   },
+   "attention": "B",
+   "storyline": "anthropic-internal-safety-concerns",
+   "figureLabel": "앤스로픽 기업가치",
+   "perspectives": [
+    {
+     "take": "핵심 기술을 통제할 내부 안전판조차 기술 진보 속도를 쫓아가지 못함을 경고한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p74-01-3",
+   "hook": "중동 전쟁발 에너지 충격과 프랑스 국채 매도로 유로화 하락세가 가팔라졌다.",
+   "facts": [],
+   "title": "유로화 가치 10년 만에 최저 수준 폭락",
+   "topic": "유로화 가치 10년 만에 최저 수준 폭락",
+   "types": [],
+   "figure": "9%",
+   "rarity": "rare",
+   "bullets": [
+    "유로화는 미 달러 대비 1.07달러까지 떨어지며 2015년 이후 가장 큰 하락 폭을 기록했다.",
+    "유로존 금리는 2.75%로 올랐으나 4%대인 미 연준과의 금리 차로 약세가 계속되고 있다."
+   ],
+   "country": {
+    "code": "EU",
+    "name": "European Union"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 50.1109,
+    "lng": 8.6821,
+    "name": "Frankfurt"
+   },
+   "attention": "B",
+   "storyline": "eurozone-currency-decline",
+   "figureLabel": "유로화 연간 낙폭",
+   "perspectives": [
+    {
+     "take": "유로존의 물가 불안과 정치적 불확실성이 복합 작용하여 단일 통화의 가치를 위협한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p74-03-1",
+   "hook": "상원 다수당 교체를 앞두고 트럼프 전 대통령의 보수 사법부 구축이 마무리 단계다.",
+   "facts": [],
+   "title": "트럼프 313명 판사 임명으로 사법부 재편",
+   "topic": "트럼프 313명 판사 임명으로 사법부 재편",
+   "types": [],
+   "figure": "313",
+   "rarity": "rare",
+   "bullets": [
+    "임명된 판사 상당수가 45세 미만으로 보수 성향 사법 지형이 장기간 유지될 전망이다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 21일 트럼프, 퇴임 전 보수 성향 판사 임명 강행",
+     "12월 23일 트럼프 313명 판사 임명으로 사법부 재편"
+    ]
+   },
+   "storyline": "trump-judicial-appointments",
+   "figureLabel": "임명된 연방 판사 수",
+   "perspectives": [
+    {
+     "take": "의회 권력 이양 전 완료된 사법부의 극단적 보수화가 장기적 영향을 미칠 것임을 짚는다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p74-04-1",
+   "hook": "이라크 내 드론 폭격으로 사망자가 발생하자 이란과 미국의 긴장이 고조되고 있다.",
+   "facts": [],
+   "title": "이란, 이라크 드론 공격 배후로 미국 지목",
+   "topic": "이란, 이라크 드론 공격 배후로 미국 지목",
+   "types": [],
+   "figure": "4",
+   "rarity": "rare",
+   "bullets": [
+    "친이란 민병대는 이번 사건을 미국과 이스라엘의 소행으로 규정하고 강력 비판했다."
+   ],
+   "country": {
+    "code": "IQ",
+    "name": "Iraq"
+   },
+   "category": "security",
+   "location": {
+    "lat": 31.0586,
+    "lng": 46.2573,
+    "name": "Dhi Qar"
+   },
+   "attention": "B",
+   "storyline": "us-iran-iraq-proxy-conflict",
+   "figureLabel": "드론 공격 사망자 수",
+   "perspectives": [
+    {
+     "take": "대리전 양상으로 치닫는 무력 충돌이 이라크 정부의 입지를 더욱 좁히고 있음을 지적한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p74-07-2",
+   "hook": "미국의 저사양 장비 수출 통제 방침에 중국 정부가 반도체 기업들과 대책 마련에 나섰다.",
+   "event": "2026-12-23-p72-06-1",
+   "facts": [],
+   "title": "중국 반도체업계 소환해 미국 규제 점검",
+   "topic": "중국 반도체업계 소환해 미국 규제 점검",
+   "types": [],
+   "figure": "5.7%",
+   "rarity": "rare",
+   "bullets": [
+    "국가발전개혁위원회는 주요 메모리 업체들을 불러 노광장비 및 핵심 부품 재고를 조사했다.",
+    "미국의 통제 강화로 동맹국 제조 장비의 유지보수까지 중단될 위험에 처했다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "China"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "name": "Beijing"
+   },
+   "attention": "B",
+   "storyline": "us-china-chip-war",
+   "figureLabel": "CXMT 주가 하락률",
+   "perspectives": [
+    {
+     "take": "미국의 전방위적 반도체 압박이 중국 첨단산업 공급망 전체를 압박하고 있음을 보여준다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p74-06-1",
+   "hook": "사람의 개입 없이 스스로 성능을 개선하는 AI 기술이 내년 여름 현실화될 전망이다.",
+   "facts": [],
+   "title": "앤스로픽 2027년 자율 진화 AI 등장 예측",
+   "topic": "앤스로픽 2027년 자율 진화 AI 등장 예측",
+   "types": [],
+   "figure": "2027",
+   "rarity": "rare",
+   "bullets": [
+    "내부 문서를 통해 재귀적 자기 개선 모델이 사무 노동 수준 업무를 수행할 것으로 예측했다.",
+    "AI 선도 기업들이 자율 연구 모델 개발 목표 시점을 앞다투어 앞당기고 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "name": "San Francisco"
+   },
+   "attention": "B",
+   "storyline": "anthropic-self-improving-ai",
+   "figureLabel": "스스로 진화하는 AI 목표 시점",
+   "perspectives": [
+    {
+     "take": "인간의 통제를 벗어난 통제 불능 기술의 급격한 발전 속도에 우려를 표명한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
     }
    ]
   }
