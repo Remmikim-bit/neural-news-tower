@@ -1,7 +1,7 @@
 {
  "date": "2026-12-23",
  "editionNote": "WSJ · NYT · WaPo · FT",
- "generatedAt": "2026-12-23T11:08:51+09:00",
+ "generatedAt": "2026-12-23T23:05:51+09:00",
  "sources": [
   {
    "outlet": "WSJ",
@@ -727,6 +727,216 @@
      "take": "인간의 통제를 벗어난 통제 불능 기술의 급격한 발전 속도에 우려를 표명한다.",
      "label": "",
      "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p75-01-2",
+   "hook": "러시아가 AI와 SNS를 동원해 해외 청년들을 현혹한 뒤 우크라이나 전선으로 내보내고 있다.",
+   "facts": [],
+   "title": "러시아, AI 기반 온라인 공작으로 외국인 용병 모집",
+   "topic": "러시아, AI 기반 온라인 공작으로 외국인 용병 모집",
+   "types": [],
+   "figure": "15,000달러",
+   "rarity": "rare",
+   "bullets": [
+    "러시아발 온라인 공작은 기술 기업 플랫폼을 활용해 해외 인력을 용병으로 모집했다.",
+    "운전사나 기술자 모집 표기와 달리 입국한 청년 상당수가 전선에 배치되어 목숨을 잃었다."
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "world",
+   "location": {
+    "lat": 61.524,
+    "lng": 105.3188,
+    "name": "러시아"
+   },
+   "attention": "B",
+   "storyline": "russia-ai-recruitment-foreigners",
+   "figureLabel": "용병 가입 지원금",
+   "perspectives": [
+    {
+     "take": "기술 기업들과 추적 기구의 조사 결과는 AI 기반 온라인 허위 정보가 전쟁 인력 수급에 악용되는 실제 위험을 경고한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p75-03-3",
+   "hook": "미국이 유럽연합을 향해 국경 통제 강화를 직접 요구하며 이민 정책 전반을 압박하고 나섰다.",
+   "facts": [],
+   "title": "미국, 유럽에 설문지 보내 불법 이민 단속 압박",
+   "topic": "미국, 유럽에 설문지 보내 불법 이민 단속 압박",
+   "types": [],
+   "figure": "19%",
+   "rarity": "rare",
+   "bullets": [
+    "미국 주유럽 대사관은 불법 이민 단속 현황과 방해 요인을 묻는 설문지를 EU 측에 전달했다.",
+    "유럽 내부에서는 무단 입국 건수가 줄어드는 추세임에도 미국의 강경한 대응 압박이 이어지고 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 50.8503,
+    "lng": 4.3517,
+    "name": "브뤼셀"
+   },
+   "attention": "B",
+   "storyline": "us-eu-migration-pressure",
+   "figureLabel": "EU 국경 침입 감소율",
+   "perspectives": [
+    {
+     "take": "유럽 내 이민자 입국 수치가 줄어드는 와중에도 미국이 서유럽 정세에 관여하며 자국 정책을 강요하는 행태를 적나라하게 지적한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p75-03-1",
+   "hook": "인도 석탄 광산에서 가스 경고 누적에도 조치를 미루다 참사가 발생해 대규모 인명 피해가 났다.",
+   "facts": [],
+   "title": "인도 탄광 폭발 사고, 안전 경고 무시가 원인",
+   "topic": "인도 탄광 폭발 사고, 안전 경고 무시가 원인",
+   "types": [],
+   "figure": "42",
+   "rarity": "rare",
+   "bullets": [
+    "서벵골주의 석탄 광산 지하에서 유독 가스 징후와 안전 위험이 누차 제기되었으나 조치가 없었다.",
+    "노조가 당국과 광산 기업에 공식 진정서를 제출했음에도 대응이 미흡하여 수십 명이 목숨을 잃었다."
+   ],
+   "country": {
+    "code": "IN",
+    "name": "인도"
+   },
+   "category": "society",
+   "location": {
+    "lat": 22.9868,
+    "lng": 87.855,
+    "name": "서벵골"
+   },
+   "attention": "B",
+   "storyline": "india-coal-mine-explosion",
+   "figureLabel": "광산 폭발 사망자",
+   "perspectives": [
+    {
+     "take": "빠른 경제 성장에 필요한 에너지 생산을 핑계로 노동자들의 거듭된 안전 위협 신호를 방치한 산업 구조와 당국을 강력히 비판한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p75-07-1",
+   "hook": "트럼프 행정부가 강압적인 negotiation을 통해 베네수엘라 유전 지분과 유류 구매권을 챙겼다.",
+   "facts": [],
+   "title": "트럼프, 베네수엘라 석유 이권 확보 기틀 마련",
+   "topic": "트럼프, 베네수엘라 석유 이권 확보 기틀 마련",
+   "types": [],
+   "figure": "35%",
+   "rarity": "rare",
+   "bullets": [
+    "미국 정부는 베네수엘라 현지 운용사 지분 선택권과 시가 이하의 원유 구매권을 동시 확보했다.",
+    "에너지 가격 하락 및 자국 기업의 이권 진출을 독려하며 분쟁 지역 자원 확보를 일궈냈다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 10.4806,
+    "lng": -66.9036,
+    "name": "카라카스"
+   },
+   "attention": "B",
+   "storyline": "us-venezuela-oil-deal",
+   "figureLabel": "미 정부 확보 가능 지분",
+   "perspectives": [
+    {
+     "take": "타국의 자원을 전리품처럼 다루며 무력과 시세를 동원해 실리를 챙기는 트럼프식 이익 중심 외교의 단면을 드러낸다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p75-07-2",
+   "hook": "미국은 첨단 반도체 규제를 강화하는 반면, 중국은 차세대 기술 분야의 우위를 활용해 맞서고 있다.",
+   "facts": [],
+   "title": "미·중 정상회담, 반도체 통제와 기술 주권 대립",
+   "topic": "미·중 정상회담, 반도체 통제와 기술 주권 대립",
+   "types": [],
+   "figure": "2042",
+   "rarity": "rare",
+   "bullets": [
+    "미 의회는 첨단 칩 수출 규제를 통과시키고 데이터센터를 통한 중국의 칩 우회 접근을 차단했다.",
+    "중국은 무역 관계 무기화에 맞서 자국이 강점을 가진 미래 기술 영역을 중심으로 대응책을 모색한다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-china-chip-war",
+   "figureLabel": "중국산 차량 금지 연도",
+   "perspectives": [
+    {
+     "take": "미국의 기술 봉쇄에 맞서 중국이 미래 기술 분야의 영향력을 무기화할 수 있음을 짚으며 양국의 패권 다툼이 심화됨을 경고한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-23-p75-04-2",
+   "hook": "유럽 전역에서 인프라 마비와 테러 위협이 겹치며 비상 물품 소비와 대비 태세가 대중화되고 있다.",
+   "facts": [],
+   "title": "사이버공격과 재난 우려에 유럽 서바이벌 열풍",
+   "topic": "사이버공격과 재난 우려에 유럽 서바이벌 열풍",
+   "types": [],
+   "figure": "8",
+   "rarity": "rare",
+   "bullets": [
+    "마트 냉동 시스템 해킹과 폭발물 위협 등으로 일상 안전에 대한 유럽 주민들의 불안이 극대화됐다.",
+    "정부 차원의 대비 가이드라인 배포와 맞물려 방재 용품 판매가 폭증하고 대중적 생존주의가 확산 중이다."
+   ],
+   "country": {
+    "code": "GB",
+    "name": "영국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "런던"
+   },
+   "attention": "B",
+   "storyline": "europe-civil-defense-prepping",
+   "figureLabel": "해킹 피해 국 수",
+   "perspectives": [
+    {
+     "take": "사이버 공격과 하이브리드 위협으로 일상 인프라가 손쉽게 흔들리는 현실과 이에 반응하는 사회적 불안감을 집중 조명한다.",
+     "label": "",
+     "outlet": "NYT",
      "stance": "alarm"
     }
    ]
