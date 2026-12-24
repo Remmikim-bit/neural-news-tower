@@ -1,7 +1,7 @@
 {
  "date": "2026-12-24",
- "editionNote": "FT · NYT",
- "generatedAt": "2026-12-24T22:08:51+09:00",
+ "editionNote": "FT · NYT · WSJ",
+ "generatedAt": "2026-12-24T22:14:51+09:00",
  "sources": [
   {
    "outlet": "FT",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "NYT",
+   "pubDate": "2026-12-24",
+   "format": "cards"
+  },
+  {
+   "outlet": "WSJ",
    "pubDate": "2026-12-24",
    "format": "cards"
   }
@@ -444,6 +449,118 @@
      "take": "음지에서 조직적으로 이뤄지는 신종 성범죄의 심각성을 알리고 강력한 단속 체계를 요구한다.",
      "label": "",
      "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p80-01-1",
+   "hook": "UAE 안보보좌관 측이 트럼프 관련 암호화폐 기업 지분을 신탁에 기부했다.",
+   "facts": [],
+   "title": "아랍에미리트 왕가, 트럼프 코인 지분 매각",
+   "topic": "아랍에미리트 왕가, 트럼프 코인 지분 매각",
+   "types": [],
+   "figure": "49%",
+   "rarity": "rare",
+   "bullets": [
+    "월드 라이버티 파이낸셜 지분 49%가 미국 내 자선 신탁으로 넘어가게 되었다.",
+    "의회 조사를 앞두고 정부 권고에 따라 양국 관계 손상을 막기 위해 조치했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "uae-royal-trump-crypto-divestment",
+   "figureLabel": "기부한 보유 지분",
+   "perspectives": [
+    {
+     "take": "민주당의 조사를 앞두고 외교적 정쟁 휘말림을 피하려는 선제적 손절매다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p80-06-1",
+   "hook": "하원 사법위원회가 트럼프 측근 인사들에게 관련 자료 보존을 공식 요청했다.",
+   "facts": [],
+   "title": "미 하원 민주당, 트럼프 측근 조사 착수",
+   "topic": "미 하원 민주당, 트럼프 측근 조사 착수",
+   "types": [],
+   "figure": "6명",
+   "rarity": "rare",
+   "bullets": [
+    "측근 로비스트와 변호사 등이 정부 특혜 제공 과정에 개입했는지 조사를 진행한다.",
+    "특정 기업 간 합병 및 반독점 소송 합의 과정에서 부당한 영향력이 있었는지 파악한다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-house-democrats-trump-investigation",
+   "figureLabel": "자료 보존 요구 대상",
+   "perspectives": [
+    {
+     "take": "민주당이 정권 출범 전부터 측근 부패 의혹을 조준하며 강력한 견제를 시작했다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p80-07-1",
+   "hook": "미국의 대이란 압박 강화와 이란의 호르무즈 공작으로 이라크 경제가 위태롭다.",
+   "facts": [],
+   "title": "미·이란 갈등에 끼인 이라크의 수난",
+   "topic": "미·이란 갈등에 끼인 이라크의 수난",
+   "types": [],
+   "figure": "146억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "호르무즈 해협 주변 위협으로 이라크 원유 수출 전선에 불안이 커지고 있다.",
+    "미국은 대이란 밀수 단속을 요구하고 이란은 이라크 내 영향력을 유지하려 한다."
+   ],
+   "country": {
+    "code": "IQ",
+    "name": "이라크"
+   },
+   "category": "world",
+   "location": {
+    "lat": 33.3152,
+    "lng": 44.3661,
+    "name": "바그다드"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 23일 이란, 이라크 드론 공격 배후로 미국 지목",
+     "12월 24일 미·이란 갈등에 끼인 이라크의 수난"
+    ]
+   },
+   "storyline": "us-iran-iraq-proxy-conflict",
+   "figureLabel": "이란-이라크 교역액",
+   "perspectives": [
+    {
+     "take": "강대국 간 대립 구도 속에서 이라크가 또다시 재정적·지정학적 담보로 잡혔다.",
+     "label": "",
+     "outlet": "WSJ",
      "stance": "alarm"
     }
    ]
