@@ -1,7 +1,7 @@
 {
  "date": "2026-12-24",
- "editionNote": "FT · NYT · WSJ",
- "generatedAt": "2026-12-24T22:14:51+09:00",
+ "editionNote": "FT · NYT · WSJ · WaPo",
+ "generatedAt": "2026-12-24T22:23:51+09:00",
  "sources": [
   {
    "outlet": "FT",
@@ -15,6 +15,11 @@
   },
   {
    "outlet": "WSJ",
+   "pubDate": "2026-12-24",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-24",
    "format": "cards"
   }
@@ -561,6 +566,222 @@
      "take": "강대국 간 대립 구도 속에서 이라크가 또다시 재정적·지정학적 담보로 잡혔다.",
      "label": "",
      "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p81-01-1",
+   "hook": "워싱턴 적십자 본부 건물 매입 추진을 두고 법적 논란과 의회 조사가 이어지고 있습니다.",
+   "facts": [],
+   "title": "트럼프 도서관의 건물 매입",
+   "topic": "트럼프 도서관의 건물 매입",
+   "types": [],
+   "figure": "2500만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "정부 부동산 전문가와 법학자들은 1913년 법률 위반 및 절차상 부적절성을 지적했습니다.",
+    "의회 상임위원장들이 조사를 예고한 가운데 자기거래 및 공공 공간 침해 논란이 불거졌습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 23일 적십자 건물 매입 철회 가능성 시적",
+     "12월 24일 트럼프 도서관의 건물 매입"
+    ]
+   },
+   "storyline": "trump-red-cross-headquarters-deal",
+   "figureLabel": "매각 추진 금액",
+   "perspectives": [
+    {
+     "take": "대통령 관련 재단과의 자산 거래가 법적 민간 절차와 윤리 기준을 훼손했는지 집중 조명합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p81-03-1",
+   "hook": "연고가 없는 제3국으로 이민자를 추방하는 미 정부 정책이 법원 판단과 맞물려 있습니다.",
+   "facts": [],
+   "title": "제3국 강제 송환 확대 추진",
+   "topic": "제3국 강제 송환 확대 추진",
+   "types": [],
+   "figure": "4억 1000만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "적법 절차 침해 소송이 진행 중이며 대법원이 프로그램의 위법 여부를 심리하고 있습니다.",
+    "아프리카와 라틴아메리카 등 31개국을 상대로 이송 협정을 체결하기 위해 자금을 편성했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington"
+   },
+   "attention": "B",
+   "storyline": "us-third-country-deportation-program",
+   "figureLabel": "협정 체결 자금",
+   "perspectives": [
+    {
+     "take": "이민자 인권과 적법 절차를 무시하고 제3국 추방을 확장하려는 정책의 문제점을 경고합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p81-01-3",
+   "hook": "추방 작전 과정에서 이민 당국의 차량 대상 사격으로 사망자가 발생하며 우려가 커집니다.",
+   "facts": [],
+   "title": "차량 단속 중 총격 사건 급증",
+   "topic": "차량 단속 중 총격 사건 급증",
+   "types": [],
+   "figure": "29",
+   "rarity": "rare",
+   "bullets": [
+    "총격 작전 대다수가 차량에 타고 있는 인물을 대치하는 상황에서 발생한 것으로 집계됐습니다.",
+    "인명 피해가 이어지자 현장 단속 방식의 과도한 무력 사용을 두고 비판이 제기되고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 44.9778,
+    "lng": -93.265,
+    "name": "Minneapolis"
+   },
+   "attention": "B",
+   "storyline": "ice-vehicle-shooting-controversy",
+   "figureLabel": "사격 발생 작전 수",
+   "perspectives": [
+    {
+     "take": "무리한 차단 단속과 남용된 공권력이 무고한 시민과 대상자의 생명을 위협한다고 비판합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p81-02-1",
+   "hook": "미 대륙을 가로지르는 폭풍우로 연휴 기간 대규모 교통 혼란과 침수 피해가 예상됩니다.",
+   "facts": [],
+   "title": "동부 강타할 대형 폭풍우 경보",
+   "topic": "동부 강타할 대형 폭풍우 경보",
+   "types": [],
+   "figure": "400%",
+   "rarity": "rare",
+   "bullets": [
+    "중부 지역에는 블리자드 경보와 적설이 발령됐으며 동부에는 집중호우가 예보됐습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 42.3601,
+    "lng": -71.0589,
+    "name": "Boston"
+   },
+   "attention": "B",
+   "storyline": "us-winter-storm-holiday-travel",
+   "figureLabel": "대기 수분 증가율",
+   "perspectives": [
+    {
+     "take": "기상 악화가 연휴 이동 인구에게 초래할 위험성과 대규모 물류 차질 가능성을 경고합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p81-12-1",
+   "hook": "유럽 정부와 정보기관들이 향후 러시아의 방공망 침투와 사이버 공작 강화를 경고했습니다.",
+   "facts": [],
+   "title": "러시아 하이브리드 위협 경고",
+   "topic": "러시아 하이브리드 위협 경고",
+   "types": [],
+   "figure": "2027",
+   "rarity": "rare",
+   "bullets": [
+    "덴마크 정보기관은 핵심 시설을 노린 파괴적 사이버 공격과 방해 공작이 늘어날 것으로 보고했습니다.",
+    "영국 등 서방 당국자들은 정세 악화를 막기 위해 대화 신호를 보내며 수위를 조절하고 있습니다."
+   ],
+   "country": {
+    "code": "GB",
+    "name": "영국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "London"
+   },
+   "attention": "B",
+   "storyline": "russia-hybrid-threat-europe",
+   "figureLabel": "위협 심화 예상 연도",
+   "perspectives": [
+    {
+     "take": "러시아의 위협 증가 속에서 서방 국가들이 신중한 수위 조절과 긴장 완화를 모색함을 짚습니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p81-14-1",
+   "hook": "항공권과 숙박비, 생필품 가격이 일제히 오르며 가장 비싼 성수기 시즌을 맞았습니다.",
+   "facts": [],
+   "title": "역대 최악의 연말 물가 상승",
+   "topic": "역대 최악의 연말 물가 상승",
+   "types": [],
+   "figure": "23%",
+   "rarity": "rare",
+   "bullets": [
+    "식료품 및 가전제품 고물가가 계속되는 가운데 장거리 여행 비용이 대폭 증가했습니다.",
+    "소비자들은 지출 부담을 줄이기 위해 저가형 장난감과 저렴한 상품을 선택하고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 37.0902,
+    "lng": -95.7129,
+    "name": "United States"
+   },
+   "attention": "B",
+   "storyline": "us-holiday-inflation-costs",
+   "figureLabel": "항공권 가격 상승률",
+   "perspectives": [
+    {
+     "take": "지속적인 인플레이션이 가정의 연말 소비에 미치는 경제적 부담과 행동 변화를 강조합니다.",
+     "label": "",
+     "outlet": "WaPo",
      "stance": "alarm"
     }
    ]
