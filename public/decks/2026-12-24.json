@@ -1,10 +1,15 @@
 {
  "date": "2026-12-24",
- "editionNote": "FT",
- "generatedAt": "2026-12-24T13:09:51+09:00",
+ "editionNote": "FT · NYT",
+ "generatedAt": "2026-12-24T22:08:51+09:00",
  "sources": [
   {
    "outlet": "FT",
+   "pubDate": "2026-12-24",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-24",
    "format": "cards"
   }
@@ -217,6 +222,229 @@
      "label": "",
      "outlet": "FT",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p79-03-1",
+   "hook": "중국 신장 지역에서 사망자 발생으로 신종 바이러스 경각심이 고조됐다.",
+   "facts": [],
+   "title": "중국 신장서 치사율 높은 메르스 감염 환자 발생",
+   "topic": "중국 신장서 치사율 높은 메르스 감염 환자 발생",
+   "types": [],
+   "figure": "37%",
+   "rarity": "holo",
+   "bullets": [
+    "세계보건기구는 접촉자 400여 명 중 추가 감염자는 없다고 발표했다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 43.793,
+    "lng": 87.627,
+    "name": "Xinjiang"
+   },
+   "attention": "A",
+   "storyline": "china-mers-virus-outbreak",
+   "figureLabel": "확진자 치사율",
+   "perspectives": [
+    {
+     "take": "치사율이 높은 감염병의 국경 넘어 확산 가능성을 주시하며 방역 당국의 대응 조치에 집중한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p79-01-2",
+   "hook": "미국 의회의 첨단 반도체 수출 통제 법안이 국제 갈등을 초래했다.",
+   "facts": [],
+   "title": "미국 반도체 수출 통제 강화 법안 파장",
+   "topic": "미국 반도체 수출 통제 강화 법안 파장",
+   "types": [],
+   "figure": "5개",
+   "rarity": "holo",
+   "bullets": [
+    "미국 의회가 대중국 AI 반도체 수출 규제를 강화하는 패키지 법안을 통과시켰다.",
+    "타국의 수출 통제 허점을 조사하고 글로벌 거래를 제한하는 조항이 포함됐다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 23일 미 상무부 AI 칩 제재 권고 무시 논란",
+     "12월 24일 미국 반도체 수출 통제 강화 법안 파장"
+    ]
+   },
+   "storyline": "us-chip-export-controls-enforcement",
+   "figureLabel": "패키지 법안 수",
+   "perspectives": [
+    {
+     "take": "미국의 일방적인 기술 규제 확대가 우방국과의 마찰과 동맹 균열을 일으킨다고 우려한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p79-03-2",
+   "hook": "네타냐후 전 총리가 정권 교체 직후 새 정부의 대이란 정책을 비난했다.",
+   "facts": [],
+   "title": "네타냐후 전 총리, 이스라엘 새 정부 강력 비판",
+   "topic": "네타냐후 전 총리, 이스라엘 새 정부 강력 비판",
+   "types": [],
+   "figure": "8억 달러",
+   "rarity": "holo",
+   "bullets": [
+    "네타냐후 전 총리는 자신이 지시한 이란 공격 명령을 새 정부가 취소했다고 주장했다.",
+    "아이젠코트 신임 총리는 취임 직후 해당 군사 공격 계획을 철회 조치했다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 32.0853,
+    "lng": 34.7818,
+    "name": "Tel Aviv"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 21일 네타냐후 지지자 시위 폭력화… 이스라엘 정국 혼란",
+     "12월 23일 트럼프, 이스라엘 시리아 철수 예상",
+     "12월 24일 네타냐후 전 총리, 이스라엘 새 정부 강력 비판"
+    ]
+   },
+   "storyline": "israel-iran-diplomacy-shift",
+   "figureLabel": "우크라이나 무기 수출액",
+   "perspectives": [
+    {
+     "take": "정권 교체기 발생한 정치적 분열과 대이란 군사 정책의 가파른 대립각을 조명한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p79-03-3",
+   "hook": "세르비아 탄약 공장 폭발의 배후로 러시아 군사정보국이 지목됐다.",
+   "facts": [],
+   "title": "러시아 드론 공작, 세르비아 폭발 사고 배후 지목",
+   "topic": "러시아 드론 공작, 세르비아 폭발 사고 배후 지목",
+   "types": [],
+   "figure": "20",
+   "rarity": "rare",
+   "bullets": [
+    "서방 정보 당국은 세르비아 방산 공장 폭발 배후에 러시아 군사정보국이 있다고 본다.",
+    "이번 사건으로 최소 20명이 숨지고 1,700명 이상이 다쳤으나 러시아는 이를 부인했다."
+   ],
+   "country": {
+    "code": "RS",
+    "name": "세르비아"
+   },
+   "category": "security",
+   "location": {
+    "lat": 44.7866,
+    "lng": 20.4489,
+    "name": "Belgrade"
+   },
+   "attention": "B",
+   "storyline": "russia-ukraine-war",
+   "figureLabel": "사망자 수",
+   "perspectives": [
+    {
+     "take": "러시아가 유럽 방위 산업 전반을 겨냥해 불법 방화와 공작 활동을 넓히고 있다고 비판한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p79-04-1",
+   "hook": "네팔이 기후 재난 복구에 필요한 해외 지원금을 얻지 못하고 있다.",
+   "facts": [],
+   "title": "네팔, 홍수 피해 복구 지원 확보에 어려움",
+   "topic": "네팔, 홍수 피해 복구 지원 확보에 어려움",
+   "types": [],
+   "figure": "50억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "중국과의 빙하 융해 대응 논의는 지난 15년간 고위급 차원에서 전혀 이뤄지지 않았다."
+   ],
+   "country": {
+    "code": "NP",
+    "name": "네팔"
+   },
+   "category": "world",
+   "location": {
+    "lat": 27.7172,
+    "lng": 85.324,
+    "name": "Kathmandu"
+   },
+   "attention": "B",
+   "storyline": "nepal-flood-recovery-crisis",
+   "figureLabel": "필요 복구 자금",
+   "perspectives": [
+    {
+     "take": "기후 위기 피해를 입은 취약국에 대한 국제사회의 외면과 상호 협력 부재를 지적한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-24-p79-04-2",
+   "hook": "영국 당국이 진화하는 약물 성범죄 네트워크를 글로벌 위협으로 지정했다.",
+   "facts": [],
+   "title": "영국 경찰, 약물 이용 성범죄 네트워크 경고",
+   "topic": "영국 경찰, 약물 이용 성범죄 네트워크 경고",
+   "types": [],
+   "figure": "55",
+   "rarity": "rare",
+   "bullets": [
+    "남편이 아내에게 약물을 투여하고 범행을 공모한 대규모 성범죄 사건들이 처벌받았다.",
+    "영국 국가범죄청은 55명을 체포하고 전담 수사 기관을 통한 대응 강화에 나섰다."
+   ],
+   "country": {
+    "code": "GB",
+    "name": "영국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "London"
+   },
+   "attention": "B",
+   "storyline": "uk-drug-facilitated-sexual-assault",
+   "figureLabel": "체포된 피의자 수",
+   "perspectives": [
+    {
+     "take": "음지에서 조직적으로 이뤄지는 신종 성범죄의 심각성을 알리고 강력한 단속 체계를 요구한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
     }
    ]
   }
