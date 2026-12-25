@@ -1,10 +1,15 @@
 {
  "date": "2026-12-26",
- "editionNote": "NYT",
- "generatedAt": "2026-12-26T04:15:51+09:00",
+ "editionNote": "NYT · WaPo",
+ "generatedAt": "2026-12-26T04:24:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
+   "pubDate": "2026-12-26",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-26",
    "format": "cards"
   }
@@ -224,6 +229,195 @@
      "label": "",
      "outlet": "NYT",
      "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p83-07-2",
+   "hook": "트럼프 행정부가 민생 현안 해결을 위해 민주당과의 비공식 소통 창구를 열었습니다.",
+   "facts": [],
+   "title": "백악관, 민주당과 정책 협력 모색",
+   "topic": "백악관, 민주당과 정책 협력 모색",
+   "types": [],
+   "figure": "25달러",
+   "rarity": "holo",
+   "bullets": [
+    "카드 수수료 인상 억제와 정부 지출 조정 등 실생활 밀착형 정책에서 합의점을 찾고 있습니다.",
+    "민주당 일각에서는 최저임금 인상과 유급 가족 휴가 등을 협상 조건으로 제시하고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8977,
+    "lng": -77.0365,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "A",
+   "storyline": "us-white-house-democrats-dealmaking",
+   "figureLabel": "최저임금 인상안",
+   "perspectives": [
+    {
+     "take": "정치적 대립 속에서도 실용적 성과를 내기 위해 야당과의 타협 가능성을 열어두고 있습니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p83-01-3",
+   "hook": "글렌 영킨 전 버지니아 주지사가 퇴임 직전 철거된 남부군 기념물을 민간 재단에 넘겼습니다.",
+   "facts": [],
+   "title": "영킨 전 지사, 남부군 동상 이전",
+   "topic": "영킨 전 지사, 남부군 동상 이전",
+   "types": [],
+   "figure": "100",
+   "rarity": "rare",
+   "bullets": [
+    "인종 차별 반대 시위로 철거됐던 로버트 리 장군 동상을 민간 역사 재단에 100년간 대여했습니다.",
+    "알링턴 국립묘지에서 철거된 남부군 기념비도 해당 재단에 기증되어 재전시될 예정입니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 37.4316,
+    "lng": -78.6569,
+    "name": "미국 버지니아주"
+   },
+   "attention": "B",
+   "storyline": "virginia-confederate-statue-transfer",
+   "figureLabel": "년 단위 대여 기간",
+   "perspectives": [
+    {
+     "take": "인종 갈등의 상징물을 보존하려는 시도가 보수 지지층 결집을 노린 행보로 해석됩니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p83-01-4",
+   "hook": "앨라배마주 농촌 지역의 구급차 부족으로 응급 환자가 제때 치료받지 못하는 위기가 반복됩니다.",
+   "facts": [],
+   "title": "미국 농촌 의료 공백의 비극",
+   "topic": "미국 농촌 의료 공백의 비극",
+   "types": [],
+   "figure": "50",
+   "rarity": "rare",
+   "bullets": [
+    "호흡 곤란을 겪던 50대 남성이 구급차를 불렀으나 인근 차량 부재로 구조가 지연되었습니다.",
+    "농촌 지역의 광범위한 관할 구역과 인력 부족이 응급 의료 체계의 치명적 결함으로 작용합니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 33.1592,
+    "lng": -88.1539,
+    "name": "미국 앨라배마주"
+   },
+   "attention": "B",
+   "storyline": "us-rural-healthcare-crisis",
+   "figureLabel": "마일 떨어진 거리",
+   "perspectives": [
+    {
+     "take": "미국 내 소외된 농촌 지역의 열악한 공공 서비스 실태와 생존권 위협을 조명합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p83-01-5",
+   "hook": "러시아의 집중적인 에너지 기반 시설 공격으로 우크라이나 소도시들이 혹한의 위기에 처했습니다.",
+   "facts": [],
+   "title": "에너지 시설 파괴로 얼어붙은 우크라이나",
+   "topic": "에너지 시설 파괴로 얼어붙은 우크라이나",
+   "types": [],
+   "figure": "30",
+   "rarity": "rare",
+   "bullets": [
+    "키이우 인근 발전소가 러시아의 미사일 공격으로 파괴되어 난방과 전기 공급이 중단되었습니다.",
+    "수리된 시설이 반복적으로 공격받으면서 주민들은 영하의 기온 속에 생존 투쟁을 벌이고 있습니다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "world",
+   "location": {
+    "lat": 50.1475,
+    "lng": 30.7461,
+    "name": "우크라이나 우크라인카"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 24일 휴전 앞두고 우크라이나 맹폭한 러시아",
+     "12월 26일 에너지 시설 파괴로 얼어붙은 우크라이나"
+    ]
+   },
+   "storyline": "russia-ukraine-war",
+   "figureLabel": "마일 거리의 수도권",
+   "perspectives": [
+    {
+     "take": "민간인 고통을 극대화하려는 러시아의 에너지 무기화 전략이 인도적 재앙을 낳고 있습니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p83-04-1",
+   "hook": "미국 이민세관집행국(ICE)이 콜롬비아 이민자 총격 사망 사건에 연루된 신입 요원을 파면했습니다.",
+   "facts": [],
+   "title": "이민자 사살 연루 ICE 요원 해고",
+   "topic": "이민자 사살 연루 ICE 요원 해고",
+   "types": [],
+   "figure": "19",
+   "rarity": "rare",
+   "bullets": [
+    "공식 데이터베이스를 부적절하게 사용한 규정 위반이 해고 사유로 명시되었습니다.",
+    "조사 결과 최근 채용된 요원 중 상당수가 과도한 물리력 사용 등 과거 결격 사유가 확인되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 45.2538,
+    "lng": -69.4455,
+    "name": "미국 메인주"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 24일 차량 단속 중 총격 사건 급증",
+     "12월 26일 이민자 사살 연루 ICE 요원 해고"
+    ]
+   },
+   "storyline": "ice-vehicle-shooting-controversy",
+   "figureLabel": "건의 결격 사유 사례",
+   "perspectives": [
+    {
+     "take": "부실한 채용 검증 시스템이 공권력 남용과 비극적인 인명 사고로 이어졌음을 비판합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
     }
    ]
   }
