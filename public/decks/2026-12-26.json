@@ -1,0 +1,231 @@
+{
+ "date": "2026-12-26",
+ "editionNote": "NYT",
+ "generatedAt": "2026-12-26T04:15:51+09:00",
+ "sources": [
+  {
+   "outlet": "NYT",
+   "pubDate": "2026-12-26",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-26-p82-01-1",
+   "hook": "트럼프 행정부가 민주당 주 방재 예산을 삭감해 플로리다 습지 복원에 배정했다.",
+   "facts": [],
+   "title": "민주당 주 예산 삭감 후 플로리다 이관 논란",
+   "topic": "민주당 주 예산 삭감 후 플로리다 이관 논란",
+   "types": [],
+   "figure": "7억 6200만 달러",
+   "rarity": "legendary",
+   "bullets": [
+    "방재 예산 중 약 90%가 민주당 의원 지역구 사업에서 차감되어 플로리다로 전환되었다.",
+    "육군 공병대는 사업 긴급성을 이유로 든 반면 의원들은 정치적 보복 행위라 반발했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington"
+   },
+   "attention": "R",
+   "storyline": "us-flood-control-funding-shift",
+   "figureLabel": "조정된 총 예산",
+   "perspectives": [
+    {
+     "take": "정부 예산 집행이 정당 이익과 정치적 보복 수단으로 악용되는 현실을 비판한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p82-01-2",
+   "hook": "범죄자 추방 주장과 달리 소말리아인 전체를 표적으로 삼는 이민 정책이 추진된다.",
+   "facts": [],
+   "title": "소말리아계 추방 논란과 무차별 표적화",
+   "topic": "소말리아계 추방 논란과 무차별 표적화",
+   "types": [],
+   "figure": "75",
+   "rarity": "holo",
+   "bullets": [
+    "합법적으로 입국해 심사를 거친 소말리아 난민 다수가 강제 송환 위기에 처했다.",
+    "특정 국가 출신 전체를 차단하고 이민자 배척 발언을 지속하는 행태가 지적된다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 23일 소말리아 난민 추방 조치에 혼란",
+     "12월 26일 소말리아계 추방 논란과 무차별 표적화"
+    ]
+   },
+   "storyline": "us-somali-refugee-deportation",
+   "figureLabel": "입국 제한 대상국",
+   "perspectives": [
+    {
+     "take": "범죄 차단이라는 명분 뒤에 숨은 특정 국가 및 인종에 대한 자의적 배척을 문제 삼는다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p82-01-3",
+   "hook": "코넬대학교가 동문들의 기부금을 이유로 사교클럽의 각종 스캔들을 묵인했다.",
+   "facts": [],
+   "title": "코넬대 사교클럽 비위 묵인과 기부금",
+   "topic": "코넬대 사교클럽 비위 묵인과 기부금",
+   "types": [],
+   "figure": "15",
+   "rarity": "rare",
+   "bullets": [
+    "음주 사고와 성폭행 사건이 잇따랐으나 대학 당국은 형식적인 개혁안만 제시했다.",
+    "사교클럽 담당자는 조사 과정마다 재정 기부금을 내세운 동문들의 압박을 받았다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 42.444,
+    "lng": -76.5019,
+    "name": "Ithaca"
+   },
+   "attention": "B",
+   "storyline": "cornell-fraternity-scandal-investigation",
+   "figureLabel": "개혁 미흡 경과년",
+   "perspectives": [
+    {
+     "take": "대학 당국이 재정 후원에 굴복하여 학생 안전과 학내 비위 조사를 방치했음을 비판한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p82-01-4",
+   "hook": "할리우드 스타 클린트 이스트우드가 평범한 삶을 가꾼 소도시에서 생을 마감했다.",
+   "facts": [],
+   "title": "클린트 이스트우드의 소도시 삶과 추모",
+   "topic": "클린트 이스트우드의 소도시 삶과 추모",
+   "types": [],
+   "figure": "30",
+   "rarity": "rare",
+   "bullets": [
+    "1980년대 시장을 지낸 칼리포니아 소도시에서 대중의 시선을 피해 정착해 살았다.",
+    "지역 개발을 막기 위해 시설을 매입하고 주민들과 평범한 일상을 나누었다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 36.5552,
+    "lng": -121.9233,
+    "name": "Carmel-by-the-Sea"
+   },
+   "attention": "B",
+   "storyline": "clint-eastwood-carmel-legacy",
+   "figureLabel": "전성기 전세계 명성",
+   "perspectives": [
+    {
+     "take": "화려한 명성에 집착하지 않고 지역 사회의 일원으로 일상을 지켜낸 삶을 조명한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p82-01-5",
+   "hook": "러시아의 공습 피해에도 우크라이나 오페라하우스가 새 크리스마스 발레를 선보였다.",
+   "facts": [],
+   "title": "전쟁 상흔 속 펼쳐진 우크라이나 발레",
+   "topic": "전쟁 상흔 속 펼쳐진 우크라이나 발레",
+   "types": [],
+   "figure": "80",
+   "rarity": "rare",
+   "bullets": [
+    "공습으로 파손된 극장 건물과 동료 연주자의 사망이라는 비극 속에 공연이 열렸다.",
+    "과거 소련 경찰에 희생된 작곡가의 삶을 다룬 작품을 통해 내면의 저항을 드러냈다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "world",
+   "location": {
+    "lat": 50.4501,
+    "lng": 30.5234,
+    "name": "Kyiv"
+   },
+   "attention": "B",
+   "storyline": "kyiv-opera-war-premiere",
+   "figureLabel": "희생된 연주자 나이",
+   "perspectives": [
+    {
+     "take": "참혹한 전쟁의 공포 속에서도 예술을 통해 민족적 정체성과 내면의 힘을 증명하는 모습을 전한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p82-04-2",
+   "hook": "우파 정권의 사법부 공격과 비자 취소 조치로 코스타리카 민주주의가 위기에 처했다.",
+   "facts": [],
+   "title": "코스타리카 민주주의 민주제도 압박",
+   "topic": "코스타리카 민주주의 민주제도 압박",
+   "types": [],
+   "figure": "15",
+   "rarity": "holo",
+   "bullets": [
+    "정부가 사법부 예산을 삭감하고 대법관과 전 대통령 등 반대파의 비자가 취소되었다.",
+    "오랜 민주주의 전통이 훼손되면서 1940년대 내전 이후 최대 위기라는 경고가 나왔다."
+   ],
+   "country": {
+    "code": "CR",
+    "name": "코스타리카"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 9.9281,
+    "lng": -84.0907,
+    "name": "San José"
+   },
+   "attention": "A",
+   "storyline": "costa-rica-democratic-backsliding",
+   "figureLabel": "비자 박탈 인사 수",
+   "perspectives": [
+    {
+     "take": "라틴아메리카의 대표적 모범 민주국가마저 권위주의적 집권 세력에 의해 흔들리는 상황을 우려한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  }
+ ]
+}
