@@ -1,7 +1,7 @@
 {
  "date": "2026-12-26",
  "editionNote": "NYT · WaPo",
- "generatedAt": "2026-12-26T20:11:51+09:00",
+ "generatedAt": "2026-12-26T20:14:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
@@ -620,6 +620,181 @@
      "take": "중동의 지정학적 위기가 에너지 강국의 지위를 흔들며 글로벌 공급망의 경로를 바꾸고 있다.",
      "label": "",
      "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p85-05-1",
+   "hook": "트럼프 행정부가 캘리포니아의 엄격한 선박 배출가스 규제를 무력화하려 합니다.",
+   "facts": [],
+   "title": "트럼프, 캘리포니아 항만 오염 규제 폐지 추진",
+   "topic": "트럼프, 캘리포니아 항만 오염 규제 폐지 추진",
+   "types": [],
+   "figure": "51-46",
+   "rarity": "rare",
+   "bullets": [
+    "의회검토법을 활용해 정박 중인 선박의 오염 물질 포집 의무화 규정을 폐지하는 절차 진행",
+    "캘리포니아 법무부는 의회 투표 결과에 따른 법적 대응 옵션을 검토하며 강력 반발 중"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 33.7701,
+    "lng": -118.1937,
+    "name": "롱비치 항구"
+   },
+   "attention": "B",
+   "storyline": "us-california-environmental-clash",
+   "figureLabel": "상원 통과 표결",
+   "perspectives": [
+    {
+     "take": "연방 정부와 주 정부 간의 환경 정책 주도권 싸움과 법적 불확실성을 비판적으로 다룸",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p85-03-1",
+   "hook": "단속 우려로 의료 서비스를 포기하는 이민 가정이 늘며 아동 건강 위기가 심화됩니다.",
+   "facts": [],
+   "title": "추방 공포에 병원 못 가는 이민자 자녀들",
+   "topic": "추방 공포에 병원 못 가는 이민자 자녀들",
+   "types": [],
+   "figure": "260만",
+   "rarity": "rare",
+   "bullets": [
+    "이민자 부모의 43%가 단속 걱정에 자녀의 병원 진료를 건너뛰거나 늦춘 경험이 있다고 응답",
+    "적기 치료를 놓쳐 수백만 달러의 응급 비용이 발생하는 등 공중보건 시스템 전반에 악영향"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 36.7783,
+    "lng": -119.4179,
+    "name": "캘리포니아 센트럴 밸리"
+   },
+   "attention": "B",
+   "storyline": "us-immigrant-healthcare-crisis",
+   "figureLabel": "메디케이드 감소 아동",
+   "perspectives": [
+    {
+     "take": "강경한 이민 정책이 인도적 차원을 넘어 사회적 비용과 아동 건강권 침해로 이어짐을 경고",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p85-04-2",
+   "hook": "트럼프 대통령이 농업 지원 법안에 서명하며 식료품권 부정수급 단속 명령을 더했습니다.",
+   "facts": [],
+   "title": "트럼프, 1.4조 달러 규모 농업법안 서명",
+   "topic": "트럼프, 1.4조 달러 규모 농업법안 서명",
+   "types": [],
+   "figure": "1조 4000억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "식료품권 오지급에 대한 주 정부 처벌 유예 조항을 무력화하기 위한 별도 행정명령 발동",
+    "민주당은 연말 물가 상승 속에 취약계층의 식비 지원을 축소하려는 시도라며 강력 비판"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 26.6771,
+    "lng": -80.037,
+    "name": "마라라고"
+   },
+   "attention": "B",
+   "storyline": "us-farm-bill-snap-reform",
+   "figureLabel": "10년 총 예산",
+   "perspectives": [
+    {
+     "take": "법안 서명 과정에서도 행정명령을 동원해 자신의 정책 기조를 관철하려는 일방통행 부각",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p85-08-2",
+   "hook": "20명의 목숨을 앗아간 화약 공장 폭발 사고가 세르비아 대통령 선거의 핵심 변수가 됐습니다.",
+   "facts": [],
+   "title": "폭발 사고 참사 속에 치러지는 세르비아 대선",
+   "topic": "폭발 사고 참사 속에 치러지는 세르비아 대선",
+   "types": [],
+   "figure": "1,700",
+   "rarity": "rare",
+   "bullets": [
+    "TNT 공장 폭발로 인한 민심 이반 속에 학생 운동 세력이 지지하는 학계 인사가 후보로 부상",
+    "러시아의 사보타주 의혹이 제기되는 가운데 참사 여파로 투표율이 급락할 것이라는 전망"
+   ],
+   "country": {
+    "code": "RS",
+    "name": "세르비아"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 44.65,
+    "lng": 20.2667,
+    "name": "바리치"
+   },
+   "attention": "B",
+   "storyline": "serbia-election-factory-blast",
+   "figureLabel": "부상자 수",
+   "perspectives": [
+    {
+     "take": "대형 참사가 기존 정치 지형을 흔들고 국가적 위기 관리 능력을 시험대에 올렸음을 강조",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p85-28-3",
+   "hook": "버지니아의 한 병원 주차장에서 환자가 의사를 표적으로 삼아 총격을 가한 사건이 발생했습니다.",
+   "facts": [],
+   "title": "진료 불만 품은 환자, 병원 주차장서 의사 피격",
+   "topic": "진료 불만 품은 환자, 병원 주차장서 의사 피격",
+   "types": [],
+   "figure": "5",
+   "rarity": "rare",
+   "bullets": [
+    "68세 가해자는 자신의 의료 문제에 불만을 품고 5시간 동안 매복한 뒤 의사의 등을 쏨",
+    "총격 후 둔기를 사용해 추가 공격을 가하는 등 계획적인 살인 미수 정황이 포착됨"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 38.9586,
+    "lng": -77.357,
+    "name": "레스턴"
+   },
+   "attention": "B",
+   "storyline": "virginia-hospital-shooting",
+   "figureLabel": "잠복 대기 시간(시간)",
+   "perspectives": [
+    {
+     "take": "의료진을 향한 개인적 원한이 극단적인 폭력으로 이어진 충격적인 범죄 사실을 전달",
+     "label": "",
+     "outlet": "WaPo",
      "stance": "neutral"
     }
    ]
