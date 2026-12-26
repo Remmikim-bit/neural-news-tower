@@ -1,7 +1,7 @@
 {
  "date": "2026-12-26",
  "editionNote": "NYT · WaPo",
- "generatedAt": "2026-12-26T04:24:51+09:00",
+ "generatedAt": "2026-12-26T20:11:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
@@ -418,6 +418,209 @@
      "label": "",
      "outlet": "WaPo",
      "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p84-01-2",
+   "hook": "중국이 인공지능 경쟁력을 확보하기 위해 대만의 칩 제조 기술과 인력을 전방위로 노리고 있습니다.",
+   "facts": [],
+   "title": "대만 반도체 기술 노리는 중국의 공세",
+   "topic": "대만 반도체 기술 노리는 중국의 공세",
+   "types": [],
+   "figure": "10",
+   "rarity": "legendary",
+   "bullets": [
+    "엔비디아 칩을 중국으로 밀수출하거나 기술을 탈취하려던 대만 기업 관계자들이 잇따라 적발되었습니다.",
+    "중국은 1949년 이후 지속해온 첩보 활동의 초점을 최근 반도체 산업 스파이 행위로 옮겼습니다."
+   ],
+   "country": {
+    "code": "TW",
+    "name": "대만"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 25.033,
+    "lng": 121.5654,
+    "name": "타이베이"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 23일 미 하원 반도체 수출 규제 강화",
+     "12월 26일 대만 반도체 기술 노리는 중국의 공세"
+    ]
+   },
+   "storyline": "us-china-chip-war",
+   "figureLabel": "기소된 직원 수",
+   "perspectives": [
+    {
+     "take": "미중 기술 패권 경쟁 속에서 대만의 반도체 보안이 국가 안보의 핵심 전선이 되었다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p84-01-3",
+   "hook": "네타냐후를 몰아낸 새 정부 출범 이후에도 이스라엘 내 이념 갈등과 혐오 표현이 심화하고 있습니다.",
+   "facts": [],
+   "title": "이스라엘 새 정부와 민주주의의 위기",
+   "topic": "이스라엘 새 정부와 민주주의의 위기",
+   "types": [],
+   "figure": "78%",
+   "rarity": "holo",
+   "bullets": [
+    "가디 아이젠코트 총리 취임 후 열린 반대 시위에서 아랍인과 테러리스트에 대한 증오 구호가 등장했습니다.",
+    "높은 투표율에도 불구하고 가자지구 분쟁과 조직범죄 등 산적한 과제가 민주적 가치를 위협하고 있습니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 32.0853,
+    "lng": 34.7818,
+    "name": "텔아비브"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 23일 트럼프, 이스라엘 시리아 철수 예상",
+     "12월 24일 네타냐후 전 총리, 이스라엘 새 정부 강력 비판",
+     "12월 26일 이스라엘 새 정부와 민주주의의 위기"
+    ]
+   },
+   "storyline": "israel-iran-diplomacy-shift",
+   "figureLabel": "선거 투표율",
+   "perspectives": [
+    {
+     "take": "정권 교체 성공에도 불구하고 이스라엘 사회 내부의 극단적 분열이 민주주의 근간을 흔든다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p84-03-2",
+   "hook": "인도 당국이 공공 안전을 명분으로 소셜미디어 게시물 수백만 건을 삭제하며 표현의 자유를 억압하고 있습니다.",
+   "facts": [],
+   "title": "인도 정부의 소셜미디어 검열 폭증",
+   "topic": "인도 정부의 소셜미디어 검열 폭증",
+   "types": [],
+   "figure": "540만",
+   "rarity": "holo",
+   "bullets": [
+    "올해 상반기 메타가 삭제한 게시물은 작년 전체 삭제량인 53,000건을 압도적으로 넘어섰습니다.",
+    "정부 요청 시 3시간 내 삭제를 강제하는 규정 탓에 플랫폼들이 자동 시스템으로 무분별한 검열을 수행합니다."
+   ],
+   "country": {
+    "code": "IN",
+    "name": "인도"
+   },
+   "category": "society",
+   "location": {
+    "lat": 28.6139,
+    "lng": 77.209,
+    "name": "뉴델리"
+   },
+   "attention": "A",
+   "storyline": "india-online-censorship",
+   "figureLabel": "삭제된 게시물 수",
+   "perspectives": [
+    {
+     "take": "모디 정부가 강화된 IT 법을 도구 삼아 온라인상의 반대 목소리를 조직적으로 탄압하고 있다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p84-05-3",
+   "hook": "공화당이 장악했던 제119대 의회가 주요 법안 처리 실패와 셧다운 기록만 남긴 채 종료되었습니다.",
+   "facts": [],
+   "title": "성과 없이 막 내린 미 공화당 의회",
+   "topic": "성과 없이 막 내린 미 공화당 의회",
+   "types": [],
+   "figure": "76",
+   "rarity": "rare",
+   "bullets": [
+    "연례 국방수권법 합의에 실패했으며 산불 구호 세제 혜택 법안도 의원들의 대거 불참으로 부결되었습니다.",
+    "공화당은 행정부와 의회를 모두 장악했음에도 당내 분열과 민주당의 필리버스터 벽을 넘지 못했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 24일 미 하원 민주당, 트럼프 측근 조사 착수",
+     "12월 26일 성과 없이 막 내린 미 공화당 의회"
+    ]
+   },
+   "storyline": "us-house-democrats-trump-investigation",
+   "figureLabel": "국토안보부 셧다운 일수",
+   "perspectives": [
+    {
+     "take": "압도적 권력을 쥐고도 입법 성과를 내지 못한 공화당 의회의 무능과 정치적 교착을 비판한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p84-07-3",
+   "hook": "에너지 수출 강국인 카타르가 이란의 공격으로 생산 시설이 파괴되자 미국산 가스를 사들여 재판매하고 있습니다.",
+   "facts": [],
+   "title": "가스 부국 카타르의 미국산 LNG 수입",
+   "topic": "가스 부국 카타르의 미국산 LNG 수입",
+   "types": [],
+   "figure": "200억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "카타르는 부족한 물량을 채우기 위해 미국산 LNG 수백만 톤을 구매해 기존 고객사에 공급 중입니다."
+   ],
+   "country": {
+    "code": "QA",
+    "name": "카타르"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 25.2854,
+    "lng": 51.531,
+    "name": "도하"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 24일 월가, 중동 분쟁 완화로 유가 하락 전망",
+     "12월 26일 가스 부국 카타르의 미국산 LNG 수입"
+    ]
+   },
+   "storyline": "global-oil-market-outlook",
+   "figureLabel": "연간 수익 손실액",
+   "perspectives": [
+    {
+     "take": "중동의 지정학적 위기가 에너지 강국의 지위를 흔들며 글로벌 공급망의 경로를 바꾸고 있다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
     }
    ]
   }
