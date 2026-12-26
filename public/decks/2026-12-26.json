@@ -1,7 +1,7 @@
 {
  "date": "2026-12-26",
- "editionNote": "NYT · WaPo",
- "generatedAt": "2026-12-26T20:14:51+09:00",
+ "editionNote": "NYT · WaPo · WSJ",
+ "generatedAt": "2026-12-26T22:17:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "WaPo",
+   "pubDate": "2026-12-26",
+   "format": "cards"
+  },
+  {
+   "outlet": "WSJ",
    "pubDate": "2026-12-26",
    "format": "cards"
   }
@@ -796,6 +801,243 @@
      "label": "",
      "outlet": "WaPo",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p86-01-4",
+   "hook": "이란이 시위 재발을 막으려 공개 교수형을 집행했다.",
+   "facts": [],
+   "title": "이란 정권의 공포 통치와 시위대 처형",
+   "topic": "이란 정권의 공포 통치와 시위대 처형",
+   "types": [],
+   "figure": "7,000",
+   "rarity": "rare",
+   "bullets": [
+    "이란 당국은 이스파한 광장에서 기중기를 동원해 유족들이 보는 가운데 두 남성을 공개 교수형에 처했다."
+   ],
+   "country": {
+    "code": "IR",
+    "name": "이란"
+   },
+   "category": "world",
+   "location": {
+    "lat": 32.6546,
+    "lng": 51.668,
+    "name": "Isfahan"
+   },
+   "attention": "B",
+   "storyline": "iran-protest-crackdown-executions",
+   "figureLabel": "시위 사망자 수",
+   "perspectives": [
+    {
+     "take": "시위 재발을 막기 위해 공개 처형과 고문 등 극단적 공포 정치를 벌이는 정권의 잔혹성을 고발한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p86-02-1",
+   "hook": "트럼프가 우려에도 적국 첨단 칩 규제 법안에 서명한다.",
+   "facts": [],
+   "title": "트럼프의 반도체 수출 규제 서명 계획",
+   "topic": "트럼프의 반도체 수출 규제 서명 계획",
+   "types": [],
+   "figure": "70%",
+   "rarity": "rare",
+   "bullets": [
+    "트럼프 대통령은 세부 집행 권한을 강조하며 적대국 대상 첨단 반도체 수출 제한 법안에 서명할 방침을 밝혔다.",
+    "민주당의 의회 장악을 앞두고 향후 원치 않는 법안에는 거부권을 더 자주 행사하겠다는 의사도 함께 표명했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 26.7056,
+    "lng": -80.0364,
+    "name": "Palm Beach"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 23일 미 상무부 AI 칩 제재 권고 무시 논란",
+     "12월 24일 미국 반도체 수출 통제 강화 법안 파장",
+     "12월 26일 트럼프의 반도체 수출 규제 서명 계획"
+    ]
+   },
+   "storyline": "us-chip-export-controls-enforcement",
+   "figureLabel": "연간 주가 하락률",
+   "perspectives": [
+    {
+     "take": "법안 서명 의사를 밝히면서도 행정부 재량과 거부권 행사를 강조해 의회 통제를 견제하려는 태도를 짚는다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p86-03-1",
+   "hook": "성탄절 연휴 강풍과 눈보라로 항공편 수천 편이 묶였다.",
+   "facts": [],
+   "title": "성탄절 미국 덮친 폭풍우와 결항 사태",
+   "topic": "성탄절 미국 덮친 폭풍우와 결항 사태",
+   "types": [],
+   "figure": "8,200",
+   "rarity": "rare",
+   "bullets": [
+    "크리스마스이브에 800편이 결항하고 성탄절 당일에도 420편 넘는 항공편 취소와 2,700편 지연이 발생했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 40.7769,
+    "lng": -73.874,
+    "name": "New York"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 24일 동부 강타할 대형 폭풍우 경보",
+     "12월 26일 성탄절 미국 덮친 폭풍우와 결항 사태"
+    ]
+   },
+   "storyline": "us-winter-storm-holiday-travel",
+   "figureLabel": "이브 지연 항공편",
+   "perspectives": [
+    {
+     "take": "연휴 대규모 이동 시기에 악천후가 겹쳐 공항 마비와 이동 차질이 심화된 현장을 전달한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p86-04-1",
+   "hook": "밴스의 보수 통합 구상 속에 대형 펀드 실적이 엇갈렸다.",
+   "facts": [],
+   "title": "밴스의 포용 전략과 헤지펀드 실적 명암",
+   "topic": "밴스의 포용 전략과 헤지펀드 실적 명암",
+   "types": [],
+   "figure": "15.3%",
+   "rarity": "rare",
+   "bullets": [
+    "밴스 부통령은 보수 진영의 배제를 지양하고 폭넓은 연대를 주장하며 경제 소외 계층을 아우르는 행보를 모색했다.",
+    "헤지펀드 시장에서는 시타델 웰링턴 펀드가 15.3% 상승한 반면 허드슨베이는 전략 실패로 손실을 기록했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "New York"
+   },
+   "attention": "B",
+   "storyline": "us-conservative-coalition-hedge-funds",
+   "figureLabel": "시타델 펀드 수익률",
+   "perspectives": [
+    {
+     "take": "정치적 통합론의 성패와 금융 시장 양극화가 동시에 전개되는 복합적 국면을 조명한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p86-07-1",
+   "hook": "양측이 휴전 위반을 비난하는 사이 민간인 피해가 났다.",
+   "facts": [],
+   "title": "성탄 휴전 무색한 우크라이나 전선 포격",
+   "topic": "성탄 휴전 무색한 우크라이나 전선 포격",
+   "types": [],
+   "figure": "2",
+   "rarity": "rare",
+   "bullets": [
+    "이틀간의 성탄절 휴전 합의에도 불구하고 도네츠크에서 공격으로 2명이 숨지고 6명이 다치는 인명 피해가 났다.",
+    "헤르손 주거 시설이 드론 공격을 받았으며 자포리자 점령지에서도 드론으로 15세 소년이 다쳤다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "security",
+   "location": {
+    "lat": 50.4501,
+    "lng": 30.5234,
+    "name": "Kyiv"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 24일 휴전 앞두고 우크라이나 맹폭한 러시아",
+     "12월 26일 성탄 휴전 무색한 우크라이나 전선 포격"
+    ]
+   },
+   "storyline": "russia-ukraine-war",
+   "figureLabel": "도네츠크 사망자 수",
+   "perspectives": [
+    {
+     "take": "휴전 선언에도 아랑곳하지 않고 성탄절 연휴 민간인 거주지를 향한 포격이 이어진 비극을 비판한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-26-p86-07-2",
+   "hook": "핀란드가 영공을 침범한 러시아제 순항미사일을 격추했다.",
+   "facts": [],
+   "title": "핀란드 영공 침범한 러시아 순항미사일",
+   "topic": "핀란드 영공 침범한 러시아 순항미사일",
+   "types": [],
+   "figure": "200",
+   "rarity": "rare",
+   "bullets": [
+    "핀란드 전투기가 영공을 침범한 러시아 Kh-101 순항미사일을 지상 피해가 없는 상공에서 격추했다.",
+    "미사일 격추에 이어 러시아 군용기가 핀란드만 상공 영공을 추가로 침범해 국방부가 조사에 나섰다."
+   ],
+   "country": {
+    "code": "FI",
+    "name": "핀란드"
+   },
+   "category": "security",
+   "location": {
+    "lat": 60.1699,
+    "lng": 24.9384,
+    "name": "Helsinki"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 24일 러시아 하이브리드 위협 경고",
+     "12월 26일 핀란드 영공 침범한 러시아 순항미사일"
+    ]
+   },
+   "storyline": "russia-hybrid-threat-europe",
+   "figureLabel": "사전 경고 거리(km)",
+   "perspectives": [
+    {
+     "take": "나토 영공을 위협하는 러시아의 도발이 북유럽 국경 지대의 군사적 긴장을 고조시킨다고 경고한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
     }
    ]
   }
