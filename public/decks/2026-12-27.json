@@ -1,10 +1,15 @@
 {
  "date": "2026-12-27",
- "editionNote": "NYT",
- "generatedAt": "2026-12-27T21:22:51+09:00",
+ "editionNote": "NYT · WaPo",
+ "generatedAt": "2026-12-27T21:34:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
+   "pubDate": "2026-12-27",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-27",
    "format": "cards"
   }
@@ -239,6 +244,155 @@
      "label": "",
      "outlet": "NYT",
      "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-p88-14-1",
+   "hook": "미국이 중재한 성탄절 휴전이 끝나자마자 러시아가 우크라이나 전역에 미사일을 퍼부었습니다.",
+   "event": "2026-12-27-p87-07-2",
+   "facts": [],
+   "title": "성탄 휴전 종료 직후 러시아의 대규모 공습",
+   "topic": "성탄 휴전 종료 직후 러시아의 대규모 공습",
+   "types": [],
+   "figure": "11",
+   "rarity": "holo",
+   "bullets": [
+    "러시아는 휴전 종료 1시간 만에 키이우를 포함한 주요 도시의 에너지 시설을 집중 타격했습니다.",
+    "이번 공격으로 최소 4명이 숨졌으며 키이우 아파트 3,000여 가구의 난방이 중단되었습니다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "world",
+   "location": {
+    "lat": 50.45,
+    "lng": 30.52,
+    "name": "키이우"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 24일 휴전 앞두고 우크라이나 맹폭한 러시아",
+     "12월 26일 에너지 시설 파괴로 얼어붙은 우크라이나",
+     "12월 27일 성탄 휴전 종료 직후 러시아의 대규모 공습"
+    ]
+   },
+   "storyline": "russia-ukraine-war",
+   "figureLabel": "탄도 미사일 발사",
+   "perspectives": [
+    {
+     "take": "러시아가 휴전을 재정비와 공격 준비 시간으로 악용했다는 우크라이나의 비판을 강조합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-p88-01-1",
+   "hook": "미 국방부가 모병 성공으로 인한 인건비 상승과 이란 전쟁 비용 이중고에 시달리고 있습니다.",
+   "facts": [],
+   "title": "모병 급증에 국방부 인건비 예산 압박 심화",
+   "topic": "모병 급증에 국방부 인건비 예산 압박 심화",
+   "types": [],
+   "figure": "500억 달러",
+   "rarity": "holo",
+   "bullets": [
+    "헤그세스 장관이 성과로 내세운 모병 증가가 예상치 못한 예산 부족 사태를 초래했습니다.",
+    "민주당은 의회 승인 없는 전쟁 수행이 1조 달러 규모의 국방 예산을 고갈시켰다고 비판합니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.871,
+    "lng": -77.056,
+    "name": "펜타곤"
+   },
+   "attention": "A",
+   "storyline": "us-defense-budget-crisis",
+   "figureLabel": "이란 전쟁 추정 비용",
+   "perspectives": [
+    {
+     "take": "군사적 성과로 홍보된 모병 확대가 오히려 재정적 부메랑이 된 모순적 상황을 지적합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-p88-08-2",
+   "hook": "엘니뇨와 온난화가 겹치며 2027년 지구가 관측 사상 가장 뜨거운 해가 될 전망입니다.",
+   "facts": [],
+   "title": "2027년 역대 최고 기온 경고와 기후 위기",
+   "topic": "2027년 역대 최고 기온 경고와 기후 위기",
+   "types": [],
+   "figure": "1.7",
+   "rarity": "rare",
+   "bullets": [
+    "2027년 기온은 2030년대 중반에나 나타날 수준으로 급등해 기후 시간표를 앞당길 수 있습니다.",
+    "전문가들은 이번 10년 안에 지구 기온 상승 폭이 1.5도를 넘어설 것이 거의 확실하다고 봅니다."
+   ],
+   "country": {
+    "code": "ZZ",
+    "name": "전세계"
+   },
+   "category": "society",
+   "location": {
+    "lat": 0.0,
+    "lng": 0.0,
+    "name": "지구"
+   },
+   "attention": "B",
+   "storyline": "global-warming-acceleration",
+   "figureLabel": "예상 상승 기온(°C)",
+   "perspectives": [
+    {
+     "take": "기후 변화 가속화로 인해 인류가 예상보다 훨씬 빨리 극한 기온에 직면할 위험을 경고합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-p88-11-2",
+   "hook": "미 법무부가 트럼프 대통령의 건설 프로젝트를 제지해온 판사를 기피하며 재배당을 신청했습니다.",
+   "facts": [],
+   "title": "법무부, 트럼프 사업 소송 재판부 교체 요구",
+   "topic": "법무부, 트럼프 사업 소송 재판부 교체 요구",
+   "types": [],
+   "figure": "",
+   "rarity": "rare",
+   "bullets": [
+    "정부는 민주당의 권한 강화 전 골프장 개보수 등 사업을 서두르려다 워싱턴 시와 충돌했습니다.",
+    "법무부는 기존 사건을 맡았던 아나 레예스 판사가 편향된 태도로 정부를 압박한다고 주장합니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.895,
+    "lng": -77.036,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "trump-construction-legal-battle",
+   "figureLabel": "특별 회의 예정일",
+   "perspectives": [
+    {
+     "take": "임기 말 사업 추진을 위해 사법부의 중립성을 문제 삼으며 압박하는 행정부의 행태를 다룹니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
     }
    ]
   }
