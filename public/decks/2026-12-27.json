@@ -1,0 +1,246 @@
+{
+ "date": "2026-12-27",
+ "editionNote": "NYT",
+ "generatedAt": "2026-12-27T21:22:51+09:00",
+ "sources": [
+  {
+   "outlet": "NYT",
+   "pubDate": "2026-12-27",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-27-p87-01-1",
+   "hook": "UN 이주기구가 트럼프 행정부의 강제 추방 정책에 협력하며 이민자들에게 압박을 가했다는 주장이 나왔다.",
+   "facts": [],
+   "title": "UN 이주기구, 미 추방 이민자 상대 강제 귀환 압박 논란",
+   "topic": "UN 이주기구, 미 추방 이민자 상대 강제 귀환 압박 논란",
+   "types": [],
+   "figure": "",
+   "rarity": "legendary",
+   "bullets": [
+    "미국 정부는 국제이주기구에 수천만 달러를 지급하며 이민자 추방 정책 수행 지원을 요청했다.",
+    "추방 이민자들은 수용 시설에서 쇠사슬 체포 위협이나 주거 지원 중단 등의 압박을 받았다고 증언했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "world",
+   "location": {
+    "lat": 8.537981,
+    "lng": -80.782127,
+    "name": "Panama"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 24일 제3국 강제 송환 확대 추진",
+     "12월 27일 UN 이주기구, 미 추방 이민자 상대 강제 귀환 압박 논란"
+    ]
+   },
+   "storyline": "us-third-country-deportation-program",
+   "figureLabel": "미 정부 지원금",
+   "perspectives": [
+    {
+     "take": "인권 보호에 앞장서야 할 국제기구가 미국의 강제 추방 정책에 동조했다는 비판을 면하기 어렵다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-p87-01-2",
+   "hook": "트럼프 대통령이 광범위한 사면 대신 후원자와 백인 중심의 극소수 인원에게만 사면권을 행사했다.",
+   "facts": [],
+   "title": "트럼프, 대규모 사면 기대와 달리 백인 중심 단체 사면 강행",
+   "topic": "트럼프, 대규모 사면 기대와 달리 백인 중심 단체 사면 강행",
+   "types": [],
+   "figure": "6,000",
+   "rarity": "legendary",
+   "bullets": [
+    "사면 수혜자는 공화당 기부자 등 백인 남성에 집중됐으며 흑인 신청자 대다수의 청원은 거부됐다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 34.96176,
+    "lng": -89.82953,
+    "name": "Olive Branch"
+   },
+   "attention": "R",
+   "storyline": "trump-presidential-pardons-controversy",
+   "figureLabel": "사면 거부 건수",
+   "perspectives": [
+    {
+     "take": "사법 개혁의 명분을 내세웠지만 결국 기득권 백인층을 위한 특혜성 사면에 그쳤음을 지적한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-p87-07-2",
+   "hook": "성탄절 휴전이 끝나자마자 러시아가 우크라이나 수도 키이우를 향해 탄도미사일 공습을 감행했다.",
+   "facts": [],
+   "title": "성탄 휴전 직후 키이우에 미사일 폭격… 우크라 전선 다시 경악",
+   "topic": "성탄 휴전 직후 키이우에 미사일 폭격… 우크라 전선 다시 경악",
+   "types": [],
+   "figure": "36",
+   "rarity": "holo",
+   "bullets": [
+    "미국이 중재한 성탄 휴전이 마감된 지 한 시간여 만에 키이우 도심에 폭발음이 울렸다.",
+    "러시아는 대규모 드론과 탄도미사일을 동원했으며 우크라이나는 새해 전 추가 공습 가능성을 경고했다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "security",
+   "location": {
+    "lat": 50.4501,
+    "lng": 30.5234,
+    "name": "Kyiv"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 24일 휴전 앞두고 우크라이나 맹폭한 러시아",
+     "12월 26일 에너지 시설 파괴로 얼어붙은 우크라이나",
+     "12월 27일 성탄 휴전 직후 키이우에 미사일 폭격… 우크라 전선 다시 경악"
+    ]
+   },
+   "storyline": "russia-ukraine-war",
+   "figureLabel": "발사된 탄도미사일",
+   "perspectives": [
+    {
+     "take": "단기 휴전조차 무색하게 만든 러시아의 무자비한 공습 재개와 미약한 중재의 한계를 드러낸다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-p87-01-3",
+   "hook": "미국 유대인들이 극우 이스라엘 정부와 반치오니즘 진영 사이에서 정치적 오해와 압박을 겪고 있다.",
+   "facts": [],
+   "title": "미국 내 유대계, 이스라엘 정치 지형 변화 속 입지 좁아져",
+   "topic": "미국 내 유대계, 이스라엘 정치 지형 변화 속 입지 좁아져",
+   "types": [],
+   "figure": "20,000",
+   "rarity": "holo",
+   "bullets": [
+    "이스라엘 정권 반대 시위에 참석했던 사진이 오인되어 이스라엘 프락치라는 비난을 받은 사례가 발생했다.",
+    "극우 정권에 대한 반감과 반치오니즘 진영의 낙인찍기 사이에서 미국 유대인들의 복잡한 입지가 부각됐다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 32.0853,
+    "lng": 34.7818,
+    "name": "Tel Aviv"
+   },
+   "attention": "A",
+   "storyline": "us-jewish-community-israel-politics",
+   "figureLabel": "폐업한 프랑스 선술집",
+   "perspectives": [
+    {
+     "take": "이스라엘 정세를 둘러싼 진영 논리가 미국 내 유대계 인사들의 다양하고 복잡한 시각을 왜곡하고 있다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-p87-08-3",
+   "hook": "이라크 친이란 민병대가 바그다드 미 대사관 인근 주민들에게 대피를 명령하며 긴장이 고조됐다.",
+   "facts": [],
+   "title": "친이란 무장단체 대피 경고에 바그다드 주재 미 대사관 긴장",
+   "topic": "친이란 무장단체 대피 경고에 바그다드 주재 미 대사관 긴장",
+   "types": [],
+   "figure": "250",
+   "rarity": "rare",
+   "bullets": [
+    "카타이브 헤즈볼라는 최근 발생한 치사적 드론 공격의 배후로 미국을 지목하며 대피령을 내렸다.",
+    "이라크 정부는 전군에 최고 수준의 경계령을 발령하고 무장단체의 해산을 추진하고 있다."
+   ],
+   "country": {
+    "code": "IQ",
+    "name": "이라크"
+   },
+   "category": "security",
+   "location": {
+    "lat": 33.3152,
+    "lng": 44.3661,
+    "name": "Baghdad"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 23일 이란, 이라크 드론 공격 배후로 미국 지목",
+     "12월 24일 미·이란 갈등에 끼인 이라크의 수난",
+     "12월 27일 친이란 무장단체 대피 경고에 바그다드 주재 미 대사관 긴장"
+    ]
+   },
+   "storyline": "us-iran-iraq-proxy-conflict",
+   "figureLabel": "최소 이격 거리(m)",
+   "perspectives": [
+    {
+     "take": "강대국 간 세력 싸움 속에서 이라크 정부의 무장단체 통제력 상실과 안보 위기를 우려한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-27-p87-09-1",
+   "hook": "전 세계 교전국들이 민간 기반 시설을 가리지 않고 공격하면서 민간인 피해가 급증하고 있다.",
+   "facts": [],
+   "title": "현대 전쟁서 무너지는 민간 시설 공격 금지 원칙",
+   "topic": "현대 전쟁서 무너지는 민간 시설 공격 금지 원칙",
+   "types": [],
+   "figure": "1,700",
+   "rarity": "rare",
+   "bullets": [
+    "러시아의 우크라이나 전력망 공격과 공항, 교량 등 주요 기반 시설에 대한 공습이 잇따르고 있다.",
+    "국제법상 규정된 민간인 보호 원칙이 무너지며 공포와 고통을 가하는 전쟁 방식이 확산 중이다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "world",
+   "location": {
+    "lat": 50.4501,
+    "lng": 30.5234,
+    "name": "Kyiv"
+   },
+   "attention": "B",
+   "storyline": "global-war-civilian-infrastructure-targets",
+   "figureLabel": "교량 폭파 민간 사망자",
+   "perspectives": [
+    {
+     "take": "민간 시설 타격을 서슴지 않는 국가들의 규범 위반이 무차별적 비극을 낳고 있음을 규탄한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  }
+ ]
+}
