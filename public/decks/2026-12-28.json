@@ -1,10 +1,20 @@
 {
  "date": "2026-12-28",
- "editionNote": "FT",
- "generatedAt": "2026-12-28T12:11:51+09:00",
+ "editionNote": "FT · NYT · WSJ",
+ "generatedAt": "2026-12-28T22:13:51+09:00",
  "sources": [
   {
    "outlet": "FT",
+   "pubDate": "2026-12-28",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
+   "pubDate": "2026-12-28",
+   "format": "cards"
+  },
+  {
+   "outlet": "WSJ",
    "pubDate": "2026-12-28",
    "format": "cards"
   }
@@ -213,6 +223,409 @@
      "take": "유로존 재정 악화와 인플레이션 고착화가 차기 ECB 지도부에 엄청난 부담이 될 것임을 지적한다.",
      "label": "",
      "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p90-01-2",
+   "hook": "우크라이나가 세계 전역에서 러시아 전력을 타격하는 특수 작전을 전개하고 있다.",
+   "facts": [],
+   "title": "우크라이나, 해외서 러시아 자산·인력 표적 공격 확대",
+   "topic": "우크라이나, 해외서 러시아 자산·인력 표적 공격 확대",
+   "types": [],
+   "figure": "2023",
+   "rarity": "holo",
+   "bullets": [
+    "우크라이나 특수부대가 아프리카와 중동 등 해외 전선에서 러시아 군사 자산을 타격했다.",
+    "러시아 자금줄을 차단하고 전쟁 재원 수입원을 저지하기 위해 비밀 작전을 강화했다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "Ukraine"
+   },
+   "category": "security",
+   "location": {
+    "lat": 50.4501,
+    "lng": 30.5234,
+    "name": "Kyiv"
+   },
+   "attention": "A",
+   "storyline": "ukraine-global-covert-operations",
+   "figureLabel": "특수부대 파병 시작 연도",
+   "perspectives": [
+    {
+     "take": "우크라이나가 해외 비밀 작전으로 러시아의 재원과 전력을 타격하는 전략을 조명한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p90-10-1",
+   "hook": "깊은 불신 속에서 중동 지역 국가들의 중재로 이란 관련 협정 가능성이 제기된다.",
+   "facts": [],
+   "title": "미국·이란 대립 속 호르무즈 해협 안정화 방안 모색",
+   "topic": "미국·이란 대립 속 호르무즈 해협 안정화 방안 모색",
+   "types": [],
+   "figure": "1987",
+   "rarity": "holo",
+   "bullets": [
+    "미국과 이란의 양자 협상이 난항을 겪는 가운데 지역 연합 중심의 합의안이 거론된다.",
+    "이란의 수로 통행 보장과 핵 사찰 재개, 미국의 제재 유예를 교환하는 구상이 제시됐다."
+   ],
+   "country": {
+    "code": "IR",
+    "name": "Iran"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 35.6892,
+    "lng": 51.389,
+    "name": "Tehran"
+   },
+   "attention": "A",
+   "storyline": "us-iran-diplomacy-stalemate",
+   "figureLabel": "에스키풀라스 II 협정 연도",
+   "perspectives": [
+    {
+     "take": "미·이란 양자 협상이 봉쇄된 상황에서 중동 국가 중심의 다자 해법 가능성을 지적한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p90-03-2",
+   "hook": "카스트로 가문 혈통의 오스카르 페레스-올리바 부총리가 차기 실권자로 급부상했다.",
+   "facts": [],
+   "title": "쿠바 카스트로 가문 인재, 차기 지도자 후보로 부상",
+   "topic": "쿠바 카스트로 가문 인재, 차기 지도자 후보로 부상",
+   "types": [],
+   "figure": "55",
+   "rarity": "holo",
+   "bullets": [
+    "카스트로 자매의 증손자인 페레스-올리바 부총리가 외자 유치 전면에 나섰다.",
+    "경제 개혁 발표 이후 전 세계 매체와 인터뷰하며 존재감을 끌어올리고 있다."
+   ],
+   "country": {
+    "code": "CU",
+    "name": "Cuba"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 23.1136,
+    "lng": -82.3666,
+    "name": "Havana"
+   },
+   "attention": "A",
+   "storyline": "cuba-perez-oliva-leadership-rise",
+   "figureLabel": "부총리 나이",
+   "perspectives": [
+    {
+     "take": "미국의 체제 개편 압박 속에서 쿠바 정권이 추진하는 후계자 부상을 조명한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p90-04-1",
+   "hook": "러시아와 관계를 멀리하려는 동유럽 주변국들이 경제·안보적 위험에 직면했다.",
+   "facts": [],
+   "title": "친러 행보 벗어나는 동유럽 소국들, 압박 직면",
+   "topic": "친러 행보 벗어나는 동유럽 소국들, 압박 직면",
+   "types": [],
+   "figure": "85%",
+   "rarity": "rare",
+   "bullets": [
+    "세르비아와 아르메니아, 몰도바가 서방과 러시아 사이에서 결단을 요구받고 있다.",
+    "러시아는 과거 분동맹 국가들이 반러 기지로 활용되는 것에 강하게 반발하고 있다."
+   ],
+   "country": {
+    "code": "RS",
+    "name": "Serbia"
+   },
+   "category": "world",
+   "location": {
+    "lat": 44.7866,
+    "lng": 20.4489,
+    "name": "Belgrade"
+   },
+   "attention": "B",
+   "storyline": "russia-influence-baltkins-pressure",
+   "figureLabel": "동맹 지지 반대 비율",
+   "perspectives": [
+    {
+     "take": "러시아와 거리두기를 시도하는 주변국들이 겪는 현실적 위험과 갈등을 짚어낸다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p90-07-1",
+   "hook": "미국의 반도체 통제 강화가 중국과의 인공지능 기술 격차를 연장할 것으로 분석된다.",
+   "facts": [],
+   "title": "미국 반도체 수출 규제, 대중 기술 격차 유지 전망",
+   "topic": "미국 반도체 수출 규제, 대중 기술 격차 유지 전망",
+   "types": [],
+   "figure": "331-0",
+   "rarity": "rare",
+   "bullets": [
+    "미 하원이 상원에서 발의된 첨단 반도체 수출 통제 법안을 초당적으로 가결했다.",
+    "규제에도 중국이 방산과 산업 전반에 인공지능 도입을 빠르게 늘려 실질 생산성을 올린다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 24일 미국 반도체 수출 통제 강화 법안 파장",
+     "12월 26일 트럼프의 반도체 수출 규제 서명 계획",
+     "12월 28일 미국 반도체 수출 규제, 대중 기술 격차 유지 전망"
+    ]
+   },
+   "storyline": "us-chip-export-controls-enforcement",
+   "figureLabel": "하원 법안 통과 표결 수",
+   "perspectives": [
+    {
+     "take": "수출 규제로 우위를 늘릴 수 있지만 중국의 광범위한 기술 상용화 속도도 경계한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p90-01-4",
+   "hook": "네팔 히말라야 계곡을 덮친 홍수로 수많은 민간인과 어린이가 희생됐다.",
+   "facts": [],
+   "title": "네팔 대홍수로 부모 잃은 아이들, 구호 손길 시급",
+   "topic": "네팔 대홍수로 부모 잃은 아이들, 구호 손길 시급",
+   "types": [],
+   "figure": "30",
+   "rarity": "rare",
+   "bullets": [
+    "빙하 손상으로 발생한 홍수가 마을을 덮쳐 대규모 인명 피해와 이재민이 발생했다.",
+    "마을 내 주요 시설과 주택이 파괴되면서 남아있는 아이들이 보호를 필요로 하고 있다."
+   ],
+   "country": {
+    "code": "NP",
+    "name": "Nepal"
+   },
+   "category": "society",
+   "location": {
+    "lat": 28.1633,
+    "lng": 85.3372,
+    "name": "Syapru Besi"
+   },
+   "attention": "B",
+   "storyline": "nepal-glacial-flood-disaster",
+   "figureLabel": "학교 창립자 헌신 기간(년)",
+   "perspectives": [
+    {
+     "take": "기후 재난으로 파괴된 네팔 산악 마을의 비극과 홀로 남겨진 아동의 상흔을 전달한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p91-08-1",
+   "hook": "트럼프가 반도체 수출 규제 법안에 서명하겠다는 입장을 밝혔다.",
+   "facts": [],
+   "title": "트럼프 반도체 법안 수용",
+   "topic": "트럼프 반도체 법안 수용",
+   "types": [],
+   "figure": "2,000",
+   "rarity": "rare",
+   "bullets": [
+    "대만 공격 및 세계대전 가능성을 우려하면서도 대중 수출 제한 안건을 서명하기로 결정했다.",
+    "의회를 통과한 반도체 수출 규제 안건에 대해 이전 입장을 바꾸어 입법화를 허용한다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 24일 미국 반도체 수출 통제 강화 법안 파장",
+     "12월 26일 트럼프의 반도체 수출 규제 서명 계획",
+     "12월 28일 트럼프 반도체 법안 수용"
+    ]
+   },
+   "storyline": "us-chip-export-controls-enforcement",
+   "figureLabel": "건 이상의 기록",
+   "perspectives": [
+    {
+     "take": "반도체 수출 규제가 몰고 올 안보 파장을 우려하면서도 법안을 수용하는 트럼프의 행보를 조명한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p91-05-1",
+   "hook": "이스라엘군 공습으로 헤즈볼라 군사 지휘관이 사망했다.",
+   "event": "2026-12-28-p89-04-1",
+   "facts": [],
+   "title": "이스라엘 공습 헤즈볼라 표적",
+   "topic": "이스라엘 공습 헤즈볼라 표적",
+   "types": [],
+   "figure": "55",
+   "rarity": "rare",
+   "bullets": [
+    "베이루트 남부 산악 지대를 노린 공습으로 헤즈볼라 최고 군사 지휘관이 목숨을 잃었다.",
+    "이스라엘군은 무기 저장을 겨냥해 레바논 동부 베카 계곡에 추가적인 공격을 진행했다."
+   ],
+   "country": {
+    "code": "LB",
+    "name": "레바논"
+   },
+   "category": "security",
+   "location": {
+    "lat": 33.8938,
+    "lng": 35.5018,
+    "name": "Beirut"
+   },
+   "attention": "B",
+   "storyline": "israel-hezbollah-beirut-strike",
+   "figureLabel": "세 사망자 나이",
+   "perspectives": [
+    {
+     "take": "헤즈볼라 핵심 지휘부 타격과 레바논 정부의 대응이 중동 정세를 더욱 악화시킨다고 분석한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p91-05-2",
+   "hook": "후티 반군의 사우디아라비아 수도 공격으로 인명 피해가 발생했다.",
+   "facts": [],
+   "title": "후티 반군 리야드 미사일 공격",
+   "topic": "후티 반군 리야드 미사일 공격",
+   "types": [],
+   "figure": "24",
+   "rarity": "rare",
+   "bullets": [
+    "발사된 순항미사일이 요격되는 과정에서 파편이 떨어져 2명이 숨지고 24명이 다쳤다.",
+    "사우디군은 검문을 받지 않고 항구에 접근하려던 유조선 4척을 공격했다고 밝혔다."
+   ],
+   "country": {
+    "code": "SA",
+    "name": "사우디아라비아"
+   },
+   "category": "security",
+   "location": {
+    "lat": 24.7136,
+    "lng": 46.6753,
+    "name": "Riyadh"
+   },
+   "attention": "B",
+   "storyline": "yemen-houthi-riyadh-strike",
+   "figureLabel": "명 부상자 수",
+   "perspectives": [
+    {
+     "take": "사우디 수도를 겨냥한 후티의 파상 공격과 사우디의 봉쇄 조치로 갈등이 심화됨을 강조한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p91-05-3",
+   "hook": "러시아의 공습과 사이버 공격으로 유럽의 에너지 안보 위기가 고조되고 있다.",
+   "event": "2026-12-28-p89-01-1",
+   "facts": [],
+   "title": "유럽 에너지 기반시설 위협",
+   "topic": "유럽 에너지 기반시설 위협",
+   "types": [],
+   "figure": "5%",
+   "rarity": "rare",
+   "bullets": [
+    "우크라이나 전역에 가해진 공습으로 민간인 12명이 숨지고 인접국으로 무인기가 추락했다.",
+    "나토 회원국들은 민간 핵심 기반시설과 사이버 안보 방어를 위해 예산을 투입하고 있다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "world",
+   "location": {
+    "lat": 50.4501,
+    "lng": 30.5234,
+    "name": "Kyiv"
+   },
+   "attention": "B",
+   "storyline": "russia-nato-border-incursions",
+   "figureLabel": "국방 지출 목표 비율",
+   "perspectives": [
+    {
+     "take": "에너지 망과 주요 민간 인프라에 가해지는 러시아의 다중 위협에 맞선 유럽의 대응을 조명한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p91-03-4",
+   "hook": "미국이 미중 기술 갈등 속에서 핵심 광물 공급망 확보에 난항을 겪고 있다.",
+   "facts": [],
+   "title": "중국 핵심 광물 규제 압박",
+   "topic": "중국 핵심 광물 규제 압박",
+   "types": [],
+   "figure": "74억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "중국의 희토류 수출 제한에 대응해 자체 정련 시설 건설을 추진하고 있으나 생산까지 시일이 걸린다.",
+    "광물 해외 자원 확보를 시도하고 있지만 중국 의존도를 해소하기에는 시간이 더 필요하다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "Washington, D.C."
+   },
+   "attention": "B",
+   "storyline": "us-china-rare-earths-supply",
+   "figureLabel": "제련소 투자 규모",
+   "perspectives": [
+    {
+     "take": "첨단 반도체 규제에 대응하는 중국의 자원 무기화 전략 앞에 미국의 정책적 한계를 지적한다.",
+     "label": "",
+     "outlet": "WSJ",
      "stance": "critical"
     }
    ]
