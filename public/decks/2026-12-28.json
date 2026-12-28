@@ -1,0 +1,221 @@
+{
+ "date": "2026-12-28",
+ "editionNote": "FT",
+ "generatedAt": "2026-12-28T12:11:51+09:00",
+ "sources": [
+  {
+   "outlet": "FT",
+   "pubDate": "2026-12-28",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-28-p89-01-1",
+   "hook": "러시아의 나토 영공 침범이 잇따르며 우크라이나 전쟁 여파가 국경을 넘어서고 있다.",
+   "facts": [],
+   "title": "러시아 무인기·영공 침범, 나토 국경 위협 고조",
+   "topic": "러시아 무인기·영공 침범, 나토 국경 위협 고조",
+   "types": [],
+   "figure": "10,000",
+   "rarity": "legendary",
+   "bullets": [
+    "몰도바는 자국 영공이 3차례 침범당했다고 밝혔고 폴란드는 자국에 추락한 무인기를 러시아제로 추정했다.",
+    "전문가들은 나토 회원국의 방공망 성능을 시험하기 위한 의도적 도발 가능성을 제기했다."
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "security",
+   "location": {
+    "lat": 49.8397,
+    "lng": 24.0297,
+    "name": "리비우"
+   },
+   "attention": "R",
+   "storyline": "russia-nato-border-incursions",
+   "figureLabel": "축제 참가자 수",
+   "perspectives": [
+    {
+     "take": "러시아의 잇따른 영공 침범을 나토 방공망에 대한 도발로 보며 전쟁 확산 위험을 경고한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p89-04-1",
+   "hook": "이스라엘군이 레바논을 공습해 헤즈볼라 최고 군사 지휘관인 빌랄 아부 이사를 살해했다.",
+   "facts": [],
+   "title": "이스라엘 공습으로 헤즈볼라 군사 지휘관 사망",
+   "topic": "이스라엘 공습으로 헤즈볼라 군사 지휘관 사망",
+   "types": [],
+   "figure": "3",
+   "rarity": "legendary",
+   "bullets": [
+    "이스라엘군은 베이루트 남부 주택가를 표적 습격해 2024년 이후 세 번째로 헤즈볼라 참모장을 제거했다.",
+    "헤즈볼라는 사망 사실을 확인하고 장례식 준비를 위해 정부 규탄 시위를 중단한다고 밝혔다."
+   ],
+   "country": {
+    "code": "LB",
+    "name": "레바논"
+   },
+   "category": "security",
+   "location": {
+    "lat": 33.8938,
+    "lng": 35.5018,
+    "name": "베이루트"
+   },
+   "attention": "R",
+   "storyline": "israel-hezbollah-beirut-strike",
+   "figureLabel": "피살된 지휘관 수",
+   "perspectives": [
+    {
+     "take": "텔아비브 내 반정부 시위 격화 속에서 감행된 이스라엘의 표적 암살 작전에 주목한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p89-02-1",
+   "hook": "미국이 러시아산 액화천연가스 제재에 맞춰 유럽 수출 물량을 대폭 늘릴 계획이다.",
+   "facts": [],
+   "title": "미국, 대유럽 러시아산 LNG 금지 수혜 기대",
+   "topic": "미국, 대유럽 러시아산 LNG 금지 수혜 기대",
+   "types": [],
+   "figure": "450억 달러",
+   "rarity": "holo",
+   "bullets": [
+    "새 제재로 러시아 노바텍의 서비스 계약이 중단되면 공급 공백 대부분을 미국산이 채울 전망이다."
+   ],
+   "country": {
+    "code": "BE",
+    "name": "벨기에"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 51.3323,
+    "lng": 3.2045,
+    "name": "제브뤼허"
+   },
+   "attention": "A",
+   "storyline": "us-eu-lng-exports-russia-sanctions",
+   "figureLabel": "미국 LNG 판매 규모",
+   "perspectives": [
+    {
+     "take": "유럽의 대러시아 에너지 제재로 미국 가스 업계가 막대한 반사이익을 얻는 구조를 조명한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p89-02-3",
+   "hook": "금리 인상과 물가 상승의 여파로 글로벌 주택 가격이 장기 침체에 빠졌다.",
+   "facts": [],
+   "title": "세계 주택 가격, 2008년 이후 최장기 하락세",
+   "topic": "세계 주택 가격, 2008년 이후 최장기 하락세",
+   "types": [],
+   "figure": "1.5%",
+   "rarity": "holo",
+   "bullets": [
+    "미국 30년 만기 고정 대출 금리가 7% 수준까지 오르면서 기존 주택 매매량이 16년 만에 최저치로 떨어졌다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "A",
+   "storyline": "global-housing-market-slump",
+   "figureLabel": "실질 주택가격 하락률",
+   "perspectives": [
+    {
+     "take": "고금리와 인플레이션이 가계 부담을 키우며 주택 시장 침체를 가속하고 있음을 경고한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p89-04-2",
+   "hook": "중국 당국이 부유층의 해외 트러스트 등 체납 세금을 집중 단속하며 세수를 대폭 늘렸다.",
+   "facts": [],
+   "title": "중국, 부유층 체납 징수로 소득세 징수액 최고치",
+   "topic": "중국, 부유층 체납 징수로 소득세 징수액 최고치",
+   "types": [],
+   "figure": "2980억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "올해 11월까지 걷힌 개인소득세는 1.8조 위안으로 전년 동기 대비 22% 증가했다."
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "name": "베이징"
+   },
+   "attention": "B",
+   "storyline": "china-wealthy-tax-crackdown",
+   "figureLabel": "예상 개인소득세액",
+   "perspectives": [
+    {
+     "take": "중국 정부가 재정 압박을 해소하기 위해 부유층의 고의 탈세를 전방위로 압박하고 있음을 짚는다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p89-02-4",
+   "hook": "유럽중앙은행 신임 총재 취임을 앞두고 솟구치는 정부 부채와 고물가에 대한 우려가 커지고 있다.",
+   "facts": [],
+   "title": "차기 ECB 총재, 부채 부담 속 혹독한 시험대",
+   "topic": "차기 ECB 총재, 부채 부담 속 혹독한 시험대",
+   "types": [],
+   "figure": "60%",
+   "rarity": "rare",
+   "bullets": [
+    "설문 응답 전문가 중 60% 이상이 지속 불가능한 공공 부채 수준과 부채 위기를 최대 위협으로 꼽았다.",
+    "전문가 대다수는 물가 안정 목표 달성이 늦어지며 기준금리가 고금리 수준을 유지할 것으로 예상했다."
+   ],
+   "country": {
+    "code": "DE",
+    "name": "독일"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 50.1109,
+    "lng": 8.6821,
+    "name": "프랑크푸르트"
+   },
+   "attention": "B",
+   "storyline": "ecb-leadership-debt-crisis-threat",
+   "figureLabel": "부채 위기 우려 비율",
+   "perspectives": [
+    {
+     "take": "유로존 재정 악화와 인플레이션 고착화가 차기 ECB 지도부에 엄청난 부담이 될 것임을 지적한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  }
+ ]
+}
