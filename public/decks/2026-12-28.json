@@ -1,7 +1,7 @@
 {
  "date": "2026-12-28",
- "editionNote": "FT · NYT · WSJ",
- "generatedAt": "2026-12-28T22:13:51+09:00",
+ "editionNote": "FT · NYT · WSJ · WaPo",
+ "generatedAt": "2026-12-28T22:25:51+09:00",
  "sources": [
   {
    "outlet": "FT",
@@ -15,6 +15,11 @@
   },
   {
    "outlet": "WSJ",
+   "pubDate": "2026-12-28",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-28",
    "format": "cards"
   }
@@ -627,6 +632,118 @@
      "label": "",
      "outlet": "WSJ",
      "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p92-01-6",
+   "hook": "미국 전역의 주택가에 설치된 AI 번호판 인식 카메라가 경찰에 실시간 데이터를 제공하며 거대한 감시망을 구축하고 있습니다.",
+   "facts": [],
+   "title": "플록 세이프티, AI 카메라로 감시 제국 확장",
+   "topic": "플록 세이프티, AI 카메라로 감시 제국 확장",
+   "types": [],
+   "figure": "12",
+   "rarity": "rare",
+   "bullets": [
+    "플록은 경찰 간부들에게 무료 체험과 홍보 문구를 제공하며 인구 1,500명의 작은 마을까지 촘촘한 카메라 네트워크를 깔았습니다.",
+    "설치된 카메라는 지나가는 차량의 번호판을 촬영해 경찰이 위치를 검색할 수 있게 하며 사생활 침해 우려를 낳고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 39.5914,
+    "lng": -105.0344,
+    "name": "콜럼바인 밸리"
+   },
+   "attention": "B",
+   "storyline": "flock-safety-surveillance-expansion",
+   "figureLabel": "피트 높이 폴 설치",
+   "perspectives": [
+    {
+     "take": "민간 기업의 기술이 공공 치안과 결합하며 통제되지 않는 광범위한 감시 체계가 형성되는 과정을 조명합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p92-02-1",
+   "hook": "크리스마스 폭풍의 상흔이 가시기도 전에 강력한 저기압 시스템이 미 북동부와 중부 대서양 연안을 강타할 전망입니다.",
+   "facts": [],
+   "title": "미 동부 해안, 폭탄 사이클론 동반 폭풍우 비상",
+   "topic": "미 동부 해안, 폭탄 사이클론 동반 폭풍우 비상",
+   "types": [],
+   "figure": "70",
+   "rarity": "rare",
+   "bullets": [
+    "급격히 발달하는 저기압인 폭탄 사이클론의 영향으로 해안가에는 폭우가, 내륙 일부 지역에는 14인치 이상의 폭설이 예상됩니다.",
+    "메인주부터 노스캐롤라이나까지 홍수 주의보가 발령되었으며 최대 60~70mph의 강풍으로 인한 피해가 우려됩니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "world",
+   "location": {
+    "lat": 44.0,
+    "lng": -71.0,
+    "name": "뉴잉글랜드"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 24일 동부 강타할 대형 폭풍우 경보",
+     "12월 26일 성탄절 미국 덮친 폭풍우와 결항 사태",
+     "12월 28일 미 동부 해안, 폭탄 사이클론 동반 폭풍우 비상"
+    ]
+   },
+   "storyline": "us-winter-storm-holiday-travel",
+   "figureLabel": "최대 시속 mph",
+   "perspectives": [
+    {
+     "take": "연이은 기상 이변으로 인한 인프라 피해 가능성을 경고하며 재난 대비의 시급성을 강조합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-28-p92-04-1",
+   "hook": "의회 다수당 지위를 탈환하게 된 민주당이 트럼프 행정부의 독단적인 쿠바 공격 가능성을 차단하기 위해 전쟁 권한 제한을 추진합니다.",
+   "facts": [],
+   "title": "미 민주당, 트럼프의 쿠바 군사 행동 견제 예고",
+   "topic": "미 민주당, 트럼프의 쿠바 군사 행동 견제 예고",
+   "types": [],
+   "figure": "260",
+   "rarity": "rare",
+   "bullets": [
+    "민주당 지도부는 이란 전쟁에 대한 국민적 피로감을 바탕으로 행정부의 일방적인 군사력 사용을 억제하는 결의안 채택을 촉구했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 21.5218,
+    "lng": -77.7812,
+    "name": "쿠바"
+   },
+   "attention": "B",
+   "storyline": "us-congress-war-powers-cuba",
+   "figureLabel": "하원 민주당 의석",
+   "perspectives": [
+    {
+     "take": "의회 권력 교체를 계기로 행정부의 외교·군사적 독주에 강력한 제동을 걸겠다는 야당의 의지를 보여줍니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "supportive"
     }
    ]
   }
