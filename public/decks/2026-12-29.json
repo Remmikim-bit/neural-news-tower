@@ -1,7 +1,7 @@
 {
  "date": "2026-12-29",
- "editionNote": "FT · NYT",
- "generatedAt": "2026-12-29T19:10:51+09:00",
+ "editionNote": "FT · NYT · WaPo",
+ "generatedAt": "2026-12-29T21:13:51+09:00",
  "sources": [
   {
    "outlet": "FT",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "NYT",
+   "pubDate": "2026-12-29",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-29",
    "format": "cards"
   }
@@ -453,6 +458,223 @@
      "take": "기술 패권을 지키려는 미국의 규제가 중동의 경제 다각화 전략과 충돌하는 양상을 조명함.",
      "label": "",
      "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p95-01-1",
+   "hook": "미 중부 대서양 연안에 강풍과 폭설이 덮쳤다.",
+   "facts": [],
+   "title": "미국 동부 폭풍우 기상 악화 속 각계 동향",
+   "topic": "미국 동부 폭풍우 기상 악화 속 각계 동향",
+   "types": [],
+   "figure": "A2",
+   "rarity": "holo",
+   "bullets": [
+    "블루리지 지역과 서버지니아 국경지대에 블리자드 경보 발령",
+    "이슬람 위협 증가 속에 런던 택시 기사들은 투어 상품으로 승부"
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "world",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington"
+   },
+   "attention": "A",
+   "storyline": "us-winter-storm-northeast-impact",
+   "figureLabel": "기사 게재 면",
+   "perspectives": [
+    {
+     "take": "기상 악화 소식과 함께 사회·정치 분야의 주요 사건들을 다각도로 전한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p95-01-4",
+   "hook": "뉴욕 이민법원 수장이 이민자를 비하했다는 증언이 나왔다.",
+   "facts": [],
+   "title": "뉴욕 이민법원장 편향성 논란",
+   "topic": "뉴욕 이민법원장 편향성 논란",
+   "types": [],
+   "figure": "41",
+   "rarity": "rare",
+   "bullets": [
+    "이민자를 거짓말쟁이로 부르며 망명 신청 거부를 강요한 혐의",
+    "법무부가 무이유 해고 후 임명한 신임 법원장의 행보에 비판 고조"
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "society",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "New York"
+   },
+   "attention": "B",
+   "storyline": "us-immigration-court-bias-controversy",
+   "figureLabel": "법원 건물 층수",
+   "perspectives": [
+    {
+     "take": "이민 재판의 공정성을 훼손하는 강경한 이민 정책 행태를 비판적으로 조명한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p95-01-5",
+   "hook": "민주당 상원의원이 연방대법원에 강력한 경고를 보냈다.",
+   "facts": [],
+   "title": "소총 금지법 위헌 판결 시 대법원 개혁 경고",
+   "topic": "소총 금지법 위헌 판결 시 대법원 개혁 경고",
+   "types": [],
+   "figure": "15",
+   "rarity": "rare",
+   "bullets": [
+    "총기 금지 법률 무효화 시 대법원 구조 개혁 추진 가능성 경고",
+    "샌디훅 초등학교 총기 참사를 계기로 제정된 법안 보호 피력"
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington"
+   },
+   "attention": "B",
+   "storyline": "us-scotus-ar15-assault-rifle-ban",
+   "figureLabel": "총기 규제 대상 소총",
+   "perspectives": [
+    {
+     "take": "총기 규제 판결을 둘러싼 입법부와 사법부 간 정치적 갈등을 강조한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p95-02-2",
+   "hook": "대형 폭풍이 동부 해안을 강타해 막대한 피해가 발생했다.",
+   "facts": [],
+   "title": "미 동북부 강타한 대형 폭풍우",
+   "topic": "미 동북부 강타한 대형 폭풍우",
+   "types": [],
+   "figure": "700,000",
+   "rarity": "rare",
+   "bullets": [
+    "강풍과 폭설로 최소 3명 사망 및 대규모 항공편 취소 발생",
+    "버진니아 일부 지역에 27인치 폭설 기록 및 대규모 정전 피해"
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "world",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "New York"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 26일 성탄절 미국 덮친 폭풍우와 결항 사태",
+     "12월 28일 미 동부 해안, 폭탄 사이클론 동반 폭풍우 비상",
+     "12월 29일 미 동북부 강타한 대형 폭풍우"
+    ]
+   },
+   "storyline": "us-winter-storm-holiday-travel",
+   "figureLabel": "정전 가구 수",
+   "perspectives": [
+    {
+     "take": "재해로 인한 인명 및 경제적 피해 현황을 상세히 전달한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p95-02-3",
+   "hook": "시크교 사원에서 총격 사건이 발생해 사상자가 발생했다.",
+   "facts": [],
+   "title": "캘리포니아 시크교 사원 총격 사건",
+   "topic": "캘리포니아 시크교 사원 총격 사건",
+   "types": [],
+   "figure": "6",
+   "rarity": "rare",
+   "bullets": [
+    "증오범죄 이력 등 소수 종교 공동체 대상 범죄 우려 재점화"
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "society",
+   "location": {
+    "lat": 37.8841,
+    "lng": -121.2741,
+    "name": "French Camp"
+   },
+   "attention": "B",
+   "storyline": "us-california-sikh-temple-shooting",
+   "figureLabel": "사상자 수",
+   "perspectives": [
+    {
+     "take": "종교 시설을 겨냥한 폭력 사건과 소수 집단이 느끼는 안전 위협을 조명한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p95-02-4",
+   "hook": "노숙인 지원 기금 개편을 둘러싸고 법정 공방이 벌어졌다.",
+   "facts": [],
+   "title": "노숙자 예산 개편안 긴급 승인 요청",
+   "topic": "노숙자 예산 개편안 긴급 승인 요청",
+   "types": [],
+   "figure": "40억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "영구 주거 지원 예산을 임시 쉼터 및 치료 시설로 전환 추진",
+    "하급심의 집행 정지 결정에 대해 대법원에 신속 처리 요청"
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington"
+   },
+   "attention": "B",
+   "storyline": "us-homelessness-policy-supreme-court",
+   "figureLabel": "전체 기금 규모",
+   "perspectives": [
+    {
+     "take": "기존 복지 정책을 전면 수정하려는 행정부의 강경한 입장을 다룬다.",
+     "label": "",
+     "outlet": "WaPo",
      "stance": "neutral"
     }
    ]
