@@ -1,0 +1,231 @@
+{
+ "date": "2026-12-29",
+ "editionNote": "FT",
+ "generatedAt": "2026-12-29T12:08:51+09:00",
+ "sources": [
+  {
+   "outlet": "FT",
+   "pubDate": "2026-12-29",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-29-p93-01-1",
+   "hook": "하바나 공습을 단행한 트럼프 대통령이 쿠바에 짧은 협상 시한을 통보했습니다.",
+   "facts": [],
+   "title": "트럼프, 쿠바에 추가 공격 경고하며 협상 압박",
+   "topic": "트럼프, 쿠바에 추가 공격 경고하며 협상 압박",
+   "types": [],
+   "figure": "1823",
+   "rarity": "legendary",
+   "bullets": [
+    "트럼프는 하바나 해군 조선소 공습이 드론 및 미사일 시설을 겨냥한 정당한 조치였다고 주장함",
+    "미 의회 민주당과 일부 공화당원은 직접적 위협이 없는 상황에서 벌어진 군사 행동에 해명을 요구함"
+   ],
+   "country": {
+    "code": "CU",
+    "name": "쿠바"
+   },
+   "category": "security",
+   "location": {
+    "lat": 23.1136,
+    "lng": -82.3666,
+    "name": "하바나"
+   },
+   "attention": "R",
+   "storyline": "us-cuba-military-strike",
+   "figureLabel": "먼로주의 선언 연도",
+   "perspectives": [
+    {
+     "take": "먼로주의를 앞세워 서반구 내 미국의 지배력을 과시하려는 트럼프의 강경 외교가 노골화됨",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p93-04-2",
+   "hook": "푸틴 대통령이 핀란드 대통령과의 통화에서 미사일 영공 침범이 기술적 결함이었다고 시인했습니다.",
+   "facts": [],
+   "title": "푸틴, 핀란드 영공 침범 미사일 오발 인정",
+   "topic": "푸틴, 핀란드 영공 침범 미사일 오발 인정",
+   "types": [],
+   "figure": "3",
+   "rarity": "holo",
+   "bullets": [
+    "푸틴은 Kh-101 미사일이 경로를 이탈했으며 격추 명령을 내렸으나 제때 이행하지 못했다고 설명함",
+    "핀란드 당국은 러시아의 사전 경고를 근거로 수용하는 분위기이나 일각에선 대응 능력 시험 의혹 제기"
+   ],
+   "country": {
+    "code": "FI",
+    "name": "핀란드"
+   },
+   "category": "security",
+   "location": {
+    "lat": 60.1699,
+    "lng": 24.9384,
+    "name": "헬싱키"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 24일 러시아 하이브리드 위협 경고",
+     "12월 26일 핀란드 영공 침범한 러시아 순항미사일",
+     "12월 29일 푸틴, 핀란드 영공 침범 미사일 오발 인정"
+    ]
+   },
+   "storyline": "russia-hybrid-threat-europe",
+   "figureLabel": "군용기 침범 시간(분)",
+   "perspectives": [
+    {
+     "take": "이례적인 과오 인정에도 불구하고 나토 접경국을 향한 러시아의 군사적 위협은 여전히 고조된 상태임",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p93-01-2",
+   "hook": "중국의 핵심 성장 동력이던 인프라 지출이 수년 만에 처음으로 감소세로 돌아섰습니다.",
+   "facts": [],
+   "title": "중국 인프라 투자 감소에 경기 둔화 우려 확산",
+   "topic": "중국 인프라 투자 감소에 경기 둔화 우려 확산",
+   "types": [],
+   "figure": "6%",
+   "rarity": "rare",
+   "bullets": [
+    "2026년 11월까지 인프라 투자가 전년 대비 하락하며 4.9tn Rmb로 2016년 이후 최저치 기록",
+    "중앙 정부의 재정 긴축 기조 속에 지방 정부들이 신규 투자에 소극적인 태도를 보이는 것이 주요 원인"
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "name": "베이징"
+   },
+   "attention": "B",
+   "storyline": "china-infrastructure-slowdown",
+   "figureLabel": "인프라 투자 하락폭",
+   "perspectives": [
+    {
+     "take": "부채 관리와 재정 건전성을 강조하는 베이징의 정책 변화가 중국 경제의 성장 엔진을 식히고 있음",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p93-08-1",
+   "hook": "AI 열풍으로 막대한 수익을 거둔 미국 기업들이 역대급 규모의 자사주 매입에 나서고 있습니다.",
+   "facts": [],
+   "title": "월가 자사주 매입 1.2tn 달러로 사상 최대",
+   "topic": "월가 자사주 매입 1.2tn 달러로 사상 최대",
+   "types": [],
+   "figure": "1조 2000억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "엔비디아가 역사상 최대인 $150bn 증액을 발표하는 등 반도체와 하드웨어 기업들이 매입 주도"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "뉴욕"
+   },
+   "attention": "B",
+   "storyline": "us-stock-buybacks-record",
+   "figureLabel": "2026년 매입 예상액",
+   "perspectives": [
+    {
+     "take": "AI 산업의 현금 창출 능력이 주주 환원으로 이어지며 미국 증시의 유동성을 강력하게 지지하는 중",
+     "label": "",
+     "outlet": "FT",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p93-04-1",
+   "hook": "인도 망명 중인 셰이크 하시나 전 총리가 육로 귀국을 시도했으나 국경에서 가로막혔습니다.",
+   "facts": [],
+   "title": "하시나 전 총리, 방글라데시 입국 거부당해",
+   "topic": "하시나 전 총리, 방글라데시 입국 거부당해",
+   "types": [],
+   "figure": "79",
+   "rarity": "rare",
+   "bullets": [
+    "사형 선고를 받은 하시나 전 총리의 귀국 시도로 지지자들이 집결하며 정치적 긴장과 폭력 사태 우려",
+    "방글라데시 정부는 인도에 신병 인도를 요청했으나 인도는 귀국 결정의 책임이 방글라데시에 있다고 반박"
+   ],
+   "country": {
+    "code": "BD",
+    "name": "방글라데시"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 23.0411,
+    "lng": 88.895,
+    "name": "베나폴"
+   },
+   "attention": "C",
+   "storyline": "bangladesh-political-unrest",
+   "figureLabel": "하시나 전 총리 나이",
+   "perspectives": [
+    {
+     "take": "축출된 독재자의 귀국 시도가 방글라데시의 불안정한 정국에 다시 한번 대규모 혼란의 불씨를 지핌",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p93-05-1",
+   "hook": "AI 인프라 구축을 위해 막대한 빚을 낸 기업들의 부도 위험을 방어하는 비용이 치솟고 있습니다.",
+   "facts": [],
+   "title": "AI 부채 부도 위험 경고등에 보험료 급등",
+   "topic": "AI 부채 부도 위험 경고등에 보험료 급등",
+   "types": [],
+   "figure": "",
+   "rarity": "rare",
+   "bullets": [
+    "오라클과 스페이스X 등 하이퍼스케일러 기업들의 신용부도스왑(CDS) 가격이 역대 최고치 경신",
+    "AI 관련 채권 발행액이 2027년 $940bn에 달할 것으로 전망되면서 투자자들의 손실 우려 확산"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "런던"
+   },
+   "attention": "C",
+   "storyline": "ai-debt-default-risk",
+   "figureLabel": "오라클 CDS 프리미엄",
+   "perspectives": [
+    {
+     "take": "천문학적인 AI 투자가 수익으로 연결되지 못할 경우 금융 시장 전체로 위기가 전이될 위험을 경고함",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  }
+ ]
+}
