@@ -1,10 +1,15 @@
 {
  "date": "2026-12-29",
- "editionNote": "FT",
- "generatedAt": "2026-12-29T12:08:51+09:00",
+ "editionNote": "FT · NYT",
+ "generatedAt": "2026-12-29T19:10:51+09:00",
  "sources": [
   {
    "outlet": "FT",
+   "pubDate": "2026-12-29",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-29",
    "format": "cards"
   }
@@ -224,6 +229,231 @@
      "label": "",
      "outlet": "FT",
      "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p94-05-1",
+   "hook": "트럼프 대통령이 의회 승인 절차를 건너뛰고 쿠바에 대한 군사 작전을 전격 지시했습니다.",
+   "event": "2026-12-29-p93-01-1",
+   "facts": [],
+   "title": "트럼프, 의회 승인 없이 쿠바 군사 공격 단행",
+   "topic": "트럼프, 의회 승인 없이 쿠바 군사 공격 단행",
+   "types": [],
+   "figure": "",
+   "rarity": "legendary",
+   "bullets": [
+    "민주당은 쿠바가 직접적 위협이 아님을 강조하며 의회 권한을 무시한 독단적 전쟁 행위를 강력 비판함",
+    "마라라고 별장에서 작전을 지휘한 트럼프는 강경파 루비오 국무장관과 함께 대쿠바 압박 수위를 높임"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 21.5218,
+    "lng": -77.7812,
+    "name": "쿠바"
+   },
+   "attention": "R",
+   "storyline": "us-cuba-military-strike",
+   "figureLabel": "민주당 의회 장악일",
+   "perspectives": [
+    {
+     "take": "의회 권한을 무시한 트럼프의 독단적 군사 행동과 이에 따른 헌법적 갈등을 부각함.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p94-04-2",
+   "hook": "취임 2주 만에 네타냐후 지지자들의 대규모 반정부 시위가 격화되며 정국 혼란이 가중되고 있습니다.",
+   "facts": [],
+   "title": "이스라엘 아이젠코트 정부, 우익 시위로 초기 시험대",
+   "topic": "이스라엘 아이젠코트 정부, 우익 시위로 초기 시험대",
+   "types": [],
+   "figure": "61",
+   "rarity": "holo",
+   "bullets": [
+    "아이젠코트 총리는 과반 의석 확보 실패와 내부 분열이라는 악조건 속에서 안보 위기까지 직면함"
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 31.0461,
+    "lng": 34.8516,
+    "name": "이스라엘"
+   },
+   "attention": "A",
+   "storyline": "israel-eisenkot-protests",
+   "figureLabel": "의회 과반 미달 의석",
+   "perspectives": [
+    {
+     "take": "전쟁 중에도 멈추지 않는 이스라엘 내부의 극심한 정치적 양극화와 정부의 취약성을 경고함.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p94-03-2",
+   "hook": "우크라이나행 탄약을 생산하던 세르비아 폭발물 공장의 참사를 두고 러시아 사보타주 의혹이 제기됐습니다.",
+   "facts": [],
+   "title": "세르비아 공장 폭발 배후설에 러시아 개입 의혹 증폭",
+   "topic": "세르비아 공장 폭발 배후설에 러시아 개입 의혹 증폭",
+   "types": [],
+   "figure": "20억 달러",
+   "rarity": "holo",
+   "bullets": [
+    "서방 정보당국은 러시아의 개입을 의심하나 세르비아 과도정부는 이를 강력히 부인하며 친러 행보 유지",
+    "여론조사 결과 시민 대다수는 정부 조사 결과를 불신하며 사고 원인을 부주의나 부패로 인식함"
+   ],
+   "country": {
+    "code": "RS",
+    "name": "세르비아"
+   },
+   "category": "security",
+   "location": {
+    "lat": 44.7866,
+    "lng": 20.4489,
+    "name": "베오그라드"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 26일 폭발 사고 참사 속에 치러지는 세르비아 대선",
+     "12월 29일 세르비아 공장 폭발 배후설에 러시아 개입 의혹 증폭"
+    ]
+   },
+   "storyline": "serbia-election-factory-blast",
+   "figureLabel": "우크라이나행 탄약 가치",
+   "perspectives": [
+    {
+     "take": "러시아의 영향력 아래 있는 세르비아 정부가 명백한 안보 위협 앞에서도 진실을 은폐함을 비판함.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p94-04-1",
+   "hook": "이슬람 무장단체의 폭력과 미국의 인도적 지원 중단이 겹치며 콩고의 에볼라 대응이 붕괴되었습니다.",
+   "facts": [],
+   "title": "미국 원조 삭감과 폭력이 부른 콩고 에볼라 위기",
+   "topic": "미국 원조 삭감과 폭력이 부른 콩고 에볼라 위기",
+   "types": [],
+   "figure": "7억 달러",
+   "rarity": "holo",
+   "bullets": [
+    "트럼프 행정부의 80% 지원 삭감으로 조기 감지 네트워크가 파괴되어 보건 요원들이 무방비로 노출됨",
+    "ADF 무장단체의 잔혹한 민간인 공격과 외부인에 대한 깊은 불신이 방역 작업을 더욱 어렵게 만듦"
+   ],
+   "country": {
+    "code": "CD",
+    "name": "콩고민주공화국"
+   },
+   "category": "society",
+   "location": {
+    "lat": -0.5071,
+    "lng": 29.2985,
+    "name": "콩고 동부"
+   },
+   "attention": "A",
+   "storyline": "congo-ebola-crisis",
+   "figureLabel": "삭감된 인도적 지원액",
+   "perspectives": [
+    {
+     "take": "미국의 예산 삭감이 개발도상국의 보건 체계를 어떻게 파괴하고 전염병 위기를 키웠는지 고발함.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p94-05-2",
+   "hook": "범죄 기록 여부와 상관없이 특정 국적 전체를 겨냥한 트럼프 행정부의 강제 추방 정책이 논란입니다.",
+   "facts": [],
+   "title": "트럼프, 소말리아계 이민자 전원 표적 추방 추진",
+   "topic": "트럼프, 소말리아계 이민자 전원 표적 추방 추진",
+   "types": [],
+   "figure": "260,000",
+   "rarity": "rare",
+   "bullets": [
+    "백악관은 소말리아계가 외교적 악영향을 준다며 자진 출국 시 $3,000를 지급하겠다는 회유책 제시",
+    "대상자 대다수가 미국 시민권자임에도 불구하고 테러 우려를 명분 삼아 특정 인종을 배척한다는 비판"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 5.1521,
+    "lng": 46.1996,
+    "name": "소말리아"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 24일 제3국 강제 송환 확대 추진",
+     "12월 27일 UN 이주기구, 미 추방 이민자 상대 강제 귀환 압박 논란",
+     "12월 29일 트럼프, 소말리아계 이민자 전원 표적 추방 추진"
+    ]
+   },
+   "storyline": "us-third-country-deportation-program",
+   "figureLabel": "소말리아계 거주자 수",
+   "perspectives": [
+    {
+     "take": "법적 근거보다 인종적 편견에 기반해 특정 국적자를 차별하는 행정부의 비인도성을 지적함.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-p94-06-1",
+   "hook": "걸프 국가들이 석유 이후 시대를 대비해 구축 중인 AI 데이터 센터가 미국의 기술 통제에 직면했습니다.",
+   "facts": [],
+   "title": "중동 AI 야심, 미국의 반도체 수출 규제에 제동",
+   "topic": "중동 AI 야심, 미국의 반도체 수출 규제에 제동",
+   "types": [],
+   "figure": "",
+   "rarity": "rare",
+   "bullets": [
+    "미 의회는 국가 안보를 이유로 엔비디아 등 고성능 칩의 중동 수출 규제를 대폭 강화하려는 움직임",
+    "UAE는 대규모 데이터 센터를 건설 중이나 미국 상무부의 승인 없이는 핵심 칩 확보가 불투명한 상황"
+   ],
+   "country": {
+    "code": "AE",
+    "name": "아랍에미리트"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 25.2769,
+    "lng": 54.2945,
+    "name": "페르시아만"
+   },
+   "attention": "B",
+   "storyline": "gulf-ai-semiconductor-restrictions",
+   "figureLabel": "데이터 센터 필요 전력",
+   "perspectives": [
+    {
+     "take": "기술 패권을 지키려는 미국의 규제가 중동의 경제 다각화 전략과 충돌하는 양상을 조명함.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
     }
    ]
   }
