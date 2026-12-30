@@ -1,7 +1,7 @@
 {
  "date": "2026-12-30",
- "editionNote": "FT · NYT · WSJ",
- "generatedAt": "2026-12-30T23:12:51+09:00",
+ "editionNote": "FT · NYT · WSJ · WaPo",
+ "generatedAt": "2026-12-30T23:32:51+09:00",
  "sources": [
   {
    "outlet": "FT",
@@ -15,6 +15,11 @@
   },
   {
    "outlet": "WSJ",
+   "pubDate": "2026-12-30",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-30",
    "format": "cards"
   }
@@ -551,6 +556,231 @@
      "label": "",
      "outlet": "WSJ",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p99-01-1",
+   "hook": "미국의 쿠바 공습에 대해 유엔 사무총장과 중·러 등 국제사회가 일제히 비난을 쏟아냈습니다.",
+   "event": "2026-12-30-p96-01-1",
+   "facts": [],
+   "title": "유엔 안보리, 미국의 쿠바 공습 위법성 비판",
+   "topic": "유엔 안보리, 미국의 쿠바 공습 위법성 비판",
+   "types": [],
+   "figure": "5",
+   "rarity": "rare",
+   "bullets": [
+    "안토니우 구테흐스 사무총장은 미국의 공습이 국제법 위반이며 인도주의적 위기를 초래할 것이라고 경고했습니다.",
+    "중국과 러시아는 미국의 공격이 정당성 없는 행위라고 비판하며 긴급 안보리 회의 소집을 주도했습니다."
+   ],
+   "country": {
+    "code": "CU",
+    "name": "쿠바"
+   },
+   "category": "security",
+   "location": {
+    "lat": 40.7489,
+    "lng": -73.968,
+    "name": "유엔 본부"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 29일 트럼프, 쿠바에 추가 공격 경고하며 협상 압박",
+     "12월 30일 유엔 안보리, 미국의 쿠바 공습 위법성 비판"
+    ]
+   },
+   "storyline": "us-cuba-military-strike",
+   "figureLabel": "안보리 상임이사국 수",
+   "perspectives": [
+    {
+     "take": "미국의 독자적 군사 행동에 대한 국제적 고립과 안보리의 무력한 구조적 한계를 동시에 조명합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p99-10-1",
+   "hook": "트럼프 대통령이 역사적 가치가 있는 백악관 동관 일부를 철거하고 거대 연회장 건설을 강행하고 있습니다.",
+   "facts": [],
+   "title": "트럼프, 백악관 역사적 건물 허물고 대형 연회장 추진",
+   "topic": "트럼프, 백악관 역사적 건물 허물고 대형 연회장 추진",
+   "types": [],
+   "figure": "6억 6000만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "1902년 루스벨트 대통령이 세운 역사적 건물을 철거하는 계획을 비밀리에 추진해 반대 여론을 차단했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8977,
+    "lng": -77.0365,
+    "name": "백악관"
+   },
+   "attention": "B",
+   "storyline": "white-house-ballroom-construction",
+   "figureLabel": "예상 건설 비용",
+   "perspectives": [
+    {
+     "take": "대통령의 개인적 욕망을 위해 역사적 유산을 파괴하고 막대한 혈세를 투입하는 불투명한 과정을 비판합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p99-14-1",
+   "hook": "미국의 공습 이후 쿠바 지도부는 굴복하지 않겠다는 의지를 다지며 내부 결속에 나섰습니다.",
+   "event": "2026-12-30-p96-01-1",
+   "facts": [],
+   "title": "쿠바 지도부, 미국의 압박에 결사 항전 의지 표명",
+   "topic": "쿠바 지도부, 미국의 압박에 결사 항전 의지 표명",
+   "types": [],
+   "figure": "2021",
+   "rarity": "rare",
+   "bullets": [
+    "미겔 디아스카넬 대통령은 군복 차림으로 시가행진을 이끌며 어떠한 양보도 없을 것임을 선언했습니다.",
+    "일부 시민들은 마두로 체포 사례를 떠올리며 정권 변화를 기대하는 반면 대화를 촉구하는 목소리도 나옵니다."
+   ],
+   "country": {
+    "code": "CU",
+    "name": "쿠바"
+   },
+   "category": "world",
+   "location": {
+    "lat": 23.1136,
+    "lng": -82.3666,
+    "name": "아바나"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 29일 트럼프, 쿠바에 추가 공격 경고하며 협상 압박",
+     "12월 30일 쿠바 지도부, 미국의 압박에 결사 항전 의지 표명"
+    ]
+   },
+   "storyline": "us-cuba-military-strike",
+   "figureLabel": "대규모 반정부 시위 연도",
+   "perspectives": [
+    {
+     "take": "외부의 군사적 압박이 쿠바 정권의 결속력을 강화하는 동시에 내부의 복잡한 민심을 자극함을 보여줍니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p99-06-1",
+   "hook": "앨라배마주 앨라배스터의 흑인 밀집 지역이 개발과 인구 유입으로 인해 정치적 영향력을 잃고 있습니다.",
+   "facts": [],
+   "title": "인구 변화 속 앨라배마 흑인 정치권력의 위기",
+   "topic": "인구 변화 속 앨라배마 흑인 정치권력의 위기",
+   "types": [],
+   "figure": "262-261",
+   "rarity": "rare",
+   "bullets": [
+    "과거 흑인 비율이 68%에 달했던 제1선거구는 주택 단지 개발 이후 흑인 비중이 26%까지 급감했습니다.",
+    "단 1표 차이로 시의원 당락이 결정되는 등 인구 구조 변화가 지역 정치 지형을 뒤흔들고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 33.2443,
+    "lng": -86.8164,
+    "name": "앨라배스터"
+   },
+   "attention": "B",
+   "storyline": "alabama-ward-one-politics",
+   "figureLabel": "시의원 결선 투표 결과",
+   "perspectives": [
+    {
+     "take": "상업 개발과 인구 이동이 소수 인종의 전통적 정치 기반을 어떻게 잠식하는지 실증적으로 조명합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p99-20-1",
+   "hook": "도요타를 필두로 한 아시아 자동차 제조사들이 미국 시장 점유율에서 사상 처음으로 미국 빅3를 앞설 전망입니다.",
+   "facts": [],
+   "title": "아시아 자동차 3사, 미국 시장서 디트로이트 추월",
+   "topic": "아시아 자동차 3사, 미국 시장서 디트로이트 추월",
+   "types": [],
+   "figure": "37%",
+   "rarity": "rare",
+   "bullets": [
+    "GM, 포드, 스텔란티스의 합산 판매량은 5.94 million대로 줄어든 반면 아시아 3사는 5.95 million대를 기록했습니다.",
+    "1965년 92%에 달했던 미국 제조사들의 점유율은 수십 년간 하락세를 이어오다 결국 역전을 허용했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 42.3314,
+    "lng": -83.0458,
+    "name": "디트로이트"
+   },
+   "attention": "B",
+   "storyline": "us-auto-market-shift",
+   "figureLabel": "디트로이트 빅3 점유율",
+   "perspectives": [
+    {
+     "take": "미국 자동차 산업의 상징인 디트로이트의 쇠락과 글로벌 경쟁 구도의 근본적인 변화를 강조합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p99-34-1",
+   "hook": "민주당 제이미 래스킨 의원이 차기 대선 출마설 속에서도 의회의 권한 강화를 최우선 과제로 제시했습니다.",
+   "facts": [],
+   "title": "제이미 래스킨, 2027년 의회 주도권 회복 계획",
+   "topic": "제이미 래스킨, 2027년 의회 주도권 회복 계획",
+   "types": [],
+   "figure": "",
+   "rarity": "rare",
+   "bullets": [
+    "헌법 1조에 명시된 의회의 우월적 지위를 복원하고 대법관에 대한 엄격한 윤리 규정과 임기제를 추진합니다.",
+    "대통령의 위법 행위에 대한 법적 책임을 묻는 동시에 행정부를 견제하기 위한 입법부의 역할을 강조하고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8897,
+    "lng": -77.0089,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "C",
+   "storyline": "raskin-congressional-reform",
+   "figureLabel": "대법관 임기 제한 제안",
+   "perspectives": [
+    {
+     "take": "행정부 권력 비대화에 맞서 의회의 헌법적 권위를 되찾으려는 민주당 중진의 전략적 행보를 다룹니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "supportive"
     }
    ]
   }
