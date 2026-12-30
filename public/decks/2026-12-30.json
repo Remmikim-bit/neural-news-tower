@@ -1,7 +1,7 @@
 {
  "date": "2026-12-30",
- "editionNote": "FT · NYT",
- "generatedAt": "2026-12-30T23:09:51+09:00",
+ "editionNote": "FT · NYT · WSJ",
+ "generatedAt": "2026-12-30T23:12:51+09:00",
  "sources": [
   {
    "outlet": "FT",
@@ -10,6 +10,11 @@
   },
   {
    "outlet": "NYT",
+   "pubDate": "2026-12-30",
+   "format": "cards"
+  },
+  {
+   "outlet": "WSJ",
    "pubDate": "2026-12-30",
    "format": "cards"
   }
@@ -406,6 +411,146 @@
      "label": "",
      "outlet": "NYT",
      "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p98-01-5",
+   "hook": "미국의 제재 속에서도 싱가포르 사업가가 이란 유조선을 지원해 왔다.",
+   "facts": [],
+   "title": "미국 제재 뚫고 이란 석유 무역 도운 사업가",
+   "topic": "미국 제재 뚫고 이란 석유 무역 도운 사업가",
+   "types": [],
+   "figure": "2013",
+   "rarity": "rare",
+   "bullets": [
+    "싱가포르 인근 해상에서 이란 관련 유조선들이 운항 재개를 기다린다.",
+    "싱가포르는 미국의 독자 제재 대신 유엔 제재 기준을 적용한다."
+   ],
+   "country": {
+    "code": "SG",
+    "name": "싱가포르"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 1.3521,
+    "lng": 103.8198,
+    "name": "싱가포르"
+   },
+   "attention": "B",
+   "storyline": "us-iran-sanctions-evasion",
+   "figureLabel": "첫 제재 연도",
+   "perspectives": [
+    {
+     "take": "독자 제재의 한계와 실효성 부족으로 이란 무역 차단이 어려움을 지적한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p98-08-1",
+   "hook": "미국 사법당국이 서방 군 출신 인사들의 중국 조종사 훈련을 조사 중이다.",
+   "facts": [],
+   "title": "중국 조종사 훈련 공작 차단 나선 미국 사법당국",
+   "topic": "중국 조종사 훈련 공작 차단 나선 미국 사법당국",
+   "types": [],
+   "figure": "1,600",
+   "rarity": "holo",
+   "bullets": [
+    "중국군에 공중전 기술을 전수한 혐의로 전직 조종사들이 체포됐다.",
+    "에콰도르 공군 출신 인사가 월 $23,000를 받으며 교관을 모집했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "A",
+   "storyline": "us-china-military-pilot-recruitment",
+   "figureLabel": "비행 시간(시간)",
+   "perspectives": [
+    {
+     "take": "서방 군사 전술의 중국 유출 위험과 차단 노력의 시급성을 강조한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p98-17-1",
+   "hook": "구글의 제미니 AI 모델 코드 일부가 해커들에 의해 유출됐다.",
+   "facts": [],
+   "title": "해커에 AI 모델 코드 도난당한 구글",
+   "topic": "해커에 AI 모델 코드 도난당한 구글",
+   "types": [],
+   "figure": "2",
+   "rarity": "rare",
+   "bullets": [
+    "직원 인증 정보를 이용해 클라우드 테스트 환경에서 코드가 유출됐다.",
+    "고객 데이터나 모델 자질 자체의 변조 흔적은 발견되지 않았다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.3861,
+    "lng": -122.0839,
+    "name": "마운틴뷰"
+   },
+   "attention": "B",
+   "storyline": "google-gemini-code-theft",
+   "figureLabel": "피해 제미니 모델 수",
+   "perspectives": [
+    {
+     "take": "선도적 AI 기업의 내부 안전장치 무력화 및 핵심 기술 유출 위험을 경고한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p98-18-1",
+   "hook": "존슨앤드존슨이 활석 제품 암 유발 소송 합의를 추진한다.",
+   "facts": [],
+   "title": "J&J, 활석 가루 소송 5.5bn 달러 합의 진전",
+   "topic": "J&J, 활석 가루 소송 5.5bn 달러 합의 진전",
+   "types": [],
+   "figure": "55억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "난소암 주장의 원고 측 로펌 및 청구인들로부터 압도적 지지를 받았다.",
+    "잔여 청구인 95% 동의 조건을 바탕으로 최종 절차가 진행 중이다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 40.0583,
+    "lng": -74.4057,
+    "name": "뉴저지"
+   },
+   "attention": "B",
+   "storyline": "johnson-and-johnson-talc-settlement",
+   "figureLabel": "합의금 규모",
+   "perspectives": [
+    {
+     "take": "수년간 이어진 법적 리스크를 천문학적 금액으로 해소하려는 기업 행보에 주목한다.",
+     "label": "",
+     "outlet": "WSJ",
+     "stance": "neutral"
     }
    ]
   }
