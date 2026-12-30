@@ -1,10 +1,15 @@
 {
  "date": "2026-12-30",
- "editionNote": "FT",
- "generatedAt": "2026-12-30T14:06:51+09:00",
+ "editionNote": "FT · NYT",
+ "generatedAt": "2026-12-30T23:09:51+09:00",
  "sources": [
   {
    "outlet": "FT",
+   "pubDate": "2026-12-30",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-30",
    "format": "cards"
   }
@@ -160,6 +165,247 @@
      "label": "",
      "outlet": "FT",
      "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p97-01-1",
+   "hook": "소셜 미디어 사진 몇 장만 제시한 공습 강행에 비판이 쏟아집니다.",
+   "event": "2026-12-30-p96-01-1",
+   "facts": [],
+   "title": "근거 부실한 트럼프의 쿠바 공습, 과거 무모한 군사 개입 전력의 재판",
+   "topic": "근거 부실한 트럼프의 쿠바 공습, 과거 무모한 군사 개입 전력의 재판",
+   "types": [],
+   "figure": "1961",
+   "rarity": "holo",
+   "bullets": [
+    "공격 드론과 미사일 개발 위협을 이유로 쿠바 공습이 단행되었습니다.",
+    "명확한 증거와 치밀한 계획 없는 명분 부족의 군사 행동이 문제시됩니다."
+   ],
+   "country": {
+    "code": "CU",
+    "name": "쿠바"
+   },
+   "category": "world",
+   "location": {
+    "lat": 23.1136,
+    "lng": -82.3666,
+    "name": "Havana"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 29일 트럼프, 쿠바에 추가 공격 경고하며 협상 압박",
+     "12월 30일 근거 부실한 트럼프의 쿠바 공습, 과거 무모한 군사 개입 전력의 재판"
+    ]
+   },
+   "storyline": "us-cuba-military-strike",
+   "figureLabel": "피그스만 침공 연도",
+   "perspectives": [
+    {
+     "take": "정확한 증거도 없는 충동적 군사 행동이 과거 실패를 되풀이한다는 점을 지적합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p97-01-2",
+   "hook": "장기간 이어진 경제 압박과 유류 공급 차단으로 쿠바가 휘청거립니다.",
+   "event": "2026-12-30-p96-01-1",
+   "facts": [],
+   "title": "경제난 격화된 쿠바, 봉쇄 정책과 미국의 공습으로 국가 기능 마비 위기",
+   "topic": "경제난 격화된 쿠바, 봉쇄 정책과 미국의 공습으로 국가 기능 마비 위기",
+   "types": [],
+   "figure": "1000만",
+   "rarity": "holo",
+   "bullets": [
+    "식품 부족과 대규모 정전 속에 미국 군사 공격까지 겹쳐 위기가 심화되었습니다.",
+    "베네수엘라 석유 유입 차단과 제재 강화가 쿠바 정부를 벼랑 끝으로 몰고 있습니다."
+   ],
+   "country": {
+    "code": "CU",
+    "name": "쿠바"
+   },
+   "category": "world",
+   "location": {
+    "lat": 23.1136,
+    "lng": -82.3666,
+    "name": "Havana"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 29일 트럼프, 쿠바에 추가 공격 경고하며 협상 압박",
+     "12월 30일 경제난 격화된 쿠바, 봉쇄 정책과 미국의 공습으로 국가 기능 마비 위기"
+    ]
+   },
+   "storyline": "us-cuba-military-strike",
+   "figureLabel": "쿠바 인구 수",
+   "perspectives": [
+    {
+     "take": "가혹한 경제 제재와 공습이 쿠바의 사회 체제를 붕괴시키고 있음을 짚어냅니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p97-01-3",
+   "hook": "모스크바에서 멀리 떨어진 몽골 접경 마을이 전쟁으로 황폐해졌습니다.",
+   "facts": [],
+   "title": "러시아 변방 시골 마을까지 삼킨 우크라이나 전쟁의 참혹한 사망자 수치",
+   "topic": "러시아 변방 시골 마을까지 삼킨 우크라이나 전쟁의 참혹한 사망자 수치",
+   "types": [],
+   "figure": "490,000",
+   "rarity": "holo",
+   "bullets": [
+    "시베리아 자이그라예보 마을에서 1,000명당 24명 꼴로 전사자가 발생했습니다.",
+    "통계 데이터 분석 결과 전체 러시아 군인 사망자가 최소 490,000명으로 집계되었습니다."
+   ],
+   "country": {
+    "code": "RU",
+    "name": "러시아"
+   },
+   "category": "world",
+   "location": {
+    "lat": 51.8333,
+    "lng": 108.2667,
+    "name": "Zaigrayevo"
+   },
+   "attention": "A",
+   "storyline": "russia-ukraine-war-casualty-toll",
+   "figureLabel": "러시아군 전사자 추정치",
+   "perspectives": [
+    {
+     "take": "수치로 드러난 거대한 희생을 통해 전쟁이 시골 지역 사회에 남긴 상흔을 부각합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p97-03-1",
+   "hook": "우익 시위대의 아랍계 대상 시위와 린치로 치안 불안이 가중되고 있습니다.",
+   "facts": [],
+   "title": "정치적 폭력 유발로 공포에 휩싸인 이스라엘 내 아랍계 시민들의 삶",
+   "topic": "정치적 폭력 유발로 공포에 휩싸인 이스라엘 내 아랍계 시민들의 삶",
+   "types": [],
+   "figure": "19",
+   "rarity": "holo",
+   "bullets": [
+    "선거 부정 주장이 폭동을 유발하면서 아랍계 운전자가 집단 공격을 받았습니다.",
+    "정권 교체 후 우익 집회가 격화되며 아랍계 주민들을 겨냥한 혐오 범죄가 늘었습니다."
+   ],
+   "country": {
+    "code": "IL",
+    "name": "이스라엘"
+   },
+   "category": "world",
+   "location": {
+    "lat": 32.81,
+    "lng": 35.1031,
+    "name": "Kiryat Ata"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 29일 이스라엘 아이젠코트 정부, 우익 시위로 초기 시험대",
+     "12월 30일 정치적 폭력 유발로 공포에 휩싸인 이스라엘 내 아랍계 시민들의 삶"
+    ]
+   },
+   "storyline": "israel-eisenkot-protests",
+   "figureLabel": "아랍계 정당 획득 의석수",
+   "perspectives": [
+    {
+     "take": "정치 선동이 초래한 민족 간 갈등 고조와 아랍계 소수 집단의 위험을 경고합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p97-04-1",
+   "hook": "위협을 사전 차단한다는 명분으로 대외 군사 개입을 정당화하고 있습니다.",
+   "event": "2026-12-30-p96-01-1",
+   "facts": [],
+   "title": "먼로 독트린 재현, 서반구 패권 정당화하는 트럼프 군사 도발 논란",
+   "topic": "먼로 독트린 재현, 서반구 패권 정당화하는 트럼프 군사 도발 논란",
+   "types": [],
+   "figure": "1823",
+   "rarity": "rare",
+   "bullets": [
+    "쿠바의 드론 위협을 이유로 항구 시설 공습을 일방적으로 감행했습니다.",
+    "서반구 내 미국의 절대적 권한을 주장하는 독단적 외교 노선이 현실화되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "world",
+   "location": {
+    "lat": 23.1136,
+    "lng": -82.3666,
+    "name": "Havana"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 29일 트럼프, 쿠바에 추가 공격 경고하며 협상 압박",
+     "12월 30일 먼로 독트린 재현, 서반구 패권 정당화하는 트럼프 군사 도발 논란"
+    ]
+   },
+   "storyline": "us-cuba-military-strike",
+   "figureLabel": "먼로 독트린 선언 연도",
+   "perspectives": [
+    {
+     "take": "일방적 구실을 내세운 서반구 군사 개입이 야기할 위험성과 정당성 결여를 지적합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p97-05-2",
+   "hook": "야당 지지 지역의 치수 예산 수억 달러가 정치적 이유로 전환되었습니다.",
+   "facts": [],
+   "title": "민주당 주 예산 삭감해 플로리다로 돌린 트럼프 행정부의 보복성 집행",
+   "topic": "민주당 주 예산 삭감해 플로리다로 돌린 트럼프 행정부의 보복성 집행",
+   "types": [],
+   "figure": "7억 6200만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "방호 공사 예산이 삭감된 지역의 약 90%가 민주당 의원 선거구였습니다.",
+    "의회 휴가 기간을 노려 예산 집행권을 침해하고 보복성 조치를 취했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 27.6648,
+    "lng": -81.5158,
+    "name": "Florida"
+   },
+   "attention": "B",
+   "storyline": "us-budget-diverted-florida",
+   "figureLabel": "전환된 예산 총액",
+   "perspectives": [
+    {
+     "take": "정적을 처벌하기 위해 연방 예산을 자의적으로 남용한 헌정 침해를 비판합니다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
     }
    ]
   }
