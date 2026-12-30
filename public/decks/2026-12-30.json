@@ -1,0 +1,167 @@
+{
+ "date": "2026-12-30",
+ "editionNote": "FT",
+ "generatedAt": "2026-12-30T14:06:51+09:00",
+ "sources": [
+  {
+   "outlet": "FT",
+   "pubDate": "2026-12-30",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-30-p96-01-1",
+   "hook": "도널드 트럼프 대통령의 쿠바 군사 행동에 우방국까지 반대 목소리를 냈습니다.",
+   "facts": [],
+   "title": "트럼프 쿠바 공습에 중·러 등 국제사회 비난 고조",
+   "topic": "트럼프 쿠바 공습에 중·러 등 국제사회 비난 고조",
+   "types": [],
+   "figure": "90",
+   "rarity": "legendary",
+   "bullets": [
+    "푸틴 러시아 대통령은 이번 공격이 국제법 규범을 위반한 것이라며 쿠바와 연대 표명",
+    "영국 앤디 버넘 총리도 미국의 공격을 지지할 수 없다며 외교적 해결과 긴장 완화 촉구"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 23.1136,
+    "lng": -82.3666,
+    "name": "쿠바 아바나"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 29일 트럼프, 쿠바에 추가 공격 경고하며 협상 압박",
+     "12월 30일 트럼프 쿠바 공습에 중·러 등 국제사회 비난 고조"
+    ]
+   },
+   "storyline": "us-cuba-military-strike",
+   "figureLabel": "마일(미 해안 거리)",
+   "perspectives": [
+    {
+     "take": "트럼프의 일방적 무력 사용이 전통적 우방국마저 돌아서게 하며 고립을 자초하고 있다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p96-02-4",
+   "hook": "미국 주도의 이란 공격이 시작된 이후 호르무즈 해협에 막대한 기름이 유출됐습니다.",
+   "facts": [],
+   "title": "호르무즈 해협 공습 여파로 이란 해안 기름 유출",
+   "topic": "호르무즈 해협 공습 여파로 이란 해안 기름 유출",
+   "types": [],
+   "figure": "",
+   "rarity": "legendary",
+   "bullets": [
+    "해양 전문가들은 오염 물질이 퇴적물에 침투해 수산 자원과 먹이사슬 전체를 위협한다고 경고"
+   ],
+   "country": {
+    "code": "IR",
+    "name": "이란"
+   },
+   "category": "world",
+   "location": {
+    "lat": 26.7486,
+    "lng": 55.8311,
+    "name": "이란 케슘섬"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 24일 미·이란 갈등에 끼인 이라크의 수난",
+     "12월 27일 친이란 무장단체 대피 경고에 바그다드 주재 미 대사관 긴장",
+     "12월 30일 호르무즈 해협 공습 여파로 이란 해안 기름 유출"
+    ]
+   },
+   "storyline": "us-iran-iraq-proxy-conflict",
+   "figureLabel": "오염된 해안선 길이",
+   "perspectives": [
+    {
+     "take": "군사적 충돌이 초래한 환경 재앙이 지역 생태계와 민간 경제에 돌이킬 수 없는 피해를 준다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p96-06-1",
+   "hook": "2026년 전 세계 기업 인수합병 규모가 AI 혁명에 힘입어 역대 두 번째 기록을 세웠습니다.",
+   "facts": [],
+   "title": "AI 열풍에 글로벌 M&A 규모 5.1tn 달러 돌파",
+   "topic": "AI 열풍에 글로벌 M&A 규모 5.1tn 달러 돌파",
+   "types": [],
+   "figure": "5조 1000억 달러",
+   "rarity": "rare",
+   "bullets": [
+    "마벨의 루멘텀 인수($115bn)와 엔비디아의 허깅페이스 인수($12.9bn) 등 기술주 주도"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "영국 런던"
+   },
+   "attention": "B",
+   "storyline": "global-m-and-a-boom",
+   "figureLabel": "연간 총 거래액",
+   "perspectives": [
+    {
+     "take": "AI 기술 주도권 확보를 위한 거대 기업들의 공격적 확장이 시장 재편을 가속화하고 있다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-p96-09-2",
+   "hook": "경제 비관론과 기술주 폭락이 겹치며 중국 주식 시장이 2026년 혹독한 한 해를 보냈습니다.",
+   "facts": [],
+   "title": "중국 증시, 팬데믹 이후 최악의 하락세 기록",
+   "topic": "중국 증시, 팬데믹 이후 최악의 하락세 기록",
+   "types": [],
+   "figure": "20%",
+   "rarity": "rare",
+   "bullets": [
+    "알리바바와 텐센트 등 주요 전자상거래 및 플랫폼 기업 주가가 40% 이상 급락하며 부진",
+    "안전자산 선호 현상으로 10년물 국채 수익률이 1.5%까지 하락하며 투자 심리 위축 반영"
+   ],
+   "country": {
+    "code": "CN",
+    "name": "중국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 31.2304,
+    "lng": 121.4737,
+    "name": "중국 상하이"
+   },
+   "attention": "B",
+   "storyline": "china-stock-market-slump",
+   "figureLabel": "MSCI 중국 지수 하락",
+   "perspectives": [
+    {
+     "take": "성장 둔화와 규제 리스크가 맞물려 중국 시장에 대한 글로벌 투자자들의 신뢰가 무너졌다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  }
+ ]
+}
