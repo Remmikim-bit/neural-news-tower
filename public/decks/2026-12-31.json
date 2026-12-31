@@ -1,0 +1,189 @@
+{
+ "date": "2026-12-31",
+ "editionNote": "FT",
+ "generatedAt": "2026-12-31T12:07:51+09:00",
+ "sources": [
+  {
+   "outlet": "FT",
+   "pubDate": "2026-12-31",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2026-12-31-p100-01-1",
+   "hook": "빅테크 5곳의 설비투자가 다른 S&P 500 기업 전체를 압도할 전망이다.",
+   "facts": [],
+   "title": "빅테크 5사 2027년 설비투자 $1.2tn 전망",
+   "topic": "빅테크 5사 2027년 설비투자 $1.2tn 전망",
+   "types": [],
+   "figure": "1조 2000억 달러",
+   "rarity": "legendary",
+   "bullets": [
+    "빅테크 5사의 2027년 설비투자 추정치는 $1.2tn에 달함",
+    "2026년 9개월간 5사의 설비투자는 S&P 500 전체의 45% 차지"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 40.7128,
+    "lng": -74.006,
+    "name": "New York"
+   },
+   "attention": "R",
+   "storyline": "us-tech-capex-ai",
+   "figureLabel": "2027년 설비투자",
+   "perspectives": [
+    {
+     "take": "AI 인프라에 자금을 쏟아붓는 빅테크가 미국 경제와 증시 성장을 일독점하는 현상을 지적한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-p100-02-1",
+   "hook": "중국군이 대만 무력 통일을 위한 군사 역량을 한층 강화했다는 분석이 나왔다.",
+   "facts": [],
+   "title": "미 국방부 중국의 대만 침공 역량 강화 경고",
+   "topic": "미 국방부 중국의 대만 침공 역량 강화 경고",
+   "types": [],
+   "figure": "3240억 달러",
+   "rarity": "legendary",
+   "bullets": [
+    "국방부 보고서는 중국군이 대만 점령에 필요한 작전 연습을 지속했다고 지적",
+    "2025년 중국 국방비는 공식 발표보다 많은 $324bn~$402bn로 추정"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "name": "London"
+   },
+   "attention": "R",
+   "storyline": "us-china-taiwan-military",
+   "figureLabel": "중국 국방비 추정치",
+   "perspectives": [
+    {
+     "take": "중국의 군사력 증강과 대만 봉쇄 훈련이 군사적 위협을 가중하고 있음을 경고한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-p100-02-4",
+   "hook": "휴전 발효 수 시간 전 러시아가 미사일 폭격을 퍼부어 대규모 정전이 발생했다.",
+   "facts": [],
+   "title": "러시아 휴전 직전 우크라 에너지 시설에 대규모 미사일 공격",
+   "topic": "러시아 휴전 직전 우크라 에너지 시설에 대규모 미사일 공격",
+   "types": [],
+   "figure": "55개",
+   "rarity": "holo",
+   "bullets": [
+    "러시아의 미사일 55개와 드론 350대 공격으로 수도 키이우 단수 발생",
+    "크리비리흐 전력 차단으로 지하에 광부 223명 고립 후 구조"
+   ],
+   "country": {
+    "code": "UA",
+    "name": "우크라이나"
+   },
+   "category": "security",
+   "location": {
+    "lat": 50.4501,
+    "lng": 30.5234,
+    "name": "Kyiv"
+   },
+   "attention": "A",
+   "storyline": "russia-ukraine-war-ceasefire",
+   "figureLabel": "발사된 미사일 수",
+   "perspectives": [
+    {
+     "take": "휴전 협상 직전 기반시설을 공격해 외교적 노력을 무력화하는 러시아의 위선적 행태를 비판한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-p100-06-2",
+   "hook": "미 의회가 맹렬히 발전하는 AI 기술 위험성에 대해 주요 기업 수장들을 호출했다.",
+   "facts": [],
+   "title": "미 의회 AI 수장들 상대로 안전성 청문회 개최 예정",
+   "topic": "미 의회 AI 수장들 상대로 안전성 청문회 개최 예정",
+   "types": [],
+   "figure": "2월 9일",
+   "rarity": "rare",
+   "bullets": [
+    "OpenAI, Meta, Google, Anthropic, SpaceX 수장이 함께 증언 예정",
+    "의원들은 AI 안전 기준 강화와 데이터센터 신축 유예 등을 검토"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 34.0522,
+    "lng": -118.2437,
+    "name": "Los Angeles"
+   },
+   "attention": "B",
+   "storyline": "us-congress-ai-regulation",
+   "figureLabel": "의회 청문회 일정",
+   "perspectives": [
+    {
+     "take": "급속한 기술 발전에 비해 안전 규제가 미비하다는 점을 지적하며 법적 규제 장치 마련을 압박한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-p100-08-1",
+   "hook": "모더나가 개인 맞춤형 흑색종 백신 생산을 늘리기 위해 미국 공장을 확장한다.",
+   "facts": [],
+   "title": "모더나 맞춤형 암 백신 공장 확장 투자",
+   "topic": "모더나 맞춤형 암 백신 공장 확장 투자",
+   "types": [],
+   "figure": "700%",
+   "rarity": "rare",
+   "bullets": [
+    "임상시험 대상자 757명 중 99%에게 맞춤형 백신 제조 성공",
+    "제조 비용을 50% 절감하며 신속 생산 체계를 확보함"
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 42.3601,
+    "lng": -71.0589,
+    "name": "Boston"
+   },
+   "attention": "C",
+   "storyline": "moderna-cancer-vaccine",
+   "figureLabel": "주가 상승률",
+   "perspectives": [
+    {
+     "take": "팬데믹 이후 적자에 시달리던 모더나가 맞춤형 암 백신으로 새로운 반전을 이끌어내는 과정을 조명한다.",
+     "label": "",
+     "outlet": "FT",
+     "stance": "neutral"
+    }
+   ]
+  }
+ ]
+}
