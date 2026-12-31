@@ -1,10 +1,15 @@
 {
  "date": "2026-12-31",
- "editionNote": "FT",
- "generatedAt": "2026-12-31T12:07:51+09:00",
+ "editionNote": "FT · NYT",
+ "generatedAt": "2026-12-31T21:08:51+09:00",
  "sources": [
   {
    "outlet": "FT",
+   "pubDate": "2026-12-31",
+   "format": "cards"
+  },
+  {
+   "outlet": "NYT",
    "pubDate": "2026-12-31",
    "format": "cards"
   }
@@ -182,6 +187,163 @@
      "label": "",
      "outlet": "FT",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-p101-10-1",
+   "hook": "트럼프 행정부의 강경한 대외 정책이 과거의 외교적 성과를 무너뜨리고 있습니다.",
+   "facts": [],
+   "title": "트럼프의 쿠바·이란 공습과 외교적 고립",
+   "topic": "트럼프의 쿠바·이란 공습과 외교적 고립",
+   "types": [],
+   "figure": "150",
+   "rarity": "holo",
+   "bullets": [
+    "2026년에만 정권 교체를 목표로 한 세 차례의 군사 작전이 전개되며 국제적 신뢰가 추락했습니다.",
+    "이란 학교에 대한 토마호크 미사일 공격으로 어린이 120명을 포함해 민간인 150명이 사망했습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 21.5218,
+    "lng": -77.7812,
+    "name": "쿠바"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 29일 트럼프, 쿠바에 추가 공격 경고하며 협상 압박",
+     "12월 30일 트럼프 쿠바 공습에 중·러 등 국제사회 비난 고조",
+     "12월 31일 트럼프의 쿠바·이란 공습과 외교적 고립"
+    ]
+   },
+   "storyline": "us-cuba-military-strike",
+   "figureLabel": "이란 학교 공습 사망자",
+   "perspectives": [
+    {
+     "take": "미국의 일방적인 군사 행동이 국제 규범과 신뢰를 파괴하고 있음을 비판함.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-p101-05-1",
+   "hook": "트럼프 대통령의 여덟 번째 국가 공습 소식에 참전 용사와 시민들이 반발하고 있습니다.",
+   "facts": [],
+   "title": "쿠바 공습 강행에 분노하는 미국 여론",
+   "topic": "쿠바 공습 강행에 분노하는 미국 여론",
+   "types": [],
+   "figure": "8",
+   "rarity": "holo",
+   "bullets": [
+    "중간선거에서 확인된 민심을 거스르는 무모한 공격이라는 비판이 참전 용사들 사이에서 확산 중입니다.",
+    "일부에서는 이번 공습이 굶주림과 빈곤에 시달리는 쿠바에 변화를 줄 기회가 되길 기대하기도 합니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 23.1136,
+    "lng": -82.3666,
+    "name": "쿠바"
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 29일 트럼프, 쿠바에 추가 공격 경고하며 협상 압박",
+     "12월 30일 트럼프 쿠바 공습에 중·러 등 국제사회 비난 고조",
+     "12월 31일 쿠바 공습 강행에 분노하는 미국 여론"
+    ]
+   },
+   "storyline": "us-cuba-military-strike",
+   "figureLabel": "공습 대상 국가 수",
+   "perspectives": [
+    {
+     "take": "군사적 실효성보다 대통령의 과시욕에 치중된 외교 정책에 대한 내부 반발 강조.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-p101-03-1",
+   "hook": "콜롬비아 좌파의 상징인 구스타보 페트로 전 대통령이 성 비위 의혹으로 정치적 위기에 처했습니다.",
+   "facts": [],
+   "title": "콜롬비아 페트로 전 대통령 성추문 파문",
+   "topic": "콜롬비아 페트로 전 대통령 성추문 파문",
+   "types": [],
+   "figure": "40,000달러",
+   "rarity": "rare",
+   "bullets": [
+    "성인 콘텐츠 모델 출신 여성들에게 정부 요직과 계약을 대가로 성관계를 요구했다는 폭로가 나왔습니다.",
+    "이번 스캔들로 인해 가뜩이나 지지율이 하락하던 콜롬비아 좌파 진영 전체가 거센 비판을 받고 있습니다."
+   ],
+   "country": {
+    "code": "CO",
+    "name": "콜롬비아"
+   },
+   "category": "society",
+   "location": {
+    "lat": 4.711,
+    "lng": -74.0721,
+    "name": "보고타"
+   },
+   "attention": "B",
+   "storyline": "colombia-petro-scandal",
+   "figureLabel": "의혹 관련 계약 총액",
+   "perspectives": [
+    {
+     "take": "권력을 이용한 성 착취 의혹이 국가 정치 지형에 미치는 파괴적 영향을 비판함.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-p101-07-2",
+   "hook": "메타의 AI 책임자가 인간 노동자의 도태를 예견하는 발언을 해 파문이 일고 있습니다.",
+   "event": "2026-12-31-p100-06-2",
+   "facts": [],
+   "title": "메타 AI 수장의 인간 대체 가능성 발언",
+   "topic": "메타 AI 수장의 인간 대체 가능성 발언",
+   "types": [],
+   "figure": "29",
+   "rarity": "rare",
+   "bullets": [
+    "알렉산드르 왕은 사석에서 AI가 기업가들을 불필요하게 만들고 사회에 해를 끼칠 수 있다고 언급했습니다.",
+    "메타의 최신 모델인 LLAMA 4가 경쟁사에 비해 성능이 뒤처진다는 내부 비판도 함께 제기되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "tech",
+   "location": {
+    "lat": 37.4848,
+    "lng": -122.1484,
+    "name": "멘로파크"
+   },
+   "attention": "B",
+   "storyline": "us-congress-ai-regulation",
+   "figureLabel": "알렉산드르 왕의 나이",
+   "perspectives": [
+    {
+     "take": "빅테크 경영진의 겉과 속이 다른 AI 철학과 기술적 한계를 동시에 지적함.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
     }
    ]
   }
