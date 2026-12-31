@@ -1,7 +1,7 @@
 {
  "date": "2026-12-31",
- "editionNote": "FT · NYT · WSJ",
- "generatedAt": "2026-12-31T21:13:51+09:00",
+ "editionNote": "FT · NYT · WSJ · WaPo",
+ "generatedAt": "2026-12-31T21:22:51+09:00",
  "sources": [
   {
    "outlet": "FT",
@@ -15,6 +15,11 @@
   },
   {
    "outlet": "WSJ",
+   "pubDate": "2026-12-31",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2026-12-31",
    "format": "cards"
   }
@@ -488,6 +493,191 @@
      "label": "",
      "outlet": "WSJ",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-p103-01-1",
+   "hook": "미국 정부가 이란과의 휴전을 선언했으나 정보 당국의 평가는 비관적입니다.",
+   "facts": [],
+   "title": "트럼프의 이란 전쟁 승리 선언과 엇갈린 정보",
+   "topic": "트럼프의 이란 전쟁 승리 선언과 엇갈린 정보",
+   "types": [],
+   "figure": "70%",
+   "rarity": "rare",
+   "bullets": [
+    "미 국방부는 역사적 승리를 주장했으나 이란은 미사일 전력의 70% 이상을 보존했습니다.",
+    "이란은 지하 시설에서 드론과 미사일 공장을 재건하며 군사력을 다시 강화하고 있습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 35.6892,
+    "lng": 51.389,
+    "name": "테헤란"
+   },
+   "attention": "B",
+   "storyline": "us-iran-war-aftermath",
+   "figureLabel": "이란 미사일 잔존량",
+   "perspectives": [
+    {
+     "take": "트럼프 행정부가 군사적 성과를 과장하며 실제 위협을 은폐하고 있음을 비판합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-p103-13-3",
+   "hook": "트럼프 대통령이 정보 당국의 경고를 무시하고 이스라엘의 낙관론을 선택했습니다.",
+   "facts": [],
+   "title": "이스라엘 조언 따르다 이란 전력 오판한 트럼프",
+   "topic": "이스라엘 조언 따르다 이란 전력 오판한 트럼프",
+   "types": [],
+   "figure": "25%",
+   "rarity": "rare",
+   "bullets": [
+    "이스라엘은 이란의 보복 능력을 과소평가하며 조속한 승리를 장담해 전쟁을 독려했습니다.",
+    "미군은 전쟁 중 리퍼 드론의 25%를 잃었으며 내부 회의론자들은 대통령 접근이 차단되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "security",
+   "location": {
+    "lat": 38.8951,
+    "lng": -77.0364,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "us-iran-war-aftermath",
+   "figureLabel": "리퍼 드론 손실률",
+   "perspectives": [
+    {
+     "take": "동맹국의 로비와 편향된 보고가 미국의 전략적 오판을 불러왔음을 지적합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-p103-04-3",
+   "hook": "트럼프 대통령이 원주민 성지 보호 등을 담은 기술적 수정안을 전격 거부했습니다.",
+   "event": "2026-12-31-p102-04-1",
+   "facts": [],
+   "title": "트럼프, 에너지 허가법 수정안에 거부권 행사",
+   "topic": "트럼프, 에너지 허가법 수정안에 거부권 행사",
+   "types": [],
+   "figure": "106",
+   "rarity": "rare",
+   "bullets": [
+    "역사 보존법에 따른 검토 절차가 에너지 프로젝트 추진을 늦춘다는 이유로 거부했습니다.",
+    "민주당이 장악할 차기 의회와의 본격적인 입법 전쟁을 예고하는 행보로 풀이됩니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.8977,
+    "lng": -77.0365,
+    "name": "백악관"
+   },
+   "attention": "B",
+   "storyline": "trump-presidential-veto",
+   "figureLabel": "거부된 조항 번호",
+   "perspectives": [
+    {
+     "take": "규제 완화를 위해 초당적 합의마저 뒤집는 트럼프의 일방적 국정 운영을 강조합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-p103-11-2",
+   "hook": "마르코 루비오 장관이 쿠바 공습 이후의 수습과 정책 책임을 떠맡게 되었습니다.",
+   "event": "2026-12-31-p101-10-1",
+   "facts": [],
+   "title": "루비오의 과제, 쿠바 민주화와 외교적 딜레마",
+   "topic": "루비오의 과제, 쿠바 민주화와 외교적 딜레마",
+   "types": [],
+   "figure": "7.2%",
+   "rarity": "rare",
+   "bullets": [
+    "미국 여론은 쿠바 공습에 2대 1 비율로 반대하며 이란 전쟁보다 더 부정적인 반응입니다.",
+    "쿠바는 미국과의 단교를 선언했으며 루비오는 강경 발언을 통해 반격을 억제하려 합니다."
+   ],
+   "country": {
+    "code": "CU",
+    "name": "쿠바"
+   },
+   "category": "world",
+   "location": {
+    "lat": 23.1136,
+    "lng": -82.3666,
+    "name": "아바나"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 29일 트럼프, 쿠바에 추가 공격 경고하며 협상 압박",
+     "12월 30일 트럼프 쿠바 공습에 중·러 등 국제사회 비난 고조",
+     "12월 31일 루비오의 과제, 쿠바 민주화와 외교적 딜레마"
+    ]
+   },
+   "storyline": "us-cuba-military-strike",
+   "figureLabel": "쿠바 경제 성장률",
+   "perspectives": [
+    {
+     "take": "강경파 루비오가 국내외 반발 속에서 쿠바 정책의 성패를 책임져야 함을 조명합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-p103-03-2",
+   "hook": "연말 캘리포니아 전역에 강력한 폭풍우가 몰아치며 홍수와 폭설 피해가 속출했습니다.",
+   "facts": [],
+   "title": "캘리포니아 강타한 폭풍우, 기록적 폭우 기록",
+   "topic": "캘리포니아 강타한 폭풍우, 기록적 폭우 기록",
+   "types": [],
+   "figure": "1.48",
+   "rarity": "rare",
+   "bullets": [
+    "샌프란시스코 공항은 1932년 관측 이래 시간당 최대 강수량을 기록하며 항공편이 결항되었습니다.",
+    "LA에는 최고 단계인 4단계 홍수 위험이 발령되었으며 산간 지역에는 10피트 이상의 눈이 예보되었습니다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "society",
+   "location": {
+    "lat": 36.7783,
+    "lng": -119.4179,
+    "name": "캘리포니아"
+   },
+   "attention": "B",
+   "storyline": "us-california-winter-storm",
+   "figureLabel": "샌프란시스코 강수량(inch)",
+   "perspectives": [
+    {
+     "take": "기후 위기로 인한 기록적 기상 이변이 도시 인프라에 미치는 위협을 전달합니다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
     }
    ]
   }
