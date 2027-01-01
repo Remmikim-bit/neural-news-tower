@@ -1,0 +1,266 @@
+{
+ "date": "2027-01-01",
+ "editionNote": "NYT",
+ "generatedAt": "2027-01-01T20:12:51+09:00",
+ "sources": [
+  {
+   "outlet": "NYT",
+   "pubDate": "2027-01-01",
+   "format": "cards"
+  }
+ ],
+ "cards": [
+  {
+   "id": "2027-01-01-p104-01-1",
+   "hook": "서둘러 추진된 대이란 공격으로 미군 당국 내 혼란과 인명 피해가 발생했다.",
+   "facts": [],
+   "title": "미국 이란 공습 준비 부족과 혼란",
+   "topic": "미국 이란 공습 준비 부족과 혼란",
+   "types": [],
+   "figure": "3",
+   "rarity": "legendary",
+   "bullets": [
+    "성급한 계획 수립과 정보 보안에 대한 과도한 집착이 현장 혼란을 가중했다.",
+    "쿠웨이트 기지 미군들은 조기 경보 없이 사회관계망서비스로 전쟁 시작을 파악했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "security",
+   "location": {
+    "lat": 29.3759,
+    "lng": 47.9774,
+    "name": "Kuwait"
+   },
+   "attention": "R",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 31일 트럼프의 이란 전쟁 승리 선언과 엇갈린 정보",
+     "1월 1일 미국 이란 공습 준비 부족과 혼란"
+    ]
+   },
+   "storyline": "us-iran-war-aftermath",
+   "figureLabel": "미군 F-15E 피격",
+   "perspectives": [
+    {
+     "take": "미 정부의 무리한 전쟁 개시 결정이 부른 현장 부실과 인명 피해 실태를 매섭게 비판한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-p104-01-2",
+   "hook": "트럼프 행정부가 캐나다산 자동차와 부품 관세를 35%로 대폭 끌어올린다.",
+   "facts": [],
+   "title": "트럼프 캐나다산 자동차 관세 인상",
+   "topic": "트럼프 캐나다산 자동차 관세 인상",
+   "types": [],
+   "figure": "35%",
+   "rarity": "holo",
+   "bullets": [
+    "안보 위협에 대응할 수 있는 법적 권한을 근거로 기존 25% 관세를 높였다.",
+    "캐나다 정부는 무역 협정 위반이라며 북미 자동차 산업 전반의 피해를 경고했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "Washington, D.C."
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 31일 트럼프, 주요 법안 기습 거부권 행사",
+     "1월 1일 트럼프 캐나다산 자동차 관세 인상"
+    ]
+   },
+   "storyline": "trump-presidential-veto",
+   "figureLabel": "자동차 수입 관세율",
+   "perspectives": [
+    {
+     "take": "동맹국과의 무역 마찰을 불사하는 보호무역주의 정책의 부정적 영향을 조명한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-p104-01-3",
+   "hook": "지구 온난화와 강한 엘니뇨 여파로 미국 전역의 주요 행사와 일상이 잇따라 중단됐다.",
+   "facts": [],
+   "title": "엘니뇨와 기후변화 폭우로 행사 연기",
+   "topic": "엘니뇨와 기후변화 폭우로 행사 연기",
+   "types": [],
+   "figure": "137",
+   "rarity": "rare",
+   "bullets": [
+    "기록적인 고온 현상 속 폭풍우가 겹치며 전통 있는 장미 퍼레이드가 연기됐다.",
+    "미국 전역에서 기상 악화로 공연 중단과 시설물 파손 피해가 급증하고 있다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "society",
+   "location": {
+    "lat": 34.1478,
+    "lng": -118.1445,
+    "name": "Pasadena"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 31일 캘리포니아 강타한 폭풍우, 기록적 폭우 기록",
+     "1월 1일 엘니뇨와 기후변화 폭우로 행사 연기"
+    ]
+   },
+   "storyline": "us-california-winter-storm",
+   "figureLabel": "장미 퍼레이드 역사 년수",
+   "perspectives": [
+    {
+     "take": "기후변화가 가시적인 사회적 이상 현상과 물리적 손실을 키우는 실태를 경고한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-p104-01-4",
+   "hook": "노스캐롤라이나주 도시들이 수십 년간 이어온 전략으로 글로벌 제약 투자를 유치했다.",
+   "facts": [],
+   "title": "노스캐롤라이나 의약품 제약 공장 호황",
+   "topic": "노스캐롤라이나 의약품 제약 공장 호황",
+   "types": [],
+   "figure": "110,000달러",
+   "rarity": "rare",
+   "bullets": [
+    "홀리스프링스 인구가 두 배로 늘며 암 및 심장병 치료제 제조 시설이 대거 늘었다.",
+    "데이터 센터와 달리 고기능 일자리를 장기 제공해 지방 재정 수입 확충에 기여한다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "United States"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 35.6513,
+    "lng": -78.8336,
+    "name": "Holly Springs"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 30일 아시아 자동차 3사, 미국 시장서 디트로이트 추월",
+     "1월 1일 노스캐롤라이나 의약품 제약 공장 호황"
+    ]
+   },
+   "storyline": "us-auto-market-shift",
+   "figureLabel": "평균 연봉 수준",
+   "perspectives": [
+    {
+     "take": "제조업 유치 전략이 고용 창출과 지역 경제 활성화에 거둔 성공을 긍정적으로 분석한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "supportive"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-p104-04-1",
+   "hook": "콜롬비아 전 대통령이 성인 플랫폼 여성들에게 정부 공직을 제공했다는 의혹이 드러났다.",
+   "facts": [],
+   "title": "콜롬비아 전 대통령 성추문 스캔들",
+   "topic": "콜롬비아 전 대통령 성추문 스캔들",
+   "types": [],
+   "figure": "40,000달러",
+   "rarity": "rare",
+   "bullets": [
+    "전직 대통령이 온라인에서 여성들을 만나 정부 산하 기관 일자리를 준 정황이 포착됐다.",
+    "좌파 진영의 거두가 연루된 부패 스캔들로 인해 콜롬비아 정가가 큰 충격에 빠졌다."
+   ],
+   "country": {
+    "code": "CO",
+    "name": "Colombia"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 4.711,
+    "lng": -74.0721,
+    "name": "Bogotá"
+   },
+   "attention": "C",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 31일 콜롬비아 페트로 전 대통령 성추문 파문",
+     "1월 1일 콜롬비아 전 대통령 성추문 스캔들"
+    ]
+   },
+   "storyline": "colombia-petro-scandal",
+   "figureLabel": "5년간 계약 총액",
+   "perspectives": [
+    {
+     "take": "권력 남용과 비윤리적 인사 채용 스캔들이 정치권 전체에 미친 파급력을 지적한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-p104-22-1",
+   "hook": "아일랜드의 강제 입양 실태를 세상에 알린 필로미나 리가 향년 93세로 세상을 떠났다.",
+   "facts": [],
+   "title": "강제 입양 폭로한 필로미나 리 별세",
+   "topic": "강제 입양 폭로한 필로미나 리 별세",
+   "types": [],
+   "figure": "93",
+   "rarity": "rare",
+   "bullets": [
+    "수녀원의 양육권 포기 강요로 잃어버린 아들을 찾으려는 여정이 영화로 제작됐다.",
+    "그녀의 끈질긴 추적 조사는 아일랜드 강제 입양 피해자 운동의 큰 계기가 되었다."
+   ],
+   "country": {
+    "code": "IE",
+    "name": "Ireland"
+   },
+   "category": "society",
+   "location": {
+    "lat": 53.3498,
+    "lng": -6.2603,
+    "name": "Dublin"
+   },
+   "attention": "C",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 29일 소총 금지법 위헌 판결 시 대법원 개혁 경고",
+     "1월 1일 강제 입양 폭로한 필로미나 리 별세"
+    ]
+   },
+   "storyline": "us-scotus-ar15-assault-rifle-ban",
+   "figureLabel": "향년 나이",
+   "perspectives": [
+    {
+     "take": "인권 침해 고발에 평생을 바친 인물의 삶과 그녀가 남긴 역사적 유산을 조명한다.",
+     "label": "",
+     "outlet": "NYT",
+     "stance": "neutral"
+    }
+   ]
+  }
+ ]
+}
