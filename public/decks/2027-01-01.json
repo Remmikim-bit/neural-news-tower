@@ -1,10 +1,15 @@
 {
  "date": "2027-01-01",
- "editionNote": "NYT",
- "generatedAt": "2027-01-01T20:12:51+09:00",
+ "editionNote": "NYT · WaPo",
+ "generatedAt": "2027-01-01T20:20:51+09:00",
  "sources": [
   {
    "outlet": "NYT",
+   "pubDate": "2027-01-01",
+   "format": "cards"
+  },
+  {
+   "outlet": "WaPo",
    "pubDate": "2027-01-01",
    "format": "cards"
   }
@@ -259,6 +264,205 @@
      "label": "",
      "outlet": "NYT",
      "stance": "neutral"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-p105-01-6",
+   "hook": "강력범죄 감소 추세를 자신의 범죄 소탕 정책 성과라 주장하는 트럼프",
+   "facts": [],
+   "title": "강력범죄 감소 성과를 자기 치적으로 돌린 트럼프",
+   "topic": "강력범죄 감소 성과를 자기 치적으로 돌린 트럼프",
+   "types": [],
+   "figure": "38",
+   "rarity": "legendary",
+   "bullets": [
+    "미국 주요 도시 살인 사건은 5년 연속 감소세를 기록하며 강력범죄가 크게 줄어드는 흐름을 보였다.",
+    "트럼프 대통령은 요원 투입 등 행정부의 범죄 소탕 정책 덕분이라며 공로를 치하했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "R",
+   "storyline": "us-crime-rate-decline",
+   "figureLabel": "2026년 사망자 수",
+   "perspectives": [
+    {
+     "take": "이전 정부부터 시작된 범죄율 하락을 자신의 정책 덕으로 포장하는 정치적 수사를 비판한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-p105-04-1",
+   "hook": "국적과 인종에 따른 차별적 강제 추방 정책을 가속하는 트럼프 행정부",
+   "facts": [],
+   "title": "소말리아 난민을 표적으로 추방을 확대한 트럼프",
+   "topic": "소말리아 난민을 표적으로 추방을 확대한 트럼프",
+   "types": [],
+   "figure": "4,400",
+   "rarity": "holo",
+   "bullets": [
+    "국무부는 국가 안보 위협을 이유로 법적 난민 지위를 가진 소말리아인 추방 길을 열었다.",
+    "트럼프 행정부는 사기 사건과 소말리아계 이민자를 연계하며 차별적 강제 조치를 가속했다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "A",
+   "evolution": {
+    "stage": 3,
+    "steps": [
+     "12월 27일 UN 이주기구, 미 추방 이민자 상대 강제 귀환 압박 논란",
+     "12월 29일 트럼프, 소말리아계 이민자 전원 표적 추방 추진",
+     "1월 1일 소말리아 난민을 표적으로 추방을 확대한 트럼프"
+    ]
+   },
+   "storyline": "us-third-country-deportation-program",
+   "figureLabel": "추방 대상 난민 수",
+   "perspectives": [
+    {
+     "take": "특정 국적 난민을 위협으로 규정하고 법적 한계를 넘어 추방을 정당화하는 방식을 문제 삼는다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-p105-06-1",
+   "hook": "골프장 지배인 제안으로 계획이 변경되며 지연된 리플렉팅 풀 복구 작업",
+   "facts": [],
+   "title": "부실하게 진행된 리플렉팅 풀 보수 공사",
+   "topic": "부실하게 진행된 리플렉팅 풀 보수 공사",
+   "types": [],
+   "figure": "900만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "트럼프 대통령의 요청으로 개입한 골프장 지배인의 제안에 따라 연못 코팅 작업이 추가됐다.",
+    "재채운 물 밑으로 신규 코팅 조각이 떨어져 나오자 트럼프는 반달리즘 탓으로 돌렸다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "politics",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "storyline": "reflecting-pool-renovation-flaws",
+   "figureLabel": "원래 보수 예산",
+   "perspectives": [
+    {
+     "take": "비전문가인 측근의 입김으로 공공 인프라 보수 사업이 파행을 겪은 정황을 지적한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "critical"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-p105-15-1",
+   "hook": "이란 최고 깊이의 파이크액스 산 핵시설 타격 방안을 검토하는 미국",
+   "event": "2027-01-01-p104-01-1",
+   "facts": [],
+   "title": "이란 깊은 지하 핵시설 타격 난제에 부딪힌 미국",
+   "topic": "이란 깊은 지하 핵시설 타격 난제에 부딪힌 미국",
+   "types": [],
+   "figure": "2000만 달러",
+   "rarity": "rare",
+   "bullets": [
+    "트럼프 대통령은 이란의 지하 핵시설인 파이크액스 산 파괴 가능성을 반복해서 언급했다.",
+    "해당 시설은 화강암 지대 깊숙이 위치해 기존 초대형 폭탄으로도 타격이 쉽지 않은 상태다."
+   ],
+   "country": {
+    "code": "IR",
+    "name": "이란"
+   },
+   "category": "security",
+   "location": {
+    "lat": 33.6667,
+    "lng": 51.4167,
+    "name": "자그로스 산맥"
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 31일 트럼프의 이란 전쟁 승리 선언과 엇갈린 정보",
+     "1월 1일 이란 깊은 지하 핵시설 타격 난제에 부딪힌 미국"
+    ]
+   },
+   "storyline": "us-iran-war-aftermath",
+   "figureLabel": "정보 포상금",
+   "perspectives": [
+    {
+     "take": "지하 깊은 핵시설 공격에 대한 군사적 한계와 허풍 섞인 강경 발언의 위험성을 짚는다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-p105-20-1",
+   "hook": "캐나다산 자동차 관세를 35%로 올려 통상 압박을 높인 트럼프",
+   "event": "2027-01-01-p104-01-2",
+   "facts": [],
+   "title": "캐나다 자동차 관세 35%로 추가 인상 발표",
+   "topic": "캐나다 자동차 관세 35%로 추가 인상 발표",
+   "types": [],
+   "figure": "35%",
+   "rarity": "rare",
+   "bullets": [
+    "무역 적자를 줄이겠다는 이유로 캐나다산 승용차 및 자동차 부품 관세를 35%로 인상했다.",
+    "기존 50% 인상안보다는 낮춰 발표됐으나 인접국과의 무역 갈등은 다시 심화됐다."
+   ],
+   "country": {
+    "code": "US",
+    "name": "미국"
+   },
+   "category": "economy",
+   "location": {
+    "lat": 38.9072,
+    "lng": -77.0369,
+    "name": "워싱턴 D.C."
+   },
+   "attention": "B",
+   "evolution": {
+    "stage": 2,
+    "steps": [
+     "12월 31일 트럼프, 주요 법안 기습 거부권 행사",
+     "1월 1일 캐나다 자동차 관세 35%로 추가 인상 발표"
+    ]
+   },
+   "storyline": "trump-presidential-veto",
+   "figureLabel": "인상된 자동차 관세율",
+   "perspectives": [
+    {
+     "take": "관세율 인상을 일방적으로 추진해 우방국과의 무역 마찰을 악화시키는 행보를 경고한다.",
+     "label": "",
+     "outlet": "WaPo",
+     "stance": "alarm"
     }
    ]
   }
